@@ -10,7 +10,7 @@
     --surface: #FFFFFF;
     --surface-2: #F1F5F9;
     --border: #E2E8F0;
-    --navy: #1E293B;
+    --navy: #0F172A;
     --navy-soft: #334155;
     --muted: #64748B;
     --teal: #0D9488;
@@ -24,10 +24,8 @@
     --rose-bg: #FFF1F2;
     --indigo: #4F46E5;
     --indigo-bg: #EEF2FF;
-    --purple: #7C3AED;
-    --purple-bg: #F5F3FF;
-    --radius: 16px;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -37,97 +35,93 @@
     color: var(--navy);
     line-height: 1.5;
     padding-bottom: 56px;
+    -webkit-font-smoothing: antialiased;
   }
   header {
-    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-    color: #fff;
-    padding: 18px 20px 20px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--navy);
+    padding: 14px 20px;
     position: sticky;
     top: 0;
     z-index: 30;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+    border-bottom: 1px solid var(--border);
   }
   .header-inner {
-    max-width: 1120px;
+    max-width: 1060px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
   .brand-logo {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: rgba(255,255,255,0.1);
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--navy);
     display: grid; place-items: center; flex-shrink: 0;
   }
-  .brand h1 { margin: 0; font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
-  .brand p { margin: 2px 0 0; font-size: 0.8rem; color: #CBD5E1; }
+  .brand h1 { margin: 0; font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+  .brand p { margin: 1px 0 0; font-size: 0.76rem; color: var(--muted); }
   .header-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .stat-pill {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.16);
-    padding: 7px 13px; border-radius: 999px;
-    font-size: 0.84rem; font-weight: 700;
-    display: flex; align-items: center; gap: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700; color: var(--navy-soft);
+    display: flex; align-items: center; gap: 4px;
   }
-  .stat-pill strong { color: var(--yellow); font-weight: 900; }
+  .stat-pill strong { color: var(--navy); font-weight: 800; }
 
   .nav-tabs {
-    max-width: 1120px;
+    max-width: 1060px;
     margin: 18px auto 0;
     padding: 0 20px;
-    display: flex; gap: 8px; flex-wrap: wrap;
+    display: flex; gap: 6px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
   }
   .tab-btn {
-    border: 1.5px solid var(--border);
-    background: var(--surface);
-    color: var(--navy-soft);
-    padding: 10px 16px; border-radius: 12px;
-    font-size: 0.9rem; font-weight: 700;
-    cursor: pointer; transition: all 0.15s;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 14px;
+    font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: color 0.15s, border-color 0.15s;
     touch-action: manipulation;
+    margin-bottom: -1px;
   }
-  .tab-btn:hover { border-color: var(--teal); color: var(--teal); }
-  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
 
-  main { max-width: 1120px; margin: 18px auto 0; padding: 0 20px; }
+  main { max-width: 1060px; margin: 22px auto 0; padding: 0 20px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
-  /* Hero Gamification Row: Buddy + Explorer Rank + Next Gift Goal */
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
-
   .buddy-card {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
-    border: 1.5px solid #99F6E4;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px 20px;
+    padding: 16px 20px;
     box-shadow: var(--shadow);
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
   }
   .avatar-stage {
-    width: 96px; height: 96px;
-    border-radius: 22px;
-    background: #FFFFFF;
-    border: 2.5px solid var(--teal);
+    width: 72px; height: 72px;
+    border-radius: 16px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
     display: grid; place-items: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
     cursor: pointer;
     position: relative;
   }
-  .avatar-stage svg { width: 86px; height: 86px; }
+  .avatar-stage svg { width: 62px; height: 62px; }
   .avatar-edit-tag {
     position: absolute; bottom: -8px;
     background: var(--navy); color: #fff;
@@ -231,14 +225,14 @@
   }
   .module-card {
     background: var(--surface);
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 20px;
     box-shadow: var(--shadow);
     display: flex; flex-direction: column; gap: 14px;
-    position: relative; overflow: hidden;
+    position: relative;
   }
-  .module-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+  .module-card::before { display: none; }
   .module-card.nv::before { background: var(--teal); }
   .module-card.qt::before { background: var(--indigo); }
   .module-card.vb::before { background: var(--yellow); }
@@ -269,13 +263,31 @@
     touch-action: manipulation; min-height: 44px;
   }
   .btn:active { transform: scale(0.98); }
-  .btn-teal { background: var(--teal); color: #fff; grid-column: 1 / -1; }
-  .btn-teal:hover { background: #0F766E; }
+  .btn-teal { background: var(--navy); color: #fff; grid-column: 1 / -1; }
+  .btn-teal:hover { background: #1E293B; }
   .btn-navy { background: var(--navy); color: #fff; }
   .btn-navy:hover { background: #0F172A; }
   .btn-emerald { background: var(--emerald); color: #fff; }
   .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border); }
   .btn-outline:hover { border-color: var(--navy); background: var(--surface-2); }
+  .btn-locked {
+    background: #F1F5F9; color: #64748B; border-color: #CBD5E1;
+    cursor: not-allowed;
+  }
+  .btn-unlocked-exam {
+    background: linear-gradient(135deg, #FEF08A, #FACC15);
+    color: #1E293B; border-color: #EAB308; font-weight: 800;
+  }
+  .exam-unlock-bar {
+    font-size: 0.76rem; color: var(--muted); font-weight: 700;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .exam-unlock-track {
+    height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden;
+  }
+  .exam-unlock-fill {
+    height: 100%; background: linear-gradient(90deg, #F59E0B, #FACC15); border-radius: 999px;
+  }
   .btn-danger { background: var(--rose-bg); color: var(--rose); border-color: #FECDD3; }
   .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.8rem; }
 
@@ -449,6 +461,34 @@
     pointer-events: none; transition: all 0.25s; z-index: 100;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Intuitive 4-Step Flow Banner */
+  .flow-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap;
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 10px 16px; margin-bottom: 18px;
+    font-size: 0.82rem; font-weight: 700; color: var(--navy-soft);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .flow-step {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; background: var(--surface-2);
+  }
+  .flow-step.click { cursor: pointer; background: var(--indigo-bg); color: var(--indigo); }
+  .flow-step.click:hover { background: #E0E7FF; }
+  .flow-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--navy); color: var(--yellow);
+    display: grid; place-items: center; font-size: 0.72rem; font-weight: 900;
+  }
+  .tab-note-badge {
+    display: inline-block; background: #F59E0B; color: #fff;
+    font-size: 0.7rem; font-weight: 900; padding: 1px 7px;
+    border-radius: 999px; margin-left: 5px; vertical-align: middle;
+  }
+  .module-card { transition: transform 0.15s, box-shadow 0.15s; }
+  .module-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08); }
 </style>
 </head>
 <body>
@@ -465,31 +505,31 @@
         </svg>
       </div>
       <div>
-        <h1>NGAT Level D Adventure Studio</h1>
-        <p>Grades 3–4 • Offline Adaptive Engine • 300+ Sessions Ready</p>
+        <h1>NGAT Level D Practice</h1>
+        <p>Grades 3–4 · Offline Adaptive Trainer</p>
       </div>
     </div>
     <div class="header-stats">
-      <div class="stat-pill" title="Total Stars earned">⭐ <strong id="hdrStars">0</strong></div>
-      <div class="stat-pill" title="Daily practice streak">🔥 <strong id="hdrStreak">0 days</strong></div>
-      <div class="stat-pill" title="Completed practice sessions">🏁 <strong id="hdrSessions">0</strong>/300</div>
-      <div class="stat-pill" title="Mastered rule families">🏆 <strong id="hdrMastered">0/27</strong></div>
+      <div class="stat-pill" title="Stars earned">⭐ <strong id="hdrStars">0</strong></div>
+      <div class="stat-pill" title="Daily streak">🔥 <strong id="hdrStreak">0 days</strong></div>
+      <div class="stat-pill" title="Sessions completed">Sessions <strong id="hdrSessions">0</strong></div>
+      <div class="stat-pill" title="Mastered rule families">Mastered <strong id="hdrMastered">0/27</strong></div>
     </div>
   </div>
 </header>
 
 <div class="nav-tabs" role="tablist">
-  <button class="tab-btn active" data-tab="hub" role="tab">🚀 Practice Hub</button>
-  <button class="tab-btn" data-tab="learn" role="tab">📚 Learn Patterns</button>
-  <button class="tab-btn" data-tab="buddy" role="tab">🦊 Buddy &amp; Trophies</button>
-  <button class="tab-btn" data-tab="mastery" role="tab">🗺️ Skill Mastery Grid</button>
-  <button class="tab-btn" data-tab="parent" role="tab">📊 Parent, Gifts &amp; Email</button>
+  <button class="tab-btn active" data-tab="hub" role="tab">Practice</button>
+  <button class="tab-btn" data-tab="learn" role="tab">Learn Patterns</button>
+  <button class="tab-btn" data-tab="buddy" role="tab">Buddy &amp; Trophies</button>
+  <button class="tab-btn" data-tab="mastery" role="tab">Mastery Map</button>
+  <button class="tab-btn" data-tab="parent" role="tab">Parent <span id="tabNoteBadge" class="tab-note-badge" style="display:none;">0</span></button>
 </div>
 
 <main>
   <!-- TAB 1: PRACTICE HUB -->
   <section id="tab-hub" class="panel active">
-    <div class="hero-grid">
+    <div style="margin-bottom:20px;">
       <!-- Explorer Rank & Buddy -->
       <div class="buddy-card">
         <div class="avatar-stage" id="heroAvatarBtn" title="Customize your Buddy!">
@@ -511,36 +551,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Real-World Gift Goal -->
-      <div class="gift-card" id="giftHeroCard">
-        <div class="gift-top">
-          <div>
-            <div class="gift-eyebrow" id="giftHeroEyebrow">🎁 Real-World Gift Goal</div>
-            <div class="gift-title" id="giftHeroTitle">Choose Dessert / Ice Cream</div>
-          </div>
-          <div class="gift-icon" id="giftHeroIcon">🎁</div>
-        </div>
-        <div>
-          <div class="xp-row" style="margin-top:0;">
-            <span class="gift-sub" id="giftHeroSub">0 / 100 Stars</span>
-            <span class="gift-sub" id="giftHeroPct">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill gold" id="giftHeroBar" style="width:0%;"></div>
-          </div>
-        </div>
-        <div id="giftHeroAction" style="display:flex; justify-content:space-between; align-items:center; gap:8px;"></div>
-      </div>
-    </div>
-
-    <!-- Daily Quests -->
-    <div class="quests-card">
-      <div class="quests-head">
-        <h2>🌟 Today's Quests (Earn Bonus Stars!)</h2>
-        <span style="font-size:0.8rem; color:var(--muted); font-weight:700;" id="questsDateLbl"></span>
-      </div>
-      <div class="quests-grid" id="questsGrid"></div>
     </div>
 
     <!-- 3 Module Launchers -->
@@ -566,10 +576,14 @@
           <div><div class="kpi-val" id="nvAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
           <div><div class="kpi-val" id="nvPace">—</div><div class="kpi-lbl">Best Pace</div></div>
         </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>🎟️ Next Exam Unlock</span><span id="nvUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="nvUnlockBar" style="width:0%"></div></div>
+        </div>
         <div class="mode-actions">
           <a class="btn btn-teal" href="nonverbal.html?mode=smart">⚡ Smart Drill (10 Q)</a>
           <a class="btn btn-outline" href="nonverbal.html?mode=teach">💡 Teach Mode</a>
-          <a class="btn btn-outline" href="nonverbal.html?mode=exam">⏱ Exam (40 Q)</a>
+          <a class="btn btn-locked" id="nvExamBtn" href="nonverbal.html?mode=exam">🔒 Exam (0/10)</a>
         </div>
       </article>
 
@@ -595,10 +609,14 @@
           <div><div class="kpi-val" id="qtAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
           <div><div class="kpi-val" id="qtPace">—</div><div class="kpi-lbl">Best Pace</div></div>
         </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>🎟️ Next Exam Unlock</span><span id="qtUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="qtUnlockBar" style="width:0%"></div></div>
+        </div>
         <div class="mode-actions">
           <a class="btn btn-teal" href="quantitative.html?mode=smart">⚡ Smart Drill (10 Q)</a>
           <a class="btn btn-outline" href="quantitative.html?mode=teach">💡 Teach Mode</a>
-          <a class="btn btn-outline" href="quantitative.html?mode=exam">⏱ Exam (40 Q)</a>
+          <a class="btn btn-locked" id="qtExamBtn" href="quantitative.html?mode=exam">🔒 Exam (0/10)</a>
         </div>
       </article>
 
@@ -623,20 +641,18 @@
           <div><div class="kpi-val" id="vbAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
           <div><div class="kpi-val" id="vbPace">—</div><div class="kpi-lbl">Best Pace</div></div>
         </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>🎟️ Next Exam Unlock</span><span id="vbUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="vbUnlockBar" style="width:0%"></div></div>
+        </div>
         <div class="mode-actions">
           <a class="btn btn-teal" href="verbal.html?mode=smart">⚡ Smart Drill (10 Q)</a>
           <a class="btn btn-outline" href="verbal.html?mode=teach">💡 Teach Mode</a>
-          <a class="btn btn-outline" href="verbal.html?mode=exam">⏱ Exam (40 Q)</a>
+          <a class="btn btn-locked" id="vbExamBtn" href="verbal.html?mode=exam">🔒 Exam (0/10)</a>
         </div>
       </article>
     </div>
 
-    <!-- Recommended Next Focus -->
-    <div class="card">
-      <h3>🎯 Smart Focus Recommendations</h3>
-      <p style="margin:0 0 12px; font-size:0.85rem; color:var(--muted);">Rule families prioritized next by the adaptive engine (lowest accuracy, slowest pace, or due for review):</p>
-      <div id="focusList" class="skills-grid"></div>
-    </div>
   </section>
 
   <!-- TAB 2: LEARN PATTERNS FIRST -->
@@ -840,43 +856,37 @@
       </div>
     </div>
     <p style="margin:0 0 16px; font-size:0.86rem; color:var(--muted);">
-      As accuracy reaches 83%+ at a steady pace, each skill automatically upgrades from <strong>Tier 1 → Tier 5</strong> (unlocking multi-rule synthesis, 2-step equations, 2-fold spatial puzzles, and harder distractors) and awards <strong>+15 Bonus Stars</strong>!
+      As accuracy reaches 83%+ at a steady pace, each skill automatically upgrades from <strong>Tier 1 → Tier 5</strong> (unlocking multi-rule synthesis, 2-step equations, 2-fold spatial puzzles, and harder distractors).
     </p>
     <div id="masteryContainer"></div>
   </section>
 
   <!-- TAB 4: PARENT ANALYTICS, REAL-WORLD GIFTS & EMAIL SHARE -->
   <section id="tab-parent" class="panel">
-    <!-- Share / Email Progress -->
-    <div class="card">
-      <h3>📧 Email &amp; Share Progress Report</h3>
-      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">
-        Because this app runs 100% offline with no servers, Email uses your device's Mail app (<code>mailto:</code>) and Share uses the native iPad/Mac Share Sheet or clipboard.
-      </p>
-      <div class="form-row">
-        <input type="email" id="parentEmailInput" placeholder="Parent / Coach Email (optional)" style="min-width:240px;">
-        <button class="btn btn-outline btn-sm" id="btnSaveEmail">Save Email</button>
-        <button class="btn btn-navy btn-sm" id="btnEmailReport">📧 Email Progress Report</button>
-        <button class="btn btn-outline btn-sm" id="btnShareReport">📤 Share / Copy Report</button>
+    <div class="dash-grid">
+      <!-- Share / Email Progress -->
+      <div class="card">
+        <h3>📧 Email &amp; Share Progress</h3>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+          100% offline: Email opens your Mail app (<code>mailto:</code>) and Share uses the native iPad/Mac Share Sheet or clipboard.
+        </p>
+        <div class="form-row">
+          <input type="email" id="parentEmailInput" placeholder="Parent Email (optional)" style="flex:1; min-width:170px;">
+          <button class="btn btn-outline btn-sm" id="btnSaveEmail">Save</button>
+        </div>
+        <div class="form-row">
+          <button class="btn btn-navy btn-sm" id="btnEmailReport">📧 Email Report</button>
+          <button class="btn btn-outline btn-sm" id="btnShareReport">📤 Share / Copy</button>
+        </div>
       </div>
-    </div>
 
-    <!-- Real-World Gift Goals Manager -->
-    <div class="card">
-      <h3>🎁 Real-World Gift Goals (Parent Settings)</h3>
-      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted);">
-        Set real-world rewards your child unlocks when they reach a Stars, Sessions, or Mastered Skills milestone!
-      </p>
-      <div class="gift-admin-list" id="giftAdminList"></div>
-      <div class="form-row">
-        <input type="text" id="newGiftTitle" placeholder="Gift name (e.g., New LEGO Set)" style="flex:1; min-width:190px;">
-        <select id="newGiftType">
-          <option value="stars">Stars (⭐)</option>
-          <option value="sessions">Sessions (🏁)</option>
-          <option value="mastered">Mastered Skills (💎)</option>
-        </select>
-        <input type="number" id="newGiftTarget" min="1" max="9999" value="150" style="width:96px;" title="Target number">
-        <button class="btn btn-emerald btn-sm" id="btnAddGift">+ Add Gift Goal</button>
+      <!-- Exam Unlock Manager (Parent Override) -->
+      <div class="card">
+        <h3>🎟️ Exam Unlock Manager</h3>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+          10 Smart Drills = 1 Official 40-Q Exam. Grant a bonus ticket anytime:
+        </p>
+        <div class="gift-admin-list" id="examUnlockAdminList"></div>
       </div>
     </div>
 
@@ -900,7 +910,7 @@
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
         <div>
           <h3 style="margin:0;">💾 Backup &amp; Restore Progress</h3>
-          <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">Includes all 300+ sessions, adaptive tiers, Stars, buddy gear, and real-world gift goals.</p>
+          <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">Includes all 300+ sessions, adaptive tiers, Stars, buddy gear, and saved notes.</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-outline btn-sm" id="btnExport">⬇ Export (.json)</button>
@@ -1032,6 +1042,7 @@
       soundOn: true,
       claimedQuests: {},
       parentEmail: '',
+      bonusExamTickets: { nonverbal: 0, quantitative: 0, verbal: 0 },
       gifts: [
         { id: 'g1', title: 'Choose Dessert / Ice Cream', type: 'stars', target: 100, claimed: false },
         { id: 'g2', title: 'Pick Family Movie Night', type: 'sessions', target: 10, claimed: false },
@@ -1067,6 +1078,7 @@
       merged.bestPaceByModule = Object.assign({ nonverbal: null, quantitative: null, verbal: null }, parsed.bestPaceByModule || {});
       merged.gamify = Object.assign(defaultGamify(), parsed.gamify || {});
       if (!Array.isArray(merged.gamify.gifts)) merged.gamify.gifts = defaultGamify().gifts;
+      if (!merged.gamify.bonusExamTickets) merged.gamify.bonusExamTickets = { nonverbal: 0, quantitative: 0, verbal: 0 };
       if (!merged.gamify.claimedQuests) merged.gamify.claimedQuests = {};
       merged.skills = Object.assign(base.skills, parsed.skills || {});
       for (const s of SKILL_CATALOG) {
@@ -1130,6 +1142,16 @@
     return type === 'stars' ? 'Stars' : type === 'sessions' ? 'Sessions' : 'Mastered Skills';
   }
 
+  function getExamUnlockStatus(st, mod) {
+    const smartCount = st.sessions.filter(s => s.module === mod && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === mod && s.mode === 'exam').length;
+    const bonus = (st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[mod]) || 0;
+    const earned = Math.floor(smartCount / 10) + bonus;
+    const tickets = Math.max(0, earned - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
   function fmtSec(ms) { return (ms == null || !isFinite(ms)) ? '—' : (ms / 1000).toFixed(1) + 's'; }
   function fmtPct(c, a) { return !a ? '—' : Math.round((c / a) * 100) + '%'; }
 
@@ -1160,11 +1182,6 @@
       `• ${s.date} | ${MODULE_NAMES[s.module] || s.module} (${s.mode}): ${s.correct}/${s.total} (${fmtPct(s.correct, s.total)}) • ${fmtSec(s.medianMs)}/Q`
     ).join('\n') || '• No sessions yet';
 
-    const unlockedGifts = st.gamify.gifts.filter(g => !g.claimed && getGiftCurrentValue(st, g) >= g.target);
-    const giftLine = unlockedGifts.length
-      ? `\n🎁 UNLOCKED REAL-WORLD GIFTS READY TO CLAIM:\n${unlockedGifts.map(g => `• ${g.title}`).join('\n')}\n`
-      : '';
-
     return [
       `NGAT Level D Practice Progress Report (${todayStr()})`,
       `==========================================`,
@@ -1173,7 +1190,7 @@
       `Total Sessions: ${st.sessions.length} / 300`,
       `Total Questions: ${totalAtt} | Overall Accuracy: ${fmtPct(totalCor, totalAtt)}`,
       `Mastered Rule Families: ${masteredCount} / ${SKILL_CATALOG.length}`,
-      giftLine,
+      ``,
       `Recent Sessions:`,
       last5
     ].join('\n');
@@ -1232,93 +1249,7 @@
       document.getElementById('rankBar').style.width = '100%';
     }
 
-    // Hero Real-World Gift Goal
-    const activeGifts = st.gamify.gifts.filter(g => !g.claimed);
-    const giftCard = document.getElementById('giftHeroCard');
-    const giftAction = document.getElementById('giftHeroAction');
-    if (!activeGifts.length) {
-      giftCard.classList.remove('unlocked');
-      document.getElementById('giftHeroEyebrow').textContent = '🎁 Real-World Gift Goal';
-      document.getElementById('giftHeroTitle').textContent = 'All Gifts Claimed!';
-      document.getElementById('giftHeroIcon').textContent = '🎉';
-      document.getElementById('giftHeroSub').textContent = 'Parents can add a new reward goal in the Parent tab.';
-      document.getElementById('giftHeroPct').textContent = '100%';
-      document.getElementById('giftHeroBar').style.width = '100%';
-      giftAction.innerHTML = `<button class="btn btn-outline btn-sm" id="btnJumpParentGift">Set Next Gift</button>`;
-      document.getElementById('btnJumpParentGift').onclick = () => switchTab('parent');
-    } else {
-      // Pick first unlocked gift, or closest upcoming gift
-      const g = activeGifts.find(x => getGiftCurrentValue(st, x) >= x.target) || activeGifts[0];
-      const curVal = getGiftCurrentValue(st, g);
-      const pct = Math.min(100, Math.round((curVal / Math.max(1, g.target)) * 100));
-      const unlocked = curVal >= g.target;
-      giftCard.classList.toggle('unlocked', unlocked);
-      document.getElementById('giftHeroEyebrow').textContent = unlocked ? '🎉 GIFT UNLOCKED! SHOW MOM OR DAD!' : '🎁 Next Real-World Gift Goal';
-      document.getElementById('giftHeroTitle').textContent = g.title;
-      document.getElementById('giftHeroIcon').textContent = unlocked ? '🏆' : '🎁';
-      document.getElementById('giftHeroSub').textContent = `${curVal} / ${g.target} ${giftUnitLabel(g.type)}`;
-      document.getElementById('giftHeroPct').textContent = `${pct}%`;
-      document.getElementById('giftHeroBar').style.width = `${pct}%`;
-      if (unlocked) {
-        giftAction.innerHTML = `<button class="btn btn-emerald btn-sm" id="btnClaimHeroGift">Parent: Mark Gift Given ✓</button>
-                                <button class="btn btn-outline btn-sm" id="btnEmailGift">📧 Email Parent</button>`;
-        document.getElementById('btnClaimHeroGift').onclick = () => {
-          if (confirm(`Mark "${g.title}" as given?`)) {
-            const fresh = loadState();
-            const target = fresh.gamify.gifts.find(x => x.id === g.id);
-            if (target) target.claimed = true;
-            saveState(fresh);
-            render();
-            showToast(`🎁 "${g.title}" claimed!`);
-          }
-        };
-        document.getElementById('btnEmailGift').onclick = () => openEmailReport(st);
-      } else {
-        giftAction.innerHTML = `<span style="font-size:0.78rem; color:var(--yellow-dark); font-weight:700;">${g.target - curVal} more ${giftUnitLabel(g.type).toLowerCase()} to unlock!</span>`;
-      }
-    }
-
-    // Daily Quests
-    const today = todayStr();
-    document.getElementById('questsDateLbl').textContent = today;
-    const todaySessions = st.sessions.filter(s => s.date === today);
-    const todayMods = new Set(todaySessions.map(s => s.module));
-    const claimedToday = st.gamify.claimedQuests[today] || [];
-    const quests = [
-      { id: 'q_one', text: 'Complete 1 practice session today', reward: 15, met: todaySessions.length >= 1 },
-      { id: 'q_acc80', text: 'Score 80%+ on any session today', reward: 15, met: todaySessions.some(s => s.total > 0 && (s.correct / s.total) >= 0.8) },
-      { id: 'q_two_mods', text: 'Practice 2 different modules today', reward: 20, met: todayMods.size >= 2 }
-    ];
-    document.getElementById('questsGrid').innerHTML = quests.map(q => {
-      const claimed = claimedToday.includes(q.id);
-      return `<div class="quest-item ${q.met ? 'done' : ''}">
-        <div>
-          <div class="quest-text">${q.met ? '✅' : '⬜'} ${q.text}</div>
-          <div class="quest-reward">+${q.reward} ⭐ Bonus</div>
-        </div>
-        ${claimed
-          ? `<button class="quest-btn" disabled>Claimed ✓</button>`
-          : q.met
-            ? `<button class="quest-btn" data-qid="${q.id}" data-rew="${q.reward}">Claim +${q.reward}⭐</button>`
-            : `<button class="quest-btn" disabled>In Progress</button>`}
-      </div>`;
-    }).join('');
-    document.querySelectorAll('.quest-btn[data-qid]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const fresh = loadState();
-        const t = todayStr();
-        if (!fresh.gamify.claimedQuests[t]) fresh.gamify.claimedQuests[t] = [];
-        if (!fresh.gamify.claimedQuests[t].includes(btn.dataset.qid)) {
-          fresh.gamify.claimedQuests[t].push(btn.dataset.qid);
-          fresh.gamify.stars = (fresh.gamify.stars || 0) + Number(btn.dataset.rew);
-          saveState(fresh);
-          render();
-          showToast(`+${btn.dataset.rew} ⭐ Quest Bonus claimed!`);
-        }
-      });
-    });
-
-    // Module KPIs
+    // Module KPIs + 10-Smart-Drill Exam Unlock Status
     for (const [mod, prefix] of [['nonverbal', 'nv'], ['quantitative', 'qt'], ['verbal', 'vb']]) {
       const mSkills = SKILL_CATALOG.filter(s => s.module === mod).map(s => st.skills[s.id]);
       const avgTier = mSkills.reduce((sum, sk) => sum + (sk.tier || 1), 0) / mSkills.length;
@@ -1327,23 +1258,71 @@
       document.getElementById(prefix + 'Tier').textContent = 'T' + avgTier.toFixed(1);
       document.getElementById(prefix + 'Acc').textContent = fmtPct(cor, att);
       document.getElementById(prefix + 'Pace').textContent = fmtSec(st.bestPaceByModule[mod]);
+
+      const u = getExamUnlockStatus(st, mod);
+      const bar = document.getElementById(prefix + 'UnlockBar');
+      const txt = document.getElementById(prefix + 'UnlockTxt');
+      const btn = document.getElementById(prefix + 'ExamBtn');
+      if (u.tickets > 0) {
+        txt.textContent = `🎉 ${u.tickets} Exam Ticket${u.tickets > 1 ? 's' : ''} Ready!`;
+        bar.style.width = '100%';
+        btn.className = 'btn btn-unlocked-exam';
+        btn.textContent = `🎟️ Exam (${u.tickets} Ready)`;
+        btn.href = `${mod}.html?mode=exam`;
+        btn.onclick = null;
+      } else {
+        txt.textContent = `${u.intoNext} / 10 Smart Drills`;
+        bar.style.width = `${u.intoNext * 10}%`;
+        btn.className = 'btn btn-locked';
+        btn.textContent = `🔒 Exam (${u.intoNext}/10)`;
+        btn.href = `${mod}.html?mode=smart`;
+        btn.onclick = (e) => {
+          e.preventDefault();
+          showToast(`Complete ${u.needed} more ${MODULE_NAMES[mod]} Smart Drill${u.needed === 1 ? '' : 's'} to unlock the 40-Q Exam!`);
+        };
+      }
     }
 
-    // Focus list
-    const ranked = SKILL_CATALOG.map(s => ({ meta: s, sk: st.skills[s.id], prio: computePriority(st.skills[s.id]) })).sort((a, b) => b.prio - a.prio).slice(0, 4);
-    document.getElementById('focusList').innerHTML = ranked.map(item => {
-      const b = getBadge(item.sk);
-      return `<a href="${item.meta.module}.html?mode=smart" class="skill-tile" style="text-decoration:none; color:inherit;">
-        <div class="skill-top">
-          <div>
-            <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal); font-weight:800;">${MODULE_NAMES[item.meta.module]}</div>
-            <div class="skill-name">${item.meta.name}</div>
-          </div>
-          <span class="badge ${b.cls}">${b.label}</span>
+    // Parent Exam Unlock Override list
+    document.getElementById('examUnlockAdminList').innerHTML = ['nonverbal', 'quantitative', 'verbal'].map(mod => {
+      const u = getExamUnlockStatus(st, mod);
+      return `<div class="gift-admin-row">
+        <div>
+          <strong>${MODULE_NAMES[mod]}</strong>
+          <div style="font-size:0.78rem; color:var(--muted);">Smart Drills: ${u.smartCount} (${u.intoNext}/10 toward next) • Exams Taken: ${u.examCount} • <strong>Available Tickets: ${u.tickets}</strong></div>
         </div>
-        <div class="skill-stats"><span>Tier ${item.sk.tier}/5</span><span>Acc: ${fmtPct(item.sk.correct, item.sk.attempts)}</span></div>
-      </a>`;
+        <button class="btn btn-outline btn-sm" data-grant-exam="${mod}">+1 Bonus Exam Ticket</button>
+      </div>`;
     }).join('');
+    document.querySelectorAll('[data-grant-exam]').forEach(b => {
+      b.addEventListener('click', () => {
+        const fresh = loadState();
+        const mod = b.dataset.grantExam;
+        fresh.gamify.bonusExamTickets[mod] = (fresh.gamify.bonusExamTickets[mod] || 0) + 1;
+        saveState(fresh);
+        render();
+        showToast(`🎟️ Granted +1 bonus ${MODULE_NAMES[mod]} Exam Ticket!`);
+      });
+    });
+
+    // Focus list (optional if present)
+    const focusEl = document.getElementById('focusList');
+    if (focusEl) {
+      const ranked = SKILL_CATALOG.map(s => ({ meta: s, sk: st.skills[s.id], prio: computePriority(st.skills[s.id]) })).sort((a, b) => b.prio - a.prio).slice(0, 4);
+      focusEl.innerHTML = ranked.map(item => {
+        const b = getBadge(item.sk);
+        return `<a href="${item.meta.module}.html?mode=smart" class="skill-tile" style="text-decoration:none; color:inherit;">
+          <div class="skill-top">
+            <div>
+              <div style="font-size:0.72rem; text-transform:uppercase; color:var(--teal); font-weight:800;">${MODULE_NAMES[item.meta.module]}</div>
+              <div class="skill-name">${item.meta.name}</div>
+            </div>
+            <span class="badge ${b.cls}">${b.label}</span>
+          </div>
+          <div class="skill-stats"><span>Tier ${item.sk.tier}/5</span><span>Acc: ${fmtPct(item.sk.correct, item.sk.attempts)}</span></div>
+        </a>`;
+      }).join('');
+    }
 
     // Buddy & Hats
     document.getElementById('avatarGrid').innerHTML = AVATARS.map(av => `
@@ -1420,46 +1399,17 @@
       </div>`;
     }).join('');
 
-    // Parent Tab: Email & Gifts
+    // Parent Tab: Email
     document.getElementById('parentEmailInput').value = st.gamify.parentEmail || '';
-    document.getElementById('giftAdminList').innerHTML = st.gamify.gifts.map(g => {
-      const curVal = getGiftCurrentValue(st, g);
-      const unlocked = curVal >= g.target;
-      return `<div class="gift-admin-row">
-        <div>
-          <strong>${g.claimed ? '✅ ' : unlocked ? '🎉 ' : '🎁 '}${g.title}</strong>
-          <div style="font-size:0.78rem; color:var(--muted);">Goal: ${curVal} / ${g.target} ${giftUnitLabel(g.type)} ${g.claimed ? '(Claimed)' : unlocked ? '(Unlocked!)' : ''}</div>
-        </div>
-        <div style="display:flex; gap:6px;">
-          ${!g.claimed && unlocked ? `<button class="btn btn-emerald btn-sm" data-claim-gift="${g.id}">Mark Given</button>` : ''}
-          <button class="btn btn-danger btn-sm" data-del-gift="${g.id}">Remove</button>
-        </div>
-      </div>`;
-    }).join('') || '<div style="font-size:0.84rem; color:var(--muted);">No gift goals yet. Add one below!</div>';
-
-    document.querySelectorAll('[data-claim-gift]').forEach(b => {
-      b.addEventListener('click', () => {
-        const fresh = loadState();
-        const g = fresh.gamify.gifts.find(x => x.id === b.dataset.claimGift);
-        if (g) g.claimed = true;
-        saveState(fresh);
-        render();
-        showToast('Gift marked as given!');
-      });
-    });
-    document.querySelectorAll('[data-del-gift]').forEach(b => {
-      b.addEventListener('click', () => {
-        const fresh = loadState();
-        fresh.gamify.gifts = fresh.gamify.gifts.filter(x => x.id !== b.dataset.delGift);
-        saveState(fresh);
-        render();
-        showToast('Gift goal removed.');
-      });
-    });
 
     // Saved Question Notes & Flags
     const notes = st.flaggedNotes || [];
     document.getElementById('flaggedCount').textContent = notes.length;
+    const badgeEl = document.getElementById('tabNoteBadge');
+    if (badgeEl) {
+      badgeEl.textContent = `${notes.length} 🚩`;
+      badgeEl.style.display = notes.length > 0 ? 'inline-block' : 'none';
+    }
     const notesList = document.getElementById('flaggedNotesList');
     if (!notes.length) {
       notesList.innerHTML = '<div style="font-size:0.84rem; color:var(--muted); padding:8px 0;">No flagged questions yet. Tap <strong>🚩 Add Note</strong> on any question during practice or review.</div>';
@@ -1522,6 +1472,8 @@
 
   document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('heroAvatarBtn').addEventListener('click', () => switchTab('buddy'));
+  const flowLearnBtn = document.getElementById('flowLearnBtn');
+  if (flowLearnBtn) flowLearnBtn.addEventListener('click', () => switchTab('learn'));
 
   document.getElementById('btnSaveEmail').addEventListener('click', () => {
     const fresh = loadState();
@@ -1541,19 +1493,6 @@
     } catch (e) {
       prompt('Copy your progress report:', text);
     }
-  });
-
-  document.getElementById('btnAddGift').addEventListener('click', () => {
-    const title = document.getElementById('newGiftTitle').value.trim();
-    const type = document.getElementById('newGiftType').value;
-    const target = Math.max(1, parseInt(document.getElementById('newGiftTarget').value, 10) || 100);
-    if (!title) { showToast('Enter a gift name first.'); return; }
-    const fresh = loadState();
-    fresh.gamify.gifts.push({ id: 'g_' + Date.now(), title, type, target, claimed: false });
-    saveState(fresh);
-    document.getElementById('newGiftTitle').value = '';
-    render();
-    showToast(`🎁 Added gift goal: "${title}"`);
   });
 
   document.getElementById('btnCopyNotes').addEventListener('click', async () => {

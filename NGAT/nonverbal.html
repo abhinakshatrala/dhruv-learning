@@ -34,8 +34,10 @@
     flex-direction: column;
   }
   header {
-    background: var(--navy);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--navy);
     padding: 12px 18px;
     display: flex;
     align-items: center;
@@ -45,28 +47,32 @@
     position: sticky;
     top: 0;
     z-index: 30;
+    border-bottom: 1px solid var(--border);
   }
   .hdr-left { display: flex; align-items: center; gap: 12px; }
   .back-link {
-    color: #CBD5E1;
+    color: var(--navy-soft);
     text-decoration: none;
     font-weight: 700;
-    font-size: 0.88rem;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
   }
-  .back-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
-  .hdr-title { font-weight: 800; font-size: 1.05rem; }
+  .back-link:hover { background: #E2E8F0; color: var(--navy); }
+  .hdr-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
   .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill {
-    background: rgba(255,255,255,0.12);
-    padding: 6px 12px;
+    background: var(--surface-2);
+    color: var(--navy-soft);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
   }
-  .pill.accent { background: rgba(250, 204, 21, 0.22); color: #FEF08A; }
+  .pill.accent { background: #FEFCE8; color: #854D0E; border-color: #FDE68A; }
   .pill.timer { font-variant-numeric: tabular-nums; }
 
   main {
@@ -496,9 +502,9 @@
     z-index: 90;
   }
   .sound-btn {
-    border: 1.5px solid rgba(255,255,255,0.22);
-    background: rgba(255,255,255,0.1);
-    color: #fff;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--navy);
     padding: 5px 10px;
     border-radius: 999px;
     font-size: 0.82rem;
@@ -534,6 +540,18 @@
     min-height: 40px;
     font-size: 0.82rem;
   }
+  .summary-actions-primary {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;
+  }
+  .summary-actions-secondary {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .mode-pill-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    background: #CCFBF1; color: #0F766E; text-transform: uppercase; letter-spacing: 0.04em;
+  }
   .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
 
   .hidden { display: none !important; }
@@ -562,6 +580,7 @@
     <p>Procedural inline-SVG puzzles across all 4 Naglieri Level D formats (3×3 Matrices, 2×2 Analogies, Serial Strips, Spatial Folding &amp; Assembly) and 8 adaptive rule families.</p>
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
+        <span class="mode-pill-tag">Builds Exam Unlock</span>
         <h3>⚡ Smart Drill</h3>
         <span>10 adaptive questions targeting weak or overdue rule families.</span>
       </button>
@@ -569,9 +588,9 @@
         <h3>💡 Teach Mode</h3>
         <span>Untimed practice with instant Visual Rule Overlays after each click.</span>
       </button>
-      <button class="mode-opt" data-mode="exam">
-        <h3>⏱ Exam Mode</h3>
-        <span>40 questions • 30 minutes • Zero feedback until final review.</span>
+      <button class="mode-opt" data-mode="exam" id="examModeBtn">
+        <h3 id="examModeTitle">🔒 Exam Mode</h3>
+        <span id="examModeDesc">Complete 10 Smart Drills to unlock the 40-Q / 30-min Official Exam.</span>
       </button>
     </div>
     <div class="skill-select-row" id="teachSkillRow">
@@ -640,19 +659,21 @@
     <div><div id="sumPaceBadge" class="pace-badge hidden">⚡ New Best Pace!</div></div>
     <div class="score-big" id="sumScore">0 / 10</div>
     <div id="sumUpgrades" class="upgrade-banner hidden"></div>
-    <div id="sumGiftBanner" class="gift-unlock-banner hidden"></div>
+    <div id="sumExamUnlockBanner" class="gift-unlock-banner hidden"></div>
     <div class="summary-kpis">
       <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
       <div class="sum-pill"><strong id="sumMedian">0.0s</strong><span>Median / Q</span></div>
       <div class="sum-pill"><strong id="sumStreak">1 day</strong><span>Daily Streak</span></div>
       <div class="sum-pill"><strong id="sumTotalStars">0 ⭐</strong><span>Total Stars</span></div>
     </div>
-    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-      <button class="btn btn-outline" id="btnReview">🔍 Review All Questions</button>
-      <button class="btn btn-outline" id="btnEmailResult">📧 Email Parent</button>
-      <button class="btn btn-outline" id="btnShareResult">📤 Share / Copy</button>
-      <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+    <div class="summary-actions-primary">
+      <button class="btn btn-primary" id="btnPlayAgain">Play Another Session</button>
       <a class="btn btn-navy" href="index.html" style="text-decoration:none;">Back to Hub</a>
+    </div>
+    <div class="summary-actions-secondary">
+      <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
+      <button class="btn btn-outline" id="btnEmailResult" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">📧 Email Parent</button>
+      <button class="btn btn-outline" id="btnShareResult" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">📤 Share / Copy</button>
     </div>
   </section>
 </main>
@@ -757,6 +778,15 @@
     st.streak.lastDate = today;
   }
 
+  function getExamUnlockStatus(st) {
+    const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const bonus = (st.gamify && st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
+    const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
   function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
     const st = loadStore();
     updateStreak(st);
@@ -785,13 +815,8 @@
       }
     }
 
-    // Gamification: Calculate Stars earned
-    const acc = total ? correct / total : 0;
-    let starsEarned = (mode === 'exam' ? 30 : 10) + correct * 2;
-    if (acc === 1 && total >= 5) starsEarned += 20;
-    else if (acc >= 0.8) starsEarned += 10;
-    if (beatBestPace) starsEarned += 10;
-    starsEarned += (upgrades ? upgrades.length : 0) * 15;
+    // Clean star scoring: 1 Star per correct answer (no bonus star multipliers)
+    const starsEarned = correct;
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
 
     st.sessions.push({
@@ -810,18 +835,14 @@
     if (st.sessions.length > 400) st.sessions.shift();
     saveStore(st);
 
-    // Check Real-World Gift Goal status
-    const gifts = Array.isArray(st.gamify.gifts) ? st.gamify.gifts : [];
-    const unlockedGift = gifts.find(g => !g.claimed && (
-      (g.type === 'stars' && st.gamify.stars >= g.target) ||
-      (g.type === 'sessions' && st.sessions.length >= g.target)
-    ));
+    const u = getExamUnlockStatus(st);
     return {
       correct, total, medMs, beatBestPace,
       streak: st.streak.current,
       starsEarned,
       totalStars: st.gamify.stars,
-      unlockedGift,
+      examUnlock: u,
+      justUnlockedExam: mode === 'smart' && u.smartCount > 0 && u.smartCount % 10 === 0,
       parentEmail: st.gamify.parentEmail || ''
     };
   }
@@ -970,8 +991,28 @@
     `);
   }
 
-  // Strictly directional/asymmetric glyphs for rotation & reflection
-  function drawDirectionalGlyph(type, fillAttr, accentHex, rotDeg = 0, flipX = false, flipY = false) {
+  // 18 Strictly Directional/Asymmetric Glyphs (all 8 rotations/flips visually distinct!)
+  const ALL_GLYPHS = [
+    'arrow', 'flag', 'lhook', 'notch', 'wedge', 'stepped',
+    'quad_split', 'pie_wheel', 'orbit_sat', 'crescent', 'pinwheel', 'keyhole',
+    't_corner', 'half_diamond', 'chevron_dot', 'clock_hand', 'domino_bar', 'corner_frame'
+  ];
+  let _lastGlyph = '';
+  function pickFreshGlyph() {
+    const pool = ALL_GLYPHS.filter(g => g !== _lastGlyph);
+    const g = pick(pool);
+    _lastGlyph = g;
+    return g;
+  }
+
+  function drawFrame(frameType) {
+    if (frameType === 'thin_box') return `<rect x="6" y="6" width="88" height="88" rx="8" fill="none" stroke="#CBD5E1" stroke-width="2"/>`;
+    if (frameType === 'circle_ring') return `<circle cx="50" cy="50" r="45" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 3"/>`;
+    if (frameType === 'corner_ticks') return `<path d="M8,22 V8 H22 M78,8 H92 V22 M92,78 V92 H78 M22,92 H8 V78" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>`;
+    return '';
+  }
+
+  function drawDirectionalGlyph(type, fillAttr, accentHex, rotDeg = 0, flipX = false, flipY = false, frameType = 'none') {
     const sx = flipX ? -1 : 1;
     const sy = flipY ? -1 : 1;
     const tf = `translate(50 50) scale(${sx} ${sy}) rotate(${rotDeg}) translate(-50 -50)`;
@@ -979,7 +1020,7 @@
     let body = '';
     if (type === 'arrow') {
       body = `<polygon points="50,14 78,46 62,46 62,84 38,84 38,46 22,46" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
-              <circle cx="50" cy="68" r="5" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+              <circle cx="58" cy="68" r="5.5" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
     } else if (type === 'flag') {
       body = `<line x1="30" y1="16" x2="30" y2="84" stroke="${st}" stroke-width="5" stroke-linecap="round"/>
               <polygon points="32,18 78,34 32,52" fill="${fillAttr}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
@@ -994,12 +1035,68 @@
     } else if (type === 'wedge') {
       body = `<path d="M50,50 L50,14 A36,36 0 1,1 14,50 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
               <circle cx="66" cy="34" r="6" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
-    } else {
-      // stepped
+    } else if (type === 'stepped') {
       body = `<polygon points="22,80 22,20 46,20 46,44 76,44 76,80" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
               <rect x="28" y="26" width="12" height="12" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+    } else if (type === 'quad_split') {
+      body = `<rect x="18" y="18" width="64" height="64" rx="4" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+              <rect x="18" y="18" width="32" height="32" fill="${fillAttr}" stroke="${st}" stroke-width="2.6"/>
+              <rect x="50" y="18" width="32" height="32" fill="${accentHex}" stroke="${st}" stroke-width="2.6"/>
+              <circle cx="66" cy="66" r="8" fill="${fillAttr}" stroke="${st}" stroke-width="2.2"/>
+              <line x1="50" y1="18" x2="50" y2="82" stroke="${st}" stroke-width="2.6"/><line x1="18" y1="50" x2="82" y2="50" stroke="${st}" stroke-width="2.6"/>`;
+    } else if (type === 'pie_wheel') {
+      body = `<circle cx="50" cy="50" r="34" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+              <path d="M50,50 L50,16 A34,34 0 0,1 84,50 Z" fill="${fillAttr}" stroke="${st}" stroke-width="2.6"/>
+              <path d="M50,50 L84,50 A34,34 0 0,1 50,84 Z" fill="${accentHex}" stroke="${st}" stroke-width="2.6"/>
+              <circle cx="34" cy="34" r="5.5" fill="${st}"/>
+              <circle cx="50" cy="50" r="7" fill="#FFFFFF" stroke="${st}" stroke-width="2.4"/>`;
+    } else if (type === 'orbit_sat') {
+      body = `<circle cx="50" cy="50" r="32" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="4 3"/>
+              <polygon points="50,30 68,50 50,70 32,50" fill="${fillAttr}" stroke="${st}" stroke-width="3"/>
+              <circle cx="50" cy="18" r="9" fill="${accentHex}" stroke="${st}" stroke-width="2.5"/>
+              <rect x="74" y="44" width="12" height="12" fill="${st}"/>`;
+    } else if (type === 'crescent') {
+      body = `<path d="M62,18 C34,20 18,46 30,70 C40,86 64,86 78,74 C56,76 44,62 44,46 C44,32 52,24 62,18 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="68,30 78,42 64,46" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
+    } else if (type === 'pinwheel') {
+      body = `<path d="M50,50 L50,14 L78,34 Z" fill="${fillAttr}" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M50,50 L84,50 L66,78 Z" fill="${accentHex}" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M50,50 L20,66 L26,38 Z" fill="#FFFFFF" stroke="${st}" stroke-width="2.8" stroke-linejoin="round"/>
+              <circle cx="50" cy="50" r="6" fill="${st}"/>`;
+    } else if (type === 'keyhole') {
+      body = `<path d="M22,24 H78 V62 C78,78 50,86 50,86 C50,86 22,78 22,62 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3"/>
+              <circle cx="38" cy="42" r="8" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>
+              <rect x="54" y="34" width="14" height="28" rx="3" fill="#FFFFFF" stroke="${st}" stroke-width="2.2"/>`;
+    } else if (type === 't_corner') {
+      body = `<rect x="18" y="20" width="64" height="20" rx="3" fill="${fillAttr}" stroke="${st}" stroke-width="3"/>
+              <rect x="26" y="40" width="22" height="42" rx="3" fill="${accentHex}" stroke="${st}" stroke-width="3"/>
+              <circle cx="68" cy="30" r="5" fill="#FFFFFF" stroke="${st}" stroke-width="2"/>`;
+    } else if (type === 'half_diamond') {
+      body = `<polygon points="50,14 84,50 50,86 16,50" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+              <polygon points="50,14 84,50 50,86" fill="${fillAttr}" stroke="${st}" stroke-width="2.8"/>
+              <circle cx="34" cy="40" r="7" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
+    } else if (type === 'chevron_dot') {
+      body = `<polygon points="22,22 54,50 22,78 40,78 72,50 40,22" fill="${fillAttr}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="76" cy="28" r="8" fill="${accentHex}" stroke="${st}" stroke-width="2.4"/>`;
+    } else if (type === 'clock_hand') {
+      body = `<circle cx="50" cy="50" r="34" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+              <line x1="50" y1="50" x2="50" y2="20" stroke="${st}" stroke-width="6" stroke-linecap="round"/>
+              <line x1="50" y1="50" x2="72" y2="50" stroke="${fillAttr}" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="6" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>
+              <polygon points="50,15 56,25 44,25" fill="${st}"/>`;
+    } else if (type === 'domino_bar') {
+      body = `<rect x="22" y="18" width="56" height="64" rx="7" fill="#FFFFFF" stroke="${st}" stroke-width="3"/>
+              <line x1="22" y1="50" x2="78" y2="50" stroke="${st}" stroke-width="3"/>
+              <circle cx="38" cy="34" r="8" fill="${fillAttr}" stroke="${st}" stroke-width="2.2"/>
+              <polygon points="58,58 70,74 46,74" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
+    } else {
+      // corner_frame
+      body = `<rect x="18" y="18" width="64" height="64" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+              <path d="M18,82 V18 H82" fill="none" stroke="${st}" stroke-width="8" stroke-linecap="square"/>
+              <rect x="26" y="26" width="24" height="24" fill="${fillAttr}" stroke="${st}" stroke-width="2.6"/>
+              <circle cx="66" cy="38" r="8" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
     }
-    return `<g transform="${tf}">${body}</g>`;
+    return `${drawFrame(frameType)}<g transform="${tf}">${body}</g>`;
   }
 
   // Standard centered geometric shapes
@@ -1035,6 +1132,16 @@
         pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
       }
       return `<polygon points="${pts.join(' ')}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    }
+    if (shape === 'plus') {
+      const t = r * 0.38;
+      return `<path d="M${cx - t},${cy - r} H${cx + t} V${cy - t} H${cx + r} V${cy + t} H${cx + t} V${cy + r} H${cx - t} V${cy + t} H${cx - r} V${cy - t} H${cx - t} Z" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    }
+    if (shape === 'octagon') {
+      return drawPolygon(8, cx, cy, r * 1.04, fillAttr, strokeWidth);
+    }
+    if (shape === 'bowtie') {
+      return `<polygon points="${cx - r},${cy - r * 0.85} ${cx},${cy} ${cx - r},${cy + r * 0.85} ${cx + r},${cy + r * 0.85} ${cx},${cy} ${cx + r},${cy - r * 0.85}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
     }
     return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}"/>`;
   }
@@ -1101,17 +1208,18 @@
 
   // --- Rule 1: Step-wise Rotation (45°, 90°, 180°) ---
   function genRotation(tier) {
-    const glyph = pick(['arrow', 'flag', 'lhook', 'notch', 'wedge']);
+    const glyph = pickFreshGlyph();
     const color = pick(['teal', 'yellow', 'navy']);
     const accent = color === 'yellow' ? COLORS.navy : COLORS.yellow;
-    const format = pick(tier <= 2 ? ['serial', 'analogy2x2', 'matrix3x3'] : ['matrix3x3', 'serial', 'analogy2x2']);
-    const stepChoices = tier === 1 ? [90] : tier === 2 ? [90, 180] : [45, 90, -90, 135];
+    const frameType = pick(['none', 'none', 'thin_box', 'circle_ring', 'corner_ticks']);
+    const format = pick(['serial', 'analogy2x2', 'matrix3x3']);
+    const stepChoices = tier === 1 ? [90, -90, 180] : tier === 2 ? [90, -90, 180, 45] : [45, 90, -90, 135, 180];
     const stepCol = pick(stepChoices);
     const stepRow = tier >= 4 ? pick([90, -90, 45]) : 0;
     const baseRot = pick([0, 45, 90, 180, 270]);
 
     const norm = a => ((a % 360) + 360) % 360;
-    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, norm(st.rot)));
+    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, norm(st.rot), false, false, frameType));
     const sig = st => `${glyph}|${st.color}|${norm(st.rot)}`;
 
     const rotWord = deg => deg === 90 ? '1 quarter-turn clockwise'
@@ -1168,13 +1276,14 @@
 
   // --- Rule 2: Reflection / Mirroring (Horizontal, Vertical, Diagonal) ---
   function genReflection(tier) {
-    const glyph = pick(['flag', 'lhook', 'notch', 'stepped']);
+    const glyph = pickFreshGlyph();
     const color = pick(['teal', 'navy', 'yellow']);
     const accent = color === 'yellow' ? COLORS.navy : COLORS.yellow;
+    const frameType = pick(['none', 'none', 'thin_box', 'corner_ticks']);
     const format = pick(['analogy2x2', 'matrix3x3']);
     const mode = tier <= 2 ? pick(['flipX', 'flipY']) : pick(['flipX', 'flipY', 'both']);
 
-    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, st.rot || 0, st.fx, st.fy));
+    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, st.rot || 0, st.fx, st.fy, frameType));
     const sig = st => `${glyph}|${st.color}|${transformMatrixSig(st.rot || 0, st.fx, st.fy)}`;
 
     let cells = [], correctState, callouts = [];
@@ -1249,47 +1358,80 @@
     return { skillId: 'nv_reflection', skillName: 'Reflection & Mirroring', format, cells, optionsSVG, correctIndex, callouts };
   }
 
-  // --- Rule 3: Shape Arithmetic (Addition / Subtraction / XOR) ---
+  // --- Rule 3: Shape Arithmetic (5 Visual Canvases: Dots, Segments, Quadrants, Slices, Bars) ---
   function genArithmetic(tier) {
-    // 3x3 matrix where each cell is a 9-bit mask (3x3 dots or 8-segment box+diagonals)
-    const visualMode = pick(['dots', 'segments']);
-    const op = tier === 1 ? 'add' : tier === 2 ? pick(['add', 'sub']) : pick(['add', 'sub', 'xor']);
-    const color = pick(['navy', 'teal']);
+    const visualMode = pick(['dots', 'segments', 'quads', 'slices', 'bars']);
+    const op = tier === 1 ? pick(['add', 'add', 'sub']) : tier === 2 ? pick(['add', 'sub']) : pick(['add', 'sub', 'xor']);
+    const color = pick(['navy', 'teal', 'yellow']);
+    const fillHex = COLORS[color];
 
     const renderDots = (mask) => {
       let s = `<rect x="14" y="14" width="72" height="72" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>`;
       for (let i = 0; i < 9; i++) {
         const r = Math.floor(i / 3), c = i % 3;
         const cx = 28 + c * 22, cy = 28 + r * 22;
-        if ((mask >> i) & 1) {
-          s += `<circle cx="${cx}" cy="${cy}" r="7.2" fill="${COLORS[color]}" stroke="${COLORS.navy}" stroke-width="1.8"/>`;
-        } else {
-          s += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#CBD5E1"/>`;
-        }
+        if ((mask >> i) & 1) s += `<circle cx="${cx}" cy="${cy}" r="7.2" fill="${fillHex}" stroke="${COLORS.navy}" stroke-width="1.8"/>`;
+        else s += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#CBD5E1"/>`;
       }
       return svgWrap(s);
     };
 
-    // 8-segment star/box: 4 outer edges + 4 inner spokes (bits 0..7)
     const SEGS = [
       [20, 20, 80, 20], [80, 20, 80, 80], [80, 80, 20, 80], [20, 80, 20, 20],
       [20, 20, 50, 50], [80, 20, 50, 50], [80, 80, 50, 50], [20, 80, 50, 50]
     ];
     const renderSegs = (mask) => {
+      const segCol = color === 'yellow' ? COLORS.navy : fillHex;
       let s = `<circle cx="50" cy="50" r="3.5" fill="${COLORS.navy}"/>`;
       for (let i = 0; i < 8; i++) {
         const [x1, y1, x2, y2] = SEGS[i];
-        if ((mask >> i) & 1) {
-          s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COLORS[color]}" stroke-width="5" stroke-linecap="round"/>`;
-        } else {
-          s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="3 3"/>`;
-        }
+        if ((mask >> i) & 1) s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${segCol}" stroke-width="5" stroke-linecap="round"/>`;
+        else s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="3 3"/>`;
       }
       return svgWrap(s);
     };
 
-    const bits = visualMode === 'dots' ? 9 : 8;
-    const render = visualMode === 'dots' ? renderDots : renderSegs;
+    // 2x3 = 6 mini-cells colored grid
+    const renderQuads = (mask) => {
+      let s = '';
+      for (let i = 0; i < 6; i++) {
+        const r = Math.floor(i / 3), c = i % 3;
+        const x = 14 + c * 24, y = 26 + r * 24;
+        const on = (mask >> i) & 1;
+        s += `<rect x="${x}" y="${y}" width="24" height="24" fill="${on ? fillHex : '#FFFFFF'}" stroke="${COLORS.navy}" stroke-width="2.4"/>`;
+      }
+      return svgWrap(s);
+    };
+
+    // 8-slice radial pizza wheel
+    const renderSlices = (mask) => {
+      let s = '';
+      for (let i = 0; i < 8; i++) {
+        const a1 = (-90 + i * 45) * Math.PI / 180;
+        const a2 = (-90 + (i + 1) * 45) * Math.PI / 180;
+        const x1 = (50 + 36 * Math.cos(a1)).toFixed(1), y1 = (50 + 36 * Math.sin(a1)).toFixed(1);
+        const x2 = (50 + 36 * Math.cos(a2)).toFixed(1), y2 = (50 + 36 * Math.sin(a2)).toFixed(1);
+        const on = (mask >> i) & 1;
+        s += `<path d="M50,50 L${x1},${y1} A36,36 0 0,1 ${x2},${y2} Z" fill="${on ? fillHex : '#FFFFFF'}" stroke="${COLORS.navy}" stroke-width="2.2"/>`;
+      }
+      return svgWrap(s);
+    };
+
+    // 6 vertical bars
+    const renderBars = (mask) => {
+      let s = '';
+      for (let i = 0; i < 6; i++) {
+        const x = 14 + i * 12.2;
+        const on = (mask >> i) & 1;
+        s += `<rect x="${x.toFixed(1)}" y="20" width="11" height="60" rx="2" fill="${on ? fillHex : '#F1F5F9'}" stroke="${COLORS.navy}" stroke-width="2"/>`;
+      }
+      return svgWrap(s);
+    };
+
+    const bitsMap = { dots: 9, segments: 8, quads: 6, slices: 8, bars: 6 };
+    const renderMap = { dots: renderDots, segments: renderSegs, quads: renderQuads, slices: renderSlices, bars: renderBars };
+    const bits = bitsMap[visualMode];
+    const render = renderMap[visualMode];
 
     function randomMask(minBits, maxBits) {
       const idxs = shuffle([...Array(bits).keys()]).slice(0, randInt(minBits, maxBits));
@@ -1362,7 +1504,7 @@
 
   // --- Rule 4: Shading & Pattern Inversion ---
   function genShading(tier) {
-    const shapes = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon']).slice(0, 3);
+    const shapes = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon', 'pentagon', 'star', 'plus', 'octagon', 'bowtie']).slice(0, 3);
     const color = pick(['navy', 'teal', 'yellow']);
     const fills = tier <= 2 ? ['solid', 'striped', 'empty'] : shuffle(FILL_KEYS).slice(0, 3);
     const format = pick(['matrix3x3', 'serial']);
@@ -1418,7 +1560,7 @@
 
   // --- Rule 5: Inner / Outer Attribute Swapping ---
   function genSwap(tier) {
-    const shPool = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon']);
+    const shPool = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon', 'pentagon', 'star', 'plus', 'octagon']);
     const colPool = shuffle(['navy', 'teal', 'yellow', 'white']);
     const format = pick(['analogy2x2', 'matrix3x3']);
     const swapType = tier <= 2 ? pick(['shape', 'color']) : pick(['shape', 'color', 'both']);
@@ -1492,10 +1634,11 @@
     return { skillId: 'nv_swap', skillName: 'Inner / Outer Swapping', format, cells, optionsSVG, correctIndex, callouts };
   }
 
-  // --- Rule 6: Element Count & Geometric Progression ---
+  // --- Rule 6: Element Count, Size Scale & Geometric Progression (5 Visual Styles) ---
   function genProgression(tier) {
-    const mode = pick(['dots', 'sides', 'rings']);
+    const mode = pick(['dots', 'sides', 'rings', 'scale', 'bars']);
     const color = pick(['teal', 'navy', 'yellow']);
+    const scaleShape = pick(['circle', 'square', 'triangle', 'diamond', 'hexagon', 'star', 'plus']);
     const format = pick(['serial', 'matrix3x3']);
 
     const renderDots = st => {
@@ -1527,7 +1670,25 @@
       return svgWrap(s);
     };
 
-    const render = mode === 'dots' ? renderDots : mode === 'sides' ? renderSides : renderRings;
+    const renderScale = st => {
+      const radii = [10, 16, 23, 30, 37];
+      const r = radii[Math.max(0, Math.min(4, st.val - 1))];
+      return svgWrap(drawBasicShape(scaleShape, 50, 50, r, COLORS[st.color], 3));
+    };
+
+    const renderBars = st => {
+      let s = '';
+      const n = Math.max(1, Math.min(6, st.val));
+      const gap = 11;
+      const startY = 82 - n * gap;
+      for (let i = 0; i < n; i++) {
+        const y = startY + i * gap;
+        s += `<rect x="20" y="${y}" width="60" height="8" rx="3" fill="${COLORS[st.color]}" stroke="${COLORS.navy}" stroke-width="2"/>`;
+      }
+      return svgWrap(s);
+    };
+
+    const render = mode === 'dots' ? renderDots : mode === 'sides' ? renderSides : mode === 'rings' ? renderRings : mode === 'scale' ? renderScale : renderBars;
     const sig = st => `${mode}|${st.val}|${st.color}`;
 
     let cells = [], correctState, callouts = [];
@@ -1572,6 +1733,28 @@
           { arrow: '→', text: '+1 concentric ring across each row.' },
           { arrow: '↓', text: '+1 concentric ring down each column.' }
         ];
+      }
+    } else if (mode === 'scale' || mode === 'bars') {
+      const label = mode === 'scale' ? 'size' : 'stacked bar';
+      if (format === 'serial') {
+        const up = Math.random() < 0.65;
+        const seq = up ? [1, 2, 3, 4] : [5, 4, 3, 2];
+        for (let i = 0; i < 3; i++) cells.push(render({ val: seq[i], color }));
+        correctState = { val: seq[3], color };
+        callouts = [{ arrow: '→', text: mode === 'scale'
+          ? (up ? 'The shape grows bigger step by step!' : 'The shape shrinks smaller step by step!')
+          : (up ? 'Count the bars! Each step adds +1 bar.' : 'Count the bars! Each step takes away 1 bar.') }];
+      } else {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            if (r === 2 && c === 2) continue;
+            cells.push(render({ val: 1 + r + c, color }));
+          }
+        }
+        correctState = { val: 5, color };
+        callouts = [{ arrow: '↘', text: mode === 'scale'
+          ? 'The shape grows 1 size bigger going across AND going down!'
+          : 'Add +1 bar going across AND +1 bar going down!' }];
       }
     } else {
       // dots
@@ -1626,7 +1809,10 @@
       // Continuous Pattern-Tile Completion (Authentic NNAT3/NGAT 3x3 quilt!)
       const cols = shuffle(['navy', 'teal', 'yellow']);
       const [c1, c2, c3] = cols.map(k => COLORS[k]);
-      const kind = pick(['bullseye', 'diamond_quilt', 'cross_quilt']);
+      const kind = pick([
+        'bullseye', 'diamond_quilt', 'cross_quilt', 'stripe_diag', 'grid_weave',
+        'sunburst', 'framed_circles', 'chevron_wave', 'octa_star', 'spiral_boxes'
+      ]);
 
       function buildScene(colA, colB, colC) {
         if (kind === 'bullseye') {
@@ -1647,6 +1833,64 @@
             <circle cx="258" cy="42" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
             <circle cx="42" cy="258" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
             <circle cx="258" cy="258" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>`;
+        }
+        if (kind === 'stripe_diag') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <polygon points="0,0 120,0 0,120" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="180,0 300,0 0,300 0,180" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="300,60 300,180 180,300 60,300" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="300,220 300,300 220,300" fill="${colC}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="150" cy="150" r="46" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>`;
+        }
+        if (kind === 'grid_weave') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <rect x="35" y="0" width="40" height="300" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <rect x="225" y="0" width="40" height="300" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <rect x="0" y="35" width="300" height="40" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <rect x="0" y="225" width="300" height="40" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="55" cy="55" r="15" fill="${colC}" stroke="${COLORS.navy}" stroke-width="3.5"/>
+            <circle cx="245" cy="55" r="15" fill="${colC}" stroke="${COLORS.navy}" stroke-width="3.5"/>
+            <circle cx="55" cy="245" r="15" fill="${colC}" stroke="${COLORS.navy}" stroke-width="3.5"/>
+            <circle cx="245" cy="245" r="15" fill="${colC}" stroke="${COLORS.navy}" stroke-width="3.5"/>
+            <rect x="115" y="115" width="70" height="70" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>`;
+        }
+        if (kind === 'sunburst') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <polygon points="150,150 0,0 110,0" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="150,150 190,0 300,0" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="150,150 300,110 300,190" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="150,150 300,300 190,300" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="150,150 110,300 0,300" fill="${colA}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <polygon points="150,150 0,190 0,110" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="150" cy="150" r="56" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>`;
+        }
+        if (kind === 'framed_circles') {
+          return `<rect x="0" y="0" width="300" height="300" fill="${colC}"/>
+            <circle cx="0" cy="0" r="95" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="300" cy="0" r="95" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="0" cy="300" r="95" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="300" cy="300" r="95" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <polygon points="150,55 245,150 150,245 55,150" fill="#FFFFFF" stroke="${COLORS.navy}" stroke-width="6"/>`;
+        }
+        if (kind === 'chevron_wave') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <polygon points="0,30 150,120 300,30 300,90 150,180 0,90" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <polygon points="0,130 150,220 300,130 300,190 150,280 0,190" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="150" cy="60" r="22" fill="${colC}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="255" cy="255" r="22" fill="${colC}" stroke="${COLORS.navy}" stroke-width="4"/>`;
+        }
+        if (kind === 'octa_star') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <rect x="48" y="48" width="204" height="204" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <polygon points="150,12 288,150 150,288 12,150" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="150" cy="150" r="64" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>`;
+        }
+        if (kind === 'spiral_boxes') {
+          return `<rect x="0" y="0" width="300" height="300" fill="${colC}"/>
+            <rect x="26" y="26" width="248" height="248" fill="#FFFFFF" stroke="${COLORS.navy}" stroke-width="5"/>
+            <rect x="64" y="64" width="172" height="172" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <rect x="108" y="108" width="84" height="84" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>`;
         }
         // cross_quilt
         return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
@@ -1885,7 +2129,7 @@
   // --- Rule 8: Multi-Rule Synthesis (Combines 2 independent rules) ---
   function genMulti(tier) {
     // 3x3 matrix: Rule A across columns (rotation 90°), Rule B down rows (shading/color cycling)
-    const glyph = pick(['arrow', 'flag', 'lhook', 'notch']);
+    const glyph = pickFreshGlyph();
     const colCycle = shuffle(['navy', 'teal', 'yellow']);
     const fillCycle = tier >= 4 ? ['solid', 'striped', 'dotted'] : ['solid', 'striped', 'empty'];
     const rotStep = pick([90, -90]);
@@ -1998,12 +2242,34 @@
   }
 
   function syncSetupUI() {
+    const u = getExamUnlockStatus(loadStore());
+    const examBtn = $('examModeBtn');
+    if (u.tickets > 0) {
+      examBtn.style.opacity = '1';
+      $('examModeTitle').textContent = `🎟️ Exam Mode (${u.tickets} Ready)`;
+      $('examModeDesc').textContent = '40 questions • 30 minutes • Zero feedback until final review.';
+    } else {
+      examBtn.style.opacity = '0.62';
+      $('examModeTitle').textContent = `🔒 Exam (${u.intoNext}/10 Drills)`;
+      $('examModeDesc').textContent = `Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} to unlock the 40-Q Exam!`;
+      if (mode === 'exam') {
+        mode = 'smart';
+        document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === 'smart'));
+      }
+    }
     $('teachSkillRow').classList.toggle('hidden', mode !== 'teach');
   }
   syncSetupUI();
 
   document.querySelectorAll('.mode-opt').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.mode === 'exam') {
+        const u = getExamUnlockStatus(loadStore());
+        if (u.tickets <= 0) {
+          alert(`Exam Mode is locked! Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} (${u.intoNext}/10 done) to unlock an Official 40-Question Exam Ticket.`);
+          return;
+        }
+      }
       mode = btn.dataset.mode;
       document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -2291,7 +2557,6 @@
       `Daily Streak: ${res.streak} day(s)`
     ];
     if (sessionUpgrades.length) lines.push(`Skill Upgrades: ${sessionUpgrades.join(', ')}`);
-    if (res.unlockedGift) lines.push(`🎁 REAL-WORLD GIFT UNLOCKED: ${res.unlockedGift.title}!`);
     return lines.join('\n');
   }
 
@@ -2319,18 +2584,21 @@
 
       const upEl = $('sumUpgrades');
       if (sessionUpgrades.length) {
-        upEl.innerHTML = `🚀 <strong>Mastery Upgraded! (+${sessionUpgrades.length * 15} ⭐)</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
+        upEl.innerHTML = `🚀 <strong>Mastery Upgraded!</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
         upEl.classList.remove('hidden');
       } else {
         upEl.classList.add('hidden');
       }
 
-      const giftEl = $('sumGiftBanner');
-      if (res.unlockedGift) {
-        giftEl.innerHTML = `🎁 <strong>REAL-WORLD GIFT UNLOCKED!</strong> Show Mom or Dad: <u>${res.unlockedGift.title}</u>`;
-        giftEl.classList.remove('hidden');
+      const examEl = $('sumExamUnlockBanner');
+      if (res.justUnlockedExam) {
+        examEl.innerHTML = `🎟️ <strong>OFFICIAL EXAM UNLOCKED!</strong> You completed 10 Smart Drills and earned a 40-Question Exam Ticket!`;
+        examEl.classList.remove('hidden');
+      } else if (mode === 'smart') {
+        examEl.innerHTML = `🎟️ <strong>Exam Unlock Progress:</strong> ${res.examUnlock.intoNext} / 10 Smart Drills (${res.examUnlock.needed} more to unlock Official Exam)`;
+        examEl.classList.remove('hidden');
       } else {
-        giftEl.classList.add('hidden');
+        examEl.classList.add('hidden');
       }
 
       playChime('win');
@@ -2381,6 +2649,7 @@
   $('btnPlayAgain').addEventListener('click', () => {
     $('screenSummary').classList.add('hidden');
     $('screenSetup').classList.remove('hidden');
+    syncSetupUI();
   });
 
   // Expose generator hook for automated testing if needed

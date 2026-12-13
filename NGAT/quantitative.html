@@ -36,8 +36,10 @@
     flex-direction: column;
   }
   header {
-    background: var(--navy);
-    color: #fff;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--navy);
     padding: 12px 18px;
     display: flex;
     align-items: center;
@@ -47,44 +49,48 @@
     position: sticky;
     top: 0;
     z-index: 40;
+    border-bottom: 1px solid var(--border);
   }
   .hdr-left { display: flex; align-items: center; gap: 12px; }
   .back-link {
-    color: #CBD5E1;
+    color: var(--navy-soft);
     text-decoration: none;
     font-weight: 700;
-    font-size: 0.88rem;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
   }
-  .back-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
-  .hdr-title { font-weight: 800; font-size: 1.05rem; }
+  .back-link:hover { background: #E2E8F0; color: var(--navy); }
+  .hdr-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; }
   .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill {
-    background: rgba(255,255,255,0.12);
-    padding: 6px 12px;
+    background: var(--surface-2);
+    color: var(--navy-soft);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
   }
-  .pill.accent { background: rgba(250, 204, 21, 0.22); color: #FEF08A; }
+  .pill.accent { background: #FEFCE8; color: #854D0E; border-color: #FDE68A; }
   .pill.timer { font-variant-numeric: tabular-nums; }
   .scratch-toggle-btn {
-    border: 1.5px solid rgba(255,255,255,0.3);
-    background: rgba(255,255,255,0.12);
-    color: #fff;
-    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--navy);
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
   }
   .scratch-toggle-btn.active {
-    background: var(--yellow);
-    color: var(--navy);
-    border-color: var(--yellow);
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
   }
 
   main {
@@ -474,8 +480,8 @@
     pointer-events: none; z-index: 90;
   }
   .sound-btn {
-    border: 1.5px solid rgba(255,255,255,0.22);
-    background: rgba(255,255,255,0.1); color: #fff;
+    border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--navy);
     padding: 5px 10px; border-radius: 999px;
     font-size: 0.82rem; font-weight: 700; cursor: pointer;
   }
@@ -491,6 +497,18 @@
   .btn-flag {
     background: #FFFBEB; color: #B45309; border-color: #FCD34D;
     padding: 8px 12px; min-height: 40px; font-size: 0.82rem;
+  }
+  .summary-actions-primary {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px;
+  }
+  .summary-actions-secondary {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .mode-pill-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    background: #E0E7FF; color: #3730A3; text-transform: uppercase; letter-spacing: 0.04em;
   }
   .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
 
@@ -584,6 +602,7 @@
     <p>Zero-word visual math-logic puzzles for Grades 3–4: Number Matrices, Multi-Step Visual Balance Scales, Number-Shape Hybrids, and Domino Grids—with a built-in finger/mouse Scratchpad.</p>
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
+        <span class="mode-pill-tag">Builds Exam Unlock</span>
         <h3>⚡ Smart Drill</h3>
         <span>10 adaptive questions targeting weak or overdue skills.</span>
       </button>
@@ -591,9 +610,9 @@
         <h3>💡 Teach Mode</h3>
         <span>Untimed practice with step-by-step arithmetic breakdowns.</span>
       </button>
-      <button class="mode-opt" data-mode="exam">
-        <h3>⏱ Exam Mode</h3>
-        <span>40 questions • 30 minutes • Zero feedback until final review.</span>
+      <button class="mode-opt" data-mode="exam" id="examModeBtn">
+        <h3 id="examModeTitle">🔒 Exam Mode</h3>
+        <span id="examModeDesc">Complete 10 Smart Drills to unlock the 40-Q / 30-min Official Exam.</span>
       </button>
     </div>
     <div class="skill-select-row" id="teachSkillRow">
@@ -661,19 +680,21 @@
     <div><div id="sumPaceBadge" class="pace-badge hidden">⚡ New Best Pace!</div></div>
     <div class="score-big" id="sumScore">0 / 10</div>
     <div id="sumUpgrades" class="upgrade-banner hidden"></div>
-    <div id="sumGiftBanner" class="gift-unlock-banner hidden"></div>
+    <div id="sumExamUnlockBanner" class="gift-unlock-banner hidden"></div>
     <div class="summary-kpis">
       <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
       <div class="sum-pill"><strong id="sumMedian">0.0s</strong><span>Median / Q</span></div>
       <div class="sum-pill"><strong id="sumStreak">1 day</strong><span>Daily Streak</span></div>
       <div class="sum-pill"><strong id="sumTotalStars">0 ⭐</strong><span>Total Stars</span></div>
     </div>
-    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-      <button class="btn btn-outline" id="btnReview">🔍 Review All Questions</button>
-      <button class="btn btn-outline" id="btnEmailResult">📧 Email Parent</button>
-      <button class="btn btn-outline" id="btnShareResult">📤 Share / Copy</button>
-      <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+    <div class="summary-actions-primary">
+      <button class="btn btn-primary" id="btnPlayAgain">Play Another Session</button>
       <a class="btn btn-navy" href="index.html" style="text-decoration:none;">Back to Hub</a>
+    </div>
+    <div class="summary-actions-secondary">
+      <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
+      <button class="btn btn-outline" id="btnEmailResult" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">📧 Email Parent</button>
+      <button class="btn btn-outline" id="btnShareResult" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">📤 Share / Copy</button>
     </div>
   </section>
 </main>
@@ -776,6 +797,15 @@
     st.streak.lastDate = today;
   }
 
+  function getExamUnlockStatus(st) {
+    const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const bonus = (st.gamify && st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
+    const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
   function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
     const st = loadStore();
     updateStreak(st);
@@ -804,12 +834,7 @@
       }
     }
 
-    const acc = total ? correct / total : 0;
-    let starsEarned = (mode === 'exam' ? 30 : 10) + correct * 2;
-    if (acc === 1 && total >= 5) starsEarned += 20;
-    else if (acc >= 0.8) starsEarned += 10;
-    if (beatBestPace) starsEarned += 10;
-    starsEarned += (upgrades ? upgrades.length : 0) * 15;
+    const starsEarned = correct;
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
 
     st.sessions.push({
@@ -828,17 +853,14 @@
     if (st.sessions.length > 400) st.sessions.shift();
     saveStore(st);
 
-    const gifts = Array.isArray(st.gamify.gifts) ? st.gamify.gifts : [];
-    const unlockedGift = gifts.find(g => !g.claimed && (
-      (g.type === 'stars' && st.gamify.stars >= g.target) ||
-      (g.type === 'sessions' && st.sessions.length >= g.target)
-    ));
+    const u = getExamUnlockStatus(st);
     return {
       correct, total, medMs, beatBestPace,
       streak: st.streak.current,
       starsEarned,
       totalStars: st.gamify.stars,
-      unlockedGift,
+      examUnlock: u,
+      justUnlockedExam: mode === 'smart' && u.smartCount > 0 && u.smartCount % 10 === 0,
       parentEmail: st.gamify.parentEmail || ''
     };
   }
@@ -1651,12 +1673,34 @@
   }
 
   function syncSetupUI() {
+    const u = getExamUnlockStatus(loadStore());
+    const examBtn = $('examModeBtn');
+    if (u.tickets > 0) {
+      examBtn.style.opacity = '1';
+      $('examModeTitle').textContent = `🎟️ Exam Mode (${u.tickets} Ready)`;
+      $('examModeDesc').textContent = '40 questions • 30 minutes • Zero feedback until final review.';
+    } else {
+      examBtn.style.opacity = '0.62';
+      $('examModeTitle').textContent = `🔒 Exam (${u.intoNext}/10 Drills)`;
+      $('examModeDesc').textContent = `Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} to unlock the 40-Q Exam!`;
+      if (mode === 'exam') {
+        mode = 'smart';
+        document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === 'smart'));
+      }
+    }
     $('teachSkillRow').classList.toggle('hidden', mode !== 'teach');
   }
   syncSetupUI();
 
   document.querySelectorAll('.mode-opt').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.mode === 'exam') {
+        const u = getExamUnlockStatus(loadStore());
+        if (u.tickets <= 0) {
+          alert(`Exam Mode is locked! Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} (${u.intoNext}/10 done) to unlock an Official 40-Question Exam Ticket.`);
+          return;
+        }
+      }
       mode = btn.dataset.mode;
       document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -1940,7 +1984,6 @@
       `Daily Streak: ${res.streak} day(s)`
     ];
     if (sessionUpgrades.length) lines.push(`Skill Upgrades: ${sessionUpgrades.join(', ')}`);
-    if (res.unlockedGift) lines.push(`🎁 REAL-WORLD GIFT UNLOCKED: ${res.unlockedGift.title}!`);
     return lines.join('\n');
   }
 
@@ -1970,15 +2013,20 @@
 
       const upEl = $('sumUpgrades');
       if (sessionUpgrades.length) {
-        upEl.innerHTML = `🚀 <strong>Mastery Upgraded! (+${sessionUpgrades.length * 15} ⭐)</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
+        upEl.innerHTML = `🚀 <strong>Mastery Upgraded!</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
         upEl.classList.remove('hidden');
       } else { upEl.classList.add('hidden'); }
 
-      const giftEl = $('sumGiftBanner');
-      if (res.unlockedGift) {
-        giftEl.innerHTML = `🎁 <strong>REAL-WORLD GIFT UNLOCKED!</strong> Show Mom or Dad: <u>${res.unlockedGift.title}</u>`;
-        giftEl.classList.remove('hidden');
-      } else { giftEl.classList.add('hidden'); }
+      const examEl = $('sumExamUnlockBanner');
+      if (res.justUnlockedExam) {
+        examEl.innerHTML = `🎟️ <strong>OFFICIAL EXAM UNLOCKED!</strong> You completed 10 Smart Drills and earned a 40-Question Exam Ticket!`;
+        examEl.classList.remove('hidden');
+      } else if (mode === 'smart') {
+        examEl.innerHTML = `🎟️ <strong>Exam Unlock Progress:</strong> ${res.examUnlock.intoNext} / 10 Smart Drills (${res.examUnlock.needed} more to unlock Official Exam)`;
+        examEl.classList.remove('hidden');
+      } else {
+        examEl.classList.add('hidden');
+      }
 
       playChime('win');
       if (res.correct / Math.max(1, res.total) >= 0.7) fireConfetti();
@@ -2029,6 +2077,7 @@
   $('btnPlayAgain').addEventListener('click', () => {
     $('screenSummary').classList.add('hidden');
     $('screenSetup').classList.remove('hidden');
+    syncSetupUI();
   });
 
   window.__NGAT_QT_TEST__ = { generateQuestion, QT_SKILLS };
