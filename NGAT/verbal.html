@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NGAT–Verbal Practice (Level D)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --border: #E2E8F0;
+    --navy: #1E293B;
+    --navy-soft: #334155;
+    --muted: #64748B;
+    --teal: #0D9488;
+    --yellow: #FACC15;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --emerald: #059669;
+    --emerald-bg: #ECFDF5;
+    --rose: #E11D48;
+    --rose-bg: #FFF1F2;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .back-link {
+    color: #CBD5E1;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+  }
+  .back-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  .hdr-title { font-weight: 800; font-size: 1.05rem; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .pill.accent { background: rgba(250, 204, 21, 0.22); color: #FEF08A; }
+  .pill.timer { font-variant-numeric: tabular-nums; }
+
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+    flex: 1;
+  }
+
+  /* Setup */
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    max-width: 680px;
+    margin: 24px auto;
+  }
+  .setup-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  .setup-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mode-opt {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .mode-opt:hover { border-color: var(--amber); }
+  .mode-opt.selected { border-color: var(--amber); background: var(--amber-bg); }
+  .mode-opt h3 { margin: 0 0 4px; font-size: 1rem; color: var(--navy); }
+  .mode-opt span { font-size: 0.8rem; color: var(--muted); display: block; }
+  .skill-select-row {
+    margin: 14px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: #fff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    min-height: 46px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: #0F172A; }
+  .btn-amber { background: #EAB308; color: #1E293B; }
+  .btn-amber:hover { background: #CA8A04; color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--navy); background: var(--surface-2); }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .prog-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill { height: 100%; background: var(--amber); transition: width 0.25s; }
+  .pace-subtle { font-size: 0.78rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+  /* 2x3 Picture Grid (Zero words inside puzzle!) */
+  .stage-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .grid-2x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  @media (max-width: 520px) {
+    .grid-2x3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+  .pic-tile {
+    background: #FFFFFF;
+    border: 2.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    touch-action: manipulation;
+  }
+  .pic-tile:hover:not(:disabled) {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  }
+  .pic-tile:disabled { cursor: default; }
+  .pic-tile.selected {
+    border-color: var(--amber);
+    background: var(--amber-bg);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+  }
+  .pic-tile.correct {
+    border-color: var(--emerald);
+    background: var(--emerald-bg);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+  }
+  .pic-tile.wrong {
+    border-color: var(--rose);
+    background: var(--rose-bg);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+  }
+  .pic-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--navy-soft);
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .pic-tile.correct .pic-badge { background: var(--emerald); color: #fff; }
+  .pic-tile.wrong .pic-badge { background: var(--rose); color: #fff; }
+  .pic-tile svg { width: 84%; height: 84%; display: block; }
+  .pic-caption {
+    display: none;
+    margin-top: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--navy-soft);
+    text-align: center;
+    line-height: 1.15;
+  }
+  .pic-tile.revealed .pic-caption { display: block; }
+  .pic-tile.revealed svg { width: 72%; height: 72%; }
+
+  /* Concept Rule Callout (only shown in Teach / Review) */
+  .concept-box {
+    display: none;
+    max-width: 640px;
+    margin: 16px auto 0;
+    background: var(--amber-bg);
+    border: 1.5px solid #FDE68A;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+  }
+  .concept-box.show { display: block; }
+  .concept-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .concept-rule { font-weight: 800; color: var(--navy); font-size: 1rem; }
+  .concept-odd { margin-top: 4px; color: var(--navy-soft); font-size: 0.86rem; }
+
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .feedback-banner {
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 8px 14px;
+    border-radius: 10px;
+    display: none;
+  }
+  .feedback-banner.ok { display: inline-block; background: var(--emerald-bg); color: var(--emerald); }
+  .feedback-banner.bad { display: inline-block; background: var(--rose-bg); color: var(--rose); }
+
+  .exam-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .nav-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--navy);
+  }
+  .nav-dot.answered { background: #FEF3C7; border-color: #F59E0B; }
+  .nav-dot.current { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .nav-dot.rev-ok { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .nav-dot.rev-bad { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .score-big { font-size: 2.6rem; font-weight: 900; color: var(--amber); margin: 8px 0; }
+  .summary-kpis { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 18px 0; }
+  .sum-pill { background: var(--surface-2); padding: 12px 18px; border-radius: 12px; min-width: 130px; }
+  .sum-pill strong { display: block; font-size: 1.15rem; }
+  .sum-pill span { font-size: 0.78rem; color: var(--muted); }
+  .pace-badge {
+    display: inline-block;
+    background: #FEF08A;
+    color: #854D0E;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+  }
+  .stars-earned-box {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #FEF9C3, #FDE047);
+    color: #854D0E; border: 2px solid #FACC15;
+    padding: 8px 18px; border-radius: 999px;
+    font-weight: 900; font-size: 1.05rem; margin: 6px 0 12px;
+  }
+  .upgrade-banner {
+    background: linear-gradient(135deg, #ECFDF5, #CCFBF1);
+    border: 2px solid #10B981; color: #065F46;
+    border-radius: 14px; padding: 12px 16px; margin: 10px auto;
+    max-width: 480px; font-weight: 800; font-size: 0.9rem; text-align: left;
+  }
+  .gift-unlock-banner {
+    background: linear-gradient(135deg, #FFFBEB, #FEF08A);
+    border: 2px solid #F59E0B; color: #78350F;
+    border-radius: 14px; padding: 12px 16px; margin: 10px auto;
+    max-width: 480px; font-weight: 800; font-size: 0.92rem;
+  }
+  #confettiCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 90;
+  }
+  .sound-btn {
+    border: 1.5px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1); color: #fff;
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .note-drawer {
+    margin: 12px auto 0; max-width: 640px;
+    background: #FFFBEB; border: 1.5px solid #FCD34D;
+    border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .note-drawer input {
+    flex: 1; min-width: 210px; padding: 9px 12px; border-radius: 10px;
+    border: 1.5px solid #F59E0B; font-size: 0.88rem; font-weight: 600; color: var(--navy);
+  }
+  .btn-flag {
+    background: #FFFBEB; color: #B45309; border-color: #FCD34D;
+    padding: 8px 12px; min-height: 40px; font-size: 0.82rem;
+  }
+  .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <a class="back-link" href="index.html">← Hub</a>
+    <div class="hdr-title">NGAT–Verbal</div>
+  </div>
+  <div class="hdr-right">
+    <button class="sound-btn" id="btnSound" title="Toggle celebration sound">🔊</button>
+    <span class="pill" id="hdrMode">Setup</span>
+    <span class="pill accent hidden" id="hdrTier">Tier 1</span>
+    <span class="pill timer hidden" id="hdrTimer">30:00</span>
+  </div>
+</header>
+<canvas id="confettiCanvas"></canvas>
+
+<main>
+  <!-- SETUP -->
+  <section id="screenSetup" class="setup-card">
+    <h1>NGAT–Verbal Concept Engine</h1>
+    <p>Zero-reading 2×3 Odd-One-Out picture grids powered by <strong id="iconCountLbl">155+</strong> custom vector SVG illustrations tagged across 12 conceptual axes with a strict Collision Guard.</p>
+    <div class="mode-grid">
+      <button class="mode-opt selected" data-mode="smart">
+        <h3>⚡ Smart Drill</h3>
+        <span>10 adaptive grids focusing on weak or overdue conceptual axes.</span>
+      </button>
+      <button class="mode-opt" data-mode="teach">
+        <h3>💡 Teach Mode</h3>
+        <span>Untimed practice revealing the unifying concept after each tap.</span>
+      </button>
+      <button class="mode-opt" data-mode="exam">
+        <h3>⏱ Exam Mode</h3>
+        <span>40 questions • 30 minutes • Zero feedback until final review.</span>
+      </button>
+    </div>
+    <div class="skill-select-row" id="teachSkillRow">
+      <label for="skillFilter" style="font-size:0.88rem; font-weight:700;">Conceptual Axis:</label>
+      <select id="skillFilter">
+        <option value="all">All 12 Conceptual Axes (Adaptive Mix)</option>
+        <option value="vb_function">1. Tool Function &amp; Purpose</option>
+        <option value="vb_locomotion">2. Locomotion &amp; Movement</option>
+        <option value="vb_parts">3. Structural Parts &amp; Features</option>
+        <option value="vb_material">4. Materials &amp; Composition</option>
+        <option value="vb_physics">5. Physical Properties</option>
+        <option value="vb_animals">6. Animal Classification</option>
+        <option value="vb_bugs">7. Insects vs. Arachnids</option>
+        <option value="vb_plants">8. Plants, Fruits &amp; Roots</option>
+        <option value="vb_kitchen">9. Kitchen &amp; Household</option>
+        <option value="vb_weather_space">10. Weather &amp; Space</option>
+        <option value="vb_music">11. Musical Instruments</option>
+        <option value="vb_clothing">12. Clothing &amp; Accessories</option>
+      </select>
+    </div>
+    <button class="btn btn-amber" id="btnStart" style="width:100%;">Start Practice</button>
+  </section>
+
+  <!-- PLAY / REVIEW -->
+  <section id="screenPlay" class="hidden">
+    <div class="progress-row">
+      <span style="font-weight:800; font-size:0.9rem;" id="qCounter">1 / 10</span>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <span class="pace-subtle" id="paceIndicator"></span>
+    </div>
+
+    <div class="stage-card">
+      <div class="grid-2x3" id="picGrid"></div>
+      <div class="concept-box" id="conceptBox">
+        <div class="concept-tag" id="conceptTag">Unifying Concept</div>
+        <div class="concept-rule" id="conceptRule"></div>
+        <div class="concept-odd" id="conceptOdd"></div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="feedback-banner" id="feedbackBanner"></span>
+        <button class="btn btn-flag" id="btnFlagNote" title="Save a note about this question for later review">🚩 Add Note</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline hidden" id="btnPrev">← Previous</button>
+        <button class="btn btn-primary hidden" id="btnNext">Next →</button>
+        <button class="btn btn-amber hidden" id="btnFinishExam">Submit Exam</button>
+        <button class="btn btn-outline hidden" id="btnBackSummary">Back to Summary</button>
+      </div>
+    </div>
+
+    <div class="note-drawer hidden" id="noteDrawer">
+      <input type="text" id="noteInput" placeholder="Write a note about this question (e.g., 'ambiguous picture', 'duplicate')...">
+      <button class="btn btn-amber" id="btnSaveNote" style="min-height:38px; padding:7px 14px; font-size:0.84rem;">Save Note</button>
+      <button class="btn btn-outline" id="btnCancelNote" style="min-height:38px; padding:7px 12px; font-size:0.84rem;">Close</button>
+    </div>
+
+    <div class="exam-nav hidden" id="examNav"></div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="screenSummary" class="summary-card hidden">
+    <h2 style="margin:0;">🎉 Session Complete!</h2>
+    <div id="sumStarsBox" class="stars-earned-box">⭐ +0 Stars Earned!</div>
+    <div><div id="sumPaceBadge" class="pace-badge hidden">⚡ New Best Pace!</div></div>
+    <div class="score-big" id="sumScore">0 / 10</div>
+    <div id="sumUpgrades" class="upgrade-banner hidden"></div>
+    <div id="sumGiftBanner" class="gift-unlock-banner hidden"></div>
+    <div class="summary-kpis">
+      <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
+      <div class="sum-pill"><strong id="sumMedian">0.0s</strong><span>Median / Q</span></div>
+      <div class="sum-pill"><strong id="sumStreak">1 day</strong><span>Daily Streak</span></div>
+      <div class="sum-pill"><strong id="sumTotalStars">0 ⭐</strong><span>Total Stars</span></div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+      <button class="btn btn-outline" id="btnReview">🔍 Review All Questions</button>
+      <button class="btn btn-outline" id="btnEmailResult">📧 Email Parent</button>
+      <button class="btn btn-outline" id="btnShareResult">📤 Share / Copy</button>
+      <button class="btn btn-amber" id="btnPlayAgain">Play Again</button>
+      <a class="btn btn-primary" href="index.html" style="text-decoration:none;">Back to Hub</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. PERSISTENCE & ADAPTIVE ENGINE (ngat_mastery_v1)
+  // =========================================================================
+  const STORAGE_KEY = 'ngat_mastery_v1';
+  const MODULE_ID = 'verbal';
+  const VB_SKILLS = [
+    { id: 'vb_function', name: 'Tool Function & Purpose' },
+    { id: 'vb_locomotion', name: 'Locomotion & Movement' },
+    { id: 'vb_parts', name: 'Structural Parts & Features' },
+    { id: 'vb_material', name: 'Materials & Composition' },
+    { id: 'vb_physics', name: 'Physical Properties' },
+    { id: 'vb_animals', name: 'Animal Classification' },
+    { id: 'vb_bugs', name: 'Insects vs. Arachnids' },
+    { id: 'vb_plants', name: 'Plants, Fruits & Roots' },
+    { id: 'vb_kitchen', name: 'Kitchen & Household' },
+    { id: 'vb_weather_space', name: 'Weather & Space' },
+    { id: 'vb_music', name: 'Musical Instruments' },
+    { id: 'vb_clothing', name: 'Clothing & Accessories' }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadStore() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    if (!st || typeof st !== 'object') {
+      st = { version: 1, streak: { current: 0, best: 0, lastDate: null }, bestPaceByModule: {}, skills: {}, sessions: [] };
+    }
+    if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
+    if (!st.bestPaceByModule) st.bestPaceByModule = {};
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [] };
+    if (!st.skills) st.skills = {};
+    if (!Array.isArray(st.sessions)) st.sessions = [];
+    if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
+    for (const s of VB_SKILLS) {
+      if (!st.skills[s.id]) {
+        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+      }
+    }
+    return st;
+  }
+
+  function saveStore(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function recordAttempt(skillId, ok, ms) {
+    const st = loadStore();
+    const sk = st.skills[skillId];
+    sk.attempts += 1;
+    if (ok) sk.correct += 1;
+    sk.lastSeen = Date.now();
+    sk.recent.push({ ok: ok ? 1 : 0, ms: Math.min(180000, Math.max(500, Math.round(ms))), ts: Date.now() });
+    if (sk.recent.length > 12) sk.recent.shift();
+
+    const oldTier = sk.tier;
+    const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
+    if (sk.recent.length >= 5 && sinceChange >= 4) {
+      const w6 = sk.recent.slice(-6);
+      const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
+      const med = median(w6.map(x => x.ms));
+      const speedCap = sk.tier <= 2 ? 22000 : 28000;
+      if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
+        sk.tier += 1;
+        sk.lastTierChangeAt = sk.attempts;
+      } else if (acc <= 0.45 && sk.tier > 1) {
+        sk.tier -= 1;
+        sk.lastTierChangeAt = sk.attempts;
+      }
+    }
+    saveStore(st);
+    return { tier: sk.tier, upgraded: sk.tier > oldTier, oldTier };
+  }
+
+  function updateStreak(st) {
+    const today = todayStr();
+    if (st.streak.lastDate === today) return;
+    if (st.streak.lastDate) {
+      const prev = new Date(st.streak.lastDate + 'T00:00:00');
+      const cur = new Date(today + 'T00:00:00');
+      const diffDays = Math.round((cur - prev) / 86400000);
+      st.streak.current = diffDays === 1 ? st.streak.current + 1 : 1;
+    } else {
+      st.streak.current = 1;
+    }
+    st.streak.best = Math.max(st.streak.best || 0, st.streak.current);
+    st.streak.lastDate = today;
+  }
+
+  function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
+    const st = loadStore();
+    updateStreak(st);
+    const total = questions.length;
+    let correct = 0;
+    const bySkill = {};
+    for (let i = 0; i < total; i++) {
+      const q = questions[i];
+      const ok = answers[i] === q.correctIndex;
+      if (ok) correct++;
+      if (!bySkill[q.skillId]) bySkill[q.skillId] = { a: 0, c: 0, ms: [] };
+      bySkill[q.skillId].a += 1;
+      if (ok) bySkill[q.skillId].c += 1;
+      bySkill[q.skillId].ms.push(timesMs[i] || 0);
+    }
+    const validTimes = timesMs.filter(t => t > 0);
+    const medMs = Math.round(median(validTimes));
+    const avgMs = validTimes.length ? Math.round(validTimes.reduce((a, b) => a + b, 0) / validTimes.length) : 0;
+
+    let beatBestPace = false;
+    if (total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+      const prevBest = st.bestPaceByModule[MODULE_ID];
+      if (!prevBest || medMs < prevBest) {
+        st.bestPaceByModule[MODULE_ID] = medMs;
+        beatBestPace = true;
+      }
+    }
+
+    const acc = total ? correct / total : 0;
+    let starsEarned = (mode === 'exam' ? 30 : 10) + correct * 2;
+    if (acc === 1 && total >= 5) starsEarned += 20;
+    else if (acc >= 0.8) starsEarned += 10;
+    if (beatBestPace) starsEarned += 10;
+    starsEarned += (upgrades ? upgrades.length : 0) * 15;
+    st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
+
+    st.sessions.push({
+      id: 'vb_' + Date.now(),
+      ts: Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      mode,
+      total,
+      correct,
+      medianMs: medMs,
+      avgMs,
+      durationMs: validTimes.reduce((a, b) => a + b, 0),
+      bySkill
+    });
+    if (st.sessions.length > 400) st.sessions.shift();
+    saveStore(st);
+
+    const gifts = Array.isArray(st.gamify.gifts) ? st.gamify.gifts : [];
+    const unlockedGift = gifts.find(g => !g.claimed && (
+      (g.type === 'stars' && st.gamify.stars >= g.target) ||
+      (g.type === 'sessions' && st.sessions.length >= g.target)
+    ));
+    return {
+      correct, total, medMs, beatBestPace,
+      streak: st.streak.current,
+      starsEarned,
+      totalStars: st.gamify.stars,
+      unlockedGift,
+      parentEmail: st.gamify.parentEmail || ''
+    };
+  }
+
+  function playChime(kind) {
+    try {
+      const st = loadStore();
+      if (st.gamify && st.gamify.soundOn === false) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = kind === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.09 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.09);
+        osc.stop(ctx.currentTime + i * 0.09 + 0.28);
+      });
+    } catch (e) {}
+  }
+
+  function fireConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const cols = ['#FACC15', '#D97706', '#0D9488', '#4F46E5', '#10B981', '#EC4899'];
+    const parts = Array.from({ length: 75 }, () => ({
+      x: Math.random() * c.width, y: -20 - Math.random() * 140,
+      vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4.5,
+      size: 6 + Math.random() * 6, rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 10, col: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let frames = 0;
+    function tick() {
+      frames++;
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.06;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (frames < 120) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, c.width, c.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pickSmartSkills(count) {
+    const st = loadStore();
+    const weights = VB_SKILLS.map(s => {
+      const sk = st.skills[s.id];
+      if (!sk || sk.attempts === 0) return { id: s.id, w: 2.8 };
+      const recent = sk.recent || [];
+      const rAcc = recent.length ? recent.reduce((a, b) => a + b.ok, 0) / recent.length : sk.correct / sk.attempts;
+      const med = median(recent.map(r => r.ms)) || 12000;
+      const last3Miss = recent.slice(-3).some(r => !r.ok) ? 2.0 : 0;
+      const days = sk.lastSeen ? (Date.now() - sk.lastSeen) / 86400000 : 2;
+      const w = 1.0 + (1 - rAcc) * 3.0 + Math.max(0, Math.min(1.5, (med - 16000) / 14000)) + last3Miss + Math.min(1.5, days / 3);
+      return { id: s.id, w };
+    });
+
+    const picked = [];
+    const counts = {};
+    for (let i = 0; i < count; i++) {
+      const eligible = weights.filter(x => (counts[x.id] || 0) < Math.max(2, Math.ceil(count / 5)));
+      const totalW = eligible.reduce((s, x) => s + x.w, 0);
+      let r = Math.random() * totalW;
+      let chosen = eligible[0].id;
+      for (const item of eligible) {
+        r -= item.w;
+        if (r <= 0) { chosen = item.id; break; }
+      }
+      picked.push(chosen);
+      counts[chosen] = (counts[chosen] || 0) + 1;
+    }
+    return picked;
+  }
+
+  // =========================================================================
+  // 2. 156+ CUSTOM VECTOR SVG ICON LIBRARY (Zero text inside illustrations!)
+  // =========================================================================
+  const S = 'stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+  const S2 = 'stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+
+  function icon(id, name, domain, tags, svg) {
+    return { id, name, domain, tags, svg };
+  }
+
+  // Compact vector helpers for crisp, recognizable illustrations
+  const wheel = (cx, cy, r = 10) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#334155" ${S2}/><circle cx="${cx}" cy="${cy}" r="${r * 0.42}" fill="#E2E8F0"/>`;
+  const eyes = (x1, x2, y) => `<circle cx="${x1}" cy="${y}" r="2.8" fill="#1E293B"/><circle cx="${x2}" cy="${y}" r="2.8" fill="#1E293B"/>`;
+  const legs6 = (y1, y2, y3) =>
+    `<path d="M38,${y1} L18,${y1 - 8} M62,${y1} L82,${y1 - 8} M38,${y2} L16,${y2} M62,${y2} L84,${y2} M38,${y3} L18,${y3 + 10} M62,${y3} L82,${y3 + 10}" fill="none" ${S}/>`;
+  const legs8 = (cy) =>
+    `<path d="M38,${cy - 8} L16,${cy - 22} L10,${cy - 10} M62,${cy - 8} L84,${cy - 22} L90,${cy - 10}
+             M36,${cy - 2} L14,${cy - 6} L8,${cy + 6} M64,${cy - 2} L86,${cy - 6} L92,${cy + 6}
+             M36,${cy + 4} L16,${cy + 14} L10,${cy + 26} M64,${cy + 4} L84,${cy + 14} L90,${cy + 26}
+             M40,${cy + 10} L26,${cy + 28} L22,${cy + 36} M60,${cy + 10} L74,${cy + 28} L78,${cy + 36}" fill="none" ${S2}/>`;
+
+  const ITEMS = [
+    // ==================== 1. CUTTING TOOLS (6) ====================
+    icon('scissors', 'Scissors', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'magnetic'],
+      `<line x1="28" y1="66" x2="78" y2="20" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+       <line x1="28" y1="34" x2="78" y2="80" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>
+       <line x1="28" y1="66" x2="78" y2="20" ${S}/><line x1="28" y1="34" x2="78" y2="80" ${S}/>
+       <circle cx="52" cy="50" r="4" fill="#FACC15" ${S2}/>
+       <circle cx="24" cy="30" r="11" fill="none" stroke="#0D9488" stroke-width="5"/><circle cx="24" cy="70" r="11" fill="none" stroke="#0D9488" stroke-width="5"/>`),
+    icon('knife', 'Kitchen Knife', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'kitchen_item', 'utensil', 'magnetic'],
+      `<path d="M16,62 L62,22 C74,16 84,24 80,36 L44,68 Z" fill="#CBD5E1" ${S}/>
+       <path d="M14,64 L36,48 L46,60 L24,78 C18,82 10,72 14,64 Z" fill="#92400E" ${S}/>`),
+    icon('handsaw', 'Hand Saw', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'magnetic'],
+      `<path d="M26,46 L86,28 L86,44 L78,42 L74,50 L66,46 L62,54 L54,50 L50,58 L42,54 L38,62 L26,58 Z" fill="#CBD5E1" ${S}/>
+       <path d="M14,44 H32 V72 H14 Z" rx="4" fill="#D97706" ${S}/><rect x="19" y="51" width="8" height="13" rx="2" fill="#FFFFFF" ${S2}/>`),
+    icon('axe', 'Axe', 'tool', ['cuts', 'metal', 'wood', 'has_handle', 'has_blades', 'magnetic'],
+      `<rect x="44" y="18" width="11" height="68" rx="4" fill="#B45309" ${S}/>
+       <path d="M44,24 H76 C84,32 84,48 76,56 H44 Z" fill="#94A3B8" ${S}/>
+       <path d="M72,24 C80,32 80,48 72,56" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>`),
+    icon('pizzacutter', 'Pizza Cutter', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'kitchen_item', 'utensil'],
+      `<circle cx="66" cy="34" r="20" fill="#CBD5E1" ${S}/><circle cx="66" cy="34" r="6" fill="#64748B" ${S2}/>
+       <path d="M52,48 L22,78 C18,82 12,76 16,72 L46,42 Z" fill="#EF4444" ${S}/>`),
+    icon('boxcutter', 'Utility Cutter', 'tool', ['cuts', 'has_blades', 'has_handle'],
+      `<polygon points="62,28 84,18 76,42" fill="#E2E8F0" ${S}/>
+       <path d="M18,74 L58,32 L72,46 L32,84 C26,88 14,80 18,74 Z" fill="#FACC15" ${S}/>
+       <rect x="40" y="50" width="14" height="6" rx="2" transform="rotate(-45 47 53)" fill="#1E293B"/>`),
+
+    // ==================== 2. MEASURING TOOLS (6) ====================
+    icon('ruler', 'Ruler', 'tool', ['measures', 'wood', 'floats_water'],
+      `<rect x="12" y="36" width="76" height="28" rx="3" fill="#FDE047" ${S}/>
+       <path d="M22,36 V48 M30,36 V44 M38,36 V48 M46,36 V44 M54,36 V48 M62,36 V44 M70,36 V48 M78,36 V44" ${S2}/>`),
+    icon('thermometer', 'Thermometer', 'tool', ['measures', 'glass_fragile', 'transparent'],
+      `<rect x="42" y="14" width="16" height="54" rx="8" fill="#E0F2FE" ${S}/>
+       <circle cx="50" cy="74" r="14" fill="#EF4444" ${S}/>
+       <rect x="47" y="34" width="6" height="36" fill="#EF4444"/>
+       <path d="M62,24 H70 M62,34 H68 M62,44 H70 M62,54 H68" ${S2}/>`),
+    icon('scale', 'Balance Scale', 'tool', ['measures', 'metal'],
+      `<rect x="30" y="80" width="40" height="8" rx="3" fill="#334155" ${S2}/>
+       <line x1="50" y1="22" x2="50" y2="80" ${S}/><line x1="18" y1="32" x2="82" y2="32" ${S}/>
+       <path d="M18,32 L12,56 H28 Z M82,32 L72,56 H88 Z" fill="#FACC15" ${S2}/>`),
+    icon('measuringcup', 'Measuring Cup', 'tool', ['measures', 'carries_liquid', 'glass_fragile', 'transparent', 'has_handle', 'kitchen_item'],
+      `<path d="M24,24 H66 L60,80 H30 Z" fill="#E0F2FE" ${S}/>
+       <path d="M65,32 H78 C84,32 84,56 76,56 H63" fill="none" ${S}/>
+       <path d="M36,40 H52 M36,52 H48 M36,64 H52" stroke="#EF4444" stroke-width="2.5"/>`),
+    icon('stopwatch', 'Stopwatch', 'tool', ['measures', 'metal', 'has_gears', 'has_buttons'],
+      `<rect x="43" y="12" width="14" height="8" rx="2" fill="#64748B" ${S2}/>
+       <line x1="72" y1="24" x2="78" y2="18" ${S}/>
+       <circle cx="50" cy="54" r="30" fill="#FFFFFF" ${S}/><circle cx="50" cy="54" r="24" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+       <line x1="50" y1="54" x2="50" y2="34" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+       <line x1="50" y1="54" x2="64" y2="54" ${S}/>`),
+    icon('tapemeasure', 'Tape Measure', 'tool', ['measures', 'has_gears'],
+      `<path d="M20,30 H58 C74,30 82,42 82,56 C82,70 72,78 58,78 H20 Z" fill="#FACC15" ${S}/>
+       <circle cx="48" cy="54" r="14" fill="#1E293B"/>
+       <rect x="66" y="70" width="22" height="10" fill="#FEF08A" ${S2}/>
+       <line x1="88" y1="68" x2="88" y2="82" ${S}/>`),
+
+    // ==================== 3. WRITING / DRAWING (6) ====================
+    icon('pencil', 'Pencil', 'stationery', ['writes', 'wood', 'floats_water'],
+      `<polygon points="20,76 26,58 42,74" fill="#FDE68A" ${S2}/>
+       <polygon points="20,76 23,68 29,74" fill="#1E293B"/>
+       <path d="M26,58 L64,20 L80,36 L42,74 Z" fill="#FACC15" ${S}/>
+       <path d="M64,20 L72,12 L88,28 L80,36 Z" fill="#F472B6" ${S}/>`),
+    icon('pen', 'Fountain Pen', 'stationery', ['writes', 'metal'],
+      `<polygon points="18,82 28,60 40,72" fill="#CBD5E1" ${S2}/>
+       <path d="M28,60 L66,22 C72,16 82,26 76,32 L38,70 Z" fill="#2563EB" ${S}/>
+       <line x1="58" y1="22" x2="72" y2="12" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>`),
+    icon('crayon', 'Crayon', 'stationery', ['writes', 'melts_heat', 'paper'],
+      `<polygon points="18,80 28,58 42,72" fill="#EF4444" ${S}/>
+       <path d="M28,58 L66,20 L80,34 L42,72 Z" fill="#F87171" ${S}/>
+       <line x1="36" y1="50" x2="50" y2="64" stroke="#1E293B" stroke-width="4"/>
+       <line x1="56" y1="30" x2="70" y2="44" stroke="#1E293B" stroke-width="4"/>`),
+    icon('paintbrush', 'Paintbrush', 'stationery', ['writes', 'wood', 'has_handle'],
+      `<path d="M18,78 C16,66 26,56 36,60 C42,70 30,82 18,78 Z" fill="#0D9488" ${S}/>
+       <path d="M34,58 L44,48 L52,56 L42,66 Z" fill="#CBD5E1" ${S2}/>
+       <path d="M44,48 L74,18 C78,14 86,22 82,26 L52,56 Z" fill="#D97706" ${S}/>`),
+    icon('marker', 'Marker', 'stationery', ['writes'],
+      `<polygon points="18,82 24,68 32,76" fill="#0D9488" ${S2}/>
+       <path d="M24,68 L66,26 L78,38 L36,80 Z" fill="#FFFFFF" ${S}/>
+       <path d="M52,40 L66,26 L78,38 L64,52 Z" fill="#0D9488" ${S}/>`),
+    icon('chalk', 'Chalk Stick', 'stationery', ['writes'],
+      `<path d="M22,72 L68,26 C72,22 82,32 78,36 L32,82 Z" fill="#F1F5F9" ${S}/>
+       <ellipse cx="27" cy="77" rx="7" ry="4" transform="rotate(-45 27 77)" fill="#CBD5E1" ${S2}/>`),
+
+    // ==================== 4. FASTENERS (6) ====================
+    icon('nail', 'Metal Nail', 'tool', ['fastens', 'metal', 'magnetic'],
+      `<rect x="34" y="16" width="32" height="10" rx="3" fill="#94A3B8" ${S}/>
+       <polygon points="44,26 56,26 54,74 50,86 46,74" fill="#CBD5E1" ${S}/>`),
+    icon('screw', 'Metal Screw', 'tool', ['fastens', 'metal', 'magnetic'],
+      `<path d="M30,26 C30,16 70,16 70,26 Z" fill="#94A3B8" ${S}/>
+       <rect x="43" y="26" width="14" height="56" rx="3" fill="#CBD5E1" ${S}/>
+       <path d="M40,36 L60,42 M40,48 L60,54 M40,60 L60,66 M40,72 L60,78" ${S2}/>`),
+    icon('paperclip', 'Paperclip', 'tool', ['fastens', 'metal', 'magnetic'],
+      `<path d="M36,74 V30 C36,18 64,18 64,30 V72 C64,84 42,84 42,72 V36 C42,28 56,28 56,36 V68" fill="none" stroke="#64748B" stroke-width="5.5" stroke-linecap="round"/>`),
+    icon('safetypin', 'Safety Pin', 'tool', ['fastens', 'metal', 'magnetic'],
+      `<circle cx="30" cy="74" r="9" fill="none" stroke="#94A3B8" stroke-width="4.5"/>
+       <path d="M26,66 L64,22 C70,16 80,24 74,32 L38,76" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+       <rect x="62" y="14" width="16" height="16" rx="4" transform="rotate(42 70 22)" fill="#FACC15" ${S2}/>`),
+    icon('padlock', 'Padlock', 'tool', ['fastens', 'metal', 'magnetic'],
+      `<path d="M32,46 V30 C32,16 68,16 68,30 V46" fill="none" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+       <rect x="24" y="44" width="52" height="40" rx="8" fill="#FACC15" ${S}/>
+       <circle cx="50" cy="60" r="5" fill="#1E293B"/><rect x="47.5" y="62" width="5" height="11" rx="2" fill="#1E293B"/>`),
+    icon('zipper', 'Zipper', 'tool', ['fastens', 'metal'],
+      `<line x1="50" y1="14" x2="50" y2="86" stroke="#94A3B8" stroke-width="6" stroke-dasharray="4 4"/>
+       <rect x="40" y="34" width="20" height="16" rx="4" fill="#0D9488" ${S}/>
+       <rect x="45" y="50" width="10" height="22" rx="4" fill="#FACC15" ${S2}/>`),
+
+    // ==================== 5. HEATS / COOLS / CLEANS / CARRIES LIQUID (22) ====================
+    icon('toaster', 'Toaster', 'kitchen', ['heats', 'kitchen_item', 'appliance', 'metal'],
+      `<rect x="26" y="18" width="48" height="24" rx="6" fill="#FDE68A" ${S}/>
+       <rect x="18" y="36" width="64" height="44" rx="10" fill="#CBD5E1" ${S}/>
+       <rect x="82" y="48" width="8" height="14" rx="3" fill="#1E293B"/>`),
+    icon('campfire', 'Campfire', 'nature', ['heats', 'emits_light'],
+      `<line x1="20" y1="80" x2="80" y2="70" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>
+       <line x1="20" y1="70" x2="80" y2="80" stroke="#78350F" stroke-width="8" stroke-linecap="round"/>
+       <path d="M50,16 C66,34 74,48 66,68 H34 C26,48 34,34 50,16 Z" fill="#F97316" ${S}/>
+       <path d="M50,36 C58,46 60,56 56,66 H44 C40,56 42,46 50,36 Z" fill="#FACC15"/>`),
+    icon('oven', 'Oven', 'kitchen', ['heats', 'kitchen_item', 'appliance', 'has_buttons'],
+      `<rect x="18" y="18" width="64" height="66" rx="6" fill="#E2E8F0" ${S}/>
+       <circle cx="30" cy="28" r="3.5" fill="#1E293B"/><circle cx="42" cy="28" r="3.5" fill="#1E293B"/><circle cx="58" cy="28" r="3.5" fill="#1E293B"/><circle cx="70" cy="28" r="3.5" fill="#1E293B"/>
+       <rect x="28" y="42" width="44" height="32" rx="4" fill="#F97316" ${S2}/>`),
+    icon('iron', 'Clothes Iron', 'home', ['heats', 'appliance', 'has_handle'],
+      `<path d="M18,74 H82 L70,46 C64,34 44,32 30,36 L24,52 Z" fill="#38BDF8" ${S}/>
+       <path d="M26,46 C32,26 62,24 68,42" fill="none" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+       <rect x="18" y="70" width="64" height="8" rx="3" fill="#94A3B8" ${S2}/>`),
+    icon('kettle', 'Tea Kettle', 'kitchen', ['heats', 'carries_liquid', 'kitchen_item', 'cookware', 'has_handle', 'metal'],
+      `<path d="M26,44 H74 L78,78 H22 Z" fill="#EF4444" ${S}/>
+       <path d="M30,44 C30,20 70,20 70,44" fill="none" ${S} stroke-width="5"/>
+       <path d="M74,56 L88,44 L86,58 L74,66" fill="#EF4444" ${S2}/>
+       <circle cx="50" cy="40" r="5" fill="#1E293B"/>`),
+    icon('candle', 'Candle', 'home', ['heats', 'emits_light', 'melts_heat'],
+      `<rect x="38" y="42" width="24" height="42" rx="3" fill="#FEF3C7" ${S}/>
+       <path d="M50,14 C58,24 58,36 50,40 C42,36 42,24 50,14 Z" fill="#F97316" ${S2}/>
+       <ellipse cx="50" cy="31" rx="3" ry="5" fill="#FACC15"/>`),
+
+    icon('icecube', 'Ice Cube', 'food', ['cools', 'melts_heat', 'floats_water', 'transparent'],
+      `<rect x="22" y="22" width="56" height="56" rx="10" fill="#BAE6FD" ${S}/>
+       <path d="M34,34 L46,34 M34,34 L34,46 M56,64 L66,64 M66,54 L66,64" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>`),
+    icon('popsicle', 'Popsicle', 'food', ['cools', 'melts_heat'],
+      `<rect x="44" y="64" width="12" height="24" rx="4" fill="#D97706" ${S2}/>
+       <rect x="28" y="16" width="44" height="50" rx="18" fill="#F43F5E" ${S}/>
+       <line x1="40" y1="28" x2="40" y2="54" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>
+       <line x1="60" y1="28" x2="60" y2="54" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>`),
+    icon('fan', 'Electric Fan', 'home', ['cools', 'appliance', 'has_blades', 'has_buttons'],
+      `<rect x="34" y="80" width="32" height="8" rx="4" fill="#334155" ${S2}/>
+       <line x1="50" y1="68" x2="50" y2="80" ${S}/>
+       <circle cx="50" cy="42" r="26" fill="#E0F2FE" ${S}/>
+       <path d="M50,42 L42,22 C50,18 58,22 50,42 M50,42 L70,36 C72,44 68,52 50,42 M50,42 L34,56 C28,50 30,42 50,42" fill="#0D9488" ${S2}/>
+       <circle cx="50" cy="42" r="5" fill="#1E293B"/>`),
+    icon('snowman', 'Snowman', 'nature', ['cools', 'melts_heat'],
+      `<circle cx="50" cy="68" r="18" fill="#FFFFFF" ${S}/><circle cx="50" cy="40" r="13" fill="#FFFFFF" ${S}/>
+       <polygon points="50,40 66,42 50,45" fill="#F97316" ${S2}/>
+       ${eyes(45, 53, 36)}
+       <rect x="38" y="18" width="24" height="12" fill="#1E293B"/><line x1="32" y1="30" x2="68" y2="30" ${S}/>`),
+    icon('icecream', 'Ice Cream Cone', 'food', ['cools', 'melts_heat'],
+      `<polygon points="32,48 68,48 50,88" fill="#F59E0B" ${S}/>
+       <circle cx="50" cy="36" r="18" fill="#F9A8D4" ${S}/><circle cx="50" cy="18" r="5" fill="#EF4444" ${S2}/>`),
+    icon('fridge', 'Refrigerator', 'kitchen', ['cools', 'kitchen_item', 'appliance', 'has_handle'],
+      `<rect x="26" y="14" width="48" height="74" rx="6" fill="#E0F2FE" ${S}/>
+       <line x1="26" y1="40" x2="74" y2="40" ${S}/>
+       <line x1="64" y1="22" x2="64" y2="34" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+       <line x1="64" y1="48" x2="64" y2="66" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>`),
+
+    icon('broom', 'Broom', 'home', ['cleans', 'wood', 'has_handle'],
+      `<line x1="68" y1="14" x2="40" y2="62" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+       <polygon points="34,54 50,64 38,86 16,74" fill="#FACC15" ${S}/>
+       <line x1="24" y1="78" x2="36" y2="60" ${S2}/>`),
+    icon('sponge', 'Sponge', 'home', ['cleans', 'floats_water'],
+      `<rect x="18" y="28" width="64" height="44" rx="10" fill="#FACC15" ${S}/>
+       <circle cx="34" cy="42" r="4" fill="#CA8A04"/><circle cx="52" cy="54" r="5" fill="#CA8A04"/><circle cx="68" cy="40" r="3.5" fill="#CA8A04"/><circle cx="38" cy="60" r="3" fill="#CA8A04"/>`),
+    icon('toothbrush', 'Toothbrush', 'home', ['cleans', 'has_handle'],
+      `<line x1="18" y1="78" x2="78" y2="24" stroke="#0D9488" stroke-width="8" stroke-linecap="round"/>
+       <polygon points="60,26 74,14 82,22 68,34" fill="#FFFFFF" ${S2}/>`),
+    icon('soap', 'Soap Bar', 'home', ['cleans'],
+      `<rect x="18" y="34" width="64" height="36" rx="16" fill="#F9A8D4" ${S}/>
+       <circle cx="72" cy="24" r="7" fill="#E0F2FE" ${S2}/><circle cx="84" cy="32" r="4" fill="#E0F2FE" ${S2}/>`),
+    icon('mop', 'Mop', 'home', ['cleans', 'has_handle'],
+      `<line x1="50" y1="12" x2="50" y2="60" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+       <rect x="34" y="56" width="32" height="8" rx="3" fill="#0D9488" ${S2}/>
+       <path d="M32,64 C28,78 24,84 22,86 M42,64 V86 M50,64 V88 M58,64 V86 M68,64 C72,78 76,84 78,86" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>`),
+    icon('vacuum', 'Vacuum', 'home', ['cleans', 'appliance', 'has_wheels', 'has_handle'],
+      `<ellipse cx="44" cy="66" rx="22" ry="16" fill="#EF4444" ${S}/>
+       ${wheel(32, 78, 8)}${wheel(56, 78, 8)}
+       <path d="M58,56 C76,48 76,20 68,18 L84,82" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>`),
+
+    icon('wateringcan', 'Watering Can', 'home', ['carries_liquid', 'has_handle'],
+      `<rect x="28" y="38" width="38" height="40" rx="6" fill="#0D9488" ${S}/>
+       <path d="M28,46 C14,46 14,72 28,72" fill="none" ${S} stroke-width="4"/>
+       <path d="M66,54 L86,36 L90,42 L66,64" fill="#0D9488" ${S2}/>`),
+    icon('bucket', 'Bucket', 'home', ['carries_liquid', 'has_handle'],
+      `<path d="M24,36 H76 L68,84 H32 Z" fill="#3B82F6" ${S}/>
+       <path d="M26,36 C26,14 74,14 74,36" fill="none" ${S}/>`),
+    icon('pitcher', 'Water Pitcher', 'kitchen', ['carries_liquid', 'kitchen_item', 'has_handle', 'glass_fragile', 'transparent'],
+      `<path d="M30,22 H66 L70,82 H26 Z" fill="#E0F2FE" ${S}/>
+       <path d="M66,32 H78 C84,32 84,60 76,60 H68" fill="none" ${S}/>
+       <path d="M30,22 L20,28 L28,36" fill="#E0F2FE" ${S2}/>`),
+    icon('mug', 'Coffee Mug', 'kitchen', ['carries_liquid', 'kitchen_item', 'has_handle'],
+      `<rect x="24" y="30" width="44" height="50" rx="6" fill="#FACC15" ${S}/>
+       <path d="M68,40 H78 C86,40 86,66 78,66 H68" fill="none" ${S} stroke-width="4"/>`),
+
+    // ==================== 6. VEHICLES & LOCOMOTION (12) ====================
+    icon('bicycle', 'Bicycle', 'vehicle', ['has_wheels', 'metal'],
+      `${wheel(24, 68, 15)}${wheel(76, 68, 15)}
+       <path d="M24,68 L46,42 H68 L76,68 M46,42 L52,68 H24 M64,32 H74 M38,34 H50" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+    icon('car', 'Car', 'vehicle', ['has_wheels', 'metal'],
+      `<path d="M14,62 V50 L28,34 H68 L84,50 V62 Z" fill="#3B82F6" ${S}/>
+       <rect x="32" y="38" width="16" height="12" rx="2" fill="#BAE6FD" ${S2}/><rect x="52" y="38" width="16" height="12" rx="2" fill="#BAE6FD" ${S2}/>
+       ${wheel(28, 66, 10)}${wheel(72, 66, 10)}`),
+    icon('bus', 'School Bus', 'vehicle', ['has_wheels', 'metal'],
+      `<rect x="12" y="28" width="76" height="38" rx="6" fill="#FACC15" ${S}/>
+       <rect x="18" y="34" width="14" height="14" rx="2" fill="#BAE6FD" ${S2}/>
+       <rect x="36" y="34" width="14" height="14" rx="2" fill="#BAE6FD" ${S2}/>
+       <rect x="54" y="34" width="14" height="14" rx="2" fill="#BAE6FD" ${S2}/>
+       <rect x="72" y="34" width="12" height="14" rx="2" fill="#BAE6FD" ${S2}/>
+       ${wheel(28, 68, 9)}${wheel(72, 68, 9)}`),
+    icon('train', 'Train Engine', 'vehicle', ['has_wheels', 'metal'],
+      `<rect x="16" y="36" width="54" height="30" rx="4" fill="#0D9488" ${S}/>
+       <rect x="50" y="20" width="24" height="46" rx="4" fill="#EF4444" ${S}/>
+       <rect x="22" y="22" width="12" height="16" fill="#334155" ${S2}/>
+       ${wheel(28, 70, 8)}${wheel(48, 70, 8)}${wheel(66, 70, 9)}`),
+    icon('skateboard', 'Skateboard', 'vehicle', ['has_wheels', 'wood'],
+      `<rect x="12" y="48" width="76" height="12" rx="6" fill="#F97316" ${S}/>
+       ${wheel(28, 66, 7)}${wheel(72, 66, 7)}`),
+    icon('tractor', 'Tractor', 'vehicle', ['has_wheels', 'metal'],
+      `<rect x="44" y="24" width="32" height="36" rx="4" fill="#22C55E" ${S}/>
+       <rect x="18" y="42" width="30" height="22" rx="3" fill="#16A34A" ${S}/>
+       ${wheel(26, 68, 9)}${wheel(64, 62, 16)}`),
+    icon('airplane', 'Airplane', 'vehicle', ['has_wings', 'flies', 'sky_object', 'metal'],
+      `<path d="M14,54 L84,44 C90,44 90,54 84,54 L14,54 Z" fill="#E2E8F0" ${S}/>
+       <polygon points="44,48 30,18 46,18 60,46" fill="#3B82F6" ${S}/>
+       <polygon points="44,54 34,82 48,82 58,54" fill="#3B82F6" ${S}/>`),
+    icon('helicopter', 'Helicopter', 'vehicle', ['flies', 'sky_object', 'has_blades', 'metal'],
+      `<line x1="16" y1="22" x2="84" y2="22" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+       <line x1="50" y1="22" x2="50" y2="36" ${S}/>
+       <ellipse cx="46" cy="52" rx="26" ry="16" fill="#EF4444" ${S}/>
+       <path d="M70,50 H88 V40" fill="none" ${S} stroke-width="4"/>
+       <line x1="26" y1="74" x2="66" y2="74" ${S}/>`),
+    icon('balloon', 'Hot Air Balloon', 'vehicle', ['flies', 'sky_object'],
+      `<path d="M50,12 C72,12 78,34 62,60 H38 C22,34 28,12 50,12 Z" fill="#F97316" ${S}/>
+       <path d="M50,12 C58,24 58,44 54,60 M50,12 C42,24 42,44 46,60" fill="none" stroke="#FACC15" stroke-width="3"/>
+       <rect x="40" y="70" width="20" height="16" rx="3" fill="#92400E" ${S2}/>
+       <line x1="42" y1="60" x2="42" y2="70" ${S2}/><line x1="58" y1="60" x2="58" y2="70" ${S2}/>`),
+    icon('sailboat', 'Sailboat', 'vehicle', ['swims_floats', 'floats_water', 'wood'],
+      `<polygon points="14,66 86,66 74,84 26,84" fill="#B45309" ${S}/>
+       <line x1="48" y1="16" x2="48" y2="66" ${S}/>
+       <polygon points="48,18 78,60 48,60" fill="#FFFFFF" ${S}/>
+       <polygon points="44,28 24,60 44,60" fill="#0D9488" ${S}/>`),
+    icon('canoe', 'Canoe', 'vehicle', ['swims_floats', 'floats_water', 'wood'],
+      `<path d="M10,56 C26,76 74,76 90,56 C74,64 26,64 10,56 Z" fill="#D97706" ${S}/>
+       <line x1="36" y1="30" x2="66" y2="74" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>`),
+    icon('rubberduck', 'Rubber Duck', 'toy', ['swims_floats', 'floats_water'],
+      `<ellipse cx="50" cy="64" rx="26" ry="18" fill="#FACC15" ${S}/>
+       <circle cx="62" cy="36" r="14" fill="#FACC15" ${S}/>
+       <polygon points="74,34 88,38 74,42" fill="#F97316" ${S2}/>
+       <circle cx="66" cy="33" r="2.8" fill="#1E293B"/>`),
+
+    // ==================== 7. LIGHT / PHYSICS / PARTS / TECH (18) ====================
+    icon('flashlight', 'Flashlight', 'tool', ['emits_light', 'has_buttons'],
+      `<polygon points="18,46 56,46 72,30 72,70 56,54 18,54" fill="#334155" ${S}/>
+       <rect x="72" y="30" width="8" height="40" rx="2" fill="#FACC15" ${S2}/>
+       <path d="M84,36 L94,30 M84,50 L96,50 M84,64 L94,70" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>`),
+    icon('lightbulb', 'Lightbulb', 'home', ['emits_light', 'glass_fragile', 'transparent'],
+      `<path d="M50,14 C32,14 24,28 28,44 C30,52 38,56 38,66 H62 C62,56 70,52 72,44 C76,28 68,14 50,14 Z" fill="#FEF08A" ${S}/>
+       <rect x="40" y="66" width="20" height="16" rx="4" fill="#94A3B8" ${S2}/>`),
+    icon('lamp', 'Desk Lamp', 'home', ['emits_light', 'appliance', 'has_buttons'],
+      `<polygon points="30,18 70,18 82,48 18,48" fill="#FACC15" ${S}/>
+       <line x1="50" y1="48" x2="50" y2="78" stroke="#1E293B" stroke-width="5"/>
+       <rect x="30" y="76" width="40" height="10" rx="4" fill="#0D9488" ${S2}/>`),
+    icon('lantern', 'Lantern', 'home', ['emits_light', 'has_handle', 'glass_fragile'],
+      `<path d="M36,24 C36,12 64,12 64,24" fill="none" ${S}/>
+       <rect x="30" y="24" width="40" height="10" rx="3" fill="#334155" ${S2}/>
+       <rect x="32" y="34" width="36" height="40" rx="6" fill="#FEF08A" ${S}/>
+       <rect x="28" y="74" width="44" height="10" rx="3" fill="#334155" ${S2}/>`),
+    icon('magnet', 'Horseshoe Magnet', 'tool', ['magnetic', 'metal'],
+      `<path d="M26,22 V56 C26,76 74,76 74,56 V22 H58 V54 C58,62 42,62 42,54 V22 Z" fill="#EF4444" ${S}/>
+       <rect x="26" y="22" width="16" height="14" fill="#CBD5E1" ${S2}/><rect x="58" y="22" width="16" height="14" fill="#CBD5E1" ${S2}/>`),
+    icon('key', 'Metal Key', 'tool', ['metal', 'magnetic'],
+      `<circle cx="30" cy="50" r="16" fill="#FACC15" ${S}/><circle cx="30" cy="50" r="6" fill="#FFFFFF" ${S2}/>
+       <path d="M46,46 H86 V56 H76 V64 H68 V56 H60 V64 H52 V56 H46 Z" fill="#FACC15" ${S}/>`),
+    icon('wrench', 'Wrench', 'tool', ['metal', 'magnetic', 'has_handle'],
+      `<path d="M22,72 L56,38 C54,26 64,16 76,20 L66,30 L72,36 L82,26 C86,38 76,48 64,46 L30,80 C24,86 16,78 22,72 Z" fill="#94A3B8" ${S}/>`),
+    icon('gear', 'Gear Cog', 'tool', ['has_gears', 'metal', 'magnetic'],
+      `<circle cx="50" cy="50" r="24" fill="#94A3B8" ${S}/>
+       <rect x="44" y="14" width="12" height="72" rx="3" fill="#94A3B8" ${S2}/>
+       <rect x="14" y="44" width="72" height="12" rx="3" fill="#94A3B8" ${S2}/>
+       <circle cx="50" cy="50" r="11" fill="#FFFFFF" ${S}/>`),
+    icon('clock', 'Wall Clock', 'home', ['has_gears', 'measures'],
+      `<circle cx="50" cy="50" r="34" fill="#FFFFFF" ${S}/>
+       <circle cx="50" cy="50" r="28" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+       <line x1="50" y1="50" x2="50" y2="28" ${S}/><line x1="50" y1="50" x2="66" y2="56" ${S}/>
+       <circle cx="50" cy="50" r="4" fill="#EF4444"/>`),
+    icon('windmill', 'Windmill', 'home', ['has_gears', 'has_blades', 'wood'],
+      `<polygon points="34,86 44,44 56,44 66,86" fill="#D97706" ${S}/>
+       <line x1="20" y1="20" x2="80" y2="68" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+       <line x1="80" y1="20" x2="20" y2="68" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+       <circle cx="50" cy="44" r="6" fill="#FACC15" ${S2}/>`),
+    icon('bicycle_gear', 'Mechanical Bike Gear', 'tool', ['has_gears', 'metal'],
+      `<circle cx="38" cy="50" r="22" fill="#CBD5E1" stroke="#1E293B" stroke-width="3" stroke-dasharray="6 3"/>
+       <circle cx="38" cy="50" r="8" fill="#FFFFFF" ${S2}/>
+       <circle cx="72" cy="56" r="12" fill="#94A3B8" stroke="#1E293B" stroke-width="2.5" stroke-dasharray="5 3"/>
+       <circle cx="72" cy="56" r="4" fill="#FFFFFF"/>`),
+    icon('remote', 'TV Remote', 'tech', ['has_buttons'],
+      `<rect x="32" y="14" width="36" height="72" rx="8" fill="#334155" ${S}/>
+       <circle cx="42" cy="26" r="4" fill="#EF4444"/>
+       <circle cx="42" cy="42" r="3.5" fill="#E2E8F0"/><circle cx="58" cy="42" r="3.5" fill="#E2E8F0"/>
+       <circle cx="42" cy="54" r="3.5" fill="#E2E8F0"/><circle cx="58" cy="54" r="3.5" fill="#E2E8F0"/>
+       <circle cx="42" cy="66" r="3.5" fill="#E2E8F0"/><circle cx="58" cy="66" r="3.5" fill="#E2E8F0"/>`),
+    icon('calculator', 'Calculator', 'tech', ['has_buttons'],
+      `<rect x="24" y="14" width="52" height="72" rx="8" fill="#475569" ${S}/>
+       <rect x="32" y="22" width="36" height="16" rx="3" fill="#CCFBF1" ${S2}/>
+       <rect x="32" y="46" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="45" y="46" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="58" y="46" width="10" height="8" rx="2" fill="#FACC15"/>
+       <rect x="32" y="58" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="45" y="58" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="58" y="58" width="10" height="8" rx="2" fill="#FACC15"/>
+       <rect x="32" y="70" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="45" y="70" width="10" height="8" rx="2" fill="#E2E8F0"/><rect x="58" y="70" width="10" height="8" rx="2" fill="#0D9488"/>`),
+    icon('gamepad', 'Game Controller', 'tech', ['has_buttons'],
+      `<rect x="14" y="34" width="72" height="36" rx="18" fill="#1E293B" ${S}/>
+       <path d="M28,52 H40 M34,46 V58" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+       <circle cx="64" cy="46" r="4" fill="#EF4444"/><circle cx="72" cy="54" r="4" fill="#FACC15"/>`),
+    icon('radio', 'Radio', 'tech', ['has_buttons', 'makes_sound', 'has_handle'],
+      `<line x1="26" y1="36" x2="72" y2="16" ${S}/>
+       <rect x="16" y="36" width="68" height="44" rx="8" fill="#0D9488" ${S}/>
+       <circle cx="36" cy="58" r="12" fill="#1E293B"/><rect x="56" y="46" width="20" height="10" rx="2" fill="#FEF08A" ${S2}/>
+       <circle cx="60" cy="68" r="4" fill="#FFFFFF"/><circle cx="72" cy="68" r="4" fill="#FFFFFF"/>`),
+    icon('magglass', 'Magnifying Glass', 'tool', ['glass_fragile', 'transparent', 'has_handle'],
+      `<circle cx="44" cy="42" r="24" fill="#E0F2FE" ${S}/>
+       <line x1="62" y1="60" x2="84" y2="82" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>`),
+    icon('window', 'Glass Window', 'home', ['glass_fragile', 'transparent', 'wood'],
+      `<rect x="18" y="18" width="64" height="64" rx="4" fill="#BAE6FD" ${S}/>
+       <line x1="50" y1="18" x2="50" y2="82" stroke="#92400E" stroke-width="5"/>
+       <line x1="18" y1="50" x2="82" y2="50" stroke="#92400E" stroke-width="5"/>`),
+    icon('glasses', 'Eyeglasses', 'clothing', ['glass_fragile', 'transparent', 'worn_head'],
+      `<circle cx="30" cy="52" r="16" fill="#E0F2FE" ${S}/><circle cx="70" cy="52" r="16" fill="#E0F2FE" ${S}/>
+       <line x1="46" y1="52" x2="54" y2="52" ${S}/>`),
+    icon('jar', 'Glass Jar', 'kitchen', ['glass_fragile', 'transparent', 'carries_liquid', 'kitchen_item'],
+      `<rect x="32" y="16" width="36" height="10" rx="3" fill="#FACC15" ${S2}/>
+       <rect x="26" y="26" width="48" height="58" rx="10" fill="#E0F2FE" ${S}/>`),
+    icon('butter', 'Stick of Butter', 'food', ['melts_heat'],
+      `<polygon points="16,52 66,34 84,48 34,66" fill="#FEF08A" ${S}/>
+       <polygon points="16,52 34,66 34,80 16,66" fill="#FACC15" ${S}/>
+       <polygon points="34,66 84,48 84,62 34,80" fill="#EAB308" ${S}/>`),
+    icon('chocolate', 'Chocolate Bar', 'food', ['melts_heat'],
+      `<rect x="24" y="16" width="52" height="68" rx="5" fill="#78350F" ${S}/>
+       <line x1="50" y1="16" x2="50" y2="84" stroke="#451A03" stroke-width="2.5"/>
+       <line x1="24" y1="38" x2="76" y2="38" stroke="#451A03" stroke-width="2.5"/>
+       <line x1="24" y1="62" x2="76" y2="62" stroke="#451A03" stroke-width="2.5"/>`),
+    icon('beachball', 'Beach Ball', 'toy', ['floats_water'],
+      `<circle cx="50" cy="50" r="34" fill="#FFFFFF" ${S}/>
+       <path d="M50,16 A34,34 0 0,1 84,50 L50,50 Z" fill="#EF4444" ${S2}/>
+       <path d="M50,84 A34,34 0 0,1 16,50 L50,50 Z" fill="#3B82F6" ${S2}/>
+       <circle cx="50" cy="50" r="7" fill="#FACC15" ${S2}/>`),
+    icon('book', 'Book', 'stationery', ['paper'],
+      `<rect x="22" y="16" width="56" height="68" rx="5" fill="#3B82F6" ${S}/>
+       <rect x="22" y="16" width="12" height="68" rx="3" fill="#1D4ED8" ${S2}/>
+       <rect x="42" y="30" width="26" height="14" rx="2" fill="#FEF08A" ${S2}/>`),
+    icon('envelope', 'Paper Envelope', 'stationery', ['paper'],
+      `<rect x="14" y="26" width="72" height="48" rx="4" fill="#FFFFFF" ${S}/>
+       <polyline points="14,26 50,54 86,26" fill="none" ${S}/>`),
+    icon('notebook', 'Spiral Notebook', 'stationery', ['paper'],
+      `<rect x="24" y="16" width="54" height="68" rx="4" fill="#FEF3C7" ${S}/>
+       <line x1="34" y1="32" x2="68" y2="32" stroke="#94A3B8" stroke-width="2"/><line x1="34" y1="46" x2="68" y2="46" stroke="#94A3B8" stroke-width="2"/><line x1="34" y1="60" x2="68" y2="60" stroke="#94A3B8" stroke-width="2"/>
+       <path d="M18,24 H28 M18,38 H28 M18,52 H28 M18,66 H28" ${S}/>`),
+    icon('newspaper', 'Newspaper', 'stationery', ['paper'],
+      `<rect x="16" y="20" width="68" height="60" rx="4" fill="#E2E8F0" ${S}/>
+       <rect x="24" y="28" width="24" height="18" fill="#94A3B8" ${S2}/>
+       <line x1="54" y1="32" x2="76" y2="32" ${S2}/><line x1="54" y1="42" x2="76" y2="42" ${S2}/><line x1="24" y1="56" x2="76" y2="56" ${S2}/><line x1="24" y1="66" x2="76" y2="66" ${S2}/>`),
+    icon('paperplane', 'Paper Airplane', 'stationery', ['paper', 'flies'],
+      `<polygon points="14,50 86,20 62,80 46,56" fill="#FFFFFF" ${S}/>
+       <line x1="86" y1="20" x2="46" y2="56" ${S2}/>`),
+
+    // ==================== 8. ANIMALS: MAMMALS, REPTILES, BIRDS, AQUATIC (24) ====================
+    icon('dog', 'Dog', 'animal', ['mammal'],
+      `<ellipse cx="50" cy="54" rx="24" ry="22" fill="#D97706" ${S}/>
+       <ellipse cx="24" cy="48" rx="9" ry="18" fill="#92400E" ${S}/>
+       <ellipse cx="76" cy="48" rx="9" ry="18" fill="#92400E" ${S}/>
+       ${eyes(40, 60, 48)}<ellipse cx="50" cy="60" rx="7" ry="5" fill="#1E293B"/>`),
+    icon('cat', 'Cat', 'animal', ['mammal'],
+      `<polygon points="24,42 28,18 44,32" fill="#F97316" ${S}/><polygon points="76,42 72,18 56,32" fill="#F97316" ${S}/>
+       <circle cx="50" cy="54" r="26" fill="#FB923C" ${S}/>
+       ${eyes(40, 60, 50)}<polygon points="46,58 54,58 50,63" fill="#EC4899"/>
+       <path d="M18,56 L32,58 M18,64 L32,62 M82,56 L68,58 M82,64 L68,62" ${S2}/>`),
+    icon('elephant', 'Elephant', 'animal', ['mammal'],
+      `<ellipse cx="22" cy="50" rx="14" ry="20" fill="#94A3B8" ${S}/><ellipse cx="78" cy="50" rx="14" ry="20" fill="#94A3B8" ${S}/>
+       <circle cx="50" cy="46" r="24" fill="#CBD5E1" ${S}/>
+       <path d="M44,54 V78 C44,86 58,86 58,76" fill="none" stroke="#94A3B8" stroke-width="10" stroke-linecap="round"/>
+       ${eyes(40, 60, 42)}`),
+    icon('rabbit', 'Rabbit', 'animal', ['mammal'],
+      `<ellipse cx="38" cy="24" rx="7" ry="18" fill="#F1F5F9" ${S}/><ellipse cx="62" cy="24" rx="7" ry="18" fill="#F1F5F9" ${S}/>
+       <circle cx="50" cy="60" r="24" fill="#FFFFFF" ${S}/>
+       ${eyes(41, 59, 56)}<circle cx="50" cy="64" r="4" fill="#F472B6"/>`),
+    icon('bat', 'Bat', 'animal', ['mammal', 'nocturnal', 'has_wings', 'flies'],
+      `<path d="M50,48 L12,32 C16,48 16,60 28,62 C36,56 42,60 50,64 C58,60 64,56 72,62 C84,60 84,48 88,32 Z" fill="#334155" ${S}/>
+       <circle cx="50" cy="46" r="12" fill="#1E293B"/>
+       <circle cx="46" cy="44" r="2.5" fill="#FACC15"/><circle cx="54" cy="44" r="2.5" fill="#FACC15"/>`),
+    icon('fox', 'Fox', 'animal', ['mammal', 'nocturnal'],
+      `<polygon points="22,42 26,16 44,32" fill="#EA580C" ${S}/><polygon points="78,42 74,16 56,32" fill="#EA580C" ${S}/>
+       <polygon points="20,44 80,44 50,82" fill="#F97316" ${S}/>
+       <polygon points="34,62 66,62 50,82" fill="#FFFFFF" ${S2}/>
+       ${eyes(40, 58, 50)}<circle cx="50" cy="78" r="4" fill="#1E293B"/>`),
+    icon('dolphin', 'Dolphin', 'animal', ['mammal', 'aquatic', 'swims_floats'],
+      `<path d="M18,64 C24,30 62,24 84,48 C76,56 64,56 56,56 C44,58 34,70 24,76 Z" fill="#38BDF8" ${S}/>
+       <circle cx="68" cy="44" r="2.8" fill="#1E293B"/>`),
+    icon('whale', 'Whale', 'animal', ['mammal', 'aquatic', 'swims_floats'],
+      `<path d="M16,58 C16,32 58,28 74,48 C82,42 88,36 86,52 C88,66 80,62 72,58 C62,74 16,76 16,58 Z" fill="#0284C7" ${S}/>
+       <circle cx="30" cy="52" r="3" fill="#1E293B"/>
+       <path d="M40,26 C36,16 30,16 28,20 M40,26 C44,16 50,16 52,20" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>`),
+
+    icon('turtle', 'Turtle', 'animal', ['reptile', 'has_shell', 'aquatic', 'swims_floats'],
+      `<circle cx="80" cy="52" r="10" fill="#4ADE80" ${S}/>
+       <path d="M22,64 C22,30 72,30 72,64 Z" fill="#15803D" ${S}/>
+       <rect x="26" y="64" width="12" height="14" rx="4" fill="#4ADE80" ${S2}/>
+       <rect x="56" y="64" width="12" height="14" rx="4" fill="#4ADE80" ${S2}/>
+       <circle cx="83" cy="50" r="2.4" fill="#1E293B"/>`),
+    icon('snake', 'Snake', 'animal', ['reptile'],
+      `<path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#22C55E" stroke-width="14" stroke-linecap="round"/>
+       <path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="1 0"/>
+       <circle cx="30" cy="36" r="2.5" fill="#1E293B"/>
+       <path d="M18,38 L10,34 M18,38 L10,42" stroke="#EF4444" stroke-width="2.2"/>`),
+    icon('crocodile', 'Crocodile', 'animal', ['reptile', 'aquatic'],
+      `<rect x="14" y="46" width="72" height="22" rx="10" fill="#16A34A" ${S}/>
+       <polygon points="24,46 30,36 36,46 44,36 50,46" fill="#15803D" ${S2}/>
+       <circle cx="72" cy="48" r="5" fill="#FEF08A" ${S2}/><circle cx="72" cy="48" r="2" fill="#1E293B"/>`),
+    icon('lizard', 'Lizard', 'animal', ['reptile'],
+      `<path d="M18,74 C36,68 44,54 54,44 C64,34 74,28 80,26" fill="none" stroke="#84CC16" stroke-width="11" stroke-linecap="round"/>
+       <circle cx="78" cy="26" r="8" fill="#84CC16" ${S2}/><circle cx="80" cy="24" r="2" fill="#1E293B"/>
+       <path d="M46,50 L32,42 M56,42 L70,50 M38,60 L26,56" stroke="#4D7C0F" stroke-width="3.5" stroke-linecap="round"/>`),
+    icon('chameleon', 'Chameleon', 'animal', ['reptile'],
+      `<path d="M24,68 C16,68 16,52 26,52 C34,52 34,62 28,62" fill="none" stroke="#14B8A6" stroke-width="6" stroke-linecap="round"/>
+       <path d="M28,62 C36,36 62,32 78,44 L76,62 H34 Z" fill="#14B8A6" ${S}/>
+       <circle cx="70" cy="48" r="5" fill="#FACC15" ${S2}/><circle cx="70" cy="48" r="2" fill="#1E293B"/>`),
+
+    icon('owl', 'Owl', 'animal', ['bird', 'nocturnal', 'has_wings', 'flies'],
+      `<ellipse cx="50" cy="54" rx="26" ry="30" fill="#92400E" ${S}/>
+       <circle cx="39" cy="42" r="9" fill="#FEF08A" ${S2}/><circle cx="61" cy="42" r="9" fill="#FEF08A" ${S2}/>
+       ${eyes(39, 61, 42)}<polygon points="46,50 54,50 50,58" fill="#F59E0B" ${S2}/>`),
+    icon('eagle', 'Eagle', 'animal', ['bird', 'has_wings', 'flies'],
+      `<path d="M10,44 C26,24 40,34 50,48 C60,34 74,24 90,44 C78,56 64,58 50,64 C36,58 22,56 10,44 Z" fill="#78350F" ${S}/>
+       <circle cx="50" cy="42" r="10" fill="#FFFFFF" ${S2}/><polygon points="47,44 53,44 50,52" fill="#FACC15"/>`),
+    icon('penguin', 'Penguin', 'animal', ['bird', 'aquatic', 'has_wings', 'swims_floats'],
+      `<ellipse cx="50" cy="54" rx="24" ry="32" fill="#1E293B" ${S}/>
+       <ellipse cx="50" cy="58" rx="15" ry="22" fill="#FFFFFF"/>
+       ${eyes(42, 58, 36)}<polygon points="45,42 55,42 50,49" fill="#F97316"/>`),
+    icon('duck', 'Duck', 'animal', ['bird', 'aquatic', 'has_wings', 'swims_floats', 'floats_water'],
+      `<ellipse cx="46" cy="64" rx="26" ry="16" fill="#0D9488" ${S}/>
+       <circle cx="64" cy="36" r="13" fill="#15803D" ${S}/>
+       <polygon points="75,34 90,38 75,42" fill="#FACC15" ${S2}/><circle cx="68" cy="34" r="2.5" fill="#1E293B"/>`),
+    icon('parrot', 'Parrot', 'animal', ['bird', 'has_wings', 'flies'],
+      `<ellipse cx="46" cy="54" rx="18" ry="26" fill="#EF4444" ${S}/>
+       <ellipse cx="38" cy="56" rx="10" ry="18" fill="#3B82F6" ${S2}/>
+       <circle cx="52" cy="30" r="13" fill="#EF4444" ${S}/>
+       <path d="M64,26 C74,28 74,38 64,38 Z" fill="#FACC15" ${S2}/><circle cx="56" cy="28" r="2.5" fill="#1E293B"/>`),
+    icon('robin', 'Songbird', 'animal', ['bird', 'has_wings', 'flies'],
+      `<ellipse cx="48" cy="56" rx="24" ry="18" fill="#38BDF8" ${S}/>
+       <circle cx="64" cy="38" r="12" fill="#38BDF8" ${S}/>
+       <polygon points="75,36 88,40 75,44" fill="#F59E0B" ${S2}/>
+       <ellipse cx="42" cy="56" rx="12" ry="8" fill="#0284C7" ${S2}/><circle cx="68" cy="36" r="2.5" fill="#1E293B"/>`),
+
+    icon('goldfish', 'Goldfish', 'animal', ['aquatic', 'swims_floats'],
+      `<polygon points="28,50 10,32 10,68" fill="#F97316" ${S}/>
+       <ellipse cx="56" cy="50" rx="28" ry="20" fill="#FB923C" ${S}/>
+       <circle cx="70" cy="45" r="3.5" fill="#1E293B"/>`),
+    icon('octopus', 'Octopus', 'animal', ['aquatic', 'swims_floats'],
+      `<circle cx="50" cy="38" r="22" fill="#A855F7" ${S}/>
+       <path d="M30,54 C20,66 20,82 28,84 M40,58 C36,72 34,84 40,86 M50,60 V86 M60,58 C64,72 66,84 60,86 M70,54 C80,66 80,82 72,84" fill="none" stroke="#A855F7" stroke-width="6" stroke-linecap="round"/>
+       ${eyes(42, 58, 38)}`),
+    icon('shark', 'Shark', 'animal', ['aquatic', 'swims_floats'],
+      `<polygon points="46,34 56,14 64,34" fill="#64748B" ${S}/>
+       <path d="M12,56 L26,44 C42,32 72,34 88,52 C72,66 42,68 26,56 L12,68 Z" fill="#94A3B8" ${S}/>
+       <circle cx="74" cy="48" r="3" fill="#1E293B"/>`),
+    icon('crab', 'Crab', 'animal', ['aquatic', 'has_shell'],
+      `<ellipse cx="50" cy="58" rx="26" ry="18" fill="#EF4444" ${S}/>
+       <path d="M28,46 C18,32 22,20 34,26 M72,46 C82,32 78,20 66,26" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+       ${eyes(40, 60, 44)}`),
+    icon('raccoon', 'Raccoon', 'animal', ['mammal', 'nocturnal'],
+      `<circle cx="50" cy="54" r="26" fill="#94A3B8" ${S}/>
+       <rect x="28" y="42" width="44" height="14" rx="7" fill="#1E293B"/>
+       <circle cx="40" cy="49" r="3" fill="#FFFFFF"/><circle cx="60" cy="49" r="3" fill="#FFFFFF"/>
+       <circle cx="50" cy="64" r="5" fill="#1E293B"/>`),
+
+    // ==================== 9. INSECTS (6 LEGS) VS ARACHNIDS (8 LEGS) & SHELLS (14) ====================
+    icon('ant', 'Ant', 'bug', ['insect_6legs'],
+      `${legs6(36, 52, 68)}
+       <circle cx="50" cy="26" r="10" fill="#991B1B" ${S}/><circle cx="50" cy="48" r="9" fill="#B91C1C" ${S}/><ellipse cx="50" cy="70" rx="12" ry="15" fill="#991B1B" ${S}/>`),
+    icon('bee', 'Honeybee', 'bug', ['insect_6legs', 'has_wings', 'flies'],
+      `${legs6(42, 54, 66)}
+       <ellipse cx="28" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/><ellipse cx="72" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/>
+       <ellipse cx="50" cy="54" rx="15" ry="24" fill="#FACC15" ${S}/>
+       <line x1="36" y1="48" x2="64" y2="48" stroke="#1E293B" stroke-width="5"/><line x1="36" y1="60" x2="64" y2="60" stroke="#1E293B" stroke-width="5"/>`),
+    icon('ladybug', 'Ladybug', 'bug', ['insect_6legs', 'has_wings'],
+      `${legs6(42, 54, 66)}
+       <circle cx="50" cy="28" r="10" fill="#1E293B"/>
+       <circle cx="50" cy="56" r="22" fill="#EF4444" ${S}/><line x1="50" y1="34" x2="50" y2="78" ${S}/>
+       <circle cx="40" cy="50" r="3.5" fill="#1E293B"/><circle cx="60" cy="50" r="3.5" fill="#1E293B"/><circle cx="42" cy="64" r="3.5" fill="#1E293B"/><circle cx="58" cy="64" r="3.5" fill="#1E293B"/>`),
+    icon('butterfly', 'Butterfly', 'bug', ['insect_6legs', 'has_wings', 'flies'],
+      `<ellipse cx="28" cy="38" rx="18" ry="16" fill="#F97316" ${S}/><ellipse cx="72" cy="38" rx="18" ry="16" fill="#F97316" ${S}/>
+       <ellipse cx="32" cy="64" rx="14" ry="13" fill="#FACC15" ${S}/><ellipse cx="68" cy="64" rx="14" ry="13" fill="#FACC15" ${S}/>
+       <rect x="46" y="26" width="8" height="48" rx="4" fill="#1E293B"/>`),
+    icon('dragonfly', 'Dragonfly', 'bug', ['insect_6legs', 'has_wings', 'flies'],
+      `<ellipse cx="26" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/><ellipse cx="74" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/>
+       <ellipse cx="28" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/><ellipse cx="72" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/>
+       <rect x="46" y="24" width="8" height="62" rx="4" fill="#0D9488" ${S2}/>`),
+    icon('beetle', 'Beetle', 'bug', ['insect_6legs', 'has_shell'],
+      `${legs6(40, 54, 68)}
+       <ellipse cx="50" cy="54" rx="18" ry="26" fill="#1D4ED8" ${S}/><line x1="50" y1="36" x2="50" y2="80" ${S2}/>
+       <path d="M42,28 L34,14 M58,28 L66,14" ${S}/>`),
+    icon('firefly', 'Firefly', 'bug', ['insect_6legs', 'has_wings', 'flies', 'nocturnal', 'emits_light'],
+      `${legs6(42, 52, 62)}
+       <ellipse cx="50" cy="46" rx="13" ry="18" fill="#334155" ${S}/>
+       <circle cx="50" cy="70" r="11" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>`),
+
+    icon('spider', 'Spider', 'bug', ['arachnid_8legs'],
+      `${legs8(50)}<circle cx="50" cy="38" r="10" fill="#1E293B"/><circle cx="50" cy="58" r="15" fill="#334155" ${S2}/>
+       <circle cx="46" cy="35" r="2" fill="#EF4444"/><circle cx="54" cy="35" r="2" fill="#EF4444"/>`),
+    icon('scorpion', 'Scorpion', 'bug', ['arachnid_8legs', 'nocturnal'],
+      `${legs8(52)}<ellipse cx="50" cy="54" rx="12" ry="18" fill="#92400E" ${S}/>
+       <path d="M50,72 C50,88 78,84 78,66" fill="none" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+       <path d="M40,38 C28,26 30,14 40,20 M60,38 C72,26 70,14 60,20" fill="none" stroke="#B45309" stroke-width="5" stroke-linecap="round"/>`),
+    icon('tarantula', 'Tarantula', 'bug', ['arachnid_8legs', 'nocturnal'],
+      `${legs8(50)}<circle cx="50" cy="36" r="11" fill="#78350F" ${S2}/><ellipse cx="50" cy="60" rx="16" ry="18" fill="#451A03" ${S}/>`),
+    icon('tick', 'Tick', 'bug', ['arachnid_8legs'],
+      `${legs8(52)}<ellipse cx="50" cy="56" rx="18" ry="20" fill="#7F1D1D" ${S}/><circle cx="50" cy="32" r="6" fill="#1E293B"/>`),
+    icon('harvestman', 'Harvestman', 'bug', ['arachnid_8legs'],
+      `${legs8(48)}<circle cx="50" cy="48" r="11" fill="#A16207" ${S}/>`),
+
+    icon('snail', 'Snail', 'animal', ['has_shell'],
+      `<path d="M18,74 H76 C84,74 86,62 76,62 H24 Z" fill="#FDE68A" ${S}/>
+       <circle cx="46" cy="50" r="20" fill="#D97706" ${S}/>
+       <path d="M46,50 C46,42 56,42 56,50 C56,60 38,60 38,48" fill="none" ${S2}/>`),
+    icon('clam', 'Clam Shell', 'animal', ['has_shell', 'aquatic'],
+      `<path d="M16,66 C16,28 84,28 84,66 L50,80 Z" fill="#FDE68A" ${S}/>
+       <path d="M50,78 L30,38 M50,78 L50,34 M50,78 L70,38" ${S2}/>`),
+
+    // ==================== 10. PLANTS, ROOTS & FRUITS (19) ====================
+    icon('carrot', 'Carrot', 'plant', ['root_veg', 'grows_underground'],
+      `<path d="M50,26 L38,12 M50,26 L50,10 M50,26 L62,12" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+       <polygon points="34,26 66,26 50,86" fill="#F97316" ${S}/>`),
+    icon('radish', 'Radish', 'plant', ['root_veg', 'grows_underground'],
+      `<path d="M50,34 L36,16 M50,34 L50,14 M50,34 L64,16" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
+       <path d="M28,50 C28,32 72,32 72,50 C72,68 50,86 50,86 C50,86 28,68 28,50 Z" fill="#E11D48" ${S}/>`),
+    icon('beet', 'Beet', 'plant', ['root_veg', 'grows_underground'],
+      `<path d="M50,32 L36,14 M50,32 L64,14" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
+       <circle cx="50" cy="54" r="22" fill="#881337" ${S}/><line x1="50" y1="76" x2="50" y2="88" stroke="#881337" stroke-width="4"/>`),
+    icon('potato', 'Potato', 'plant', ['root_veg', 'grows_underground'],
+      `<ellipse cx="50" cy="52" rx="30" ry="22" transform="rotate(-14 50 52)" fill="#D97706" ${S}/>
+       <circle cx="38" cy="46" r="2.2" fill="#78350F"/><circle cx="60" cy="54" r="2.2" fill="#78350F"/><circle cx="48" cy="60" r="2.2" fill="#78350F"/>`),
+    icon('onion', 'Onion', 'plant', ['root_veg', 'grows_underground'],
+      `<path d="M50,22 C66,34 74,48 72,64 C70,78 30,78 28,64 C26,48 34,34 50,22 Z" fill="#FDE68A" ${S}/>
+       <path d="M50,22 V12 M44,78 L40,86 M50,78 V88 M56,78 L60,86" ${S2}/>`),
+    icon('turnip', 'Turnip', 'plant', ['root_veg', 'grows_underground'],
+      `<path d="M50,30 L38,14 M50,30 L50,12 M50,30 L62,14" stroke="#22C55E" stroke-width="5" stroke-linecap="round"/>
+       <path d="M26,50 C26,32 74,32 74,50 C74,66 50,84 50,84 C50,84 26,66 26,50 Z" fill="#F8FAFC" ${S}/>
+       <path d="M28,44 C34,32 66,32 72,44 Z" fill="#A855F7"/>`),
+
+    icon('apple', 'Apple', 'plant', ['fruit_seeds', 'floats_water'],
+      `<path d="M50,26 C32,20 18,36 22,58 C26,78 42,84 50,78 C58,84 74,78 78,58 C82,36 68,20 50,26 Z" fill="#EF4444" ${S}/>
+       <line x1="50" y1="26" x2="54" y2="14" ${S}/><ellipse cx="64" cy="18" rx="9" ry="5" fill="#22C55E" ${S2}/>`),
+    icon('watermelon', 'Watermelon', 'plant', ['fruit_seeds'],
+      `<path d="M14,44 A36,36 0 0,0 86,44 Z" fill="#16A34A" ${S}/>
+       <path d="M22,44 A28,28 0 0,0 78,44 Z" fill="#F43F5E"/>
+       <circle cx="38" cy="54" r="2.6" fill="#1E293B"/><circle cx="50" cy="60" r="2.6" fill="#1E293B"/><circle cx="62" cy="54" r="2.6" fill="#1E293B"/>`),
+    icon('orange', 'Orange', 'plant', ['fruit_seeds', 'floats_water'],
+      `<circle cx="50" cy="54" r="28" fill="#F97316" ${S}/>
+       <ellipse cx="60" cy="22" rx="10" ry="5" fill="#22C55E" ${S2}/>`),
+    icon('strawberry', 'Strawberry', 'plant', ['fruit_seeds'],
+      `<path d="M24,38 C24,24 76,24 76,38 C76,60 56,84 50,84 C44,84 24,60 24,38 Z" fill="#EF4444" ${S}/>
+       <polygon points="32,30 50,18 68,30 50,36" fill="#22C55E" ${S2}/>
+       <circle cx="40" cy="48" r="2" fill="#FEF08A"/><circle cx="56" cy="48" r="2" fill="#FEF08A"/><circle cx="48" cy="64" r="2" fill="#FEF08A"/>`),
+    icon('pear', 'Pear', 'plant', ['fruit_seeds'],
+      `<path d="M50,22 C60,22 62,38 70,54 C76,68 68,84 50,84 C32,84 24,68 30,54 C38,38 40,22 50,22 Z" fill="#A3E635" ${S}/>
+       <line x1="50" y1="22" x2="54" y2="12" ${S}/>`),
+    icon('lemon', 'Lemon', 'plant', ['fruit_seeds', 'floats_water'],
+      `<path d="M16,52 C24,26 76,26 84,52 C76,78 24,78 16,52 Z" fill="#FACC15" ${S}/>`),
+    icon('cherry', 'Cherries', 'plant', ['fruit_seeds'],
+      `<path d="M36,64 C38,40 50,24 54,18 M64,64 C62,40 56,24 54,18" fill="none" stroke="#15803D" stroke-width="3.5"/>
+       <circle cx="34" cy="68" r="14" fill="#DC2626" ${S}/><circle cx="66" cy="68" r="14" fill="#DC2626" ${S}/>`),
+
+    icon('leaf', 'Oak Leaf', 'plant', ['leafy_plant', 'floats_water'],
+      `<path d="M50,14 C72,26 78,52 50,76 C22,52 28,26 50,14 Z" fill="#22C55E" ${S}/>
+       <line x1="50" y1="24" x2="50" y2="86" ${S}/>`),
+    icon('broccoli', 'Broccoli', 'plant', ['leafy_plant'],
+      `<rect x="42" y="54" width="16" height="30" rx="4" fill="#86EFAC" ${S}/>
+       <circle cx="34" cy="44" r="15" fill="#16A34A" ${S}/><circle cx="66" cy="44" r="15" fill="#16A34A" ${S}/><circle cx="50" cy="34" r="16" fill="#15803D" ${S}/>`),
+    icon('clover', 'Clover', 'plant', ['leafy_plant'],
+      `<circle cx="50" cy="30" r="14" fill="#22C55E" ${S}/><circle cx="34" cy="50" r="14" fill="#22C55E" ${S}/><circle cx="66" cy="50" r="14" fill="#22C55E" ${S}/>
+       <path d="M50,54 V86" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>`),
+    icon('lettuce', 'Lettuce', 'plant', ['leafy_plant'],
+      `<circle cx="50" cy="52" r="30" fill="#4ADE80" ${S}/>
+       <path d="M32,44 C44,34 56,34 68,44 M30,58 C44,48 56,48 70,58" fill="none" stroke="#15803D" stroke-width="3"/>`),
+    icon('pine', 'Pine Tree', 'plant', ['leafy_plant', 'wood'],
+      `<rect x="44" y="68" width="12" height="18" fill="#92400E" ${S2}/>
+       <polygon points="50,14 22,52 78,52" fill="#15803D" ${S}/>
+       <polygon points="50,32 18,72 82,72" fill="#16A34A" ${S}/>`),
+    icon('acorn', 'Acorn', 'plant', ['has_shell', 'floats_water'],
+      `<path d="M30,44 H70 V56 C70,74 50,86 50,86 C50,86 30,74 30,56 Z" fill="#D97706" ${S}/>
+       <path d="M24,44 C24,24 76,24 76,44 Z" fill="#78350F" ${S}/>
+       <line x1="50" y1="24" x2="50" y2="14" ${S}/>`),
+
+    // ==================== 11. KITCHEN & HOUSEHOLD (10) ====================
+    icon('pan', 'Frying Pan', 'kitchen', ['kitchen_item', 'cookware', 'has_handle', 'metal'],
+      `<circle cx="42" cy="50" r="24" fill="#334155" ${S}/><circle cx="42" cy="50" r="16" fill="#475569"/>
+       <line x1="66" y1="50" x2="90" y2="50" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>`),
+    icon('pot', 'Cooking Pot', 'kitchen', ['kitchen_item', 'cookware', 'carries_liquid', 'has_handle', 'metal'],
+      `<rect x="24" y="36" width="52" height="44" rx="6" fill="#94A3B8" ${S}/>
+       <line x1="14" y1="46" x2="24" y2="46" ${S} stroke-width="5"/><line x1="76" y1="46" x2="86" y2="46" ${S} stroke-width="5"/>
+       <path d="M22,36 H78 C74,24 26,24 22,36 Z" fill="#CBD5E1" ${S}/>`),
+    icon('spoon', 'Spoon', 'kitchen', ['kitchen_item', 'utensil', 'metal', 'magnetic'],
+      `<ellipse cx="50" cy="30" rx="14" ry="18" fill="#CBD5E1" ${S}/>
+       <rect x="46" y="48" width="8" height="38" rx="4" fill="#CBD5E1" ${S2}/>`),
+    icon('fork', 'Fork', 'kitchen', ['kitchen_item', 'utensil', 'metal', 'magnetic'],
+      `<path d="M36,16 V42 H64 V16 M45,16 V42 M55,16 V42" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+       <rect x="46" y="42" width="8" height="44" rx="4" fill="#CBD5E1" ${S2}/>`),
+    icon('whisk', 'Whisk', 'kitchen', ['kitchen_item', 'utensil', 'has_handle', 'metal'],
+      `<rect x="45" y="54" width="10" height="32" rx="4" fill="#0D9488" ${S2}/>
+       <ellipse cx="50" cy="34" rx="18" ry="20" fill="none" ${S}/><ellipse cx="50" cy="34" rx="9" ry="20" fill="none" ${S2}/>`),
+    icon('rollingpin', 'Rolling Pin', 'kitchen', ['kitchen_item', 'utensil', 'wood', 'has_handle'],
+      `<rect x="24" y="38" width="52" height="24" rx="4" fill="#D97706" ${S}/>
+       <rect x="10" y="45" width="14" height="10" rx="3" fill="#92400E" ${S2}/><rect x="76" y="45" width="14" height="10" rx="3" fill="#92400E" ${S2}/>`),
+    icon('blender', 'Blender', 'kitchen', ['kitchen_item', 'appliance', 'has_buttons', 'has_blades', 'glass_fragile'],
+      `<polygon points="30,18 70,18 64,58 36,58" fill="#E0F2FE" ${S}/>
+       <rect x="30" y="58" width="40" height="28" rx="6" fill="#EF4444" ${S}/>
+       <circle cx="42" cy="72" r="3.5" fill="#FFFFFF"/><circle cx="58" cy="72" r="3.5" fill="#FFFFFF"/>`),
+    icon('microwave', 'Microwave', 'kitchen', ['kitchen_item', 'appliance', 'heats', 'has_buttons'],
+      `<rect x="14" y="26" width="72" height="48" rx="6" fill="#E2E8F0" ${S}/>
+       <rect x="22" y="34" width="42" height="32" rx="3" fill="#334155" ${S2}/>
+       <circle cx="74" cy="42" r="3" fill="#1E293B"/><circle cx="74" cy="52" r="3" fill="#1E293B"/><circle cx="74" cy="62" r="3" fill="#EF4444"/>`),
+    icon('spatula', 'Spatula', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'has_handle'],
+      `<rect x="32" y="16" width="36" height="32" rx="4" fill="#94A3B8" ${S}/>
+       <line x1="42" y1="24" x2="42" y2="40" ${S2}/><line x1="58" y1="24" x2="58" y2="40" ${S2}/>
+       <rect x="46" y="48" width="8" height="38" rx="4" fill="#1E293B"/>`),
+    icon('ladle', 'Soup Ladle', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'carries_liquid', 'has_handle'],
+      `<path d="M24,62 A18,18 0 0,0 60,62 Z" fill="#94A3B8" ${S}/>
+       <path d="M58,62 L76,18" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`),
+
+    // ==================== 12. WEATHER & SPACE (14) ====================
+    icon('sun', 'Sun', 'sky', ['weather', 'space_object', 'sky_object', 'emits_light', 'heats'],
+      `<circle cx="50" cy="50" r="20" fill="#FACC15" ${S}/>
+       <path d="M50,14 V24 M50,76 V86 M14,50 H24 M76,50 H86 M24,24 L31,31 M69,69 L76,76 M76,24 L69,31 M31,69 L24,76" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>`),
+    icon('raincloud', 'Rain Cloud', 'sky', ['weather', 'sky_object'],
+      `<path d="M24,56 C14,56 14,38 26,38 C30,24 54,22 60,34 C74,32 82,44 76,56 Z" fill="#94A3B8" ${S}/>
+       <path d="M34,64 L30,78 M50,64 L46,78 M66,64 L62,78" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>`),
+    icon('lightning', 'Lightning Bolt', 'sky', ['weather', 'sky_object', 'emits_light'],
+      `<polygon points="56,12 28,54 48,54 40,88 74,44 54,44" fill="#FACC15" ${S}/>`),
+    icon('tornado', 'Tornado', 'sky', ['weather'],
+      `<path d="M18,22 H82 M24,34 H76 M32,46 H68 M38,58 H62 M44,70 H56 M48,82 H52" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>`),
+    icon('snowflake', 'Snowflake', 'sky', ['weather', 'cools', 'melts_heat'],
+      `<path d="M50,14 V86 M18,32 L82,68 M82,32 L18,68" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+       <circle cx="50" cy="50" r="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>`),
+    icon('rainbow', 'Rainbow', 'sky', ['weather', 'sky_object'],
+      `<path d="M14,72 A36,36 0 0,1 86,72" fill="none" stroke="#EF4444" stroke-width="7"/>
+       <path d="M22,72 A28,28 0 0,1 78,72" fill="none" stroke="#FACC15" stroke-width="7"/>
+       <path d="M30,72 A20,20 0 0,1 70,72" fill="none" stroke="#22C55E" stroke-width="7"/>
+       <path d="M38,72 A12,12 0 0,1 62,72" fill="none" stroke="#3B82F6" stroke-width="7"/>`),
+    icon('wind', 'Wind Gust', 'sky', ['weather'],
+      `<path d="M14,36 H66 C76,36 76,22 66,22 M14,52 H78 C88,52 88,66 78,66 M14,68 H52 C60,68 60,80 52,80" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>`),
+
+    icon('moon', 'Crescent Moon', 'sky', ['space_object', 'sky_object'],
+      `<path d="M62,18 C38,20 26,44 36,66 C44,82 66,84 78,74 C58,76 46,62 46,46 C46,32 52,24 62,18 Z" fill="#FACC15" ${S}/>`),
+    icon('saturn', 'Saturn', 'sky', ['space_object'],
+      `<circle cx="50" cy="50" r="22" fill="#F59E0B" ${S}/>
+       <ellipse cx="50" cy="50" rx="42" ry="12" transform="rotate(-22 50 50)" fill="none" stroke="#FDE047" stroke-width="6"/>`),
+    icon('earth', 'Planet Earth', 'sky', ['space_object'],
+      `<circle cx="50" cy="50" r="32" fill="#38BDF8" ${S}/>
+       <path d="M34,30 C44,28 50,38 42,46 C34,50 28,40 34,30 Z M58,48 C68,46 74,60 64,68 C54,70 52,56 58,48 Z" fill="#22C55E"/>`),
+    icon('rocket', 'Space Rocket', 'sky', ['space_object', 'flies', 'sky_object'],
+      `<path d="M50,14 C64,28 66,52 62,68 H38 C34,52 36,28 50,14 Z" fill="#E2E8F0" ${S}/>
+       <circle cx="50" cy="40" r="8" fill="#38BDF8" ${S2}/>
+       <polygon points="38,54 24,72 38,68" fill="#EF4444" ${S2}/><polygon points="62,54 76,72 62,68" fill="#EF4444" ${S2}/>
+       <polygon points="44,68 56,68 50,86" fill="#F97316"/>`),
+    icon('comet', 'Comet', 'sky', ['space_object', 'sky_object'],
+      `<path d="M18,24 L62,58 M28,16 L66,52 M14,38 L56,64" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+       <circle cx="68" cy="64" r="14" fill="#FACC15" ${S}/>`),
+    icon('star_space', 'Shining Star', 'sky', ['space_object', 'sky_object', 'emits_light'],
+      `<polygon points="50,12 60,38 88,38 66,56 74,84 50,66 26,84 34,56 12,38 40,38" fill="#FACC15" ${S}/>`),
+    icon('meteor', 'Asteroid', 'sky', ['space_object'],
+      `<polygon points="28,24 62,18 82,42 74,74 36,80 18,56" fill="#94A3B8" ${S}/>
+       <circle cx="44" cy="42" r="7" fill="#64748B"/><circle cx="62" cy="58" r="5" fill="#64748B"/>`),
+
+    // ==================== 13. MUSICAL INSTRUMENTS (16) ====================
+    icon('trumpet', 'Trumpet', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+      `<line x1="16" y1="54" x2="66" y2="54" stroke="#EAB308" stroke-width="7"/>
+       <polygon points="64,46 88,30 88,78 64,62" fill="#FACC15" ${S}/>
+       <line x1="38" y1="38" x2="38" y2="54" ${S}/><line x1="46" y1="38" x2="46" y2="54" ${S}/><line x1="54" y1="38" x2="54" y2="54" ${S}/>`),
+    icon('flute', 'Flute', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+      `<rect x="12" y="44" width="76" height="12" rx="6" fill="#CBD5E1" ${S}/>
+       <circle cx="32" cy="50" r="3" fill="#1E293B"/><circle cx="44" cy="50" r="3" fill="#1E293B"/><circle cx="56" cy="50" r="3" fill="#1E293B"/><circle cx="68" cy="50" r="3" fill="#1E293B"/>`),
+    icon('saxophone', 'Saxophone', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+      `<path d="M36,18 L52,22 L46,72 C46,84 68,84 72,68 L76,48" fill="none" stroke="#FACC15" stroke-width="11" stroke-linecap="round"/>
+       <ellipse cx="76" cy="46" rx="12" ry="6" fill="#EAB308" ${S2}/>`),
+    icon('clarinet', 'Clarinet', 'music', ['wind_instrument', 'musical', 'makes_sound', 'wood'],
+      `<polygon points="44,16 56,16 62,84 38,84" fill="#1E293B" ${S}/>
+       <circle cx="50" cy="34" r="3" fill="#CBD5E1"/><circle cx="50" cy="46" r="3" fill="#CBD5E1"/><circle cx="50" cy="58" r="3" fill="#CBD5E1"/>`),
+    icon('frenchhorn', 'French Horn', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+      `<circle cx="48" cy="50" r="24" fill="none" stroke="#FACC15" stroke-width="9"/>
+       <circle cx="48" cy="50" r="12" fill="none" stroke="#EAB308" stroke-width="5"/>
+       <polygon points="66,58 88,50 88,78 66,68" fill="#FACC15" ${S2}/>`),
+    icon('harmonica', 'Harmonica', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+      `<rect x="14" y="36" width="72" height="28" rx="6" fill="#CBD5E1" ${S}/>
+       <rect x="22" y="44" width="56" height="12" fill="#1E293B"/>
+       <path d="M30,44 V56 M40,44 V56 M50,44 V56 M60,44 V56 M70,44 V56" stroke="#FACC15" stroke-width="2"/>`),
+
+    icon('guitar', 'Guitar', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+      `<rect x="45" y="14" width="10" height="36" fill="#92400E" ${S2}/>
+       <circle cx="50" cy="56" r="16" fill="#D97706" ${S}/><circle cx="50" cy="72" r="20" fill="#D97706" ${S}/>
+       <circle cx="50" cy="60" r="6" fill="#1E293B"/>
+       <line x1="48" y1="16" x2="48" y2="74" stroke="#FEF08A" stroke-width="1.5"/><line x1="52" y1="16" x2="52" y2="74" stroke="#FEF08A" stroke-width="1.5"/>`),
+    icon('violin', 'Violin', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+      `<rect x="46" y="14" width="8" height="32" fill="#78350F" ${S2}/>
+       <ellipse cx="50" cy="52" rx="14" ry="12" fill="#B45309" ${S}/><ellipse cx="50" cy="70" rx="18" ry="16" fill="#B45309" ${S}/>
+       <line x1="50" y1="16" x2="50" y2="76" stroke="#FEF08A" stroke-width="2"/>`),
+    icon('harp', 'Harp', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+      `<path d="M26,84 V20 C46,16 68,26 76,42 L40,84 Z" fill="none" stroke="#D97706" stroke-width="7" stroke-linejoin="round"/>
+       <line x1="38" y1="24" x2="38" y2="80" stroke="#FACC15" stroke-width="2"/><line x1="48" y1="26" x2="48" y2="74" stroke="#FACC15" stroke-width="2"/><line x1="58" y1="30" x2="58" y2="64" stroke="#FACC15" stroke-width="2"/>`),
+    icon('banjo', 'Banjo', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+      `<rect x="46" y="12" width="8" height="40" fill="#92400E" ${S2}/>
+       <circle cx="50" cy="66" r="22" fill="#FEF3C7" stroke="#B45309" stroke-width="5"/>
+       <line x1="48" y1="14" x2="48" y2="76" stroke="#1E293B" stroke-width="1.5"/><line x1="52" y1="14" x2="52" y2="76" stroke="#1E293B" stroke-width="1.5"/>`),
+    icon('ukulele', 'Ukulele', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+      `<rect x="46" y="18" width="8" height="32" fill="#B45309" ${S2}/>
+       <ellipse cx="50" cy="66" rx="18" ry="20" fill="#F59E0B" ${S}/>
+       <circle cx="50" cy="62" r="5" fill="#1E293B"/>`),
+
+    icon('drum', 'Snare Drum', 'music', ['percussion', 'musical', 'makes_sound'],
+      `<rect x="20" y="34" width="60" height="40" rx="6" fill="#EF4444" ${S}/>
+       <ellipse cx="50" cy="34" rx="30" ry="10" fill="#FEF3C7" ${S}/>
+       <line x1="26" y1="16" x2="46" y2="34" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+       <line x1="74" y1="16" x2="54" y2="34" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>`),
+    icon('maracas', 'Maracas', 'music', ['percussion', 'musical', 'makes_sound', 'has_handle'],
+      `<line x1="34" y1="48" x2="22" y2="82" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+       <circle cx="38" cy="38" r="16" fill="#FACC15" ${S}/>
+       <line x1="66" y1="48" x2="78" y2="82" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+       <circle cx="62" cy="38" r="16" fill="#0D9488" ${S}/>`),
+    icon('tambourine', 'Tambourine', 'music', ['percussion', 'musical', 'makes_sound'],
+      `<circle cx="50" cy="50" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="8"/>
+       <circle cx="50" cy="20" r="5" fill="#FACC15" ${S2}/><circle cx="80" cy="50" r="5" fill="#FACC15" ${S2}/><circle cx="50" cy="80" r="5" fill="#FACC15" ${S2}/><circle cx="20" cy="50" r="5" fill="#FACC15" ${S2}/>`),
+    icon('xylophone', 'Xylophone', 'music', ['percussion', 'musical', 'makes_sound'],
+      `<rect x="16" y="26" width="12" height="52" rx="3" fill="#EF4444" ${S2}/>
+       <rect x="32" y="30" width="12" height="44" rx="3" fill="#F97316" ${S2}/>
+       <rect x="48" y="34" width="12" height="36" rx="3" fill="#FACC15" ${S2}/>
+       <rect x="64" y="38" width="12" height="28" rx="3" fill="#22C55E" ${S2}/>
+       <rect x="80" y="42" width="10" height="20" rx="3" fill="#3B82F6" ${S2}/>`),
+    icon('triangle_inst', 'Musical Triangle', 'music', ['percussion', 'musical', 'makes_sound', 'metal'],
+      `<polyline points="50,18 20,76 80,76 58,34" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+       <line x1="66" y1="22" x2="86" y2="54" stroke="#475569" stroke-width="4" stroke-linecap="round"/>`),
+
+    // ==================== 14. CLOTHING & ACCESSORIES (16) ====================
+    icon('sneaker', 'Sneaker', 'clothing', ['worn_feet', 'clothing_item', 'fabric'],
+      `<path d="M16,62 V42 L34,42 L48,54 H78 C86,54 88,68 82,74 H16 Z" fill="#3B82F6" ${S}/>
+       <rect x="16" y="68" width="68" height="8" rx="3" fill="#FFFFFF" ${S2}/>`),
+    icon('boot', 'Rain Boot', 'clothing', ['worn_feet', 'clothing_item'],
+      `<path d="M30,18 H56 V56 H76 C84,56 84,78 76,78 H30 Z" fill="#FACC15" ${S}/>
+       <rect x="30" y="72" width="52" height="8" rx="3" fill="#1E293B"/>`),
+    icon('sock', 'Sock', 'clothing', ['worn_feet', 'clothing_item', 'fabric'],
+      `<path d="M34,18 H58 V54 L76,66 C82,72 74,84 64,80 L34,64 Z" fill="#0D9488" ${S}/>
+       <line x1="34" y1="28" x2="58" y2="28" stroke="#FACC15" stroke-width="5"/>`),
+    icon('sandal', 'Sandal', 'clothing', ['worn_feet', 'clothing_item'],
+      `<ellipse cx="50" cy="64" rx="36" ry="12" fill="#D97706" ${S}/>
+       <path d="M30,60 C38,38 62,38 70,60" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>`),
+    icon('iceskate', 'Ice Skate', 'clothing', ['worn_feet', 'clothing_item', 'has_blades'],
+      `<path d="M26,22 H50 V52 H74 C80,52 80,68 72,68 H26 Z" fill="#FFFFFF" ${S}/>
+       <line x1="20" y1="80" x2="84" y2="80" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+       <line x1="36" y1="68" x2="36" y2="80" ${S2}/><line x1="64" y1="68" x2="64" y2="80" ${S2}/>`),
+
+    icon('mitten', 'Mitten', 'clothing', ['worn_hands', 'clothing_item', 'fabric'],
+      `<path d="M32,76 V40 C32,20 68,20 68,40 V76 Z" fill="#EF4444" ${S}/>
+       <path d="M68,48 L82,42 C88,44 86,58 76,60 L68,62" fill="#EF4444" ${S}/>
+       <rect x="28" y="70" width="44" height="12" rx="4" fill="#FFFFFF" ${S2}/>`),
+    icon('glove', 'Winter Glove', 'clothing', ['worn_hands', 'clothing_item', 'fabric'],
+      `<path d="M30,78 V44 H38 V24 H44 V42 H48 V20 H54 V42 H58 V24 H64 V44 H70 V78 Z" fill="#3B82F6" ${S}/>
+       <rect x="28" y="72" width="44" height="10" rx="3" fill="#1D4ED8" ${S2}/>`),
+    icon('boxingglove', 'Boxing Glove', 'clothing', ['worn_hands', 'clothing_item'],
+      `<circle cx="52" cy="44" r="24" fill="#DC2626" ${S}/>
+       <rect x="34" y="64" width="36" height="18" rx="4" fill="#FFFFFF" ${S}/>`),
+    icon('ring', 'Ring', 'clothing', ['worn_hands', 'metal'],
+      `<circle cx="50" cy="58" r="22" fill="none" stroke="#FACC15" stroke-width="8"/>
+       <polygon points="50,18 62,32 50,42 38,32" fill="#38BDF8" ${S2}/>`),
+    icon('wristwatch', 'Wristwatch', 'clothing', ['worn_hands', 'measures', 'has_gears'],
+      `<rect x="40" y="12" width="20" height="76" rx="4" fill="#334155" ${S2}/>
+       <circle cx="50" cy="50" r="18" fill="#FFFFFF" ${S}/>
+       <line x1="50" y1="50" x2="50" y2="38" ${S2}/><line x1="50" y1="50" x2="58" y2="54" ${S2}/>`),
+
+    icon('cap', 'Baseball Cap', 'clothing', ['worn_head', 'clothing_item', 'fabric'],
+      `<path d="M22,60 C22,32 70,32 70,60 Z" fill="#2563EB" ${S}/>
+       <path d="M54,60 H88 C88,68 72,68 54,66 Z" fill="#1D4ED8" ${S}/>`),
+    icon('crown', 'Crown', 'clothing', ['worn_head', 'metal'],
+      `<polygon points="18,74 18,32 36,52 50,26 64,52 82,32 82,74" fill="#FACC15" ${S}/>
+       <circle cx="50" cy="60" r="5" fill="#EF4444"/><circle cx="32" cy="62" r="4" fill="#3B82F6"/><circle cx="68" cy="62" r="4" fill="#22C55E"/>`),
+    icon('beanie', 'Winter Beanie', 'clothing', ['worn_head', 'clothing_item', 'fabric'],
+      `<circle cx="50" cy="22" r="8" fill="#EF4444" ${S2}/>
+       <path d="M22,66 C22,32 78,32 78,66 Z" fill="#0D9488" ${S}/>
+       <rect x="18" y="62" width="64" height="14" rx="6" fill="#FACC15" ${S}/>`),
+    icon('sunhat', 'Sun Hat', 'clothing', ['worn_head', 'clothing_item'],
+      `<ellipse cx="50" cy="64" rx="40" ry="12" fill="#FDE047" ${S}/>
+       <path d="M28,60 C28,32 72,32 72,60 Z" fill="#FACC15" ${S}/>
+       <rect x="28" y="54" width="44" height="7" fill="#EF4444"/>`),
+    icon('helmet', 'Bike Helmet', 'clothing', ['worn_head', 'clothing_item'],
+      `<path d="M18,62 C18,28 82,28 82,62 Z" fill="#F97316" ${S}/>
+       <path d="M36,38 H64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+       <path d="M32,62 L44,80 L58,62" fill="none" ${S2}/>`),
+    icon('tshirt', 'T-Shirt', 'clothing', ['clothing_item', 'fabric'],
+      `<polygon points="32,20 68,20 86,36 74,48 66,42 66,82 34,82 34,42 26,48 14,36" fill="#14B8A6" ${S}/>`)
+  ];
+
+  // Update icon count label on setup screen
+  document.getElementById('iconCountLbl').textContent = ITEMS.length;
+
+  // =========================================================================
+  // 3. CONCEPT RULES ACROSS ALL 12 CONCEPTUAL AXES
+  // =========================================================================
+  const CONCEPT_RULES = [
+    // 1. vb_function
+    { skillId: 'vb_function', tag: 'cuts', label: 'All 5 are tools used for cutting', minTier: 1 },
+    { skillId: 'vb_function', tag: 'measures', label: 'All 5 are tools used for measuring', minTier: 1 },
+    { skillId: 'vb_function', tag: 'writes', label: 'All 5 are used for writing or drawing', minTier: 1 },
+    { skillId: 'vb_function', tag: 'fastens', label: 'All 5 are used to fasten or hold things together', minTier: 2 },
+    { skillId: 'vb_function', tag: 'heats', label: 'All 5 produce or apply heat', minTier: 2 },
+    { skillId: 'vb_function', tag: 'cools', label: 'All 5 are cold or used for cooling', minTier: 1 },
+    { skillId: 'vb_function', tag: 'cleans', label: 'All 5 are used for cleaning', minTier: 1 },
+    { skillId: 'vb_function', tag: 'carries_liquid', label: 'All 5 are containers that hold or carry liquids', minTier: 2 },
+
+    // 2. vb_locomotion
+    { skillId: 'vb_locomotion', tag: 'has_wheels', label: 'All 5 move using wheels', minTier: 1 },
+    { skillId: 'vb_locomotion', tag: 'has_wings', label: 'All 5 have wings', minTier: 1 },
+    { skillId: 'vb_locomotion', tag: 'flies', label: 'All 5 can fly through the air', minTier: 2 },
+    { skillId: 'vb_locomotion', tag: 'swims_floats', label: 'All 5 swim or travel on water', minTier: 2 },
+
+    // 3. vb_parts
+    { skillId: 'vb_parts', tag: 'has_handle', label: 'All 5 have a handle to hold them', minTier: 2 },
+    { skillId: 'vb_parts', tag: 'has_buttons', label: 'All 5 have buttons you press', minTier: 2 },
+    { skillId: 'vb_parts', tag: 'has_gears', label: 'All 5 work using internal gears or cogs', minTier: 3 },
+    { skillId: 'vb_parts', tag: 'has_blades', label: 'All 5 have sharp or spinning blades', minTier: 3 },
+    { skillId: 'vb_parts', tag: 'has_strings', label: 'All 5 have strings', minTier: 1 },
+
+    // 4. vb_material
+    { skillId: 'vb_material', tag: 'metal', label: 'All 5 are made mainly of metal', minTier: 2 },
+    { skillId: 'vb_material', tag: 'wood', label: 'All 5 are made mainly of wood', minTier: 2 },
+    { skillId: 'vb_material', tag: 'glass_fragile', label: 'All 5 are made of fragile glass', minTier: 3 },
+    { skillId: 'vb_material', tag: 'transparent', label: 'All 5 are transparent (you can see through them)', minTier: 3 },
+    { skillId: 'vb_material', tag: 'fabric', label: 'All 5 are made of soft cloth or fabric', minTier: 2 },
+    { skillId: 'vb_material', tag: 'paper', label: 'All 5 are made of paper', minTier: 2 },
+
+    // 5. vb_physics
+    { skillId: 'vb_physics', tag: 'floats_water', label: 'All 5 float on water', minTier: 3 },
+    { skillId: 'vb_physics', tag: 'melts_heat', label: 'All 5 melt when heated', minTier: 2 },
+    { skillId: 'vb_physics', tag: 'emits_light', label: 'All 5 give off light', minTier: 2 },
+    { skillId: 'vb_physics', tag: 'magnetic', label: 'All 5 stick to a magnet (magnetic)', minTier: 4 },
+    { skillId: 'vb_physics', tag: 'makes_sound', label: 'All 5 are made to play sounds or music', minTier: 2 },
+
+    // 6. vb_animals
+    { skillId: 'vb_animals', tag: 'mammal', label: 'All 5 are mammals (warm-blooded animals)', minTier: 2 },
+    { skillId: 'vb_animals', tag: 'reptile', label: 'All 5 are reptiles (scaly cold-blooded animals)', minTier: 2 },
+    { skillId: 'vb_animals', tag: 'bird', label: 'All 5 are birds', minTier: 1 },
+    { skillId: 'vb_animals', tag: 'aquatic', label: 'All 5 live or swim in water', minTier: 1 },
+    { skillId: 'vb_animals', tag: 'nocturnal', label: 'All 5 are night animals that stay awake in the dark', minTier: 4 },
+
+    // 7. vb_bugs
+    { skillId: 'vb_bugs', tag: 'insect_6legs', label: 'All 5 are insects with 6 legs', minTier: 1 },
+    { skillId: 'vb_bugs', tag: 'arachnid_8legs', label: 'All 5 are spiders or arachnids with 8 legs', minTier: 2 },
+    { skillId: 'vb_bugs', tag: 'has_shell', label: 'All 5 have a hard protective shell', minTier: 3 },
+
+    // 8. vb_plants
+    { skillId: 'vb_plants', tag: 'root_veg', label: 'All 5 are root vegetables that grow underground', minTier: 1 },
+    { skillId: 'vb_plants', tag: 'fruit_seeds', label: 'All 5 are fruits with seeds', minTier: 1 },
+    { skillId: 'vb_plants', tag: 'leafy_plant', label: 'All 5 are green leafy plants', minTier: 2 },
+
+    // 9. vb_kitchen
+    { skillId: 'vb_kitchen', tag: 'kitchen_item', label: 'All 5 belong in a kitchen', minTier: 1 },
+    { skillId: 'vb_kitchen', tag: 'cookware', label: 'All 5 are used directly for cooking food', minTier: 2 },
+    { skillId: 'vb_kitchen', tag: 'utensil', label: 'All 5 are hand-held kitchen utensils', minTier: 2 },
+    { skillId: 'vb_kitchen', tag: 'appliance', label: 'All 5 are household appliances', minTier: 2 },
+
+    // 10. vb_weather_space
+    { skillId: 'vb_weather_space', tag: 'weather', label: 'All 5 are types of weather', minTier: 1 },
+    { skillId: 'vb_weather_space', tag: 'space_object', label: 'All 5 are found in outer space', minTier: 1 },
+    { skillId: 'vb_weather_space', tag: 'sky_object', label: 'All 5 are seen up in the sky', minTier: 2 },
+
+    // 11. vb_music
+    { skillId: 'vb_music', tag: 'wind_instrument', label: 'All 5 are instruments you blow air into', minTier: 2 },
+    { skillId: 'vb_music', tag: 'string_instrument', label: 'All 5 are instruments with strings', minTier: 1 },
+    { skillId: 'vb_music', tag: 'percussion', label: 'All 5 are instruments you hit, tap, or shake', minTier: 2 },
+
+    // 12. vb_clothing
+    { skillId: 'vb_clothing', tag: 'worn_feet', label: 'All 5 are worn on your feet', minTier: 1 },
+    { skillId: 'vb_clothing', tag: 'worn_hands', label: 'All 5 are worn on your hands or wrist', minTier: 1 },
+    { skillId: 'vb_clothing', tag: 'worn_head', label: 'All 5 are worn on your head', minTier: 1 }
+  ];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // =========================================================================
+  // 4. COMBINATORIAL GENERATOR + STRICT COLLISION GUARD
+  // =========================================================================
+  function generateQuestion(skillId) {
+    const st = loadStore();
+    const tier = (st.skills[skillId] && st.skills[skillId].tier) || 1;
+
+    // Filter rules for this skillId (prefer rules fitting current tier, fallback to all rules for skill)
+    let rules = CONCEPT_RULES.filter(r => r.skillId === skillId && r.minTier <= tier + 1);
+    if (!rules.length) rules = CONCEPT_RULES.filter(r => r.skillId === skillId);
+    rules = shuffle(rules);
+
+    for (const rule of rules) {
+      const targetPool = ITEMS.filter(it => it.tags.includes(rule.tag));
+      if (targetPool.length < 5) continue;
+
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const group5 = shuffle(targetPool).slice(0, 5);
+        const group5Ids = new Set(group5.map(x => x.id));
+
+        // Intersection of all tags shared by ALL 5 target items
+        const sharedByAll5 = group5[0].tags.filter(t => group5.every(it => it.tags.includes(t)));
+
+        // Count tag frequencies across group5 to detect any 4-of-5 near-collision
+        const tagCounts = {};
+        for (const it of group5) {
+          for (const t of it.tags) tagCounts[t] = (tagCounts[t] || 0) + 1;
+        }
+
+        // Strict Collision Guard for candidate distractor D:
+        // 1) D does NOT have rule.tag
+        // 2) D does NOT have ANY tag in sharedByAll5
+        // 3) For every tag u in D.tags, group5 does NOT have >= 4 items with tag u (prevents alternate 5-vs-1 grouping!)
+        const validDistractors = ITEMS.filter(d => {
+          if (group5Ids.has(d.id)) return false;
+          if (d.tags.includes(rule.tag)) return false;
+          for (const stTag of sharedByAll5) {
+            if (d.tags.includes(stTag)) return false;
+          }
+          for (const dt of d.tags) {
+            if ((tagCounts[dt] || 0) >= 4) return false;
+          }
+          return true;
+        });
+
+        if (!validDistractors.length) continue;
+
+        // Tier-adaptive distractor selection:
+        // Tier 1-2: prefer different domain (clear contrast)
+        // Tier 3-5: prefer same domain when available (closer, trickier distractor!)
+        const mainDomain = group5[0].domain;
+        const sameDomain = validDistractors.filter(d => d.domain === mainDomain);
+        const diffDomain = validDistractors.filter(d => d.domain !== mainDomain);
+
+        let oddItem;
+        if (tier >= 3 && sameDomain.length) {
+          oddItem = shuffle(sameDomain)[0];
+        } else if (tier <= 2 && diffDomain.length) {
+          oddItem = shuffle(diffDomain)[0];
+        } else {
+          oddItem = shuffle(validDistractors)[0];
+        }
+
+        const tiles = shuffle([...group5.map(it => ({ ...it, isOdd: false })), { ...oddItem, isOdd: true }]);
+        const correctIndex = tiles.findIndex(t => t.isOdd);
+
+        return {
+          skillId,
+          skillName: VB_SKILLS.find(s => s.id === skillId).name,
+          tier,
+          ruleTag: rule.tag,
+          ruleLabel: rule.label,
+          oddName: oddItem.name,
+          tiles,
+          correctIndex
+        };
+      }
+    }
+
+    // Fallback (should never hit given 156+ richly tagged items)
+    return generateQuestion('vb_animals');
+  }
+
+  // =========================================================================
+  // 5. UI CONTROLLER
+  // =========================================================================
+  const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  let mode = 'smart';
+  let questions = [];
+  let answers = [];
+  let timesMs = [];
+  let currentIndex = 0;
+  let qStartTime = 0;
+  let examTimerId = null;
+  let examSecondsLeft = 1800;
+  let inReview = false;
+  let sessionSaved = false;
+
+  const $ = id => document.getElementById(id);
+
+  const params = new URLSearchParams(window.location.search);
+  const urlMode = params.get('mode');
+  const urlSkill = params.get('skill');
+  if (['smart', 'teach', 'exam'].includes(urlMode)) {
+    mode = urlMode;
+    document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
+  }
+  if (urlSkill && VB_SKILLS.some(s => s.id === urlSkill)) {
+    $('skillFilter').value = urlSkill;
+  }
+
+  function syncSetupUI() {
+    $('teachSkillRow').classList.toggle('hidden', mode !== 'teach');
+  }
+  syncSetupUI();
+
+  document.querySelectorAll('.mode-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      syncSetupUI();
+    });
+  });
+
+  function startSession() {
+    const count = mode === 'exam' ? 40 : 10;
+    let skillPlan = [];
+    if (mode === 'smart') {
+      skillPlan = pickSmartSkills(count);
+    } else if (mode === 'teach') {
+      const filt = $('skillFilter').value;
+      skillPlan = filt === 'all' ? pickSmartSkills(count) : Array(count).fill(filt);
+    } else {
+      for (let i = 0; i < count; i++) skillPlan.push(VB_SKILLS[i % VB_SKILLS.length].id);
+      skillPlan = shuffle(skillPlan);
+    }
+
+    questions = skillPlan.map(sid => generateQuestion(sid));
+    answers = Array(count).fill(null);
+    timesMs = Array(count).fill(0);
+    currentIndex = 0;
+    inReview = false;
+    sessionSaved = false;
+    sessionUpgrades = [];
+
+    $('screenSetup').classList.add('hidden');
+    $('screenSummary').classList.add('hidden');
+    $('screenPlay').classList.remove('hidden');
+
+    $('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Exam Mode';
+    $('hdrTier').classList.toggle('hidden', mode === 'exam');
+
+    clearInterval(examTimerId);
+    if (mode === 'exam') {
+      examSecondsLeft = 30 * 60;
+      $('hdrTimer').classList.remove('hidden');
+      updateTimerDisplay();
+      examTimerId = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) { clearInterval(examTimerId); finishSession(); }
+      }, 1000);
+    } else {
+      $('hdrTimer').classList.add('hidden');
+    }
+
+    renderQuestion();
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+    const s = Math.max(0, examSecondsLeft) % 60;
+    $('hdrTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderExamNav() {
+    if (mode !== 'exam' && !inReview) {
+      $('examNav').classList.add('hidden');
+      return;
+    }
+    $('examNav').classList.remove('hidden');
+    $('examNav').innerHTML = questions.map((q, i) => {
+      let cls = 'nav-dot';
+      if (i === currentIndex) cls += ' current';
+      else if (inReview) cls += (answers[i] === q.correctIndex ? ' rev-ok' : ' rev-bad');
+      else if (answers[i] !== null) cls += ' answered';
+      return `<button class="${cls}" data-idx="${i}">${i + 1}</button>`;
+    }).join('');
+    $('examNav').querySelectorAll('.nav-dot').forEach(b => {
+      b.addEventListener('click', () => {
+        if (!inReview && mode === 'exam') recordExamTime();
+        currentIndex = Number(b.dataset.idx);
+        renderQuestion();
+      });
+    });
+  }
+
+  function recordExamTime() {
+    if (qStartTime) {
+      timesMs[currentIndex] += (Date.now() - qStartTime);
+      qStartTime = Date.now();
+    }
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIndex];
+    qStartTime = Date.now();
+
+    $('qCounter').textContent = `${currentIndex + 1} / ${questions.length}`;
+    $('progFill').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+    $('hdrTier').textContent = `Tier ${q.tier}`;
+
+    const st = loadStore();
+    const bestMs = st.bestPaceByModule[MODULE_ID];
+    $('paceIndicator').textContent = (mode !== 'exam' && !inReview && bestMs) ? `Best pace: ${(bestMs / 1000).toFixed(1)}s/Q` : '';
+
+    const answered = answers[currentIndex] !== null;
+    const showFeedback = inReview || (mode !== 'exam' && answered);
+
+    const grid = $('picGrid');
+    grid.innerHTML = q.tiles.map((tile, idx) => {
+      let cls = 'pic-tile';
+      if (showFeedback) {
+        cls += ' revealed';
+        if (idx === q.correctIndex) cls += ' correct';
+        else if (idx === answers[currentIndex]) cls += ' wrong';
+      } else if (answers[currentIndex] === idx) {
+        cls += ' selected';
+      }
+      const disabled = (inReview || (mode !== 'exam' && answered)) ? 'disabled' : '';
+      return `<button class="${cls}" data-choice="${idx}" ${disabled} aria-label="Option ${LETTERS[idx]}">
+        <span class="pic-badge">${LETTERS[idx]}</span>
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${tile.svg}</svg>
+        <span class="pic-caption">${tile.name}</span>
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.pic-tile').forEach(btn => {
+      btn.addEventListener('click', () => handleChoice(Number(btn.dataset.choice)));
+    });
+
+    const cBox = $('conceptBox');
+    if (showFeedback) {
+      $('conceptTag').textContent = `🔎 The Secret Group (${q.skillName})`;
+      $('conceptRule').textContent = `${q.ruleLabel}!`;
+      $('conceptOdd').textContent = `⭐ Why ${LETTERS[q.correctIndex]} (${q.oddName}) is the odd one out: It does NOT fit that group!`;
+      cBox.classList.add('show');
+    } else {
+      cBox.classList.remove('show');
+    }
+
+    const fb = $('feedbackBanner');
+    fb.className = 'feedback-banner';
+    if (showFeedback) {
+      if (answers[currentIndex] === q.correctIndex) {
+        fb.textContent = `🌟 Awesome! You spotted the odd one out! (${LETTERS[q.correctIndex]})`;
+        fb.classList.add('ok');
+      } else {
+        fb.textContent = answers[currentIndex] === null
+          ? `💡 Skipped — The odd one out is ${LETTERS[q.correctIndex]}`
+          : `💡 Good try! The odd one out is ${LETTERS[q.correctIndex]} — look at why!`;
+        fb.classList.add('bad');
+      }
+    }
+
+    $('btnPrev').classList.toggle('hidden', currentIndex === 0);
+    const isLast = currentIndex === questions.length - 1;
+    $('btnNext').classList.toggle('hidden', isLast || (mode !== 'exam' && !inReview && !answered));
+    $('btnFinishExam').classList.toggle('hidden', inReview || !(mode === 'exam' ? isLast : (isLast && answered)));
+    $('btnFinishExam').textContent = mode === 'exam' ? 'Submit Exam' : 'See Results';
+    $('btnBackSummary').classList.toggle('hidden', !inReview);
+
+    $('noteDrawer').classList.add('hidden');
+    $('noteInput').value = q._savedNote || '';
+    $('btnFlagNote').textContent = q._savedNote ? '🚩 Note Saved ✓' : '🚩 Add Note';
+    $('btnFlagNote').classList.toggle('saved', !!q._savedNote);
+
+    renderExamNav();
+  }
+
+  $('btnFlagNote').addEventListener('click', () => {
+    $('noteDrawer').classList.toggle('hidden');
+    if (!$('noteDrawer').classList.contains('hidden')) $('noteInput').focus();
+  });
+  $('btnCancelNote').addEventListener('click', () => $('noteDrawer').classList.add('hidden'));
+  $('btnSaveNote').addEventListener('click', () => {
+    const q = questions[currentIndex];
+    const txt = $('noteInput').value.trim();
+    if (!txt) return;
+    q._savedNote = txt;
+    const st = loadStore();
+    st.flaggedNotes.push({
+      id: 'note_' + Date.now(),
+      ts: Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      skillId: q.skillId,
+      skillName: q.skillName,
+      tier: q.tier,
+      correctLetter: LETTERS[q.correctIndex],
+      ruleLabel: q.ruleLabel,
+      items: q.tiles.map(t => t.name),
+      note: txt,
+      choicesHTML: q.tiles.map(t => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${t.svg}</svg>`)
+    });
+    if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
+    saveStore(st);
+    $('noteDrawer').classList.add('hidden');
+    $('btnFlagNote').textContent = '🚩 Note Saved ✓';
+    $('btnFlagNote').classList.add('saved');
+  });
+
+  let sessionUpgrades = [];
+  let lastSummaryRes = null;
+
+  function syncSoundBtn() {
+    const st = loadStore();
+    $('btnSound').textContent = (st.gamify.soundOn !== false) ? '🔊' : '🔇';
+  }
+  syncSoundBtn();
+  $('btnSound').addEventListener('click', () => {
+    const st = loadStore();
+    st.gamify.soundOn = st.gamify.soundOn === false;
+    saveStore(st);
+    syncSoundBtn();
+  });
+
+  function handleChoice(idx) {
+    const q = questions[currentIndex];
+    const elapsed = Date.now() - qStartTime;
+    answers[currentIndex] = idx;
+
+    if (mode === 'exam') {
+      timesMs[currentIndex] += elapsed;
+      qStartTime = Date.now();
+      renderQuestion();
+    } else {
+      timesMs[currentIndex] = elapsed;
+      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed);
+      if (res.upgraded) sessionUpgrades.push(`${q.skillName}: Tier ${res.oldTier} → Tier ${res.tier}!`);
+      if (idx === q.correctIndex) playChime('ok');
+      renderQuestion();
+    }
+  }
+
+  function buildSessionShareText(res) {
+    const lines = [
+      `NGAT–Verbal Result (${todayStr()})`,
+      `Mode: ${mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Exam Mode'}`,
+      `Score: ${res.correct} / ${res.total} (${Math.round((res.correct / res.total) * 100)}%)`,
+      `Median Pace: ${(res.medMs / 1000).toFixed(1)}s / question`,
+      `Stars Earned: +${res.starsEarned} ⭐ (Total: ${res.totalStars} ⭐)`,
+      `Daily Streak: ${res.streak} day(s)`
+    ];
+    if (sessionUpgrades.length) lines.push(`Skill Upgrades: ${sessionUpgrades.join(', ')}`);
+    if (res.unlockedGift) lines.push(`🎁 REAL-WORLD GIFT UNLOCKED: ${res.unlockedGift.title}!`);
+    return lines.join('\n');
+  }
+
+  function finishSession() {
+    clearInterval(examTimerId);
+    if (!sessionSaved) {
+      if (mode === 'exam') {
+        recordExamTime();
+        for (let i = 0; i < questions.length; i++) {
+          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 12000);
+          if (r.upgraded) sessionUpgrades.push(`${questions[i].skillName}: Tier ${r.oldTier} → Tier ${r.tier}!`);
+        }
+      }
+      const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades);
+      lastSummaryRes = res;
+      sessionSaved = true;
+
+      $('sumStarsBox').textContent = `⭐ +${res.starsEarned} Stars Earned!`;
+      $('sumScore').textContent = `${res.correct} / ${res.total}`;
+      $('sumAcc').textContent = `${Math.round((res.correct / res.total) * 100)}%`;
+      $('sumMedian').textContent = `${(res.medMs / 1000).toFixed(1)}s`;
+      $('sumStreak').textContent = `${res.streak} day${res.streak === 1 ? '' : 's'}`;
+      $('sumTotalStars').textContent = `${res.totalStars} ⭐`;
+      $('sumPaceBadge').classList.toggle('hidden', !res.beatBestPace);
+
+      const upEl = $('sumUpgrades');
+      if (sessionUpgrades.length) {
+        upEl.innerHTML = `🚀 <strong>Mastery Upgraded! (+${sessionUpgrades.length * 15} ⭐)</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
+        upEl.classList.remove('hidden');
+      } else { upEl.classList.add('hidden'); }
+
+      const giftEl = $('sumGiftBanner');
+      if (res.unlockedGift) {
+        giftEl.innerHTML = `🎁 <strong>REAL-WORLD GIFT UNLOCKED!</strong> Show Mom or Dad: <u>${res.unlockedGift.title}</u>`;
+        giftEl.classList.remove('hidden');
+      } else { giftEl.classList.add('hidden'); }
+
+      playChime('win');
+      if (res.correct / Math.max(1, res.total) >= 0.7) fireConfetti();
+    }
+    $('screenPlay').classList.add('hidden');
+    $('screenSummary').classList.remove('hidden');
+  }
+
+  $('btnEmailResult').addEventListener('click', () => {
+    if (!lastSummaryRes) return;
+    const to = encodeURIComponent(lastSummaryRes.parentEmail || '');
+    const sub = encodeURIComponent(`NGAT–Verbal Result: ${lastSummaryRes.correct}/${lastSummaryRes.total}`);
+    const body = encodeURIComponent(buildSessionShareText(lastSummaryRes));
+    window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+  });
+  $('btnShareResult').addEventListener('click', async () => {
+    if (!lastSummaryRes) return;
+    const text = buildSessionShareText(lastSummaryRes);
+    if (navigator.share) {
+      try { await navigator.share({ title: 'NGAT–Verbal Result', text }); return; } catch (e) {}
+    }
+    try { await navigator.clipboard.writeText(text); alert('Result copied to clipboard!'); }
+    catch (e) { prompt('Copy result:', text); }
+  });
+
+  $('btnStart').addEventListener('click', startSession);
+  $('btnPrev').addEventListener('click', () => {
+    if (!inReview && mode === 'exam') recordExamTime();
+    if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+  });
+  $('btnNext').addEventListener('click', () => {
+    if (!inReview && mode === 'exam') recordExamTime();
+    if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+  });
+  $('btnFinishExam').addEventListener('click', finishSession);
+  $('btnReview').addEventListener('click', () => {
+    inReview = true;
+    currentIndex = 0;
+    $('screenSummary').classList.add('hidden');
+    $('screenPlay').classList.remove('hidden');
+    renderQuestion();
+  });
+  $('btnBackSummary').addEventListener('click', () => {
+    $('screenPlay').classList.add('hidden');
+    $('screenSummary').classList.remove('hidden');
+  });
+  $('btnPlayAgain').addEventListener('click', () => {
+    $('screenSummary').classList.add('hidden');
+    $('screenSetup').classList.remove('hidden');
+  });
+
+  window.__NGAT_VB_TEST__ = { generateQuestion, VB_SKILLS, ITEMS, CONCEPT_RULES };
+})();
+</script>
+</body>
+</html>

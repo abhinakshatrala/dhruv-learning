@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NGAT–Nonverbal Practice (Level D)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --border: #E2E8F0;
+    --navy: #1E293B;
+    --navy-soft: #334155;
+    --muted: #64748B;
+    --teal: #0D9488;
+    --teal-bg: #F0FDFA;
+    --yellow: #FACC15;
+    --emerald: #059669;
+    --emerald-bg: #ECFDF5;
+    --rose: #E11D48;
+    --rose-bg: #FFF1F2;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .back-link {
+    color: #CBD5E1;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+  }
+  .back-link:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  .hdr-title { font-weight: 800; font-size: 1.05rem; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .pill.accent { background: rgba(250, 204, 21, 0.22); color: #FEF08A; }
+  .pill.timer { font-variant-numeric: tabular-nums; }
+
+  main {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+    flex: 1;
+  }
+
+  /* Setup Screen */
+  .setup-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    max-width: 680px;
+    margin: 24px auto;
+  }
+  .setup-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  .setup-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.92rem; }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mode-opt {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    touch-action: manipulation;
+  }
+  .mode-opt:hover { border-color: var(--teal); }
+  .mode-opt.selected { border-color: var(--teal); background: var(--teal-bg); }
+  .mode-opt h3 { margin: 0 0 4px; font-size: 1rem; color: var(--navy); }
+  .mode-opt span { font-size: 0.8rem; color: var(--muted); display: block; }
+  .skill-select-row {
+    margin: 14px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: #fff;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    min-height: 46px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #0F766E; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #0F172A; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--navy); background: var(--surface-2); }
+
+  /* Progress bar */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .prog-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.25s;
+  }
+  .pace-subtle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Puzzle Stage */
+  .stage-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .puzzle-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* Grids inside stage (zero text!) */
+  .matrix-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--navy);
+    padding: 8px;
+    border-radius: 14px;
+    width: min(354px, 100%);
+  }
+  .matrix-2x2 {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    width: min(380px, 100%);
+    background: var(--surface-2);
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--navy);
+  }
+  .serial-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 600px;
+    overflow-x: auto;
+    padding: 10px;
+    background: var(--surface-2);
+    border-radius: 14px;
+    border: 2px solid var(--navy);
+  }
+  .spatial-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: var(--surface-2);
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px solid var(--navy);
+    width: min(560px, 100%);
+  }
+
+  .cell {
+    background: #FFFFFF;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    border: 1.5px solid #CBD5E1;
+  }
+  .matrix-3x3 .cell { border: none; }
+  .serial-strip .cell { width: 102px; min-width: 78px; flex: 1; }
+  .spatial-stage .cell { width: 118px; min-width: 92px; }
+  .cell.missing {
+    background: #FEFCE8;
+    border: 2.5px dashed #0D9488;
+  }
+  .cell svg { width: 100%; height: 100%; display: block; }
+
+  /* Visual Rule Overlay (only in Teach/Review) */
+  .rule-overlay {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 280px;
+    background: #F0FDFA;
+    border: 1.5px solid #99F6E4;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+  }
+  .rule-overlay.show { display: flex; }
+  .rule-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+  }
+  .rule-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 8px 10px;
+    border: 1px solid #CCFBF1;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .rule-arrow {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--navy);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* Answer Choices (A-E) */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 680px) {
+    .choices-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .choice-btn {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    position: relative;
+    display: grid;
+    place-items: center;
+    transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+    touch-action: manipulation;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-btn.selected {
+    border-color: var(--teal);
+    background: var(--teal-bg);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+  }
+  .choice-btn.correct {
+    border-color: var(--emerald);
+    background: var(--emerald-bg);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+  }
+  .choice-btn.wrong {
+    border-color: var(--rose);
+    background: var(--rose-bg);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+  }
+  .choice-letter {
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--navy-soft);
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
+  .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
+  .choice-btn svg { width: 88%; height: 88%; display: block; }
+
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .feedback-banner {
+    font-weight: 800;
+    font-size: 0.96rem;
+    padding: 8px 14px;
+    border-radius: 10px;
+    display: none;
+  }
+  .feedback-banner.ok { display: inline-block; background: var(--emerald-bg); color: var(--emerald); }
+  .feedback-banner.bad { display: inline-block; background: var(--rose-bg); color: var(--rose); }
+
+  /* Exam Navigator */
+  .exam-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .nav-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--navy);
+  }
+  .nav-dot.answered { background: #E0F2FE; border-color: #38BDF8; }
+  .nav-dot.current { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .nav-dot.rev-ok { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .nav-dot.rev-bad { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+
+  /* Summary Screen */
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .score-big { font-size: 2.6rem; font-weight: 900; color: var(--teal); margin: 8px 0; }
+  .summary-kpis {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+  .sum-pill {
+    background: var(--surface-2);
+    padding: 12px 18px;
+    border-radius: 12px;
+    min-width: 130px;
+  }
+  .sum-pill strong { display: block; font-size: 1.15rem; }
+  .sum-pill span { font-size: 0.78rem; color: var(--muted); }
+  .pace-badge {
+    display: inline-block;
+    background: #FEF08A;
+    color: #854D0E;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+  }
+  .stars-earned-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #FEF9C3, #FDE047);
+    color: #854D0E;
+    border: 2px solid #FACC15;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    margin: 6px 0 12px;
+  }
+  .upgrade-banner {
+    background: linear-gradient(135deg, #ECFDF5, #CCFBF1);
+    border: 2px solid #10B981;
+    color: #065F46;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 10px auto;
+    max-width: 480px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .gift-unlock-banner {
+    background: linear-gradient(135deg, #FFFBEB, #FEF08A);
+    border: 2px solid #F59E0B;
+    color: #78350F;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 10px auto;
+    max-width: 480px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 90;
+  }
+  .sound-btn {
+    border: 1.5px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .note-drawer {
+    margin-top: 12px;
+    background: #FFFBEB;
+    border: 1.5px solid #FCD34D;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .note-drawer input {
+    flex: 1;
+    min-width: 210px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #F59E0B;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .btn-flag {
+    background: #FFFBEB;
+    color: #B45309;
+    border-color: #FCD34D;
+    padding: 8px 12px;
+    min-height: 40px;
+    font-size: 0.82rem;
+  }
+  .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <a class="back-link" href="index.html">← Hub</a>
+    <div class="hdr-title">NGAT–Nonverbal</div>
+  </div>
+  <div class="hdr-right">
+    <button class="sound-btn" id="btnSound" title="Toggle celebration sound">🔊</button>
+    <span class="pill" id="hdrMode">Setup</span>
+    <span class="pill accent hidden" id="hdrTier">Tier 1</span>
+    <span class="pill timer hidden" id="hdrTimer">30:00</span>
+  </div>
+</header>
+<canvas id="confettiCanvas"></canvas>
+
+<main>
+  <!-- SETUP -->
+  <section id="screenSetup" class="setup-card">
+    <h1>NGAT–Nonverbal Engine</h1>
+    <p>Procedural inline-SVG puzzles across all 4 Naglieri Level D formats (3×3 Matrices, 2×2 Analogies, Serial Strips, Spatial Folding &amp; Assembly) and 8 adaptive rule families.</p>
+    <div class="mode-grid">
+      <button class="mode-opt selected" data-mode="smart">
+        <h3>⚡ Smart Drill</h3>
+        <span>10 adaptive questions targeting weak or overdue rule families.</span>
+      </button>
+      <button class="mode-opt" data-mode="teach">
+        <h3>💡 Teach Mode</h3>
+        <span>Untimed practice with instant Visual Rule Overlays after each click.</span>
+      </button>
+      <button class="mode-opt" data-mode="exam">
+        <h3>⏱ Exam Mode</h3>
+        <span>40 questions • 30 minutes • Zero feedback until final review.</span>
+      </button>
+    </div>
+    <div class="skill-select-row" id="teachSkillRow">
+      <label for="skillFilter" style="font-size:0.88rem; font-weight:700;">Rule Family:</label>
+      <select id="skillFilter">
+        <option value="all">All 8 Rule Families (Adaptive Mix)</option>
+        <option value="nv_rotation">1. Step-wise Rotation</option>
+        <option value="nv_reflection">2. Reflection &amp; Mirroring</option>
+        <option value="nv_arithmetic">3. Shape Arithmetic (Add/Sub/XOR)</option>
+        <option value="nv_shading">4. Shading &amp; Pattern Inversion</option>
+        <option value="nv_swap">5. Inner / Outer Swapping</option>
+        <option value="nv_progression">6. Count &amp; Geometric Progression</option>
+        <option value="nv_spatial">7. Spatial Folding &amp; Assembly</option>
+        <option value="nv_multi">8. Multi-Rule Synthesis</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="btnStart" style="width:100%;">Start Practice</button>
+  </section>
+
+  <!-- PLAY / REVIEW -->
+  <section id="screenPlay" class="hidden">
+    <div class="progress-row">
+      <span style="font-weight:800; font-size:0.9rem;" id="qCounter">1 / 10</span>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+      <span class="pace-subtle" id="paceIndicator"></span>
+    </div>
+
+    <div class="stage-card">
+      <div class="puzzle-layout">
+        <div id="puzzleStage"></div>
+        <aside class="rule-overlay" id="ruleOverlay">
+          <div class="rule-tag" id="ruleFamilyLabel">Visual Rule</div>
+          <div id="ruleCallouts"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="choices-grid" id="choicesGrid"></div>
+
+    <div class="action-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="feedback-banner" id="feedbackBanner"></span>
+        <button class="btn btn-flag" id="btnFlagNote" title="Save a note about this question for later review">🚩 Add Note</button>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline hidden" id="btnPrev">← Previous</button>
+        <button class="btn btn-navy hidden" id="btnNext">Next →</button>
+        <button class="btn btn-primary hidden" id="btnFinishExam">Submit Exam</button>
+        <button class="btn btn-outline hidden" id="btnBackSummary">Back to Summary</button>
+      </div>
+    </div>
+
+    <div class="note-drawer hidden" id="noteDrawer">
+      <input type="text" id="noteInput" placeholder="Write a note about this question (e.g., 'two options looked the same')...">
+      <button class="btn btn-primary" id="btnSaveNote" style="min-height:38px; padding:7px 14px; font-size:0.84rem;">Save Note</button>
+      <button class="btn btn-outline" id="btnCancelNote" style="min-height:38px; padding:7px 12px; font-size:0.84rem;">Close</button>
+    </div>
+
+    <div class="exam-nav hidden" id="examNav"></div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="screenSummary" class="summary-card hidden">
+    <h2 style="margin:0;">🎉 Session Complete!</h2>
+    <div id="sumStarsBox" class="stars-earned-box">⭐ +0 Stars Earned!</div>
+    <div><div id="sumPaceBadge" class="pace-badge hidden">⚡ New Best Pace!</div></div>
+    <div class="score-big" id="sumScore">0 / 10</div>
+    <div id="sumUpgrades" class="upgrade-banner hidden"></div>
+    <div id="sumGiftBanner" class="gift-unlock-banner hidden"></div>
+    <div class="summary-kpis">
+      <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
+      <div class="sum-pill"><strong id="sumMedian">0.0s</strong><span>Median / Q</span></div>
+      <div class="sum-pill"><strong id="sumStreak">1 day</strong><span>Daily Streak</span></div>
+      <div class="sum-pill"><strong id="sumTotalStars">0 ⭐</strong><span>Total Stars</span></div>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+      <button class="btn btn-outline" id="btnReview">🔍 Review All Questions</button>
+      <button class="btn btn-outline" id="btnEmailResult">📧 Email Parent</button>
+      <button class="btn btn-outline" id="btnShareResult">📤 Share / Copy</button>
+      <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+      <a class="btn btn-navy" href="index.html" style="text-decoration:none;">Back to Hub</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. PERSISTENCE & ADAPTIVE ENGINE (shared schema: ngat_mastery_v1)
+  // =========================================================================
+  const STORAGE_KEY = 'ngat_mastery_v1';
+  const MODULE_ID = 'nonverbal';
+  const NV_SKILLS = [
+    { id: 'nv_rotation', name: 'Step-wise Rotation' },
+    { id: 'nv_reflection', name: 'Reflection & Mirroring' },
+    { id: 'nv_arithmetic', name: 'Shape Arithmetic (Add/Sub/XOR)' },
+    { id: 'nv_shading', name: 'Shading & Pattern Inversion' },
+    { id: 'nv_swap', name: 'Inner / Outer Swapping' },
+    { id: 'nv_progression', name: 'Count & Geometric Progression' },
+    { id: 'nv_spatial', name: 'Spatial Folding & Assembly' },
+    { id: 'nv_multi', name: 'Multi-Rule Synthesis' }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadStore() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    if (!st || typeof st !== 'object') {
+      st = { version: 1, streak: { current: 0, best: 0, lastDate: null }, bestPaceByModule: {}, skills: {}, sessions: [] };
+    }
+    if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
+    if (!st.bestPaceByModule) st.bestPaceByModule = {};
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [] };
+    if (!st.skills) st.skills = {};
+    if (!Array.isArray(st.sessions)) st.sessions = [];
+    if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
+    for (const s of NV_SKILLS) {
+      if (!st.skills[s.id]) {
+        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+      }
+    }
+    return st;
+  }
+
+  function saveStore(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function recordAttempt(skillId, ok, ms) {
+    const st = loadStore();
+    const sk = st.skills[skillId];
+    sk.attempts += 1;
+    if (ok) sk.correct += 1;
+    sk.lastSeen = Date.now();
+    sk.recent.push({ ok: ok ? 1 : 0, ms: Math.min(180000, Math.max(500, Math.round(ms))), ts: Date.now() });
+    if (sk.recent.length > 12) sk.recent.shift();
+
+    // Adaptive Tier Adjustment (Levels 1..5)
+    const oldTier = sk.tier;
+    const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
+    if (sk.recent.length >= 5 && sinceChange >= 4) {
+      const window6 = sk.recent.slice(-6);
+      const acc = window6.reduce((a, b) => a + b.ok, 0) / window6.length;
+      const med = median(window6.map(x => x.ms));
+      const speedCap = sk.tier <= 2 ? 25000 : 32000;
+      if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
+        sk.tier += 1;
+        sk.lastTierChangeAt = sk.attempts;
+      } else if (acc <= 0.45 && sk.tier > 1) {
+        sk.tier -= 1;
+        sk.lastTierChangeAt = sk.attempts;
+      }
+    }
+    saveStore(st);
+    return { tier: sk.tier, upgraded: sk.tier > oldTier, oldTier };
+  }
+
+  function updateStreak(st) {
+    const today = todayStr();
+    if (st.streak.lastDate === today) return;
+    if (st.streak.lastDate) {
+      const prev = new Date(st.streak.lastDate + 'T00:00:00');
+      const cur = new Date(today + 'T00:00:00');
+      const diffDays = Math.round((cur - prev) / 86400000);
+      st.streak.current = diffDays === 1 ? st.streak.current + 1 : 1;
+    } else {
+      st.streak.current = 1;
+    }
+    st.streak.best = Math.max(st.streak.best || 0, st.streak.current);
+    st.streak.lastDate = today;
+  }
+
+  function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
+    const st = loadStore();
+    updateStreak(st);
+    const total = questions.length;
+    let correct = 0;
+    const bySkill = {};
+    for (let i = 0; i < total; i++) {
+      const q = questions[i];
+      const ok = answers[i] === q.correctIndex;
+      if (ok) correct++;
+      if (!bySkill[q.skillId]) bySkill[q.skillId] = { a: 0, c: 0, ms: [] };
+      bySkill[q.skillId].a += 1;
+      if (ok) bySkill[q.skillId].c += 1;
+      bySkill[q.skillId].ms.push(timesMs[i] || 0);
+    }
+    const validTimes = timesMs.filter(t => t > 0);
+    const medMs = Math.round(median(validTimes));
+    const avgMs = validTimes.length ? Math.round(validTimes.reduce((a, b) => a + b, 0) / validTimes.length) : 0;
+
+    let beatBestPace = false;
+    if (total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+      const prevBest = st.bestPaceByModule[MODULE_ID];
+      if (!prevBest || medMs < prevBest) {
+        st.bestPaceByModule[MODULE_ID] = medMs;
+        beatBestPace = true;
+      }
+    }
+
+    // Gamification: Calculate Stars earned
+    const acc = total ? correct / total : 0;
+    let starsEarned = (mode === 'exam' ? 30 : 10) + correct * 2;
+    if (acc === 1 && total >= 5) starsEarned += 20;
+    else if (acc >= 0.8) starsEarned += 10;
+    if (beatBestPace) starsEarned += 10;
+    starsEarned += (upgrades ? upgrades.length : 0) * 15;
+    st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
+
+    st.sessions.push({
+      id: 'nv_' + Date.now(),
+      ts: Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      mode,
+      total,
+      correct,
+      medianMs: medMs,
+      avgMs,
+      durationMs: validTimes.reduce((a, b) => a + b, 0),
+      bySkill
+    });
+    if (st.sessions.length > 400) st.sessions.shift();
+    saveStore(st);
+
+    // Check Real-World Gift Goal status
+    const gifts = Array.isArray(st.gamify.gifts) ? st.gamify.gifts : [];
+    const unlockedGift = gifts.find(g => !g.claimed && (
+      (g.type === 'stars' && st.gamify.stars >= g.target) ||
+      (g.type === 'sessions' && st.sessions.length >= g.target)
+    ));
+    return {
+      correct, total, medMs, beatBestPace,
+      streak: st.streak.current,
+      starsEarned,
+      totalStars: st.gamify.stars,
+      unlockedGift,
+      parentEmail: st.gamify.parentEmail || ''
+    };
+  }
+
+  function playChime(kind) {
+    try {
+      const st = loadStore();
+      if (st.gamify && st.gamify.soundOn === false) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = kind === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.09 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.09);
+        osc.stop(ctx.currentTime + i * 0.09 + 0.28);
+      });
+    } catch (e) {}
+  }
+
+  function fireConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const cols = ['#0D9488', '#FACC15', '#4F46E5', '#F97316', '#10B981', '#EC4899'];
+    const parts = Array.from({ length: 75 }, () => ({
+      x: Math.random() * c.width, y: -20 - Math.random() * 140,
+      vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 4.5,
+      size: 6 + Math.random() * 6, rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 10, col: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let frames = 0;
+    function tick() {
+      frames++;
+      ctx.clearRect(0, 0, c.width, c.height);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.06;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (frames < 120) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, c.width, c.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function pickSmartSkills(count) {
+    const st = loadStore();
+    const weights = NV_SKILLS.map(s => {
+      const sk = st.skills[s.id];
+      if (!sk || sk.attempts === 0) return { id: s.id, w: 2.8 };
+      const recent = sk.recent || [];
+      const rAcc = recent.length ? recent.reduce((a, b) => a + b.ok, 0) / recent.length : sk.correct / sk.attempts;
+      const med = median(recent.map(r => r.ms)) || 12000;
+      const last3Miss = recent.slice(-3).some(r => !r.ok) ? 2.0 : 0;
+      const days = sk.lastSeen ? (Date.now() - sk.lastSeen) / 86400000 : 2;
+      const w = 1.0 + (1 - rAcc) * 3.0 + Math.max(0, Math.min(1.5, (med - 18000) / 15000)) + last3Miss + Math.min(1.5, days / 3);
+      return { id: s.id, w };
+    });
+
+    const picked = [];
+    const counts = {};
+    for (let i = 0; i < count; i++) {
+      const eligible = weights.filter(x => (counts[x.id] || 0) < Math.max(2, Math.ceil(count / 4)));
+      const totalW = eligible.reduce((s, x) => s + x.w, 0);
+      let r = Math.random() * totalW;
+      let chosen = eligible[0].id;
+      for (const item of eligible) {
+        r -= item.w;
+        if (r <= 0) { chosen = item.id; break; }
+      }
+      picked.push(chosen);
+      counts[chosen] = (counts[chosen] || 0) + 1;
+    }
+    return picked;
+  }
+
+  // =========================================================================
+  // 2. OFFICIAL NAGLIERI PALETTE & SVG RENDERING PRIMITIVES
+  // =========================================================================
+  const COLORS = {
+    navy: '#1E293B',
+    yellow: '#FACC15',
+    teal: '#0D9488',
+    white: '#FFFFFF'
+  };
+  const COLOR_KEYS = ['navy', 'yellow', 'teal', 'white'];
+  const FILL_KEYS = ['solid', 'striped', 'dotted', 'empty'];
+
+  let _uid = 1;
+  function uid(prefix) { return `${prefix}_${_uid++}`; }
+
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildPatternDefs(id, fillMode, colorKey) {
+    const hex = COLORS[colorKey] || COLORS.navy;
+    if (fillMode === 'solid') return { defs: '', fillAttr: hex };
+    if (fillMode === 'empty') return { defs: '', fillAttr: '#FFFFFF' };
+    if (fillMode === 'striped') {
+      const strokeCol = colorKey === 'white' ? COLORS.navy : hex;
+      const bg = colorKey === 'yellow' ? '#FEFCE8' : '#FFFFFF';
+      return {
+        defs: `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                 <rect width="8" height="8" fill="${bg}"/>
+                 <line x1="0" y1="0" x2="0" y2="8" stroke="${strokeCol}" stroke-width="3.6"/>
+               </pattern>`,
+        fillAttr: `url(#${id})`
+      };
+    }
+    // dotted
+    const dotCol = colorKey === 'white' ? COLORS.navy : hex;
+    return {
+      defs: `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse">
+               <rect width="9" height="9" fill="#FFFFFF"/>
+               <circle cx="4.5" cy="4.5" r="2.1" fill="${dotCol}"/>
+             </pattern>`,
+      fillAttr: `url(#${id})`
+    };
+  }
+
+  function svgWrap(inner, defs = '') {
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${defs ? `<defs>${defs}</defs>` : ''}${inner}</svg>`;
+  }
+
+  function missingSVG() {
+    return svgWrap(`
+      <text x="50" y="64" text-anchor="middle" font-size="44" font-weight="900" fill="#0D9488" font-family="system-ui, sans-serif">?</text>
+    `);
+  }
+
+  // Strictly directional/asymmetric glyphs for rotation & reflection
+  function drawDirectionalGlyph(type, fillAttr, accentHex, rotDeg = 0, flipX = false, flipY = false) {
+    const sx = flipX ? -1 : 1;
+    const sy = flipY ? -1 : 1;
+    const tf = `translate(50 50) scale(${sx} ${sy}) rotate(${rotDeg}) translate(-50 -50)`;
+    const st = COLORS.navy;
+    let body = '';
+    if (type === 'arrow') {
+      body = `<polygon points="50,14 78,46 62,46 62,84 38,84 38,46 22,46" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="50" cy="68" r="5" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+    } else if (type === 'flag') {
+      body = `<line x1="30" y1="16" x2="30" y2="84" stroke="${st}" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="32,18 78,34 32,52" fill="${fillAttr}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="46" cy="35" r="5" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+    } else if (type === 'lhook') {
+      body = `<path d="M26,18 H50 V58 H78 V82 H26 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="64" cy="70" r="6" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+    } else if (type === 'notch') {
+      body = `<path d="M20,20 H80 V80 H20 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+              <polygon points="20,20 52,20 20,52" fill="${accentHex}" stroke="${st}" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="66" cy="34" r="6" fill="#FFFFFF" stroke="${st}" stroke-width="2.4"/>`;
+    } else if (type === 'wedge') {
+      body = `<path d="M50,50 L50,14 A36,36 0 1,1 14,50 Z" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="66" cy="34" r="6" fill="${accentHex}" stroke="${st}" stroke-width="2.2"/>`;
+    } else {
+      // stepped
+      body = `<polygon points="22,80 22,20 46,20 46,44 76,44 76,80" fill="${fillAttr}" stroke="${st}" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="28" y="26" width="12" height="12" fill="${accentHex}" stroke="${st}" stroke-width="2"/>`;
+    }
+    return `<g transform="${tf}">${body}</g>`;
+  }
+
+  // Standard centered geometric shapes
+  function drawBasicShape(shape, cx, cy, r, fillAttr, strokeWidth = 3.2) {
+    const st = COLORS.navy;
+    if (shape === 'circle') {
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}"/>`;
+    }
+    if (shape === 'square') {
+      return `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" rx="3" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}"/>`;
+    }
+    if (shape === 'diamond') {
+      return `<polygon points="${cx},${cy - r * 1.12} ${cx + r * 1.12},${cy} ${cx},${cy + r * 1.12} ${cx - r * 1.12},${cy}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    }
+    if (shape === 'triangle') {
+      const pts = [0, 1, 2].map(i => {
+        const a = (-90 + i * 120) * Math.PI / 180;
+        return `${(cx + r * 1.15 * Math.cos(a)).toFixed(1)},${(cy + r * 1.15 * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      return `<polygon points="${pts}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    }
+    if (shape === 'hexagon') {
+      return drawPolygon(6, cx, cy, r * 1.06, fillAttr, strokeWidth);
+    }
+    if (shape === 'pentagon') {
+      return drawPolygon(5, cx, cy, r * 1.08, fillAttr, strokeWidth);
+    }
+    if (shape === 'star') {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? r * 1.12 : r * 0.48;
+        const a = (-90 + i * 36) * Math.PI / 180;
+        pts.push(`${(cx + rad * Math.cos(a)).toFixed(1)},${(cy + rad * Math.sin(a)).toFixed(1)}`);
+      }
+      return `<polygon points="${pts.join(' ')}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    }
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillAttr}" stroke="${st}" stroke-width="${strokeWidth}"/>`;
+  }
+
+  function drawPolygon(sides, cx, cy, r, fillAttr, strokeWidth = 3.2) {
+    const pts = [];
+    for (let i = 0; i < sides; i++) {
+      const a = (-90 + (360 / sides) * i) * Math.PI / 180;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(' ')}" fill="${fillAttr}" stroke="${COLORS.navy}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+  }
+
+  // =========================================================================
+  // 3. STRICT DISTRACTOR VALIDATOR
+  // =========================================================================
+  function normalizeSVG(svg) {
+    return svg.replace(/id="[a-z]+_\d+"/g, 'id="p_X"').replace(/url\(#[a-z]+_\d+\)/g, 'url(#p_X)');
+  }
+
+  function transformMatrixSig(rotDeg, flipX, flipY) {
+    const sx = flipX ? -1 : 1, sy = flipY ? -1 : 1;
+    const rad = (rotDeg || 0) * Math.PI / 180;
+    const c = Math.round(Math.cos(rad) * 100) / 100;
+    const s = Math.round(Math.sin(rad) * 100) / 100;
+    return `${sx * c},${sy * s},${-sx * s},${sy * c}`;
+  }
+
+  function buildValidatedOptions(correctState, renderFn, sigFn, satisfiesRuleFn, candidateGeneratorFn) {
+    const correctSig = sigFn(correctState);
+    const correctSVG = renderFn(correctState);
+    const chosen = [{ state: correctState, sig: correctSig, svg: correctSVG, isCorrect: true }];
+    const seen = new Set([correctSig]);
+    const seenSVG = new Set([normalizeSVG(correctSVG)]);
+
+    let attempts = 0;
+    while (chosen.length < 5 && attempts < 280) {
+      attempts++;
+      const cand = candidateGeneratorFn(attempts);
+      if (!cand) continue;
+      const sig = sigFn(cand);
+      if (seen.has(sig)) continue;
+      if (satisfiesRuleFn(cand)) continue; // Strict check: distractor MUST violate active rule
+      const svg = renderFn(cand);
+      const normSvg = normalizeSVG(svg);
+      if (seenSVG.has(normSvg)) continue; // Guarantee visually unique rendered SVG
+      seen.add(sig);
+      seenSVG.add(normSvg);
+      chosen.push({ state: cand, sig, svg, isCorrect: false });
+    }
+
+    const shuffled = shuffle(chosen);
+    const correctIndex = shuffled.findIndex(x => x.isCorrect);
+    return {
+      optionsSVG: shuffled.map(x => x.svg),
+      correctIndex,
+      validatedCount: chosen.length
+    };
+  }
+
+  // =========================================================================
+  // 4. ALL 8 RULE FAMILY GENERATORS (covering all 4 official Level D formats)
+  // =========================================================================
+
+  // --- Rule 1: Step-wise Rotation (45°, 90°, 180°) ---
+  function genRotation(tier) {
+    const glyph = pick(['arrow', 'flag', 'lhook', 'notch', 'wedge']);
+    const color = pick(['teal', 'yellow', 'navy']);
+    const accent = color === 'yellow' ? COLORS.navy : COLORS.yellow;
+    const format = pick(tier <= 2 ? ['serial', 'analogy2x2', 'matrix3x3'] : ['matrix3x3', 'serial', 'analogy2x2']);
+    const stepChoices = tier === 1 ? [90] : tier === 2 ? [90, 180] : [45, 90, -90, 135];
+    const stepCol = pick(stepChoices);
+    const stepRow = tier >= 4 ? pick([90, -90, 45]) : 0;
+    const baseRot = pick([0, 45, 90, 180, 270]);
+
+    const norm = a => ((a % 360) + 360) % 360;
+    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, norm(st.rot)));
+    const sig = st => `${glyph}|${st.color}|${norm(st.rot)}`;
+
+    const rotWord = deg => deg === 90 ? '1 quarter-turn clockwise'
+      : deg === -90 ? '1 quarter-turn backwards'
+      : deg === 180 ? 'halfway around (upside-down!)'
+      : deg === 45 ? '1 tiny corner turn (45°)'
+      : deg === 135 ? '3 tiny corner turns (135°)'
+      : `${deg}°`;
+
+    let cells = [], correctState, callouts = [];
+    if (format === 'serial') {
+      const len = tier >= 3 ? 5 : 4;
+      for (let i = 0; i < len - 1; i++) cells.push(render({ color, rot: norm(baseRot + i * stepCol) }));
+      correctState = { color, rot: norm(baseRot + (len - 1) * stepCol) };
+      callouts = [{ arrow: '↻', text: `Watch the pointer! It turns ${rotWord(stepCol)} each step.` }];
+    } else if (format === 'analogy2x2') {
+      const rotC = norm(baseRot + pick([90, 180, 270]));
+      const c2 = pick(COLOR_KEYS.filter(c => c !== 'white' && c !== color));
+      cells = [
+        render({ color, rot: baseRot }),
+        render({ color, rot: norm(baseRot + stepCol) }),
+        render({ color: c2, rot: rotC })
+      ];
+      correctState = { color: c2, rot: norm(rotC + stepCol) };
+      callouts = [{ arrow: '↻', text: `The top shape turns ${rotWord(stepCol)}. Turn the bottom shape the exact same way!` }];
+    } else {
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          cells.push(render({ color, rot: norm(baseRot + c * stepCol + r * stepRow) }));
+        }
+      }
+      correctState = { color, rot: norm(baseRot + 2 * stepCol + 2 * stepRow) };
+      callouts = [{ arrow: '→', text: `Going across: turn it ${rotWord(stepCol)} each step.` }];
+      if (stepRow !== 0) callouts.push({ arrow: '↓', text: `Going down: turn it ${rotWord(stepRow)} each step.` });
+    }
+
+    const expectedSig = sig(correctState);
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      (attempt) => {
+        const offsets = [45, 90, 135, 180, 225, 270, 315];
+        const rot = norm(correctState.rot + offsets[attempt % offsets.length]);
+        const col = attempt > 14 ? pick(['navy', 'teal', 'yellow']) : correctState.color;
+        return { color: col, rot };
+      }
+    );
+
+    return { skillId: 'nv_rotation', skillName: 'Step-wise Rotation', format, cells, optionsSVG, correctIndex, callouts };
+  }
+
+  // --- Rule 2: Reflection / Mirroring (Horizontal, Vertical, Diagonal) ---
+  function genReflection(tier) {
+    const glyph = pick(['flag', 'lhook', 'notch', 'stepped']);
+    const color = pick(['teal', 'navy', 'yellow']);
+    const accent = color === 'yellow' ? COLORS.navy : COLORS.yellow;
+    const format = pick(['analogy2x2', 'matrix3x3']);
+    const mode = tier <= 2 ? pick(['flipX', 'flipY']) : pick(['flipX', 'flipY', 'both']);
+
+    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, st.rot || 0, st.fx, st.fy));
+    const sig = st => `${glyph}|${st.color}|${transformMatrixSig(st.rot || 0, st.fx, st.fy)}`;
+
+    let cells = [], correctState, callouts = [];
+    if (format === 'analogy2x2') {
+      const fx0 = Math.random() < 0.5, fy0 = Math.random() < 0.5;
+      const fx1 = mode === 'flipX' || mode === 'both' ? !fx0 : fx0;
+      const fy1 = mode === 'flipY' || mode === 'both' ? !fy0 : fy0;
+      const fx2 = !fx0, fy2 = fy0;
+      const c2 = pick(['navy', 'teal', 'yellow'].filter(c => c !== color));
+      cells = [
+        render({ color, fx: fx0, fy: fy0, rot: 0 }),
+        render({ color, fx: fx1, fy: fy1, rot: 0 }),
+        render({ color: c2, fx: fx2, fy: fy2, rot: 0 })
+      ];
+      correctState = {
+        color: c2,
+        fx: (mode === 'flipX' || mode === 'both') ? !fx2 : fx2,
+        fy: (mode === 'flipY' || mode === 'both') ? !fy2 : fy2,
+        rot: 0
+      };
+      const desc = mode === 'flipX' ? 'Mirror trick! Flip the shape sideways (left ↔ right).'
+        : mode === 'flipY' ? 'Mirror trick! Flip the shape upside-down (top ↔ bottom).'
+        : 'Double mirror trick! Flip it BOTH sideways and upside-down.';
+      callouts = [{ arrow: '⇄', text: desc }];
+    } else {
+      // 3x3: alternating horizontal flip across cols, vertical flip down rows
+      const flipRows = tier >= 3;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          const fx = c % 2 === 1;
+          const fy = flipRows ? (r % 2 === 1) : false;
+          cells.push(render({ color, fx, fy, rot: 0 }));
+        }
+      }
+      correctState = { color, fx: false, fy: false, rot: 0 };
+      // Wait: if c=0,1,2 -> fx = false, true, false; to make it non-trivial, let's alternate per row offset!
+      cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          const fx = ((c + r) % 2) === 1;
+          const fy = flipRows ? (r === 1) : false;
+          cells.push(render({ color, fx, fy, rot: 0 }));
+        }
+      }
+      correctState = { color, fx: ((2 + 2) % 2) === 1, fy: flipRows ? (2 === 1) : false, rot: 0 };
+      callouts = [{ arrow: '⇄', text: 'Mirror trick! Each step across flips the shape sideways (left ↔ right).' }];
+      if (flipRows) callouts.push({ arrow: '⇅', text: 'The middle row is flipped upside-down; top and bottom rows face the same way.' });
+    }
+
+    const expectedSig = sig(correctState);
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      (attempt) => {
+        const combos = [
+          { fx: !correctState.fx, fy: correctState.fy, rot: 0 },
+          { fx: correctState.fx, fy: !correctState.fy, rot: 0 },
+          { fx: !correctState.fx, fy: !correctState.fy, rot: 0 },
+          { fx: correctState.fx, fy: correctState.fy, rot: 90 },
+          { fx: !correctState.fx, fy: correctState.fy, rot: 90 },
+          { fx: correctState.fx, fy: !correctState.fy, rot: 270 }
+        ];
+        const pickC = combos[attempt % combos.length];
+        return { color: correctState.color, ...pickC };
+      }
+    );
+
+    return { skillId: 'nv_reflection', skillName: 'Reflection & Mirroring', format, cells, optionsSVG, correctIndex, callouts };
+  }
+
+  // --- Rule 3: Shape Arithmetic (Addition / Subtraction / XOR) ---
+  function genArithmetic(tier) {
+    // 3x3 matrix where each cell is a 9-bit mask (3x3 dots or 8-segment box+diagonals)
+    const visualMode = pick(['dots', 'segments']);
+    const op = tier === 1 ? 'add' : tier === 2 ? pick(['add', 'sub']) : pick(['add', 'sub', 'xor']);
+    const color = pick(['navy', 'teal']);
+
+    const renderDots = (mask) => {
+      let s = `<rect x="14" y="14" width="72" height="72" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>`;
+      for (let i = 0; i < 9; i++) {
+        const r = Math.floor(i / 3), c = i % 3;
+        const cx = 28 + c * 22, cy = 28 + r * 22;
+        if ((mask >> i) & 1) {
+          s += `<circle cx="${cx}" cy="${cy}" r="7.2" fill="${COLORS[color]}" stroke="${COLORS.navy}" stroke-width="1.8"/>`;
+        } else {
+          s += `<circle cx="${cx}" cy="${cy}" r="2.2" fill="#CBD5E1"/>`;
+        }
+      }
+      return svgWrap(s);
+    };
+
+    // 8-segment star/box: 4 outer edges + 4 inner spokes (bits 0..7)
+    const SEGS = [
+      [20, 20, 80, 20], [80, 20, 80, 80], [80, 80, 20, 80], [20, 80, 20, 20],
+      [20, 20, 50, 50], [80, 20, 50, 50], [80, 80, 50, 50], [20, 80, 50, 50]
+    ];
+    const renderSegs = (mask) => {
+      let s = `<circle cx="50" cy="50" r="3.5" fill="${COLORS.navy}"/>`;
+      for (let i = 0; i < 8; i++) {
+        const [x1, y1, x2, y2] = SEGS[i];
+        if ((mask >> i) & 1) {
+          s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COLORS[color]}" stroke-width="5" stroke-linecap="round"/>`;
+        } else {
+          s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E2E8F0" stroke-width="1.8" stroke-dasharray="3 3"/>`;
+        }
+      }
+      return svgWrap(s);
+    };
+
+    const bits = visualMode === 'dots' ? 9 : 8;
+    const render = visualMode === 'dots' ? renderDots : renderSegs;
+
+    function randomMask(minBits, maxBits) {
+      const idxs = shuffle([...Array(bits).keys()]).slice(0, randInt(minBits, maxBits));
+      return idxs.reduce((m, b) => m | (1 << b), 0);
+    }
+
+    const rows = [];
+    for (let r = 0; r < 3; r++) {
+      let a, b, c;
+      if (op === 'add') {
+        a = randomMask(2, 4);
+        b = randomMask(2, 4);
+        c = a | b;
+        if (c === a || c === b) { b = randomMask(2, 4); c = a | b; }
+      } else if (op === 'sub') {
+        b = randomMask(1, 3);
+        const extra = randomMask(2, 4);
+        a = b | extra;
+        c = a & (~b);
+        if (c === 0) { c = 1; a = b | 1; }
+      } else {
+        a = randomMask(2, 5);
+        b = randomMask(2, 5);
+        c = a ^ b;
+        if (c === 0) { b ^= 1; c = a ^ b; }
+      }
+      rows.push([a, b, c]);
+    }
+
+    const cells = [
+      render(rows[0][0]), render(rows[0][1]), render(rows[0][2]),
+      render(rows[1][0]), render(rows[1][1]), render(rows[1][2]),
+      render(rows[2][0]), render(rows[2][1])
+    ];
+    const correctState = rows[2][2];
+    const sig = m => `m_${m}`;
+
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => cand === correctState,
+      (attempt) => {
+        if (attempt === 1) return rows[2][0] | rows[2][1];
+        if (attempt === 2) return rows[2][0] ^ rows[2][1];
+        if (attempt === 3) return rows[2][0] & rows[2][1];
+        // Flip 1 or 2 bits of correct answer
+        let m = correctState ^ (1 << randInt(0, bits - 1));
+        if (attempt > 10) m ^= (1 << randInt(0, bits - 1));
+        return m === 0 ? (m | 1) : m;
+      }
+    );
+
+    const opDesc = op === 'add'
+      ? 'Stack Box 1 + Box 2 together to build Box 3!'
+      : op === 'sub'
+      ? 'Start with Box 1, then erase the pieces from Box 2 to get Box 3!'
+      : 'Magic disappearing trick! Stack Box 1 and Box 2—any pieces in the SAME spot vanish!';
+
+    return {
+      skillId: 'nv_arithmetic',
+      skillName: 'Shape Arithmetic',
+      format: 'matrix3x3',
+      cells,
+      optionsSVG,
+      correctIndex,
+      callouts: [{ arrow: '→', text: opDesc }]
+    };
+  }
+
+  // --- Rule 4: Shading & Pattern Inversion ---
+  function genShading(tier) {
+    const shapes = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon']).slice(0, 3);
+    const color = pick(['navy', 'teal', 'yellow']);
+    const fills = tier <= 2 ? ['solid', 'striped', 'empty'] : shuffle(FILL_KEYS).slice(0, 3);
+    const format = pick(['matrix3x3', 'serial']);
+
+    const render = st => {
+      const pid = uid('pat');
+      const { defs, fillAttr } = buildPatternDefs(pid, st.fill, st.color);
+      return svgWrap(drawBasicShape(st.shape, 50, 50, 31, fillAttr, 3.4), defs);
+    };
+    const sig = st => `${st.shape}|${st.fill}|${st.fill === 'empty' ? 'white' : st.color}`;
+
+    let cells = [], correctState, callouts = [];
+    if (format === 'matrix3x3') {
+      // Latin square of fills (and shapes down rows or Latin square in higher tiers)
+      const shiftShape = tier >= 3;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          const shape = shiftShape ? shapes[(r + c) % 3] : shapes[r];
+          const fill = fills[(r + c) % 3];
+          cells.push(render({ shape, fill, color }));
+        }
+      }
+      correctState = { shape: shiftShape ? shapes[(2 + 2) % 3] : shapes[2], fill: fills[(2 + 2) % 3], color };
+      callouts = [{ arrow: '→', text: 'One of each! Every row needs all 3 fills (solid, striped, dotted/empty)—spot the missing one!' }];
+      if (shiftShape) callouts.push({ arrow: '↘', text: 'Every row also uses all 3 shapes once!' });
+    } else {
+      const seqFills = shuffle(FILL_KEYS);
+      const sh = shapes[0];
+      const len = 5;
+      for (let i = 0; i < len - 1; i++) {
+        cells.push(render({ shape: sh, fill: seqFills[i % 3], color }));
+      }
+      correctState = { shape: sh, fill: seqFills[(len - 1) % 3], color };
+      callouts = [{ arrow: '→', text: 'The shading repeats in a 1-2-3 pattern—see which fill comes next!' }];
+    }
+
+    const expectedSig = sig(correctState);
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      () => ({
+        shape: Math.random() < 0.65 ? correctState.shape : pick(shapes),
+        fill: pick(FILL_KEYS),
+        color: Math.random() < 0.8 ? correctState.color : pick(['navy', 'teal', 'yellow'])
+      })
+    );
+
+    return { skillId: 'nv_shading', skillName: 'Shading & Pattern Inversion', format, cells, optionsSVG, correctIndex, callouts };
+  }
+
+  // --- Rule 5: Inner / Outer Attribute Swapping ---
+  function genSwap(tier) {
+    const shPool = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon']);
+    const colPool = shuffle(['navy', 'teal', 'yellow', 'white']);
+    const format = pick(['analogy2x2', 'matrix3x3']);
+    const swapType = tier <= 2 ? pick(['shape', 'color']) : pick(['shape', 'color', 'both']);
+
+    const render = st => {
+      const outer = drawBasicShape(st.outSh, 50, 50, 35, COLORS[st.outCol], 3.2);
+      const inner = drawBasicShape(st.inSh, 50, 50, 16, COLORS[st.inCol], 2.8);
+      return svgWrap(outer + inner);
+    };
+    const sig = st => `${st.outSh}|${st.outCol}|${st.inSh}|${st.inCol}`;
+
+    let cells = [], correctState, callouts = [];
+    if (format === 'analogy2x2') {
+      const a = { outSh: shPool[0], inSh: shPool[1], outCol: colPool[0], inCol: colPool[1] };
+      const b = {
+        outSh: swapType !== 'color' ? a.inSh : a.outSh,
+        inSh: swapType !== 'color' ? a.outSh : a.inSh,
+        outCol: swapType !== 'shape' ? a.inCol : a.outCol,
+        inCol: swapType !== 'shape' ? a.outCol : a.inCol
+      };
+      const c = { outSh: shPool[2], inSh: shPool[3], outCol: colPool[2], inCol: colPool[0] };
+      correctState = {
+        outSh: swapType !== 'color' ? c.inSh : c.outSh,
+        inSh: swapType !== 'color' ? c.outSh : c.inSh,
+        outCol: swapType !== 'shape' ? c.inCol : c.outCol,
+        inCol: swapType !== 'shape' ? c.outCol : c.inCol
+      };
+      cells = [render(a), render(b), render(c)];
+      const msg = swapType === 'shape' ? 'The big outside shape and little inside shape trade places!'
+        : swapType === 'color' ? 'The outside color and inside color trade places!'
+        : 'Both the shapes AND their colors trade places between outside and inside!';
+      callouts = [{ arrow: '⇄', text: msg }];
+    } else {
+      // 3x3 matrix: outer shape fixed per row, inner shape cycles across cols, colors swap in col 2
+      const rowSh = shPool.slice(0, 3);
+      const colSh = [shPool[1], shPool[2], shPool[0]];
+      const cA = colPool[0], cB = colPool[1];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          const swapped = (r + c) % 2 === 1;
+          cells.push(render({
+            outSh: rowSh[r],
+            inSh: colSh[c],
+            outCol: swapped ? cB : cA,
+            inCol: swapped ? cA : cB
+          }));
+        }
+      }
+      correctState = { outSh: rowSh[2], inSh: colSh[2], outCol: cA, inCol: cB };
+      callouts = [
+        { arrow: '→', text: 'The big outside shape stays the same in each row, and the little inside shape matches its column.' },
+        { arrow: '⇄', text: 'Outside and inside colors trade back and forth like a checkerboard!' }
+      ];
+    }
+
+    const expectedSig = sig(correctState);
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      () => ({
+        outSh: pick(shPool.slice(0, 4)),
+        inSh: pick(shPool.slice(0, 4)),
+        outCol: pick(colPool.slice(0, 3)),
+        inCol: pick(colPool.slice(0, 3))
+      })
+    );
+
+    return { skillId: 'nv_swap', skillName: 'Inner / Outer Swapping', format, cells, optionsSVG, correctIndex, callouts };
+  }
+
+  // --- Rule 6: Element Count & Geometric Progression ---
+  function genProgression(tier) {
+    const mode = pick(['dots', 'sides', 'rings']);
+    const color = pick(['teal', 'navy', 'yellow']);
+    const format = pick(['serial', 'matrix3x3']);
+
+    const renderDots = st => {
+      const n = st.val;
+      const coords = {
+        1: [[50, 50]],
+        2: [[34, 50], [66, 50]],
+        3: [[50, 30], [32, 64], [68, 64]],
+        4: [[34, 34], [66, 34], [34, 66], [66, 66]],
+        5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]],
+        6: [[32, 28], [68, 28], [32, 50], [68, 50], [32, 72], [68, 72]],
+        7: [[30, 26], [70, 26], [50, 40], [30, 54], [70, 54], [30, 76], [70, 76]],
+        8: [[28, 26], [50, 26], [72, 26], [28, 50], [72, 50], [28, 74], [50, 74], [72, 74]],
+        9: [[28, 28], [50, 28], [72, 28], [28, 50], [50, 50], [72, 50], [28, 72], [50, 72], [72, 72]]
+      };
+      const pts = coords[Math.max(1, Math.min(9, n))] || coords[1];
+      return svgWrap(pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="${COLORS[st.color]}" stroke="${COLORS.navy}" stroke-width="2.4"/>`).join(''));
+    };
+
+    const renderSides = st => svgWrap(drawPolygon(st.val, 50, 50, 33, COLORS[st.color], 3.4));
+
+    const renderRings = st => {
+      let s = '';
+      for (let i = st.val; i >= 1; i--) {
+        const r = 8 + i * 7.2;
+        const fill = i % 2 === 1 ? COLORS[st.color] : '#FFFFFF';
+        s += `<circle cx="50" cy="50" r="${r.toFixed(1)}" fill="${fill}" stroke="${COLORS.navy}" stroke-width="2.6"/>`;
+      }
+      return svgWrap(s);
+    };
+
+    const render = mode === 'dots' ? renderDots : mode === 'sides' ? renderSides : renderRings;
+    const sig = st => `${mode}|${st.val}|${st.color}`;
+
+    let cells = [], correctState, callouts = [];
+    if (mode === 'sides') {
+      // Polygon sides: 3,4,5,6,7,8
+      if (format === 'serial') {
+        const start = pick([3, 4]);
+        const dir = tier >= 3 && start === 4 && Math.random() < 0.4 ? -1 : 1;
+        const seq = dir === 1 ? [3, 4, 5, 6, 7] : [7, 6, 5, 4, 3];
+        for (let i = 0; i < 4; i++) cells.push(render({ val: seq[i], color }));
+        correctState = { val: seq[4], color };
+        callouts = [{ arrow: '→', text: dir === 1 ? 'Count the sides! The shape grows by +1 side each step (3 → 4 → 5 → 6 → 7).' : 'Count the sides! The shape loses 1 side each step.' }];
+      } else {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            if (r === 2 && c === 2) continue;
+            cells.push(render({ val: 3 + r + c, color }));
+          }
+        }
+        correctState = { val: 7, color };
+        callouts = [
+          { arrow: '→', text: '+1 polygon side moving right.' },
+          { arrow: '↓', text: '+1 polygon side moving down.' }
+        ];
+      }
+    } else if (mode === 'rings') {
+      if (format === 'serial') {
+        const up = Math.random() < 0.65;
+        const seq = up ? [1, 2, 3, 4] : [5, 4, 3, 2];
+        for (let i = 0; i < 3; i++) cells.push(render({ val: seq[i], color }));
+        correctState = { val: seq[3], color };
+        callouts = [{ arrow: '→', text: up ? 'Count the rings! Each step adds 1 more ring around the outside.' : 'Count the rings! Each step takes away 1 ring.' }];
+      } else {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            if (r === 2 && c === 2) continue;
+            cells.push(render({ val: 1 + r + c, color }));
+          }
+        }
+        correctState = { val: 5, color };
+        callouts = [
+          { arrow: '→', text: '+1 concentric ring across each row.' },
+          { arrow: '↓', text: '+1 concentric ring down each column.' }
+        ];
+      }
+    } else {
+      // dots
+      if (format === 'serial') {
+        const step = tier >= 3 ? 2 : 1;
+        const start = step === 2 ? 1 : randInt(1, 3);
+        const len = 4;
+        for (let i = 0; i < len - 1; i++) cells.push(render({ val: start + i * step, color }));
+        correctState = { val: start + (len - 1) * step, color };
+        callouts = [{ arrow: '→', text: `Adds +${step} dot${step > 1 ? 's' : ''} each step.` }];
+      } else {
+        const stepC = tier >= 4 ? 2 : 1;
+        const stepR = 1;
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3; c++) {
+            if (r === 2 && c === 2) continue;
+            cells.push(render({ val: 1 + c * stepC + r * stepR, color }));
+          }
+        }
+        correctState = { val: 1 + 2 * stepC + 2 * stepR, color };
+        callouts = [
+          { arrow: '→', text: `Adds +${stepC} dot${stepC > 1 ? 's' : ''} across each row.` },
+          { arrow: '↓', text: `Adds +${stepR} dot down each column.` }
+        ];
+      }
+    }
+
+    const expectedSig = sig(correctState);
+    const minV = mode === 'sides' ? 3 : 1;
+    const maxV = mode === 'dots' ? 9 : mode === 'sides' ? 8 : 5;
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      (attempt) => {
+        const val = randInt(minV, maxV);
+        const col = attempt > 20 ? pick(['navy', 'teal', 'yellow']) : correctState.color;
+        return { val, color: col };
+      }
+    );
+
+    return { skillId: 'nv_progression', skillName: 'Count & Geometric Progression', format, cells, optionsSVG, correctIndex, callouts };
+  }
+
+  // --- Rule 7: Spatial Folding, Continuous Pattern-Tile & Piece Assembly ---
+  function genSpatial(tier) {
+    const roll = Math.random();
+    const subType = roll < 0.36 ? 'fold' : roll < 0.68 ? 'quilt' : 'assembly';
+
+    if (subType === 'quilt') {
+      // Continuous Pattern-Tile Completion (Authentic NNAT3/NGAT 3x3 quilt!)
+      const cols = shuffle(['navy', 'teal', 'yellow']);
+      const [c1, c2, c3] = cols.map(k => COLORS[k]);
+      const kind = pick(['bullseye', 'diamond_quilt', 'cross_quilt']);
+
+      function buildScene(colA, colB, colC) {
+        if (kind === 'bullseye') {
+          return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+            <circle cx="150" cy="150" r="138" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="150" cy="150" r="96" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="150" cy="150" r="54" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>
+            <line x1="300" y1="0" x2="0" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>`;
+        }
+        if (kind === 'diamond_quilt') {
+          return `<rect x="0" y="0" width="300" height="300" fill="${colC}"/>
+            <polygon points="150,14 286,150 150,286 14,150" fill="${colA}" stroke="${COLORS.navy}" stroke-width="6"/>
+            <polygon points="150,62 238,150 150,238 62,150" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
+            <line x1="150" y1="0" x2="150" y2="300" stroke="${COLORS.navy}" stroke-width="5"/>
+            <line x1="0" y1="150" x2="300" y2="150" stroke="${COLORS.navy}" stroke-width="5"/>
+            <circle cx="42" cy="42" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="258" cy="42" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="42" cy="258" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
+            <circle cx="258" cy="258" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>`;
+        }
+        // cross_quilt
+        return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
+          <rect x="0" y="0" width="150" height="150" fill="${colC}"/>
+          <rect x="150" y="150" width="150" height="150" fill="${colC}"/>
+          <rect x="115" y="0" width="70" height="300" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+          <rect x="0" y="115" width="300" height="70" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
+          <rect x="65" y="65" width="170" height="170" fill="none" stroke="${colB}" stroke-width="14"/>
+          <rect x="65" y="65" width="170" height="170" fill="none" stroke="${COLORS.navy}" stroke-width="4"/>`;
+      }
+
+      const mainScene = buildScene(c1, c2, c3);
+      const swapScene = buildScene(c2, c1, c3);
+      const crop = (scene, vx, vy) => `<svg viewBox="${vx} ${vy} 100 100" xmlns="http://www.w3.org/2000/svg">${scene}</svg>`;
+
+      const cells = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) continue;
+          cells.push(crop(mainScene, c * 100, r * 100));
+        }
+      }
+
+      const renderTile = st => {
+        const sc = st.swap ? swapScene : mainScene;
+        return crop(sc, st.vx, st.vy);
+      };
+      const correctState = { vx: 200, vy: 200, swap: false };
+      const sig = st => `${st.vx}|${st.vy}|${st.swap ? 1 : 0}`;
+      const cands = [
+        { vx: 0, vy: 0, swap: false },
+        { vx: 200, vy: 0, swap: false },
+        { vx: 0, vy: 200, swap: false },
+        { vx: 200, vy: 200, swap: true },
+        { vx: 100, vy: 100, swap: false },
+        { vx: 100, vy: 200, swap: false },
+        { vx: 200, vy: 100, swap: false }
+      ];
+      const { optionsSVG, correctIndex } = buildValidatedOptions(
+        correctState,
+        renderTile,
+        sig,
+        cand => sig(cand) === sig(correctState),
+        attempt => cands[attempt % cands.length]
+      );
+
+      return {
+        skillId: 'nv_spatial',
+        skillName: 'Pattern-Tile Completion',
+        format: 'matrix3x3',
+        cells,
+        optionsSVG,
+        correctIndex,
+        callouts: [{ arrow: '🧩', text: 'Look at all 9 boxes as ONE big picture! Follow the lines and colors into the bottom-right corner so everything connects smoothly.' }]
+      };
+    }
+
+    if (subType === 'fold') {
+      // Paper folding: 4x4 grid of possible hole positions (0..3, 0..3)
+      const folds = tier <= 2 ? [pick(['V', 'H'])] : ['V', 'H'];
+      const holeShape = pick(['circle', 'square', 'triangle']);
+      const punch = folds.length === 1
+        ? (folds[0] === 'V' ? [randInt(0, 3), randInt(2, 3)] : [randInt(2, 3), randInt(0, 3)])
+        : [randInt(2, 3), randInt(2, 3)];
+
+      function unfoldHoles(pts, foldList) {
+        let res = pts.map(p => [...p]);
+        for (let i = foldList.length - 1; i >= 0; i--) {
+          const f = foldList[i];
+          const extra = res.map(([r, c]) => f === 'V' ? [r, 3 - c] : [3 - r, c]);
+          res = res.concat(extra);
+        }
+        // Deduplicate
+        const map = new Map();
+        res.forEach(([r, c]) => map.set(`${r},${c}`, [r, c]));
+        return [...map.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      }
+
+      const drawHole = (r, c) => {
+        const cx = 20 + c * 20, cy = 20 + r * 20;
+        if (holeShape === 'circle') return `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#1E293B"/>`;
+        if (holeShape === 'square') return `<rect x="${cx - 6}" y="${cy - 6}" width="12" height="12" fill="#1E293B"/>`;
+        return `<polygon points="${cx},${cy - 7} ${cx + 7},${cy + 6} ${cx - 7},${cy + 6}" fill="#1E293B"/>`;
+      };
+
+      const renderUnfolded = st => {
+        let s = `<rect x="10" y="10" width="80" height="80" rx="4" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>`;
+        s += `<line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+        s += `<line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+        for (const [r, c] of st.holes) s += drawHole(r, c);
+        return svgWrap(s);
+      };
+
+      // Build step SVGs for the spatial prompt
+      const steps = [];
+      if (folds[0] === 'V') {
+        steps.push(svgWrap(`
+          <rect x="10" y="10" width="40" height="80" fill="#E2E8F0" stroke="${COLORS.navy}" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="50" y="10" width="40" height="80" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>
+          <path d="M24,50 Q50,30 70,48" fill="none" stroke="#0D9488" stroke-width="3.2" marker-end="url(#arr)"/>
+          <polygon points="73,50 64,43 65,53" fill="#0D9488"/>
+        `));
+      } else {
+        steps.push(svgWrap(`
+          <rect x="10" y="10" width="80" height="40" fill="#E2E8F0" stroke="${COLORS.navy}" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="10" y="50" width="80" height="40" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>
+          <path d="M50,24 Q70,50 52,70" fill="none" stroke="#0D9488" stroke-width="3.2"/>
+          <polygon points="50,73 46,64 56,65" fill="#0D9488"/>
+        `));
+      }
+      if (folds.length === 2) {
+        steps.push(svgWrap(`
+          <rect x="50" y="10" width="40" height="40" fill="#E2E8F0" stroke="${COLORS.navy}" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="50" y="50" width="40" height="40" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>
+          <path d="M70,22 Q86,44 72,62" fill="none" stroke="#0D9488" stroke-width="3"/>
+          <polygon points="70,66 66,57 76,59" fill="#0D9488"/>
+        `));
+      }
+      // Final folded + punched view
+      const punchBox = folds.length === 2
+        ? `<rect x="50" y="50" width="40" height="40" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>`
+        : folds[0] === 'V'
+        ? `<rect x="50" y="10" width="40" height="80" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>`
+        : `<rect x="10" y="50" width="80" height="40" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>`;
+      steps.push(svgWrap(`
+        <rect x="10" y="10" width="80" height="80" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>
+        ${punchBox}
+        ${drawHole(punch[0], punch[1])}
+      `));
+
+      const correctHoles = unfoldHoles([punch], folds);
+      const correctState = { holes: correctHoles };
+      const sig = st => st.holes.map(([r, c]) => `${r}:${c}`).sort().join('|');
+      const expectedSig = sig(correctState);
+
+      const { optionsSVG, correctIndex } = buildValidatedOptions(
+        correctState,
+        renderUnfolded,
+        sig,
+        cand => sig(cand) === expectedSig,
+        () => {
+          const count = correctHoles.length;
+          const pts = [];
+          const used = new Set();
+          while (pts.length < count) {
+            const r = randInt(0, 3), c = randInt(0, 3);
+            const k = `${r},${c}`;
+            if (!used.has(k)) { used.add(k); pts.push([r, c]); }
+          }
+          return { holes: pts };
+        }
+      );
+
+      const desc = folds.length === 1
+        ? `Think of the ${folds[0] === 'V' ? 'up-and-down' : 'sideways'} fold as a mirror! Opening the paper copies the hole to the other side.`
+        : 'The paper was folded TWICE! Opening it up copies the punched hole into all 4 matching spots.';
+
+      return {
+        skillId: 'nv_spatial',
+        skillName: 'Spatial Folding & Assembly',
+        format: 'spatial',
+        cells: steps,
+        optionsSVG,
+        correctIndex,
+        callouts: [{ arrow: '📄', text: desc }]
+      };
+    }
+
+    // Subtype 3: Piece Assembly (14 distinct geometric templates!)
+    const colorA = pick(['teal', 'yellow', 'navy']);
+    const colorB = pick(['teal', 'yellow', 'navy'].filter(c => c !== colorA));
+    const colorC = ['teal', 'yellow', 'navy'].find(c => c !== colorA && c !== colorB);
+    const s3 = `stroke="${COLORS.navy}" stroke-width="3" stroke-linejoin="round"`;
+    const templates = [
+      { name: 'house', pieces: [`<polygon points="20,48 50,18 80,48" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="26" y="48" width="48" height="34" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'diamond_split', pieces: [`<polygon points="50,16 84,50 16,50" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="16,50 84,50 50,84" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'trapezoid_trio', pieces: [`<polygon points="16,74 34,26 34,74" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="34" y="26" width="32" height="48" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="66,26 84,74 66,74" fill="${COLORS[colorA]}" ${s3}/>`] },
+      { name: 'L_block', pieces: [`<rect x="22" y="18" width="26" height="64" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="48" y="56" width="32" height="26" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'rocket_tower', pieces: [`<polygon points="34,36 50,14 66,36" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="34" y="36" width="32" height="46" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="20,82 34,58 34,82" fill="${COLORS[colorC]}" ${s3}/>`] },
+      { name: 'bow_tie', pieces: [`<polygon points="16,24 50,50 16,76" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="84,24 50,50 84,76" fill="${COLORS[colorB]}" ${s3}/>`, `<circle cx="50" cy="50" r="11" fill="${COLORS[colorC]}" ${s3}/>`] },
+      { name: 'crown_top', pieces: [`<rect x="20" y="54" width="60" height="26" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="20,54 35,24 50,54" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="50,54 65,24 80,54" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'flag_banner', pieces: [`<rect x="24" y="16" width="14" height="68" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="38,16 80,34 38,52" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'bridge_arch', pieces: [`<rect x="18" y="42" width="18" height="40" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="64" y="42" width="18" height="40" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="14" y="22" width="72" height="20" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'chevron_arrow', pieces: [`<rect x="16" y="36" width="38" height="28" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="54,20 86,50 54,80" fill="${COLORS[colorB]}" ${s3}/>`] },
+      { name: 'hourglass_pair', pieces: [`<polygon points="24,18 76,18 50,50" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="24,82 76,82 50,50" fill="${COLORS[colorB]}" ${s3}/>`, `<circle cx="50" cy="50" r="8" fill="${COLORS[colorC]}" ${s3}/>`] },
+      { name: 'windmill_cross', pieces: [`<rect x="40" y="14" width="20" height="72" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="14" y="40" width="72" height="20" fill="${COLORS[colorB]}" ${s3}/>`, `<circle cx="50" cy="50" r="11" fill="${COLORS[colorC]}" ${s3}/>`] },
+      { name: 'twin_peaks', pieces: [`<polygon points="16,66 36,24 56,66" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="44,66 64,24 84,66" fill="${COLORS[colorB]}" ${s3}/>`, `<rect x="16" y="66" width="68" height="16" fill="${COLORS[colorC]}" ${s3}/>`] },
+      { name: 'boat_hull', pieces: [`<polygon points="16,58 84,58 72,82 28,82" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="48,16 78,54 48,54" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="44,26 24,54 44,54" fill="${COLORS[colorC]}" ${s3}/>`] }
+    ].map(t => ({ ...t, assembled: t.pieces }));
+
+    const tpl = pick(templates);
+    const pieceCells = tpl.pieces.map((p, idx) => svgWrap(`<g transform="translate(50 50) scale(0.86) rotate(${tier >= 3 ? idx * 90 : 0}) translate(-50 -50)">${p}</g>`));
+
+    const renderAssembled = st => {
+      if (st.kind === 'correct') return svgWrap(tpl.assembled.join(''));
+      if (st.kind === 'flip') return svgWrap(`<g transform="translate(50 50) scale(1 -1) translate(-50 -50)">${tpl.assembled.join('')}</g>`);
+      if (st.kind === 'wrong_col') {
+        const swapped = tpl.assembled.join('').replaceAll(COLORS[colorA], '__TMP__').replaceAll(COLORS[colorB], COLORS[colorA]).replaceAll('__TMP__', COLORS[colorB]);
+        return svgWrap(swapped);
+      }
+      if (st.kind === 'wrong_shape1') {
+        return svgWrap(`<circle cx="50" cy="50" r="32" fill="${COLORS[colorA]}" stroke="${COLORS.navy}" stroke-width="3"/><rect x="34" y="34" width="32" height="32" fill="${COLORS[colorB]}" stroke="${COLORS.navy}" stroke-width="3"/>`);
+      }
+      if (st.kind === 'wrong_shape2') {
+        return svgWrap(`<rect x="18" y="22" width="64" height="28" fill="${COLORS[colorA]}" stroke="${COLORS.navy}" stroke-width="3"/><polygon points="18,50 82,50 50,84" fill="${COLORS[colorB]}" stroke="${COLORS.navy}" stroke-width="3"/>`);
+      }
+      if (st.kind === 'wrong_shape3') {
+        return svgWrap(`<polygon points="20,20 80,20 50,80" fill="${COLORS[colorA]}" stroke="${COLORS.navy}" stroke-width="3"/><circle cx="50" cy="40" r="14" fill="${COLORS[colorB]}" stroke="${COLORS.navy}" stroke-width="3"/>`);
+      }
+      return svgWrap(`<rect x="18" y="18" width="30" height="64" fill="${COLORS[colorA]}" stroke="${COLORS.navy}" stroke-width="3"/><rect x="52" y="18" width="30" height="64" fill="${COLORS[colorB]}" stroke="${COLORS.navy}" stroke-width="3"/>`);
+    };
+
+    const correctState = { kind: 'correct' };
+    const distractors = tpl.name === 'diamond_split'
+      ? ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'wrong_shape4']
+      : ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'flip', 'wrong_shape4'];
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      renderAssembled,
+      st => st.kind,
+      st => st.kind === 'correct',
+      (attempt) => ({ kind: distractors[attempt % distractors.length] })
+    );
+
+    return {
+      skillId: 'nv_spatial',
+      skillName: 'Spatial Folding & Assembly',
+      format: 'spatial',
+      cells: pieceCells,
+      optionsSVG,
+      correctIndex,
+      callouts: [{ arrow: '🧩', text: 'Slide the puzzle pieces together like LEGO bricks—keep their exact shapes and colors!' }]
+    };
+  }
+
+  // --- Rule 8: Multi-Rule Synthesis (Combines 2 independent rules) ---
+  function genMulti(tier) {
+    // 3x3 matrix: Rule A across columns (rotation 90°), Rule B down rows (shading/color cycling)
+    const glyph = pick(['arrow', 'flag', 'lhook', 'notch']);
+    const colCycle = shuffle(['navy', 'teal', 'yellow']);
+    const fillCycle = tier >= 4 ? ['solid', 'striped', 'dotted'] : ['solid', 'striped', 'empty'];
+    const rotStep = pick([90, -90]);
+    const baseRot = pick([0, 90, 180, 270]);
+    const norm = a => ((a % 360) + 360) % 360;
+
+    const render = st => {
+      const pid = uid('mp');
+      const { defs, fillAttr } = buildPatternDefs(pid, st.fill, st.color);
+      const accent = st.color === 'yellow' ? COLORS.navy : COLORS.yellow;
+      return svgWrap(drawDirectionalGlyph(glyph, fillAttr, accent, norm(st.rot)), defs);
+    };
+    const sig = st => `${st.rot}|${st.fill}|${st.color}`;
+
+    const cells = [];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        if (r === 2 && c === 2) continue;
+        cells.push(render({
+          rot: norm(baseRot + c * rotStep),
+          fill: fillCycle[r],
+          color: colCycle[(r + c) % 3]
+        }));
+      }
+    }
+    const correctState = {
+      rot: norm(baseRot + 2 * rotStep),
+      fill: fillCycle[2],
+      color: colCycle[(2 + 2) % 3]
+    };
+    const expectedSig = sig(correctState);
+
+    const { optionsSVG, correctIndex } = buildValidatedOptions(
+      correctState,
+      render,
+      sig,
+      cand => sig(cand) === expectedSig,
+      (attempt) => {
+        // Deliberately violate 1 or both rules so distractors are realistic & strict
+        const mode = attempt % 4;
+        if (mode === 0) return { rot: norm(correctState.rot + 90), fill: correctState.fill, color: correctState.color };
+        if (mode === 1) return { rot: correctState.rot, fill: pick(fillCycle.filter(f => f !== correctState.fill)), color: correctState.color };
+        if (mode === 2) return { rot: correctState.rot, fill: correctState.fill, color: pick(colCycle.filter(c => c !== correctState.color)) };
+        return { rot: norm(correctState.rot + pick([90, 180, 270])), fill: pick(fillCycle), color: pick(colCycle) };
+      }
+    );
+
+    return {
+      skillId: 'nv_multi',
+      skillName: 'Multi-Rule Synthesis',
+      format: 'matrix3x3',
+      cells,
+      optionsSVG,
+      correctIndex,
+      callouts: [
+        { arrow: '↻', text: `Trick 1 (Across): Turn the shape 1 quarter-turn ${rotStep > 0 ? 'clockwise' : 'backwards'} each step.` },
+        { arrow: '↓', text: 'Trick 2 (Down): Match the shading pattern of the bottom row.' },
+        { arrow: '🎨', text: 'Trick 3 (Color): Every row needs all 3 colors—pick the missing color!' }
+      ]
+    };
+  }
+
+  const GENERATORS = {
+    nv_rotation: genRotation,
+    nv_reflection: genReflection,
+    nv_arithmetic: genArithmetic,
+    nv_shading: genShading,
+    nv_swap: genSwap,
+    nv_progression: genProgression,
+    nv_spatial: genSpatial,
+    nv_multi: genMulti
+  };
+
+  function generateQuestion(skillId) {
+    const st = loadStore();
+    const tier = (st.skills[skillId] && st.skills[skillId].tier) || 1;
+    const gen = GENERATORS[skillId] || genRotation;
+    const q = gen(tier);
+    q.tier = tier;
+    return q;
+  }
+
+  // =========================================================================
+  // 5. UI CONTROLLER (Teach / Smart Drill / Exam)
+  // =========================================================================
+  const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+  let mode = 'smart';
+  let questions = [];
+  let answers = [];
+  let timesMs = [];
+  let currentIndex = 0;
+  let qStartTime = 0;
+  let examTimerId = null;
+  let examSecondsLeft = 1800;
+  let inReview = false;
+  let sessionSaved = false;
+
+  const $ = id => document.getElementById(id);
+
+  // Check URL query param (?mode=smart|teach|exam&skill=...)
+  const params = new URLSearchParams(window.location.search);
+  const urlMode = params.get('mode');
+  const urlSkill = params.get('skill');
+  if (['smart', 'teach', 'exam'].includes(urlMode)) {
+    mode = urlMode;
+    document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
+  }
+  if (urlSkill && NV_SKILLS.some(s => s.id === urlSkill)) {
+    $('skillFilter').value = urlSkill;
+  }
+
+  function syncSetupUI() {
+    $('teachSkillRow').classList.toggle('hidden', mode !== 'teach');
+  }
+  syncSetupUI();
+
+  document.querySelectorAll('.mode-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      syncSetupUI();
+    });
+  });
+
+  function startSession() {
+    const count = mode === 'exam' ? 40 : 10;
+    let skillPlan = [];
+    if (mode === 'smart') {
+      skillPlan = pickSmartSkills(count);
+    } else if (mode === 'teach') {
+      const filt = $('skillFilter').value;
+      skillPlan = filt === 'all' ? pickSmartSkills(count) : Array(count).fill(filt);
+    } else {
+      // Exam: balanced 40 questions across all 8 families
+      for (let i = 0; i < count; i++) skillPlan.push(NV_SKILLS[i % NV_SKILLS.length].id);
+      skillPlan = shuffle(skillPlan);
+    }
+
+    questions = skillPlan.map(sid => generateQuestion(sid));
+    answers = Array(count).fill(null);
+    timesMs = Array(count).fill(0);
+    currentIndex = 0;
+    inReview = false;
+    sessionSaved = false;
+    sessionUpgrades = [];
+
+    $('screenSetup').classList.add('hidden');
+    $('screenSummary').classList.add('hidden');
+    $('screenPlay').classList.remove('hidden');
+
+    $('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Exam Mode';
+    $('hdrTier').classList.toggle('hidden', mode === 'exam');
+
+    clearInterval(examTimerId);
+    if (mode === 'exam') {
+      examSecondsLeft = 30 * 60;
+      $('hdrTimer').classList.remove('hidden');
+      updateTimerDisplay();
+      examTimerId = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerId);
+          finishSession();
+        }
+      }, 1000);
+      $('examNav').classList.remove('hidden');
+    } else {
+      $('hdrTimer').classList.add('hidden');
+      $('examNav').classList.add('hidden');
+    }
+
+    renderQuestion();
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+    const s = Math.max(0, examSecondsLeft) % 60;
+    $('hdrTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderStage(q) {
+    const stage = $('puzzleStage');
+    if (q.format === 'matrix3x3') {
+      stage.innerHTML = `<div class="matrix-3x3">
+        ${q.cells.map(c => `<div class="cell">${c}</div>`).join('')}
+        <div class="cell missing">${missingSVG()}</div>
+      </div>`;
+    } else if (q.format === 'analogy2x2') {
+      const arrow = `<svg width="28" height="28" viewBox="0 0 28 28"><path d="M4,14 H22 M16,8 L23,14 L16,20" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      stage.innerHTML = `<div class="matrix-2x2">
+        <div class="cell">${q.cells[0]}</div>
+        <div style="display:grid;place-items:center;">${arrow}</div>
+        <div class="cell">${q.cells[1]}</div>
+        <div class="cell">${q.cells[2]}</div>
+        <div style="display:grid;place-items:center;">${arrow}</div>
+        <div class="cell missing">${missingSVG()}</div>
+      </div>`;
+    } else if (q.format === 'serial') {
+      stage.innerHTML = `<div class="serial-strip">
+        ${q.cells.map(c => `<div class="cell">${c}</div>`).join('')}
+        <div class="cell missing">${missingSVG()}</div>
+      </div>`;
+    } else {
+      const sep = `<svg width="20" height="20" viewBox="0 0 20 20"><path d="M3,10 H16 M11,5 L16,10 L11,15" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      stage.innerHTML = `<div class="spatial-stage">
+        ${q.cells.map((c, idx) => `<div class="cell">${c}</div>${idx < q.cells.length - 1 ? sep : ''}`).join('')}
+        ${sep}
+        <div class="cell missing">${missingSVG()}</div>
+      </div>`;
+    }
+  }
+
+  function renderExamNav() {
+    if (mode !== 'exam' && !inReview) {
+      $('examNav').classList.add('hidden');
+      return;
+    }
+    $('examNav').classList.remove('hidden');
+    $('examNav').innerHTML = questions.map((q, i) => {
+      let cls = 'nav-dot';
+      if (i === currentIndex) cls += ' current';
+      else if (inReview) cls += (answers[i] === q.correctIndex ? ' rev-ok' : ' rev-bad');
+      else if (answers[i] !== null) cls += ' answered';
+      return `<button class="${cls}" data-idx="${i}">${i + 1}</button>`;
+    }).join('');
+    $('examNav').querySelectorAll('.nav-dot').forEach(b => {
+      b.addEventListener('click', () => {
+        if (!inReview && mode === 'exam') recordExamTime();
+        currentIndex = Number(b.dataset.idx);
+        renderQuestion();
+      });
+    });
+  }
+
+  function recordExamTime() {
+    if (qStartTime) {
+      timesMs[currentIndex] += (Date.now() - qStartTime);
+      qStartTime = Date.now();
+    }
+  }
+
+  function renderQuestion() {
+    const q = questions[currentIndex];
+    qStartTime = Date.now();
+
+    $('qCounter').textContent = `${currentIndex + 1} / ${questions.length}`;
+    $('progFill').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+    $('hdrTier').textContent = `Tier ${q.tier}`;
+
+    // Subtle Beat Your Best Pace indicator (hidden during Exam Mode)
+    const st = loadStore();
+    const bestMs = st.bestPaceByModule[MODULE_ID];
+    if (mode !== 'exam' && !inReview && bestMs) {
+      $('paceIndicator').textContent = `Best pace: ${(bestMs / 1000).toFixed(1)}s/Q`;
+    } else {
+      $('paceIndicator').textContent = '';
+    }
+
+    renderStage(q);
+
+    const answered = answers[currentIndex] !== null;
+    const showFeedback = inReview || (mode !== 'exam' && answered);
+
+    // Visual Rule Overlay
+    const overlay = $('ruleOverlay');
+    if (showFeedback) {
+      $('ruleFamilyLabel').textContent = `${q.skillName} • Tier ${q.tier}`;
+      $('ruleCallouts').innerHTML = q.callouts.map(c =>
+        `<div class="rule-callout"><span class="rule-arrow">${c.arrow}</span><span>${c.text}</span></div>`
+      ).join('');
+      overlay.classList.add('show');
+    } else {
+      overlay.classList.remove('show');
+    }
+
+    // Choices
+    const grid = $('choicesGrid');
+    grid.innerHTML = q.optionsSVG.map((svg, idx) => {
+      let cls = 'choice-btn';
+      if (showFeedback) {
+        if (idx === q.correctIndex) cls += ' correct';
+        else if (idx === answers[currentIndex]) cls += ' wrong';
+      } else if (answers[currentIndex] === idx) {
+        cls += ' selected';
+      }
+      const disabled = (inReview || (mode !== 'exam' && answered)) ? 'disabled' : '';
+      return `<button class="${cls}" data-choice="${idx}" ${disabled}>
+        <span class="choice-letter">${LETTERS[idx]}</span>
+        ${svg}
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleChoice(Number(btn.dataset.choice)));
+    });
+
+    // Feedback banner
+    const fb = $('feedbackBanner');
+    fb.className = 'feedback-banner';
+    if (showFeedback) {
+      if (answers[currentIndex] === q.correctIndex) {
+        fb.textContent = `🌟 Awesome! You got it! (${LETTERS[q.correctIndex]})`;
+        fb.classList.add('ok');
+      } else {
+        fb.textContent = answers[currentIndex] === null
+          ? `💡 Skipped — The answer is ${LETTERS[q.correctIndex]}`
+          : `💡 Good try! The answer is ${LETTERS[q.correctIndex]} — check the trick!`;
+        fb.classList.add('bad');
+      }
+    }
+
+    // Buttons: ALWAYS allow going back to review previous answers!
+    $('btnPrev').classList.toggle('hidden', currentIndex === 0);
+    const isLast = currentIndex === questions.length - 1;
+    $('btnNext').classList.toggle('hidden', isLast || (mode !== 'exam' && !inReview && !answered));
+    $('btnFinishExam').classList.toggle('hidden', inReview || !(mode === 'exam' ? isLast : (isLast && answered)));
+    $('btnFinishExam').textContent = mode === 'exam' ? 'Submit Exam' : 'See Results';
+    $('btnBackSummary').classList.toggle('hidden', !inReview);
+
+    // Reset note drawer per question
+    $('noteDrawer').classList.add('hidden');
+    $('noteInput').value = q._savedNote || '';
+    $('btnFlagNote').textContent = q._savedNote ? '🚩 Note Saved ✓' : '🚩 Add Note';
+    $('btnFlagNote').classList.toggle('saved', !!q._savedNote);
+
+    renderExamNav();
+  }
+
+  $('btnFlagNote').addEventListener('click', () => {
+    $('noteDrawer').classList.toggle('hidden');
+    if (!$('noteDrawer').classList.contains('hidden')) $('noteInput').focus();
+  });
+  $('btnCancelNote').addEventListener('click', () => $('noteDrawer').classList.add('hidden'));
+  $('btnSaveNote').addEventListener('click', () => {
+    const q = questions[currentIndex];
+    const txt = $('noteInput').value.trim();
+    if (!txt) return;
+    q._savedNote = txt;
+    const st = loadStore();
+    st.flaggedNotes.push({
+      id: 'note_' + Date.now(),
+      ts: Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      skillId: q.skillId,
+      skillName: q.skillName,
+      tier: q.tier,
+      correctLetter: LETTERS[q.correctIndex],
+      note: txt,
+      stageHTML: $('puzzleStage').innerHTML,
+      choicesHTML: q.optionsSVG
+    });
+    if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
+    saveStore(st);
+    $('noteDrawer').classList.add('hidden');
+    $('btnFlagNote').textContent = '🚩 Note Saved ✓';
+    $('btnFlagNote').classList.add('saved');
+  });
+
+  let sessionUpgrades = [];
+  let lastSummaryRes = null;
+
+  function syncSoundBtn() {
+    const st = loadStore();
+    const on = st.gamify.soundOn !== false;
+    $('btnSound').textContent = on ? '🔊' : '🔇';
+  }
+  syncSoundBtn();
+  $('btnSound').addEventListener('click', () => {
+    const st = loadStore();
+    st.gamify.soundOn = st.gamify.soundOn === false;
+    saveStore(st);
+    syncSoundBtn();
+  });
+
+  function handleChoice(idx) {
+    const q = questions[currentIndex];
+    const elapsed = Date.now() - qStartTime;
+    answers[currentIndex] = idx;
+
+    if (mode === 'exam') {
+      timesMs[currentIndex] += elapsed;
+      qStartTime = Date.now();
+      renderQuestion();
+    } else {
+      timesMs[currentIndex] = elapsed;
+      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed);
+      if (res.upgraded) sessionUpgrades.push(`${q.skillName}: Tier ${res.oldTier} → Tier ${res.tier}!`);
+      if (idx === q.correctIndex) playChime('ok');
+      renderQuestion();
+    }
+  }
+
+  function buildSessionShareText(res) {
+    const lines = [
+      `NGAT–Nonverbal Result (${todayStr()})`,
+      `Mode: ${mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Exam Mode'}`,
+      `Score: ${res.correct} / ${res.total} (${Math.round((res.correct / res.total) * 100)}%)`,
+      `Median Pace: ${(res.medMs / 1000).toFixed(1)}s / question`,
+      `Stars Earned: +${res.starsEarned} ⭐ (Total: ${res.totalStars} ⭐)`,
+      `Daily Streak: ${res.streak} day(s)`
+    ];
+    if (sessionUpgrades.length) lines.push(`Skill Upgrades: ${sessionUpgrades.join(', ')}`);
+    if (res.unlockedGift) lines.push(`🎁 REAL-WORLD GIFT UNLOCKED: ${res.unlockedGift.title}!`);
+    return lines.join('\n');
+  }
+
+  function finishSession() {
+    clearInterval(examTimerId);
+    if (!sessionSaved) {
+      if (mode === 'exam') {
+        recordExamTime();
+        for (let i = 0; i < questions.length; i++) {
+          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 15000);
+          if (r.upgraded) sessionUpgrades.push(`${questions[i].skillName}: Tier ${r.oldTier} → Tier ${r.tier}!`);
+        }
+      }
+      const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades);
+      lastSummaryRes = res;
+      sessionSaved = true;
+
+      $('sumStarsBox').textContent = `⭐ +${res.starsEarned} Stars Earned!`;
+      $('sumScore').textContent = `${res.correct} / ${res.total}`;
+      $('sumAcc').textContent = `${Math.round((res.correct / res.total) * 100)}%`;
+      $('sumMedian').textContent = `${(res.medMs / 1000).toFixed(1)}s`;
+      $('sumStreak').textContent = `${res.streak} day${res.streak === 1 ? '' : 's'}`;
+      $('sumTotalStars').textContent = `${res.totalStars} ⭐`;
+      $('sumPaceBadge').classList.toggle('hidden', !res.beatBestPace);
+
+      const upEl = $('sumUpgrades');
+      if (sessionUpgrades.length) {
+        upEl.innerHTML = `🚀 <strong>Mastery Upgraded! (+${sessionUpgrades.length * 15} ⭐)</strong><br>${sessionUpgrades.map(u => `• ${u}`).join('<br>')}`;
+        upEl.classList.remove('hidden');
+      } else {
+        upEl.classList.add('hidden');
+      }
+
+      const giftEl = $('sumGiftBanner');
+      if (res.unlockedGift) {
+        giftEl.innerHTML = `🎁 <strong>REAL-WORLD GIFT UNLOCKED!</strong> Show Mom or Dad: <u>${res.unlockedGift.title}</u>`;
+        giftEl.classList.remove('hidden');
+      } else {
+        giftEl.classList.add('hidden');
+      }
+
+      playChime('win');
+      if (res.correct / Math.max(1, res.total) >= 0.7) fireConfetti();
+    }
+    $('screenPlay').classList.add('hidden');
+    $('screenSummary').classList.remove('hidden');
+  }
+
+  $('btnEmailResult').addEventListener('click', () => {
+    if (!lastSummaryRes) return;
+    const to = encodeURIComponent(lastSummaryRes.parentEmail || '');
+    const sub = encodeURIComponent(`NGAT–Nonverbal Result: ${lastSummaryRes.correct}/${lastSummaryRes.total}`);
+    const body = encodeURIComponent(buildSessionShareText(lastSummaryRes));
+    window.location.href = `mailto:${to}?subject=${sub}&body=${body}`;
+  });
+  $('btnShareResult').addEventListener('click', async () => {
+    if (!lastSummaryRes) return;
+    const text = buildSessionShareText(lastSummaryRes);
+    if (navigator.share) {
+      try { await navigator.share({ title: 'NGAT–Nonverbal Result', text }); return; } catch (e) {}
+    }
+    try { await navigator.clipboard.writeText(text); alert('Result copied to clipboard!'); }
+    catch (e) { prompt('Copy result:', text); }
+  });
+
+  $('btnStart').addEventListener('click', startSession);
+  $('btnPrev').addEventListener('click', () => {
+    if (!inReview && mode === 'exam') recordExamTime();
+    if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+  });
+  $('btnNext').addEventListener('click', () => {
+    if (!inReview && mode === 'exam') recordExamTime();
+    if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+  });
+  $('btnFinishExam').addEventListener('click', finishSession);
+  $('btnReview').addEventListener('click', () => {
+    inReview = true;
+    currentIndex = 0;
+    $('screenSummary').classList.add('hidden');
+    $('screenPlay').classList.remove('hidden');
+    renderQuestion();
+  });
+  $('btnBackSummary').addEventListener('click', () => {
+    $('screenPlay').classList.add('hidden');
+    $('screenSummary').classList.remove('hidden');
+  });
+  $('btnPlayAgain').addEventListener('click', () => {
+    $('screenSummary').classList.add('hidden');
+    $('screenSetup').classList.remove('hidden');
+  });
+
+  // Expose generator hook for automated testing if needed
+  window.__NGAT_NV_TEST__ = { generateQuestion, NV_SKILLS };
+})();
+</script>
+</body>
+</html>
