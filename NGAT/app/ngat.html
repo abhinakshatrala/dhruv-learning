@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dhruv's Personal Learning Plan · Parent &amp; Tools</title>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+  body {
+    padding-bottom: 64px;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 28px auto 0;
+    padding: 0 24px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Hub Top Welcome + Compact Profile Strip */
+  .hub-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 240px;
+  }
+  .avatar-stage {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+  .avatar-stage:hover { border-color: var(--primary); }
+  .avatar-stage svg { width: 50px; height: 50px; }
+  .avatar-edit-tag {
+    position: absolute;
+    bottom: -7px;
+    background: var(--text);
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .rank-info { flex: 1; min-width: 200px; }
+  .rank-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+  .rank-pill {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rank-stars {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .rank-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 2px 0 0;
+  }
+  .hero-progress {
+    min-width: 240px;
+    flex: 0 1 320px;
+  }
+  .xp-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 8px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.4s ease;
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 720px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .kpi-card-val {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kpi-card-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Section Bar */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 26px 0 14px;
+  }
+  .section-bar h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .section-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Module Cards */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .module-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+  .module-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+  .module-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .module-card.accent-sage .module-icon {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .module-title h2 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .module-title p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .module-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
+  .exam-unlock-bar {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .exam-unlock-track {
+    height: 6px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .exam-unlock-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .mode-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .mode-actions .btn-primary,
+  .mode-actions .btn-teal {
+    grid-column: 1 / -1;
+  }
+
+  /* Buddy & Trophy Room */
+  .wardrobe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .wardrobe-opt {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    touch-action: manipulation;
+  }
+  .wardrobe-opt:hover:not(.locked) { border-color: var(--primary-border); background: var(--surface-2); }
+  .wardrobe-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .wardrobe-opt.locked { opacity: 0.5; cursor: not-allowed; }
+  .wardrobe-opt svg { width: 54px; height: 54px; display: block; margin: 0 auto 6px; }
+  .wardrobe-lbl { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .wardrobe-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  .trophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .trophy-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+    opacity: 0.5;
+    filter: grayscale(0.85);
+  }
+  .trophy-tile.earned {
+    opacity: 1;
+    filter: none;
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+  .trophy-emoji { font-size: 1.7rem; margin-bottom: 6px; }
+  .trophy-name { font-size: 0.86rem; font-weight: 700; color: var(--text); }
+  .trophy-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+  /* Learn Patterns Tab */
+  .learn-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .learn-hero h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; }
+  .learn-hero p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+  .learn-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 26px 0 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .pattern-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pattern-visual {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: grid;
+    place-items: center;
+    min-height: 78px;
+  }
+  .pattern-visual svg { width: 100%; max-width: 240px; height: 64px; display: block; }
+  .pattern-card h4 { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--text); }
+  .pattern-trick {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--text-soft);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .pattern-trick strong { color: var(--primary); font-weight: 600; }
+
+  /* Skill Mastery Grid */
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px;
+  }
+  .section-header h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; }
+  .legend { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .b-new { background: var(--surface-3); color: var(--muted); }
+  .b-bronze { background: #FEF3C7; color: #92400E; }
+  .b-silver { background: #E4E4E7; color: #3F3F46; }
+  .b-gold { background: #FEF08A; color: #854D0E; }
+  .b-mastered { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+
+  .mastery-group { margin-bottom: 26px; }
+  .mastery-group h3 {
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 12px;
+  }
+  .skill-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .skill-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .skill-name { font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: var(--text); }
+  .tier-dots { display: flex; gap: 4px; align-items: center; }
+  .tier-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .tier-dot.on { background: var(--primary); }
+  .skill-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Parent Dashboard Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  input[type="text"], input[type="number"], input[type="email"], select {
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    font-family: inherit;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.1);
+  }
+  .gift-admin-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
+  .gift-admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .flagged-card {
+    border: 1px solid var(--amber-border);
+    background: var(--amber-bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .flagged-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .flagged-note-txt {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+  }
+  .flagged-thumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .flagged-thumb {
+    width: 52px;
+    height: 52px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    padding: 3px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    overflow: hidden;
+  }
+  .flagged-thumb svg { width: 100%; height: 100%; }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    background: var(--surface-2);
+    font-weight: 600;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--text);
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 12px 28px rgba(24, 24, 27, 0.22);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.22s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 760px) {
+    header.app-header { padding: 12px 16px; }
+    main { padding: 0 16px; margin-top: 20px; }
+    .nav-tabs { width: 100%; justify-content: space-between; }
+    .tab-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <a href="../index.html" class="btn btn-outline btn-sm" style="margin-right:4px;">← Today</a>
+      <div class="brand-logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="22,42 26,18 44,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="78,42 74,18 56,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="20,44 80,44 50,84" fill="#F97316" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/><polygon points="34,62 66,62 50,84" fill="#FFFFFF"/><circle cx="40" cy="52" r="3.5" fill="#18181B"/><circle cx="60" cy="52" r="3.5" fill="#18181B"/><circle cx="50" cy="79" r="4" fill="#18181B"/></svg></div>
+      <div>
+        <h1>Dhruv's Personal Learning Plan</h1>
+        <p>Parent &amp; Tools</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+      <button class="tab-btn active" data-tab="hub" role="tab">Practice</button>
+      <button class="tab-btn" data-tab="learn" role="tab">Learn Guide</button>
+      <button class="tab-btn" data-tab="mastery" role="tab">Mastery</button>
+      <button class="tab-btn" data-tab="buddy" role="tab">Profile</button>
+      <button class="tab-btn" data-tab="parent" role="tab">Parent <span id="tabNoteBadge" class="tab-note-badge" style="display:none;">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: PRACTICE HUB -->
+  <section id="tab-hub" class="panel active">
+    <!-- Compact Explorer Rank & Buddy Strip -->
+    <div class="hub-hero">
+      <div class="hero-left">
+        <div class="avatar-stage" id="heroAvatarBtn" title="Customize your Study Buddy">
+          <div id="heroAvatarSVG"></div>
+          <span class="avatar-edit-tag">Edit</span>
+        </div>
+        <div class="rank-info">
+          <div class="rank-badge-row">
+            <span class="rank-pill" id="rankLevelPill">Level 1</span>
+            <span class="rank-stars" id="rankStarsTotal">0 Stars</span>
+          </div>
+          <h2 class="rank-name" id="rankName">Pattern Cadet</h2>
+        </div>
+      </div>
+      <div class="hero-progress">
+        <div class="xp-row">
+          <span id="rankNextLbl">Next: Puzzle Scout</span>
+          <span id="rankNextPct">0 / 60 Stars</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="rankBar" style="width:0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4-Card KPI Summary Strip -->
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-card-label">Overall Accuracy</div>
+        <div class="kpi-card-val" id="hdrAccuracy">—</div>
+        <div class="kpi-card-sub" id="hdrQuestionsSub">0 questions answered</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Study Streak</div>
+        <div class="kpi-card-val" id="hdrStreak">0 days</div>
+        <div class="kpi-card-sub" id="hdrBestStreak">Personal best: 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Sessions Done</div>
+        <div class="kpi-card-val" id="hdrSessions">0</div>
+        <div class="kpi-card-sub" id="hdrStars">0 stars earned</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-card-label">Skills Mastered</div>
+        <div class="kpi-card-val" id="hdrMastered">0 / 43</div>
+        <div class="kpi-card-sub">Across 5 modules</div>
+      </div>
+    </div>
+
+    <!-- Section: NGAT Reasoning Prep -->
+    <div class="section-bar">
+      <h2>NGAT Reasoning Prep</h2>
+      <span class="section-tag">3 Modules · Level D</span>
+    </div>
+
+    <div class="modules-grid">
+      <!-- Nonverbal -->
+      <article class="module-card nv">
+        <div class="module-head">
+          <div class="module-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+              <circle cx="17" cy="7" r="4"/>
+              <polygon points="7,14 11,21 3,21"/>
+              <rect x="13" y="13" width="8" height="8" rx="1.5" stroke-dasharray="3 2"/>
+            </svg>
+          </div>
+          <div class="module-title" style="flex:1">
+            <h2>NGAT–Nonverbal</h2>
+            <p>Matrices, analogies, serial strips &amp; spatial folding across 8 rule families.</p>
+          </div>
+        </div>
+        <div class="module-kpis">
+          <div><div class="kpi-val" id="nvTier">T1.0</div><div class="kpi-lbl">Avg Tier</div></div>
+          <div><div class="kpi-val" id="nvAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
+          <div><div class="kpi-val" id="nvPace">—</div><div class="kpi-lbl">Best Pace</div></div>
+        </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>Exam Unlock Progress</span><span id="nvUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="nvUnlockBar" style="width:0%"></div></div>
+        </div>
+        <div class="mode-actions">
+          <a class="btn btn-primary" href="nonverbal.html?mode=smart">Start Smart Drill (10 Q)</a>
+          <a class="btn btn-outline" href="nonverbal.html?mode=teach">Teach Mode</a>
+          <a class="btn btn-locked" id="nvExamBtn" href="nonverbal.html?mode=exam">Exam (0/10)</a>
+        </div>
+      </article>
+
+      <!-- Quantitative -->
+      <article class="module-card qt">
+        <div class="module-head">
+          <div class="module-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="20" x2="20" y2="20"/>
+              <line x1="12" y1="20" x2="12" y2="6"/>
+              <line x1="5" y1="10" x2="19" y2="7"/>
+              <circle cx="6" cy="13.5" r="2.2"/>
+              <rect x="16" y="9" width="4" height="4" rx="0.6"/>
+            </svg>
+          </div>
+          <div class="module-title" style="flex:1">
+            <h2>NGAT–Quantitative</h2>
+            <p>Number matrices, visual balance scales, domino grids &amp; fractions.</p>
+          </div>
+        </div>
+        <div class="module-kpis">
+          <div><div class="kpi-val" id="qtTier">T1.0</div><div class="kpi-lbl">Avg Tier</div></div>
+          <div><div class="kpi-val" id="qtAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
+          <div><div class="kpi-val" id="qtPace">—</div><div class="kpi-lbl">Best Pace</div></div>
+        </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>Exam Unlock Progress</span><span id="qtUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="qtUnlockBar" style="width:0%"></div></div>
+        </div>
+        <div class="mode-actions">
+          <a class="btn btn-primary" href="quantitative.html?mode=smart">Start Smart Drill (10 Q)</a>
+          <a class="btn btn-outline" href="quantitative.html?mode=teach">Teach Mode</a>
+          <a class="btn btn-locked" id="qtExamBtn" href="quantitative.html?mode=exam">Exam (0/10)</a>
+        </div>
+      </article>
+
+      <!-- Verbal -->
+      <article class="module-card vb">
+        <div class="module-head">
+          <div class="module-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <line x1="9" y1="4" x2="9" y2="20"/>
+              <line x1="15" y1="4" x2="15" y2="20"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+            </svg>
+          </div>
+          <div class="module-title" style="flex:1">
+            <h2>NGAT–Verbal</h2>
+            <p>Zero-reading 2×3 visual concept grids with 198 icons across 12 axes.</p>
+          </div>
+        </div>
+        <div class="module-kpis">
+          <div><div class="kpi-val" id="vbTier">T1.0</div><div class="kpi-lbl">Avg Tier</div></div>
+          <div><div class="kpi-val" id="vbAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
+          <div><div class="kpi-val" id="vbPace">—</div><div class="kpi-lbl">Best Pace</div></div>
+        </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>Exam Unlock Progress</span><span id="vbUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="vbUnlockBar" style="width:0%"></div></div>
+        </div>
+        <div class="mode-actions">
+          <a class="btn btn-primary" href="verbal.html?mode=smart">Start Smart Drill (10 Q)</a>
+          <a class="btn btn-outline" href="verbal.html?mode=teach">Teach Mode</a>
+          <a class="btn btn-locked" id="vbExamBtn" href="verbal.html?mode=exam">Exam (0/10)</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Section: Core Academics -->
+    <div class="section-bar">
+      <h2>Core Academics</h2>
+      <span class="section-tag">2 Modules</span>
+    </div>
+
+    <div class="modules-grid">
+      <!-- Mathematics -->
+      <article class="module-card accent-sage">
+        <div class="module-head">
+          <div class="module-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <div class="module-title" style="flex:1">
+            <h2>Mathematics</h2>
+            <p>Place value, multi-digit arithmetic, fractions, decimals, geometry, measurement &amp; word problems.</p>
+          </div>
+        </div>
+        <div class="module-kpis">
+          <div><div class="kpi-val" id="maTier">T1.0</div><div class="kpi-lbl">Avg Tier</div></div>
+          <div><div class="kpi-val" id="maAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
+          <div><div class="kpi-val" id="maPace">—</div><div class="kpi-lbl">Best Pace</div></div>
+        </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>Exam Unlock Progress</span><span id="maUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="maUnlockBar" style="width:0%"></div></div>
+        </div>
+        <div class="mode-actions">
+          <a class="btn btn-primary" href="math.html?mode=smart">Start Smart Drill (10 Q)</a>
+          <a class="btn btn-outline" href="math.html?mode=teach">Teach Mode</a>
+          <a class="btn btn-locked" id="maExamBtn" href="math.html?mode=exam">Exam (0/10)</a>
+        </div>
+      </article>
+
+      <!-- English -->
+      <article class="module-card accent-sage">
+        <div class="module-head">
+          <div class="module-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <div class="module-title" style="flex:1">
+            <h2>English</h2>
+            <p>Reading comprehension, context vocabulary, grammar, sentence craft, roots, idioms &amp; spelling.</p>
+          </div>
+        </div>
+        <div class="module-kpis">
+          <div><div class="kpi-val" id="enTier">T1.0</div><div class="kpi-lbl">Avg Tier</div></div>
+          <div><div class="kpi-val" id="enAcc">—</div><div class="kpi-lbl">Accuracy</div></div>
+          <div><div class="kpi-val" id="enPace">—</div><div class="kpi-lbl">Best Pace</div></div>
+        </div>
+        <div class="exam-unlock-bar">
+          <div style="display:flex; justify-content:space-between;"><span>Exam Unlock Progress</span><span id="enUnlockTxt">0 / 10 Smart Drills</span></div>
+          <div class="exam-unlock-track"><div class="exam-unlock-fill" id="enUnlockBar" style="width:0%"></div></div>
+        </div>
+        <div class="mode-actions">
+          <a class="btn btn-primary" href="english.html?mode=smart">Start Smart Drill (10 Q)</a>
+          <a class="btn btn-outline" href="english.html?mode=teach">Teach Mode</a>
+          <a class="btn btn-locked" id="enExamBtn" href="english.html?mode=exam">Exam (0/10)</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TAB 2: LEARN PATTERNS FIRST -->
+  <section id="tab-learn" class="panel">
+    <div class="learn-hero">
+      <h2>Pattern Guide &amp; Visual Strategies</h2>
+      <p>The real NGAT has <strong>zero reading inside the questions</strong>, but the same core logic patterns repeat. Review each visual rule below, then open <strong>Practice →</strong> to try it in untimed Teach Mode.</p>
+    </div>
+
+    <!-- NONVERBAL PATTERNS -->
+    <div class="learn-section-title">Nonverbal Reasoning · 7 Visual Patterns</div>
+    <div class="learn-grid">
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="6" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><polygon points="32,14 44,30 36,30 36,50 28,50 28,30 20,30" fill="#3730A3" stroke="#18181B" stroke-width="2"/><text x="68" y="38" font-size="18" font-weight="700" fill="#71717A">→</text><rect x="86" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><g transform="rotate(90 112 32)"><polygon points="112,14 124,30 116,30 116,50 108,50 108,30 100,30" fill="#3730A3" stroke="#18181B" stroke-width="2"/></g><text x="148" y="38" font-size="18" font-weight="700" fill="#71717A">→</text><rect x="166" y="6" width="52" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><g transform="rotate(180 192 32)"><polygon points="192,14 204,30 196,30 196,50 188,50 188,30 180,30" fill="#2F855A" stroke="#18181B" stroke-width="2"/></g></svg>
+        </div>
+        <h4>1. Turning / Rotation</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Watch which way the arrow, flag, or corner points—does it turn 90° (a quarter-turn) or 45° each step?</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_rotation">Practice Rotation →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="24" y="6" width="54" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><line x1="40" y1="14" x2="40" y2="50" stroke="#18181B" stroke-width="3.5"/><polygon points="42,15 68,24 42,34" fill="#3730A3" stroke="#18181B" stroke-width="2"/><line x1="120" y1="8" x2="120" y2="56" stroke="#2F855A" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="162" y="6" width="54" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><line x1="200" y1="14" x2="200" y2="50" stroke="#18181B" stroke-width="3.5"/><polygon points="198,15 172,24 198,34" fill="#3730A3" stroke="#18181B" stroke-width="2"/></svg>
+        </div>
+        <h4>2. Mirror Flip (Reflection)</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Imagine holding a mirror between the boxes—did the shape flip left-to-right or upside-down?</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_reflection">Practice Reflection →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="6" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><circle cx="22" cy="22" r="6" fill="#18181B"/><circle cx="42" cy="42" r="6" fill="#18181B"/><text x="68" y="38" font-size="18" font-weight="700" fill="#3730A3">+</text><rect x="86" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><circle cx="122" cy="22" r="6" fill="#18181B"/><text x="148" y="38" font-size="18" font-weight="700" fill="#3730A3">=</text><rect x="166" y="6" width="52" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><circle cx="182" cy="22" r="6" fill="#18181B"/><circle cx="202" cy="22" r="6" fill="#18181B"/><circle cx="202" cy="42" r="6" fill="#18181B"/></svg>
+        </div>
+        <h4>3. Shape Math (Add / Cancel)</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Stack Box 1 on top of Box 2! Sometimes dots/lines <strong>combine</strong>, and sometimes overlapping ones <strong>cancel out</strong>.</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_arithmetic">Practice Shape Math →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="6" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><circle cx="32" cy="32" r="16" fill="#18181B"/><rect x="94" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><circle cx="120" cy="32" r="16" fill="#3730A3" stroke="#18181B" stroke-width="2.5"/><line x1="108" y1="22" x2="132" y2="42" stroke="#fff" stroke-width="3"/><line x1="114" y1="18" x2="136" y2="36" stroke="#fff" stroke-width="3"/><rect x="182" y="6" width="52" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><circle cx="208" cy="32" r="16" fill="#fff" stroke="#18181B" stroke-width="2.5"/></svg>
+        </div>
+        <h4>4. One of Each (Shading Cycle)</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Check every row and column—each one usually needs <strong>1 solid, 1 striped/dotted, and 1 empty</strong> shape.</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_shading">Practice Shading →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="26" y="6" width="54" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><rect x="37" y="16" width="32" height="32" rx="3" fill="#3730A3" stroke="#18181B" stroke-width="2.2"/><circle cx="53" cy="32" r="8" fill="#F0FDF4" stroke="#18181B" stroke-width="2"/><text x="112" y="38" font-size="20" font-weight="700" fill="#18181B">⇄</text><rect x="160" y="6" width="54" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><circle cx="187" cy="32" r="17" fill="#F0FDF4" stroke="#18181B" stroke-width="2.2"/><rect x="180" y="25" width="14" height="14" rx="2" fill="#3730A3" stroke="#18181B" stroke-width="2"/></svg>
+        </div>
+        <h4>5. Inside ↔ Outside Swap</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Check if the big outer frame and the small inner shape (or their colors) traded places.</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_swap">Practice Swapping →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="6" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><polygon points="32,16 48,46 16,46" fill="#EEF2FF" stroke="#18181B" stroke-width="2.2"/><text x="68" y="38" font-size="16" font-weight="700" fill="#71717A">+1</text><rect x="94" y="6" width="52" height="52" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><rect x="106" y="18" width="28" height="28" fill="#EEF2FF" stroke="#18181B" stroke-width="2.2"/><text x="156" y="38" font-size="16" font-weight="700" fill="#71717A">+1</text><rect x="182" y="6" width="52" height="52" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><polygon points="208,16 224,28 218,46 198,46 192,28" fill="#EEF2FF" stroke="#18181B" stroke-width="2.2"/></svg>
+        </div>
+        <h4>6. Counting Up / Down</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Count the <strong>dots, rings, or polygon sides</strong> (3 → 4 → 5 → 6) moving across or down.</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_progression">Practice Counting →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="14" y="8" width="24" height="48" fill="#E5E7EB" stroke="#18181B" stroke-width="1.8" stroke-dasharray="3 2"/><rect x="38" y="8" width="24" height="48" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><circle cx="50" cy="24" r="5" fill="#18181B"/><text x="92" y="38" font-size="18" font-weight="700" fill="#3730A3">→</text><rect x="132" y="8" width="48" height="48" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><line x1="156" y1="8" x2="156" y2="56" stroke="#71717A" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="144" cy="24" r="5" fill="#18181B"/><circle cx="168" cy="24" r="5" fill="#18181B"/></svg>
+        </div>
+        <h4>7. Paper Folding &amp; Pieces</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Every fold acts like a <strong>mirror crease</strong>—unfolding doubles the punched holes symmetrically.</p>
+        <a class="btn btn-outline btn-sm" href="nonverbal.html?mode=teach&skill=nv_spatial">Practice Spatial →</a>
+      </div>
+    </div>
+
+    <!-- QUANTITATIVE PATTERNS -->
+    <div class="learn-section-title">Quantitative Reasoning · 5 Math-Logic Patterns</div>
+    <div class="learn-grid">
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="18" y="10" width="44" height="44" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><text x="40" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#18181B">4</text><text x="76" y="39" text-anchor="middle" font-size="18" font-weight="700" fill="#3730A3">+</text><rect x="90" y="10" width="44" height="44" rx="6" fill="#fff" stroke="#18181B" stroke-width="2"/><text x="112" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#18181B">7</text><text x="148" y="39" text-anchor="middle" font-size="18" font-weight="700" fill="#3730A3">=</text><rect x="162" y="10" width="48" height="44" rx="6" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><text x="186" y="39" text-anchor="middle" font-size="22" font-weight="700" fill="#3730A3">11</text></svg>
+        </div>
+        <h4>1. Row &amp; Column Math</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Test if First + Second = Third, First − Second = Third, or First × Second = Third across rows and columns.</p>
+        <a class="btn btn-outline btn-sm" href="quantitative.html?mode=teach&skill=qt_matrix_addsub">Practice Matrices →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><polygon points="120,44 108,58 132,58" fill="#18181B"/><line x1="36" y1="44" x2="204" y2="44" stroke="#18181B" stroke-width="3.5"/><rect x="46" y="20" width="22" height="22" rx="3" fill="#3730A3" stroke="#18181B" stroke-width="2"/><circle cx="164" cy="31" r="10" fill="#2F855A" stroke="#18181B" stroke-width="2"/><circle cx="190" cy="31" r="10" fill="#2F855A" stroke="#18181B" stroke-width="2"/></svg>
+        </div>
+        <h4>2. Balance Scale Swaps</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Start with the simplest scale (1 Square = 2 Circles), then trade shapes on the next scale using the Scratchpad.</p>
+        <a class="btn btn-outline btn-sm" href="quantitative.html?mode=teach&skill=qt_balance">Practice Scales →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><polygon points="50,8 72,48 28,48" fill="#EEF2FF" stroke="#18181B" stroke-width="2.2"/><text x="50" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#18181B">4</text><text x="120" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#3730A3">3 sides × 4 =</text><rect x="176" y="16" width="44" height="32" rx="6" fill="#18181B"/><text x="198" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">12</text></svg>
+        </div>
+        <h4>3. Polygon Sides Trick</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Count the <strong>sides of the shape</strong> (3, 4, 5, or 6) and multiply or add it with the number inside.</p>
+        <a class="btn btn-outline btn-sm" href="quantitative.html?mode=teach&skill=qt_hybrid_seq">Practice Hybrids →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><rect x="26" y="6" width="38" height="52" rx="5" fill="#fff" stroke="#18181B" stroke-width="2"/><line x1="28" y1="32" x2="62" y2="32" stroke="#18181B" stroke-width="2"/><circle cx="45" cy="19" r="3.5" fill="#18181B"/><circle cx="38" cy="45" r="3.5" fill="#3730A3"/><circle cx="52" cy="45" r="3.5" fill="#3730A3"/><text x="82" y="38" font-size="16" font-weight="700" fill="#71717A">→</text><rect x="102" y="6" width="38" height="52" rx="5" fill="#fff" stroke="#18181B" stroke-width="2"/><line x1="104" y1="32" x2="138" y2="32" stroke="#18181B" stroke-width="2"/><circle cx="114" cy="19" r="3.5" fill="#18181B"/><circle cx="128" cy="19" r="3.5" fill="#18181B"/><circle cx="112" cy="45" r="3.5" fill="#3730A3"/><circle cx="121" cy="45" r="3.5" fill="#3730A3"/><circle cx="130" cy="45" r="3.5" fill="#3730A3"/><text x="158" y="38" font-size="16" font-weight="700" fill="#71717A">→</text><rect x="178" y="6" width="38" height="52" rx="5" fill="#EEF2FF" stroke="#3730A3" stroke-width="2" stroke-dasharray="4 2"/><text x="197" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#3730A3">?</text></svg>
+        </div>
+        <h4>4. Split Domino Rules</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Treat the <strong>top dots</strong> and <strong>bottom dots</strong> as two separate patterns—they often follow different rules.</p>
+        <a class="btn btn-outline btn-sm" href="quantitative.html?mode=teach&skill=qt_domino">Practice Dominoes →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="22" fill="#fff" stroke="#18181B" stroke-width="2.2"/><path d="M48,32 L48,10 A22,22 0 0,1 48,54 Z" fill="#2F855A" stroke="#18181B" stroke-width="2"/><text x="96" y="39" text-anchor="middle" font-size="20" font-weight="700" fill="#18181B">=</text><rect x="122" y="20" width="22" height="24" fill="#2F855A" stroke="#18181B" stroke-width="2"/><rect x="144" y="20" width="22" height="24" fill="#2F855A" stroke="#18181B" stroke-width="2"/><rect x="166" y="20" width="22" height="24" fill="#fff" stroke="#18181B" stroke-width="2"/><rect x="188" y="20" width="22" height="24" fill="#fff" stroke="#18181B" stroke-width="2"/></svg>
+        </div>
+        <h4>5. Visual Fractions &amp; Shaded Areas</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Compare how much of the shape is shaded (like half 1/2 = 2/4), or add the shaded slices together.</p>
+        <a class="btn btn-outline btn-sm" href="quantitative.html?mode=teach&skill=qt_fractions">Practice Fractions →</a>
+      </div>
+    </div>
+
+    <!-- VERBAL PATTERNS -->
+    <div class="learn-section-title">Verbal Reasoning · 5 Picture-Group Patterns</div>
+    <div class="learn-grid">
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="20" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><text x="48" y="38" text-anchor="middle" font-size="20">✂️</text><circle cx="120" cy="32" r="20" fill="#F0FDF4" stroke="#18181B" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="20">📏</text><circle cx="192" cy="32" r="20" fill="#F4F5F7" stroke="#18181B" stroke-width="2"/><text x="192" y="38" text-anchor="middle" font-size="20">✏️</text></svg>
+        </div>
+        <h4>1. What It Does (Function)</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Ask "What job do 5 of these do?" (Cutting, measuring, writing, cleaning, heating, or holding liquid.)</p>
+        <a class="btn btn-outline btn-sm" href="verbal.html?mode=teach&skill=vb_function">Practice Function →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="20" fill="#F0FDF4" stroke="#18181B" stroke-width="2"/><text x="48" y="38" text-anchor="middle" font-size="20">🚲</text><circle cx="120" cy="32" r="20" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="20">✈️</text><circle cx="192" cy="32" r="20" fill="#F4F5F7" stroke="#18181B" stroke-width="2"/><text x="192" y="38" text-anchor="middle" font-size="20">⚙️</text></svg>
+        </div>
+        <h4>2. Movement &amp; Parts</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Look for shared parts: do 5 have <strong>wheels, wings, handles, buttons, blades, or gears</strong>?</p>
+        <a class="btn btn-outline btn-sm" href="verbal.html?mode=teach&skill=vb_locomotion">Practice Movement →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="20" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><text x="48" y="38" text-anchor="middle" font-size="20">🧊</text><circle cx="120" cy="32" r="20" fill="#FFFBEB" stroke="#18181B" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="20">💡</text><circle cx="192" cy="32" r="20" fill="#FFF1F2" stroke="#18181B" stroke-width="2"/><text x="192" y="38" text-anchor="middle" font-size="20">🧲</text></svg>
+        </div>
+        <h4>3. Science &amp; Materials</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Think like a scientist: do 5 <strong>melt, float, glow, attract magnets, or break like glass</strong>?</p>
+        <a class="btn btn-outline btn-sm" href="verbal.html?mode=teach&skill=vb_physics">Practice Science →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="20" fill="#F0FDF4" stroke="#18181B" stroke-width="2"/><text x="48" y="38" text-anchor="middle" font-size="20">🐜</text><circle cx="120" cy="32" r="20" fill="#FFFBEB" stroke="#18181B" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="20">🦉</text><circle cx="192" cy="32" r="20" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><text x="192" y="38" text-anchor="middle" font-size="20">🥕</text></svg>
+        </div>
+        <h4>4. Nature &amp; Biology</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Count legs (<strong>6 = insect, 8 = spider</strong>), check mammal vs. reptile vs. bird, or root vegetable vs. fruit.</p>
+        <a class="btn btn-outline btn-sm" href="verbal.html?mode=teach&skill=vb_bugs">Practice Nature →</a>
+      </div>
+
+      <div class="pattern-card">
+        <div class="pattern-visual">
+          <svg viewBox="0 0 240 64"><circle cx="48" cy="32" r="20" fill="#FFFBEB" stroke="#18181B" stroke-width="2"/><text x="48" y="38" text-anchor="middle" font-size="20">🎺</text><circle cx="120" cy="32" r="20" fill="#EEF2FF" stroke="#18181B" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="20">🪐</text><circle cx="192" cy="32" r="20" fill="#F4F5F7" stroke="#18181B" stroke-width="2"/><text x="192" y="38" text-anchor="middle" font-size="20">🧤</text></svg>
+        </div>
+        <h4>5. Groups &amp; Places</h4>
+        <p class="pattern-trick"><strong>Key Strategy:</strong> Check where it belongs: <strong>kitchen, sky/space, wind vs. string music, or feet vs. hands vs. head</strong>.</p>
+        <a class="btn btn-outline btn-sm" href="verbal.html?mode=teach&skill=vb_music">Practice Groups →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SKILL MASTERY GRID -->
+  <section id="tab-mastery" class="panel">
+    <div class="section-header">
+      <h2>Skill Mastery Map (43 Skill Families · Tiers 1–5)</h2>
+      <div class="legend">
+        <span class="badge b-new">New</span>
+        <span class="badge b-bronze">Bronze</span>
+        <span class="badge b-silver">Silver</span>
+        <span class="badge b-gold">Gold</span>
+        <span class="badge b-mastered">Mastered</span>
+      </div>
+    </div>
+    <p style="margin:0 0 20px; font-size:0.86rem; color:var(--muted);">
+      As accuracy reaches 83%+ at a steady pace, each skill automatically advances from <strong>Tier 1 → Tier 5</strong>, unlocking multi-rule synthesis, 2-step equations, 2-fold spatial puzzles, and harder distractors.
+    </p>
+    <div id="masteryContainer"></div>
+  </section>
+
+  <!-- TAB 4: PROFILE, BUDDY & TROPHIES -->
+  <section id="tab-buddy" class="panel">
+    <div class="card">
+      <h3>Choose Your Study Buddy</h3>
+      <p style="margin:0 0 14px; font-size:0.84rem; color:var(--muted);">Select your avatar and equip unlockable gear as you earn stars.</p>
+      <div class="wardrobe-grid" id="avatarGrid"></div>
+      <h3 style="margin-top:12px;">Unlockable Gear</h3>
+      <div class="wardrobe-grid" id="hatGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3>Achievement Shelf</h3>
+      <p style="margin:0 0 14px; font-size:0.84rem; color:var(--muted);">Earn milestones by building streaks, advancing skill tiers, and completing practice sessions.</p>
+      <div class="trophy-grid" id="trophyGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PARENT ANALYTICS & REPORTS -->
+  <section id="tab-parent" class="panel">
+    <!-- Actionable Insights: Focus Areas vs. Raise the Bar -->
+    <div class="dash-grid">
+      <div class="card" style="border-left:4px solid var(--rose);">
+        <h3>Areas Needing Focus</h3>
+        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);">Skills below 75% accuracy or needing extra review.</p>
+        <div id="focusAreasList"></div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--accent);">
+        <h3>Ready to Raise the Bar</h3>
+        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);">Skills at 92%+ accuracy (5+ Q) where material is getting easy.</p>
+        <div id="raiseBarList"></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Share / Email Progress -->
+      <div class="card">
+        <h3>Mac Mail Reports</h3>
+        <p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);" id="mailServerStatus">
+          Checking local Mac Mail connection...
+        </p>
+        <div class="form-row">
+          <input type="email" id="parentEmailInput" placeholder="Parent email address" style="flex:1; min-width:180px;">
+          <button class="btn btn-outline btn-sm" id="btnSaveEmail">Save</button>
+        </div>
+        <div class="form-row">
+          <button class="btn btn-primary btn-sm" id="btnEmailReport">Send Report Now</button>
+          <button class="btn btn-outline btn-sm" id="btnShareReport">Copy Report</button>
+        </div>
+      </div>
+
+      <!-- Exam Unlock Manager -->
+      <div class="card">
+        <h3>Exam Unlock Manager</h3>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+          10 Smart Drills unlock 1 official 40-question Exam. Grant a bonus ticket anytime:
+        </p>
+        <div class="gift-admin-list" id="examUnlockAdminList"></div>
+      </div>
+    </div>
+
+    <!-- Appearance / Theme Switcher -->
+    <div class="card">
+      <h3>Appearance &amp; Theme</h3>
+      <p style="margin:0 0 6px; font-size:0.84rem; color:var(--muted);">Changes apply immediately across Today's Plan and all 5 learning modules.</p>
+      <div class="theme-picker-grid">
+        <button type="button" class="theme-pick-btn" data-theme-pick="editorial">
+          <span class="theme-swatch" style="background:linear-gradient(135deg,#FAF8F5 50%,#1B5E4B 50%);"></span>
+          <span>Scholar Editorial</span>
+        </button>
+        <button type="button" class="theme-pick-btn" data-theme-pick="cobalt">
+          <span class="theme-swatch" style="background:linear-gradient(135deg,#F7F9FC 50%,#1D4ED8 50%);"></span>
+          <span>Cobalt Studio</span>
+        </button>
+        <button type="button" class="theme-pick-btn" data-theme-pick="nordic">
+          <span class="theme-swatch" style="background:linear-gradient(135deg,#F4F5F7 50%,#3730A3 50%);"></span>
+          <span>Nordic Minimal</span>
+        </button>
+        <button type="button" class="theme-pick-btn" data-theme-pick="midnight">
+          <span class="theme-swatch" style="background:linear-gradient(135deg,#0B1120 50%,#38BDF8 50%);"></span>
+          <span>Midnight Academy</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Saved Question Notes & Flags -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;">Saved Question Notes &amp; Flags (<span id="flaggedCount">0</span>)</h3>
+          <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">Questions flagged during practice or review are saved here with snapshots for inspection.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnCopyNotes">Copy Notes</button>
+          <button class="btn btn-outline btn-sm" id="btnExportNotes">Export Notes (.json)</button>
+        </div>
+      </div>
+      <div id="flaggedNotesList"></div>
+    </div>
+
+    <!-- JSON Backup -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h3 style="margin:0;">Backup &amp; Restore Progress</h3>
+          <p style="margin:2px 0 0; font-size:0.84rem; color:var(--muted);">Includes all sessions, adaptive tiers, stars, profile settings, and saved notes.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-outline btn-sm" id="btnExport">Export (.json)</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">
+            Import (.json)
+            <input type="file" id="fileImport" accept=".json,application/json" style="display:none;">
+          </label>
+          <button class="btn btn-danger btn-sm" id="btnReset">Reset Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <h3>Accuracy Trend (Last 30 Sessions)</h3>
+        <div id="accChartWrap"></div>
+      </div>
+      <div class="card">
+        <h3>Median Seconds / Question (Last 30 Sessions)</h3>
+        <div id="paceChartWrap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Performance by Rule Family</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Module</th><th>Rule Family</th><th>Tier</th><th>Badge</th><th>Attempts</th><th>Accuracy</th><th>Median Sec/Q</th></tr>
+          </thead>
+          <tbody id="skillTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Sessions Log</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Module</th><th>Mode</th><th>Score</th><th>Accuracy</th><th>Median Sec/Q</th></tr>
+          </thead>
+          <tbody id="sessionTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+  const STORAGE_KEY = 'ngat_mastery_v1';
+
+  const SKILL_CATALOG = [
+    { id: 'nv_rotation', module: 'nonverbal', name: 'Step-wise Rotation' },
+    { id: 'nv_reflection', module: 'nonverbal', name: 'Reflection & Mirroring' },
+    { id: 'nv_arithmetic', module: 'nonverbal', name: 'Shape Arithmetic (Add/Sub/XOR)' },
+    { id: 'nv_shading', module: 'nonverbal', name: 'Shading & Pattern Inversion' },
+    { id: 'nv_swap', module: 'nonverbal', name: 'Inner / Outer Swapping' },
+    { id: 'nv_progression', module: 'nonverbal', name: 'Count & Geometric Progression' },
+    { id: 'nv_spatial', module: 'nonverbal', name: 'Spatial Folding & Assembly' },
+    { id: 'nv_multi', module: 'nonverbal', name: 'Multi-Rule Synthesis' },
+    { id: 'qt_matrix_addsub', module: 'quantitative', name: 'Matrix Addition & Subtraction' },
+    { id: 'qt_matrix_mult', module: 'quantitative', name: 'Matrix Multiplication & Doubling' },
+    { id: 'qt_matrix_const', module: 'quantitative', name: 'Constant Sums & Symmetry' },
+    { id: 'qt_balance', module: 'quantitative', name: 'Multi-Step Balance Scales' },
+    { id: 'qt_hybrid_seq', module: 'quantitative', name: 'Number-Shape Hybrid Sequences' },
+    { id: 'qt_domino', module: 'quantitative', name: 'Domino Dot Grids' },
+    { id: 'qt_fractions', module: 'quantitative', name: 'Visual Fractions & Shaded Areas' },
+    { id: 'vb_function', module: 'verbal', name: 'Tool Function & Purpose' },
+    { id: 'vb_locomotion', module: 'verbal', name: 'Locomotion & Movement' },
+    { id: 'vb_parts', module: 'verbal', name: 'Structural Parts & Features' },
+    { id: 'vb_material', module: 'verbal', name: 'Materials & Composition' },
+    { id: 'vb_physics', module: 'verbal', name: 'Physical Properties' },
+    { id: 'vb_animals', module: 'verbal', name: 'Animal Classification' },
+    { id: 'vb_bugs', module: 'verbal', name: 'Insects vs. Arachnids' },
+    { id: 'vb_plants', module: 'verbal', name: 'Plants, Fruits & Roots' },
+    { id: 'vb_kitchen', module: 'verbal', name: 'Kitchen & Household' },
+    { id: 'vb_weather_space', module: 'verbal', name: 'Weather & Space' },
+    { id: 'vb_music', module: 'verbal', name: 'Musical Instruments' },
+    { id: 'vb_clothing', module: 'verbal', name: 'Clothing & Accessories' },
+    { id: 'math_place_value', module: 'math', name: 'Place Value & Rounding' },
+    { id: 'math_add_sub', module: 'math', name: 'Multi-Digit Addition & Subtraction' },
+    { id: 'math_mult_div', module: 'math', name: 'Multiplication, Division & Factors' },
+    { id: 'math_fractions', module: 'math', name: 'Fractions & Equivalence' },
+    { id: 'math_decimals', module: 'math', name: 'Decimals (Tenths & Hundredths)' },
+    { id: 'math_word_problems', module: 'math', name: 'Multi-Step Word Problems' },
+    { id: 'math_geometry', module: 'math', name: 'Geometry, Area, Perimeter & Angles' },
+    { id: 'math_measurement', module: 'math', name: 'Measurement, Time & Conversions' },
+    { id: 'eng_reading', module: 'english', name: 'Reading Comprehension & Inference' },
+    { id: 'eng_vocab', module: 'english', name: 'Vocabulary & Context Clues' },
+    { id: 'eng_grammar', module: 'english', name: 'Grammar & Parts of Speech' },
+    { id: 'eng_sentences', module: 'english', name: 'Sentence Structure & Punctuation' },
+    { id: 'eng_word_parts', module: 'english', name: 'Prefixes, Suffixes & Roots' },
+    { id: 'eng_synonyms', module: 'english', name: 'Synonyms, Antonyms & Nuance' },
+    { id: 'eng_figurative', module: 'english', name: 'Figurative Language & Idioms' },
+    { id: 'eng_spelling', module: 'english', name: 'Spelling & Confused Words' }
+  ];
+
+  const ALL_MODULES = ['nonverbal', 'quantitative', 'verbal', 'math', 'english'];
+  const MODULE_NAMES = { nonverbal: 'Nonverbal', quantitative: 'Quantitative', verbal: 'Verbal', math: 'Mathematics', english: 'English' };
+
+  const RANKS = [
+    { lv: 1, min: 0, name: 'Pattern Cadet' },
+    { lv: 2, min: 60, name: 'Puzzle Scout' },
+    { lv: 3, min: 150, name: 'Logic Explorer' },
+    { lv: 4, min: 300, name: 'Brain Ranger' },
+    { lv: 5, min: 550, name: 'Mind Knight' },
+    { lv: 6, min: 900, name: 'Master Detective' },
+    { lv: 7, min: 1400, name: 'Logic Wizard' },
+    { lv: 8, min: 2200, name: 'NGAT Champion' },
+    { lv: 9, min: 3500, name: 'Grandmaster Legend' }
+  ];
+
+  const AVATARS = [
+    { id: 'fox', name: 'Clever Fox', svg: `<polygon points="22,42 26,18 44,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="78,42 74,18 56,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="20,44 80,44 50,84" fill="#F97316" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/><polygon points="34,62 66,62 50,84" fill="#FFFFFF"/><circle cx="40" cy="52" r="3.5" fill="#18181B"/><circle cx="60" cy="52" r="3.5" fill="#18181B"/><circle cx="50" cy="79" r="4" fill="#18181B"/>` },
+    { id: 'owl', name: 'Wise Owl', svg: `<ellipse cx="50" cy="56" rx="28" ry="30" fill="#92400E" stroke="#18181B" stroke-width="2.5"/><circle cx="38" cy="46" r="10" fill="#FEF08A" stroke="#18181B" stroke-width="2"/><circle cx="62" cy="46" r="10" fill="#FEF08A" stroke="#18181B" stroke-width="2"/><circle cx="38" cy="46" r="4" fill="#18181B"/><circle cx="62" cy="46" r="4" fill="#18181B"/><polygon points="45,54 55,54 50,64" fill="#F59E0B" stroke="#18181B" stroke-width="2"/>` },
+    { id: 'robot', name: 'Logic Bot', svg: `<line x1="50" y1="18" x2="50" y2="30" stroke="#18181B" stroke-width="3"/><circle cx="50" cy="15" r="5" fill="#FACC15" stroke="#18181B" stroke-width="2"/><rect x="22" y="30" width="56" height="50" rx="12" fill="#3730A3" stroke="#18181B" stroke-width="2.5"/><rect x="30" y="42" width="40" height="16" rx="6" fill="#18181B"/><circle cx="41" cy="50" r="4.5" fill="#38BDF8"/><circle cx="59" cy="50" r="4.5" fill="#38BDF8"/><rect x="38" y="66" width="24" height="6" rx="3" fill="#FACC15"/>` },
+    { id: 'panda', name: 'Zen Panda', svg: `<circle cx="28" cy="30" r="10" fill="#18181B"/><circle cx="72" cy="30" r="10" fill="#18181B"/><circle cx="50" cy="54" r="28" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/><ellipse cx="38" cy="50" rx="8" ry="10" transform="rotate(-15 38 50)" fill="#18181B"/><ellipse cx="62" cy="50" rx="8" ry="10" transform="rotate(15 62 50)" fill="#18181B"/><circle cx="39" cy="49" r="2.8" fill="#FFFFFF"/><circle cx="61" cy="49" r="2.8" fill="#FFFFFF"/><ellipse cx="50" cy="62" rx="6" ry="4" fill="#18181B"/>` },
+    { id: 'dragon', name: 'Spark Dragon', svg: `<polygon points="28,34 20,16 38,26" fill="#FACC15" stroke="#18181B" stroke-width="2"/><polygon points="72,34 80,16 62,26" fill="#FACC15" stroke="#18181B" stroke-width="2"/><rect x="24" y="30" width="52" height="50" rx="18" fill="#2F855A" stroke="#18181B" stroke-width="2.5"/><circle cx="38" cy="50" r="4" fill="#18181B"/><circle cx="62" cy="50" r="4" fill="#18181B"/><ellipse cx="50" cy="66" rx="14" ry="8" fill="#86EFAC"/><circle cx="44" cy="64" r="2" fill="#18181B"/><circle cx="56" cy="64" r="2" fill="#18181B"/>` },
+    { id: 'astronaut', name: 'Astro Kid', svg: `<circle cx="50" cy="54" r="30" fill="#E5E7EB" stroke="#18181B" stroke-width="2.5"/><rect x="28" y="38" width="44" height="30" rx="14" fill="#18181B"/><circle cx="42" cy="52" r="3.5" fill="#FEF08A"/><circle cx="58" cy="52" r="3.5" fill="#FEF08A"/><path d="M42,60 Q50,66 58,60" fill="none" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round"/>` }
+  ];
+
+  const HATS = [
+    { id: 'none', name: 'No Gear', minStars: 0, svg: '' },
+    { id: 'cap', name: 'Explorer Cap', minStars: 50, svg: `<path d="M26,28 C26,10 74,10 74,28 Z" fill="#3730A3" stroke="#18181B" stroke-width="2.2"/><path d="M56,28 H86 C86,34 72,34 56,32 Z" fill="#312E81" stroke="#18181B" stroke-width="2"/>` },
+    { id: 'shades', name: 'Cool Shades', minStars: 120, svg: `<rect x="26" y="42" width="21" height="13" rx="4" fill="#18181B" stroke="#FACC15" stroke-width="2"/><rect x="53" y="42" width="21" height="13" rx="4" fill="#18181B" stroke="#FACC15" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#FACC15" stroke-width="2.5"/>` },
+    { id: 'wizard', name: 'Wizard Hat', minStars: 250, svg: `<ellipse cx="50" cy="28" rx="34" ry="7" fill="#4F46E5" stroke="#18181B" stroke-width="2"/><polygon points="28,28 50,2 72,28" fill="#4F46E5" stroke="#18181B" stroke-width="2.2"/><polygon points="50,12 52,18 58,18 53,21 55,26 50,23 45,26 47,21 42,18 48,18" fill="#FACC15"/>` },
+    { id: 'crown', name: 'Gold Crown', minStars: 500, svg: `<polygon points="26,30 26,12 38,22 50,8 62,22 74,12 74,30" fill="#FACC15" stroke="#18181B" stroke-width="2.2" stroke-linejoin="round"/><circle cx="50" cy="23" r="3" fill="#EF4444"/>` },
+    { id: 'starhalo', name: 'Champion Halo', minStars: 900, svg: `<ellipse cx="50" cy="12" rx="24" ry="6" fill="none" stroke="#FACC15" stroke-width="4.5"/>` }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function defaultGamify() {
+    return {
+      stars: 0,
+      avatar: 'fox',
+      hat: 'none',
+      soundOn: true,
+      claimedQuests: {},
+      parentEmail: '',
+      bonusExamTickets: { nonverbal: 0, quantitative: 0, verbal: 0, math: 0, english: 0 },
+      gifts: [
+        { id: 'g1', title: 'Choose Dessert / Ice Cream', type: 'stars', target: 100, claimed: false },
+        { id: 'g2', title: 'Pick Family Movie Night', type: 'sessions', target: 10, claimed: false },
+        { id: 'g3', title: 'New Book or Small Toy', type: 'stars', target: 350, claimed: false }
+      ]
+    };
+  }
+
+  function defaultState() {
+    const skills = {};
+    for (const s of SKILL_CATALOG) {
+      skills[s.id] = { module: s.module, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+    }
+    return {
+      version: 1,
+      streak: { current: 0, best: 0, lastDate: null },
+      bestPaceByModule: { nonverbal: null, quantitative: null, verbal: null, math: null, english: null },
+      gamify: defaultGamify(),
+      skills,
+      sessions: []
+    };
+  }
+
+  function loadState() {
+    const base = defaultState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return base;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return base;
+      const merged = Object.assign(base, parsed);
+      merged.streak = Object.assign({ current: 0, best: 0, lastDate: null }, parsed.streak || {});
+      merged.bestPaceByModule = Object.assign({ nonverbal: null, quantitative: null, verbal: null, math: null, english: null }, parsed.bestPaceByModule || {});
+      merged.gamify = Object.assign(defaultGamify(), parsed.gamify || {});
+      if (!Array.isArray(merged.gamify.gifts)) merged.gamify.gifts = defaultGamify().gifts;
+      if (!merged.gamify.bonusExamTickets) merged.gamify.bonusExamTickets = { nonverbal: 0, quantitative: 0, verbal: 0, math: 0, english: 0 };
+      if (!merged.gamify.claimedQuests) merged.gamify.claimedQuests = {};
+      merged.skills = Object.assign(base.skills, parsed.skills || {});
+      for (const s of SKILL_CATALOG) {
+        if (!merged.skills[s.id]) {
+          merged.skills[s.id] = { module: s.module, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+        }
+      }
+      if (!Array.isArray(merged.sessions)) merged.sessions = [];
+      if (!Array.isArray(merged.flaggedNotes)) merged.flaggedNotes = [];
+      return merged;
+    } catch (e) { return base; }
+  }
+
+  function saveState(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function median(arr) {
+    if (!arr || !arr.length) return null;
+    const sorted = [...arr].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  function getBadge(sk) {
+    if (!sk || sk.attempts < 3) return { label: 'New', cls: 'b-new', rank: 0 };
+    const recent = sk.recent || [];
+    const rAcc = recent.length ? recent.reduce((a, b) => a + (b.ok ? 1 : 0), 0) / recent.length : (sk.correct / sk.attempts);
+    if (sk.tier >= 5 && rAcc >= 0.85 && sk.attempts >= 15) return { label: 'Mastered', cls: 'b-mastered', rank: 4 };
+    if (sk.tier >= 4 && rAcc >= 0.80) return { label: 'Gold', cls: 'b-gold', rank: 3 };
+    if (sk.tier >= 3 && rAcc >= 0.70) return { label: 'Silver', cls: 'b-silver', rank: 2 };
+    if (sk.attempts >= 3 && (rAcc >= 0.50 || sk.tier >= 2)) return { label: 'Bronze', cls: 'b-bronze', rank: 1 };
+    return { label: 'New', cls: 'b-new', rank: 0 };
+  }
+
+  function getRankInfo(stars) {
+    let cur = RANKS[0], next = RANKS[1];
+    for (let i = 0; i < RANKS.length; i++) {
+      if (stars >= RANKS[i].min) {
+        cur = RANKS[i];
+        next = RANKS[i + 1] || null;
+      }
+    }
+    return { cur, next };
+  }
+
+  function renderAvatarMarkup(avatarId, hatId) {
+    const av = AVATARS.find(a => a.id === avatarId) || AVATARS[0];
+    const ht = HATS.find(h => h.id === hatId) || HATS[0];
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${av.svg}${ht.svg}</svg>`;
+  }
+
+  function getExamUnlockStatus(st, mod) {
+    const smartCount = st.sessions.filter(s => s.module === mod && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === mod && s.mode === 'exam').length;
+    const bonus = (st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[mod]) || 0;
+    const earned = Math.floor(smartCount / 10) + bonus;
+    const tickets = Math.max(0, earned - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  function fmtSec(ms) { return (ms == null || !isFinite(ms)) ? '—' : (ms / 1000).toFixed(1) + 's'; }
+  function fmtPct(c, a) { return !a ? '—' : Math.round((c / a) * 100) + '%'; }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function analyzeSkills(st) {
+    const focus = [];
+    const raiseBar = [];
+    for (const s of SKILL_CATALOG) {
+      const sk = st.skills[s.id];
+      if (!sk || !sk.attempts) continue;
+      const rec = sk.recent || [];
+      const recAcc = rec.length ? rec.reduce((a, b) => a + (b.ok ? 1 : 0), 0) / rec.length : sk.correct / sk.attempts;
+      const allAcc = sk.correct / sk.attempts;
+      const medMs = median(rec.map(r => r.ms));
+      const item = {
+        module: MODULE_NAMES[s.module] || s.module,
+        name: s.name,
+        tier: sk.tier || 1,
+        attempts: sk.attempts,
+        pct: Math.round(recAcc * 100),
+        allPct: Math.round(allAcc * 100),
+        medMs
+      };
+      if (sk.attempts >= 3 && recAcc < 0.75) {
+        focus.push(item);
+      } else if ((sk.attempts >= 5 && recAcc >= 0.92) || (sk.tier >= 4 && sk.attempts >= 5 && recAcc >= 0.90)) {
+        raiseBar.push(item);
+      }
+    }
+    focus.sort((a, b) => a.pct - b.pct);
+    raiseBar.sort((a, b) => b.pct - a.pct || b.tier - a.tier);
+    return { focus, raiseBar };
+  }
+
+  function buildProgressReportText(st) {
+    const { cur } = getRankInfo(st.gamify.stars || 0);
+    const masteredCount = SKILL_CATALOG.filter(s => getBadge(st.skills[s.id]).rank === 4).length;
+    let totalAtt = 0, totalCor = 0;
+    for (const s of SKILL_CATALOG) { totalAtt += st.skills[s.id].attempts || 0; totalCor += st.skills[s.id].correct || 0; }
+
+    const now = new Date();
+    const last30 = st.sessions.filter(s => {
+      if (!s.date) return false;
+      const d = new Date(s.date + 'T00:00:00');
+      return !isNaN(d.getTime()) && ((now - d) / 86400000) <= 30;
+    });
+    const subjectLines = ALL_MODULES.map(mod => {
+      const ms = last30.filter(s => s.module === mod);
+      const q = ms.reduce((a, s) => a + (s.total || 0), 0);
+      const c = ms.reduce((a, s) => a + (s.correct || 0), 0);
+      const starEx = ms.filter(s => s.mode === 'exam' && s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95).length;
+      return `• ${MODULE_NAMES[mod]}: ${ms.length} session(s), ${fmtPct(c, q)} accuracy${starEx ? ` (${starEx} exam ≥95%!)` : ''}`;
+    }).join('\n');
+
+    const { focus, raiseBar } = analyzeSkills(st);
+    const focusLines = focus.length
+      ? focus.slice(0, 8).map(f => `• [${f.module}] ${f.name}: ${f.pct}% recent (${f.attempts} Q, Tier ${f.tier})`).join('\n')
+      : '• None right now (all attempted skills are at 75%+)';
+    const raiseLines = raiseBar.length
+      ? raiseBar.slice(0, 8).map(r => `• [${r.module}] ${r.name}: ${r.pct}% recent (${r.attempts} Q, Tier ${r.tier})`).join('\n')
+      : '• None yet (need 5+ questions at 92%+ accuracy)';
+
+    const last5 = st.sessions.slice(-5).reverse().map(s =>
+      `• ${s.date} | ${MODULE_NAMES[s.module] || s.module} (${s.mode}): ${s.correct}/${s.total} (${fmtPct(s.correct, s.total)}) · ${fmtSec(s.medianMs)}/Q`
+    ).join('\n') || '• No sessions yet';
+
+    return [
+      `Dhruv's Personal Learning Plan — Progress Report (${todayStr()})`,
+      `=============================================================`,
+      `Streak: ${st.streak.current} day(s) (Best: ${st.streak.best})`,
+      `Total Sessions: ${st.sessions.length} (${last30.length} in last 30 days)`,
+      `Overall Accuracy: ${fmtPct(totalCor, totalAtt)} (${totalAtt} questions)`,
+      `Mastered Skills: ${masteredCount} / ${SKILL_CATALOG.length}`,
+      ``,
+      `PAST 30 DAYS BY SUBJECT:`,
+      subjectLines,
+      ``,
+      `AREAS NEEDING FOCUS (< 75% recent accuracy):`,
+      focusLines,
+      ``,
+      `READY TO RAISE THE BAR (92%+ accuracy — material is easy):`,
+      raiseLines,
+      ``,
+      `RECENT SESSIONS:`,
+      last5
+    ].join('\n');
+  }
+
+  function renderSVGLineChart(container, points, color, unit, maxYOverride) {
+    if (!points.length) {
+      container.innerHTML = '<div style="padding:32px 12px; text-align:center; color:#71717A; font-size:0.84rem;">Complete a session to see trends here.</div>';
+      return;
+    }
+    const W = 480, H = 185, padL = 40, padR = 16, padT = 14, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxY = maxYOverride || Math.max(10, Math.ceil(Math.max(...points.map(p => p.y)) * 1.15));
+    const coords = points.map((p, i) => ({
+      x: points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW,
+      y: padT + plotH - (Math.min(maxY, Math.max(0, p.y)) / maxY) * plotH,
+      p
+    }));
+    const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const areaD = `${pathD} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+    const gridLines = [0, 0.5, 1].map(f => {
+      const y = padT + plotH - f * plotH;
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>
+              <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#71717A">${Math.round(f * maxY)}${unit}</text>`;
+    }).join('');
+    const dots = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.6" fill="#FFFFFF" stroke="${color}" stroke-width="2.2"><title>${c.p.label}: ${c.p.y}${unit}</title></circle>`).join('');
+    container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; max-width:${W}px; height:auto; display:block;">${gridLines}<path d="${areaD}" fill="${color}" fill-opacity="0.09"/><path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+  }
+
+  function render() {
+    const st = loadState();
+    const stars = st.gamify.stars || 0;
+    const masteredCount = SKILL_CATALOG.filter(s => getBadge(st.skills[s.id]).rank === 4).length;
+    let totalAtt = 0, totalCor = 0;
+    for (const s of SKILL_CATALOG) {
+      totalAtt += st.skills[s.id].attempts || 0;
+      totalCor += st.skills[s.id].correct || 0;
+    }
+
+    // KPI Strip
+    document.getElementById('hdrAccuracy').textContent = fmtPct(totalCor, totalAtt);
+    document.getElementById('hdrQuestionsSub').textContent = `${totalAtt} question${totalAtt === 1 ? '' : 's'} answered`;
+    document.getElementById('hdrStreak').textContent = `${st.streak.current} day${st.streak.current === 1 ? '' : 's'}`;
+    document.getElementById('hdrBestStreak').textContent = `Personal best: ${st.streak.best}`;
+    document.getElementById('hdrSessions').textContent = st.sessions.length;
+    document.getElementById('hdrStars').textContent = `${stars} stars earned`;
+    document.getElementById('hdrMastered').textContent = `${masteredCount} / ${SKILL_CATALOG.length}`;
+
+    // Hero Buddy & Rank
+    document.getElementById('heroAvatarSVG').innerHTML = renderAvatarMarkup(st.gamify.avatar, st.gamify.hat);
+    const { cur, next } = getRankInfo(stars);
+    document.getElementById('rankLevelPill').textContent = `Level ${cur.lv}`;
+    document.getElementById('rankStarsTotal').textContent = `${stars} Stars`;
+    document.getElementById('rankName').textContent = cur.name;
+    if (next) {
+      const span = next.min - cur.min;
+      const into = stars - cur.min;
+      document.getElementById('rankNextLbl').textContent = `Next: ${next.name}`;
+      document.getElementById('rankNextPct').textContent = `${stars} / ${next.min} Stars`;
+      document.getElementById('rankBar').style.width = `${Math.min(100, Math.round((into / span) * 100))}%`;
+    } else {
+      document.getElementById('rankNextLbl').textContent = 'Max Rank Reached';
+      document.getElementById('rankNextPct').textContent = `${stars} Stars`;
+      document.getElementById('rankBar').style.width = '100%';
+    }
+
+    // Module KPIs + 10-Smart-Drill Exam Unlock Status
+    for (const [mod, prefix] of [['nonverbal', 'nv'], ['quantitative', 'qt'], ['verbal', 'vb'], ['math', 'ma'], ['english', 'en']]) {
+      const mSkills = SKILL_CATALOG.filter(s => s.module === mod).map(s => st.skills[s.id]);
+      const avgTier = mSkills.reduce((sum, sk) => sum + (sk.tier || 1), 0) / mSkills.length;
+      const att = mSkills.reduce((sum, sk) => sum + (sk.attempts || 0), 0);
+      const cor = mSkills.reduce((sum, sk) => sum + (sk.correct || 0), 0);
+      document.getElementById(prefix + 'Tier').textContent = 'T' + avgTier.toFixed(1);
+      document.getElementById(prefix + 'Acc').textContent = fmtPct(cor, att);
+      document.getElementById(prefix + 'Pace').textContent = fmtSec(st.bestPaceByModule[mod]);
+
+      const u = getExamUnlockStatus(st, mod);
+      const bar = document.getElementById(prefix + 'UnlockBar');
+      const txt = document.getElementById(prefix + 'UnlockTxt');
+      const btn = document.getElementById(prefix + 'ExamBtn');
+      if (u.tickets > 0) {
+        txt.textContent = `${u.tickets} Exam Ticket${u.tickets > 1 ? 's' : ''} Ready`;
+        bar.style.width = '100%';
+        btn.className = 'btn btn-unlocked-exam';
+        btn.textContent = `Start Exam (${u.tickets})`;
+        btn.href = `${mod}.html?mode=exam`;
+        btn.onclick = null;
+      } else {
+        txt.textContent = `${u.intoNext} / 10 Smart Drills`;
+        bar.style.width = `${u.intoNext * 10}%`;
+        btn.className = 'btn btn-locked';
+        btn.textContent = `Exam (${u.intoNext}/10)`;
+        btn.href = `${mod}.html?mode=smart`;
+        btn.onclick = (e) => {
+          e.preventDefault();
+          showToast(`Complete ${u.needed} more ${MODULE_NAMES[mod]} Smart Drill${u.needed === 1 ? '' : 's'} to unlock the 40-Q Exam.`);
+        };
+      }
+    }
+
+    // Parent Exam Unlock Override list
+    document.getElementById('examUnlockAdminList').innerHTML = ALL_MODULES.map(mod => {
+      const u = getExamUnlockStatus(st, mod);
+      return `<div class="gift-admin-row">
+        <div>
+          <strong>${MODULE_NAMES[mod]}</strong>
+          <div style="font-size:0.78rem; color:var(--muted);">Smart Drills: ${u.smartCount} (${u.intoNext}/10 toward next) · Exams: ${u.examCount} · <strong>Tickets: ${u.tickets}</strong></div>
+        </div>
+        <button class="btn btn-outline btn-sm" data-grant-exam="${mod}">+1 Ticket</button>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('[data-grant-exam]').forEach(b => {
+      b.addEventListener('click', () => {
+        const fresh = loadState();
+        const mod = b.dataset.grantExam;
+        fresh.gamify.bonusExamTickets[mod] = (fresh.gamify.bonusExamTickets[mod] || 0) + 1;
+        saveState(fresh);
+        render();
+        showToast(`Granted +1 bonus ${MODULE_NAMES[mod]} Exam Ticket.`);
+      });
+    });
+
+    // Buddy & Hats
+    document.getElementById('avatarGrid').innerHTML = AVATARS.map(av => `
+      <div class="wardrobe-opt ${st.gamify.avatar === av.id ? 'selected' : ''}" data-avatar="${av.id}">
+        <svg viewBox="0 0 100 100">${av.svg}</svg>
+        <div class="wardrobe-lbl">${av.name}</div>
+      </div>`).join('');
+    document.querySelectorAll('[data-avatar]').forEach(el => {
+      el.addEventListener('click', () => {
+        const fresh = loadState();
+        fresh.gamify.avatar = el.dataset.avatar;
+        saveState(fresh);
+        render();
+        showToast('Study Buddy updated.');
+      });
+    });
+
+    document.getElementById('hatGrid').innerHTML = HATS.map(ht => {
+      const unlocked = stars >= ht.minStars;
+      return `<div class="wardrobe-opt ${st.gamify.hat === ht.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}" data-hat="${ht.id}" data-unlocked="${unlocked ? '1' : '0'}">
+        ${renderAvatarMarkup(st.gamify.avatar, ht.id)}
+        <div class="wardrobe-lbl">${ht.name}</div>
+        <div class="wardrobe-sub">${unlocked ? 'Unlocked' : `${ht.minStars} Stars`}</div>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('[data-hat]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (el.dataset.unlocked !== '1') { showToast('Earn more Stars to unlock this gear.'); return; }
+        const fresh = loadState();
+        fresh.gamify.hat = el.dataset.hat;
+        saveState(fresh);
+        render();
+        showToast('Buddy gear equipped.');
+      });
+    });
+
+    // Trophies
+    const hasPerfect = st.sessions.some(s => s.total >= 10 && s.correct === s.total);
+    const anyTier3 = SKILL_CATALOG.some(s => st.skills[s.id].tier >= 3);
+    const anyTier5 = SKILL_CATALOG.some(s => st.skills[s.id].tier >= 5);
+    const trophies = [
+      { emoji: '🚀', name: 'First Liftoff', desc: 'Complete 1 session', earned: st.sessions.length >= 1 },
+      { emoji: '💯', name: 'Perfect 10', desc: 'Get 100% on a 10+ Q set', earned: hasPerfect },
+      { emoji: '🔥', name: '3-Day Streak', desc: 'Practice 3 days in a row', earned: st.streak.best >= 3 },
+      { emoji: '⭐', name: '7-Day Streak', desc: 'Practice 7 days in a row', earned: st.streak.best >= 7 },
+      { emoji: '📈', name: 'Tier Climber', desc: 'Reach Tier 3 in any skill', earned: anyTier3 },
+      { emoji: '💎', name: 'Tier 5 Ace', desc: 'Reach Tier 5 in any skill', earned: anyTier5 },
+      { emoji: '🏅', name: '25 Sessions', desc: 'Complete 25 sessions', earned: st.sessions.length >= 25 },
+      { emoji: '👑', name: '100 Sessions', desc: 'Complete 100 sessions', earned: st.sessions.length >= 100 }
+    ];
+    document.getElementById('trophyGrid').innerHTML = trophies.map(t => `
+      <div class="trophy-tile ${t.earned ? 'earned' : ''}">
+        <div class="trophy-emoji">${t.emoji}</div>
+        <div class="trophy-name">${t.name}</div>
+        <div class="trophy-desc">${t.desc}</div>
+      </div>`).join('');
+
+    // Skill Mastery Grid
+    document.getElementById('masteryContainer').innerHTML = ALL_MODULES.map(mod => {
+      const items = SKILL_CATALOG.filter(s => s.module === mod);
+      return `<div class="mastery-group">
+        <h3>${MODULE_NAMES[mod]} (${items.length} Rule Families)</h3>
+        <div class="skills-grid">${items.map(s => {
+          const sk = st.skills[s.id];
+          const b = getBadge(sk);
+          const med = median((sk.recent || []).map(r => r.ms));
+          const dots = [1,2,3,4,5].map(t => `<span class="tier-dot ${t <= sk.tier ? 'on' : ''}"></span>`).join('');
+          return `<div class="skill-tile">
+            <div class="skill-top"><div class="skill-name">${s.name}</div><span class="badge ${b.cls}">${b.label}</span></div>
+            <div style="display:flex; align-items:center; justify-content:space-between;"><div class="tier-dots">${dots}</div><span style="font-size:0.74rem; font-weight:600; color:var(--text-soft);">Tier ${sk.tier}/5</span></div>
+            <div class="skill-stats"><span>${sk.attempts} Q · ${fmtPct(sk.correct, sk.attempts)}</span><span>${fmtSec(med)}/Q</span></div>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+    }).join('');
+
+    // Parent Tab: Email & Focus / Raise-the-Bar Insights
+    document.getElementById('parentEmailInput').value = st.gamify.parentEmail || '';
+    const { focus, raiseBar } = analyzeSkills(st);
+    document.getElementById('focusAreasList').innerHTML = focus.length
+      ? focus.slice(0, 6).map(f => `<div class="gift-admin-row"><div><strong>${f.name}</strong><div style="font-size:0.76rem; color:var(--muted);">${f.module} · Tier ${f.tier} · ${f.attempts} Q</div></div><span class="badge" style="background:var(--rose-bg); color:var(--rose);">${f.pct}%</span></div>`).join('')
+      : '<div style="font-size:0.84rem; color:var(--muted); padding:4px 0;">No weak areas flagged yet. Skills below 75% accuracy will appear here.</div>';
+    document.getElementById('raiseBarList').innerHTML = raiseBar.length
+      ? raiseBar.slice(0, 6).map(r => `<div class="gift-admin-row"><div><strong>${r.name}</strong><div style="font-size:0.76rem; color:var(--muted);">${r.module} · Tier ${r.tier} · ${r.attempts} Q</div></div><span class="badge b-mastered">${r.pct}%</span></div>`).join('')
+      : '<div style="font-size:0.84rem; color:var(--muted); padding:4px 0;">No skills flagged as too easy yet. Skills at 92%+ accuracy (5+ Q) will appear here.</div>';
+
+    // Saved Question Notes & Flags
+    const notes = st.flaggedNotes || [];
+    document.getElementById('flaggedCount').textContent = notes.length;
+    const badgeEl = document.getElementById('tabNoteBadge');
+    if (badgeEl) {
+      badgeEl.textContent = `${notes.length}`;
+      badgeEl.style.display = notes.length > 0 ? 'inline-flex' : 'none';
+    }
+    const notesList = document.getElementById('flaggedNotesList');
+    if (!notes.length) {
+      notesList.innerHTML = '<div style="font-size:0.84rem; color:var(--muted); padding:6px 0;">No flagged questions yet. Use Add Note on any question during practice or review.</div>';
+    } else {
+      notesList.innerHTML = [...notes].reverse().map(n => `
+        <div class="flagged-card">
+          <div class="flagged-meta">
+            <span><strong>${MODULE_NAMES[n.module] || n.module}</strong> · ${n.skillName || n.skillId} · Tier ${n.tier || 1} · Answer: ${n.correctLetter || '?'}</span>
+            <span>${n.date || ''}</span>
+          </div>
+          <div class="flagged-note-txt">${n.note}</div>
+          ${n.items ? `<div style="font-size:0.78rem; color:var(--text-soft); margin-bottom:6px;">Items: ${n.items.join(', ')}${n.ruleLabel ? ` | Rule: ${n.ruleLabel}` : ''}</div>` : ''}
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div class="flagged-thumbs">
+              ${(n.choicesHTML || []).map((c, idx) => `<div class="flagged-thumb" title="Option ${String.fromCharCode(65 + idx)}">${c}</div>`).join('')}
+            </div>
+            <button class="btn btn-danger btn-sm" data-del-note="${n.id}">Resolve / Delete</button>
+          </div>
+        </div>`).join('');
+      notesList.querySelectorAll('[data-del-note]').forEach(b => {
+        b.addEventListener('click', () => {
+          const fresh = loadState();
+          fresh.flaggedNotes = (fresh.flaggedNotes || []).filter(x => x.id !== b.dataset.delNote);
+          saveState(fresh);
+          render();
+          showToast('Note resolved and removed.');
+        });
+      });
+    }
+
+    // Parent Charts & Tables
+    const last30 = st.sessions.slice(-30);
+    renderSVGLineChart(document.getElementById('accChartWrap'), last30.map((s, i) => ({ y: s.total ? Math.round((s.correct / s.total) * 100) : 0, label: `#${i + 1} ${s.date}` })), '#3730A3', '%', 100);
+    renderSVGLineChart(document.getElementById('paceChartWrap'), last30.map((s, i) => ({ y: s.medianMs ? Number((s.medianMs / 1000).toFixed(1)) : 0, label: `#${i + 1} ${s.date}` })), '#2F855A', 's', null);
+
+    document.getElementById('skillTableBody').innerHTML = SKILL_CATALOG.map(s => {
+      const sk = st.skills[s.id];
+      const b = getBadge(sk);
+      const med = median((sk.recent || []).map(r => r.ms));
+      return `<tr><td><strong>${MODULE_NAMES[s.module]}</strong></td><td>${s.name}</td><td>Tier ${sk.tier}</td><td><span class="badge ${b.cls}">${b.label}</span></td><td>${sk.attempts}</td><td>${fmtPct(sk.correct, sk.attempts)}</td><td>${fmtSec(med)}</td></tr>`;
+    }).join('');
+
+    const sessBody = document.getElementById('sessionTableBody');
+    sessBody.innerHTML = st.sessions.length
+      ? [...st.sessions].reverse().slice(0, 50).map(s => `<tr><td>${s.date || '—'}</td><td><strong>${MODULE_NAMES[s.module] || s.module}</strong></td><td style="text-transform:capitalize;">${s.mode}</td><td>${s.correct}/${s.total}</td><td>${fmtPct(s.correct, s.total)}</td><td>${fmtSec(s.medianMs)}</td></tr>`).join('')
+      : '<tr><td colspan="6" style="text-align:center; color:#71717A; padding:22px;">No sessions yet.</td></tr>';
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  }
+
+  let macMailReady = false;
+  async function checkMailServer() {
+    const el = document.getElementById('mailServerStatus');
+    if (!el) return;
+    if (window.location.protocol === 'file:') {
+      macMailReady = false;
+      el.innerHTML = 'Opened as local file. Launch via <code>app/start-mac.command</code> for direct Mac Mail sending, or click Send Report Now to open Mail.';
+      return;
+    }
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.ok) {
+        macMailReady = true;
+        el.innerHTML = `<strong style="color:var(--accent);">Connected to Mac Mail</strong> (${data.mailMode === 'smtp' ? 'SMTP' : 'Apple Mail'}). Reports send directly with one click.`;
+        return;
+      }
+    } catch (e) {}
+    macMailReady = false;
+    el.innerHTML = 'Local Mac Mail helper not running — clicking Send Report Now will open a pre-filled draft in Apple Mail.';
+  }
+  checkMailServer();
+
+  async function openEmailReport(st) {
+    const to = (st.gamify.parentEmail || document.getElementById('parentEmailInput').value || '').trim();
+    const subject = `Dhruv's Personal Learning Plan — Report (${todayStr()})`;
+    const body = buildProgressReportText(st);
+    if (macMailReady && to && to.includes('@')) {
+      try {
+        showToast('Sending report via Mac Mail...');
+        const res = await fetch('/api/send-report', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ to, subject, body })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast('Report sent to ' + to + '!');
+          return;
+        }
+        showToast(data.message || data.error || 'Could not send directly; opening Mail app.');
+      } catch (e) {}
+    }
+    window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  document.getElementById('heroAvatarBtn').addEventListener('click', () => switchTab('buddy'));
+
+  document.getElementById('btnSaveEmail').addEventListener('click', () => {
+    const fresh = loadState();
+    fresh.gamify.parentEmail = document.getElementById('parentEmailInput').value.trim();
+    saveState(fresh);
+    showToast('Parent email saved.');
+  });
+  document.getElementById('btnEmailReport').addEventListener('click', () => openEmailReport(loadState()));
+  document.getElementById('btnShareReport').addEventListener('click', async () => {
+    const text = buildProgressReportText(loadState());
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Learning Studio Progress Report', text }); return; } catch (e) {}
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Progress report copied to clipboard.');
+    } catch (e) {
+      prompt('Copy your progress report:', text);
+    }
+  });
+
+  document.getElementById('btnCopyNotes').addEventListener('click', async () => {
+    const notes = loadState().flaggedNotes || [];
+    if (!notes.length) { showToast('No saved notes to copy.'); return; }
+    const txt = notes.map((n, i) =>
+      `${i + 1}. [${n.date}] ${MODULE_NAMES[n.module] || n.module} / ${n.skillName} (Tier ${n.tier}, Ans ${n.correctLetter}): "${n.note}"` +
+      (n.items ? ` | Items: ${n.items.join(', ')}` : '')
+    ).join('\n');
+    try { await navigator.clipboard.writeText(txt); showToast('Flagged notes copied to clipboard.'); }
+    catch (e) { prompt('Copy flagged notes:', txt); }
+  });
+
+  document.getElementById('btnExportNotes').addEventListener('click', () => {
+    const notes = loadState().flaggedNotes || [];
+    if (!notes.length) { showToast('No saved notes to export.'); return; }
+    const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `learning_studio_flagged_notes_${todayStr()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Flagged notes exported as JSON.');
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(loadState(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `learning_studio_progress_${todayStr()}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Progress exported as JSON.');
+  });
+
+  document.getElementById('fileImport').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || !parsed.skills || !Array.isArray(parsed.sessions)) throw new Error();
+        saveState(parsed);
+        render();
+        showToast(`Imported ${parsed.sessions.length} sessions.`);
+      } catch (err) { showToast('Import failed: invalid JSON.'); }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (confirm('Erase all locally stored practice history, stars, and notes?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+      showToast('Progress reset.');
+    }
+  });
+
+  window.addEventListener('focus', render);
+  render();
+})();
+</script>
+</body>
+</html>

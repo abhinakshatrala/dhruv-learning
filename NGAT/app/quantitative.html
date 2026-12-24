@@ -567,12 +567,14 @@
 
   .hidden { display: none !important; }
 </style>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
 </head>
-<body>
+<body class="module-page">
 
 <header>
   <div class="hdr-left">
-    <a class="back-link" href="index.html">← Hub</a>
+    <a class="back-link" href="../index.html">← Hub</a>
     <div class="hdr-title">NGAT–Quantitative</div>
   </div>
   <div class="hdr-right">
@@ -599,7 +601,7 @@
   <!-- SETUP -->
   <section id="screenSetup" class="setup-card">
     <h1>NGAT–Quantitative Engine</h1>
-    <p>Zero-word visual math-logic puzzles for Grades 3–4: Number Matrices, Multi-Step Visual Balance Scales, Number-Shape Hybrids, and Domino Grids—with a built-in finger/mouse Scratchpad.</p>
+    <p>Zero-word visual math-logic puzzles: Number Matrices, Multi-Step Visual Balance Scales, Number-Shape Hybrids, and Domino Grids—with a built-in finger/mouse Scratchpad.</p>
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
         <span class="mode-pill-tag">Builds Exam Unlock</span>
@@ -689,7 +691,7 @@
     </div>
     <div class="summary-actions-primary">
       <button class="btn btn-primary" id="btnPlayAgain">Play Another Session</button>
-      <a class="btn btn-navy" href="index.html" style="text-decoration:none;">Back to Hub</a>
+      <a class="btn btn-navy" href="../index.html" style="text-decoration:none;">Back to Hub</a>
     </div>
     <div class="summary-actions-secondary">
       <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
@@ -2018,7 +2020,12 @@
       } else { upEl.classList.add('hidden'); }
 
       const examEl = $('sumExamUnlockBanner');
-      if (res.justUnlockedExam) {
+      const pctScore = Math.round((res.correct / Math.max(1, res.total)) * 100);
+      if (mode === 'exam' && pctScore >= 95) {
+        examEl.innerHTML = `🏆 <strong>95%+ EXAM CHAMPION!</strong> Incredible ${pctScore}% score on the Official Exam!`;
+        examEl.classList.remove('hidden');
+        setTimeout(() => fireConfetti(), 450);
+      } else if (res.justUnlockedExam) {
         examEl.innerHTML = `🎟️ <strong>OFFICIAL EXAM UNLOCKED!</strong> You completed 10 Smart Drills and earned a 40-Question Exam Ticket!`;
         examEl.classList.remove('hidden');
       } else if (mode === 'smart') {

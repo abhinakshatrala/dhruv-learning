@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Practice</title>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .back-link { text-decoration: none; }
+  .pill { border-radius: 999px; }
+  .pill.timer { font-variant-numeric: tabular-nums; }
+  .sound-btn {
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  main {
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 18px 48px;
+    flex: 1;
+  }
+
+  /* Setup */
+  .setup-card {
+    padding: 28px;
+    max-width: 700px;
+    margin: 20px auto;
+  }
+  .setup-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  .setup-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mode-opt {
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+    touch-action: manipulation;
+  }
+  .mode-opt h3 { margin: 0 0 4px; font-size: 0.96rem; color: var(--text); }
+  .mode-opt span { font-size: 0.8rem; color: var(--muted); display: block; line-height: 1.4; }
+  .mode-pill-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .skill-select-row {
+    margin: 14px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  select {
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    font-family: inherit;
+  }
+
+  /* Progress Bar */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .prog-track { flex: 1; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; transition: width 0.25s; }
+  .pace-subtle { font-size: 0.78rem; color: var(--muted); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Question Stage */
+  .stage-card {
+    padding: 26px;
+    margin-bottom: 18px;
+  }
+  .q-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .q-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--text-soft);
+  }
+  .q-tag.tier {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .passage-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .passage-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .passage-body p {
+    margin: 0 0 10px;
+  }
+  .passage-body p:last-child {
+    margin-bottom: 0;
+  }
+  .passage-body.poem p {
+    font-style: italic;
+    margin-bottom: 4px;
+    line-height: 1.6;
+  }
+  .q-prompt {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 0 18px;
+  }
+
+  /* Answer Choices */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .choice-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.45;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    touch-action: manipulation;
+    min-height: 50px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface-3);
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .choice-btn.selected .choice-letter { background: var(--primary); color: #fff; }
+  .choice-btn.correct { border-color: var(--emerald); background: var(--emerald-bg); }
+  .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
+  .choice-btn.wrong { border-color: var(--rose); background: var(--rose-bg); }
+  .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
+
+  /* Explanation Box */
+  .explain-box {
+    display: none;
+    margin-top: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.55;
+  }
+  .explain-box.show { display: block; }
+  .explain-box strong { color: var(--text); }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .feedback-banner {
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 7px 14px;
+    border-radius: 9px;
+    display: none;
+  }
+  .feedback-banner.ok { display: inline-block; background: var(--emerald-bg); color: var(--emerald); }
+  .feedback-banner.bad { display: inline-block; background: var(--rose-bg); color: var(--rose); }
+
+  /* Note Drawer */
+  .note-drawer {
+    margin-top: 12px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .note-drawer input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-family: inherit;
+  }
+
+  /* Exam Nav */
+  .exam-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .nav-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .nav-dot.rev-ok { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .nav-dot.rev-bad { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+
+  /* Summary */
+  .summary-card { padding: 28px; text-align: center; }
+  .score-big { font-size: 2.5rem; margin: 8px 0; }
+  .summary-kpis { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 18px 0; }
+  .sum-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; min-width: 130px; }
+  .sum-pill strong { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .sum-pill span { font-size: 0.76rem; color: var(--muted); }
+  .stars-earned-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    margin: 6px 0 12px;
+  }
+  .upgrade-banner {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px auto;
+    max-width: 480px;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+  .exam-champ-banner {
+    background: linear-gradient(135deg, #FEF9C3 0%, #DCFCE7 100%);
+    border: 2px solid #FACC15;
+    color: #854D0E;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 12px auto;
+    max-width: 500px;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 95;
+  }
+  .summary-actions-primary { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body class="module-page">
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="hdr-left">
+    <a class="back-link" href="../index.html">← Home</a>
+    <div class="hdr-title">English</div>
+  </div>
+  <div class="hdr-right">
+    <button class="sound-btn" id="btnSound" title="Toggle sound">Sound On</button>
+    <span class="pill" id="hdrMode">Setup</span>
+    <span class="pill accent hidden" id="hdrProgress">1 / 10</span>
+    <span class="pill timer hidden" id="hdrTimer">00:00</span>
+  </div>
+</header>
+
+<main>
+  <!-- SETUP SCREEN -->
+  <section id="setupScreen" class="setup-card">
+    <h1>English</h1>
+    <p>Adaptive reading, writing, and language practice across 8 domains: comprehension, academic vocabulary, grammar, editing &amp; revision, roots &amp; affixes, figurative language, and spelling.</p>
+
+    <div class="mode-grid">
+      <button class="mode-opt selected" data-mode="smart">
+        <span class="mode-pill-tag">Recommended</span>
+        <h3>Smart Drill (10 Q)</h3>
+        <span>Adaptive mix prioritizing skills that need practice. Earns Stars &amp; unlocks Exams.</span>
+      </button>
+      <button class="mode-opt" data-mode="teach">
+        <span class="mode-pill-tag">Untimed</span>
+        <h3>Teach Mode</h3>
+        <span>Focus on one English skill with detailed explanations after every answer.</span>
+      </button>
+      <button class="mode-opt" data-mode="exam" id="examModeOpt">
+        <span class="mode-pill-tag" id="examTag">Locked</span>
+        <h3>Timed Exam (25 Q)</h3>
+        <span id="examDesc">Complete 10 Smart Drills to unlock a 25-question timed English assessment.</span>
+      </button>
+    </div>
+
+    <div class="skill-select-row hidden" id="skillSelectRow">
+      <label for="skillSelect" style="font-size:0.86rem; font-weight:600;">Topic:</label>
+      <select id="skillSelect">
+        <option value="all">All 8 English Topics (Mixed)</option>
+      </select>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="btnStart">Start Practice</button>
+      <a class="btn btn-outline" href="../index.html">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- PRACTICE SCREEN -->
+  <section id="practiceScreen" class="hidden">
+    <div class="progress-row">
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%;"></div></div>
+      <div class="pace-subtle" id="paceLabel">Question 1 of 10</div>
+    </div>
+
+    <div class="stage-card">
+      <div class="q-meta-row">
+        <span class="q-tag" id="qSkillTag">Topic</span>
+        <span class="q-tag tier" id="qTierTag">Tier 1</span>
+      </div>
+      <div class="passage-box hidden" id="passageBox">
+        <div class="passage-title" id="passageTitle">Reading Passage</div>
+        <div class="passage-body" id="passageText"></div>
+      </div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="choices-grid" id="choicesGrid"></div>
+      <div class="explain-box" id="explainBox"></div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="feedback-banner" id="feedbackBanner"></span>
+        <button class="btn btn-flag btn-sm" id="btnFlag">Add Note</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline hidden" id="btnPrev">Previous</button>
+        <button class="btn btn-primary hidden" id="btnNext">Next Question →</button>
+        <button class="btn btn-emerald hidden" id="btnSubmitExam">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="note-drawer hidden" id="noteDrawer">
+      <input type="text" id="noteInput" placeholder="Write a note about this question for parent review...">
+      <button class="btn btn-primary btn-sm" id="btnSaveNote">Save Note</button>
+      <button class="btn btn-outline btn-sm" id="btnCancelNote">Cancel</button>
+    </div>
+
+    <div class="exam-nav hidden" id="examNav"></div>
+  </section>
+
+  <!-- SUMMARY SCREEN -->
+  <section id="summaryScreen" class="summary-card hidden">
+    <h2 style="margin:0 0 4px;">Session Complete</h2>
+    <div class="score-big" id="sumScore">0 / 10</div>
+    <div class="stars-earned-box" id="sumStars">+0 Stars Earned</div>
+    <div id="examChampBanner" class="exam-champ-banner hidden"></div>
+    <div id="upgradeList"></div>
+
+    <div class="summary-kpis">
+      <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
+      <div class="sum-pill"><strong id="sumPace">0.0s</strong><span>Median / Q</span></div>
+      <div class="sum-pill"><strong id="sumCount">10</strong><span>Questions</span></div>
+    </div>
+
+    <div class="summary-actions-primary">
+      <button class="btn btn-primary" id="btnAgain">Practice Again</button>
+      <button class="btn btn-outline" id="btnReview">Review Answers</button>
+      <a class="btn btn-outline" href="../index.html">Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'ngat_mastery_v1';
+  const MODULE_ID = 'english';
+  const SKILLS = [
+    { id: 'eng_reading', name: 'Reading Comprehension & Inference' },
+    { id: 'eng_vocab', name: 'Academic Vocabulary & Context' },
+    { id: 'eng_grammar', name: 'Grammar & Usage' },
+    { id: 'eng_sentences', name: 'Sentence Craft, Editing & Revision' },
+    { id: 'eng_word_parts', name: 'Greek & Latin Roots & Affixes' },
+    { id: 'eng_synonyms', name: 'Word Nuance, Synonyms & Analogies' },
+    { id: 'eng_figurative', name: 'Figurative Language & Adages' },
+    { id: 'eng_spelling', name: 'Spelling, Possessives & Homophones' }
+  ];
+
+  const shuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
+  // =========================================================================
+  // RIGOROUS ENGLISH BANK (98 Questions · 30% Core / 70% Upper-Elementary Rigor)
+  // level: 1 = core foundation (30%), 2 = upper rigor (70%)
+  // =========================================================================
+  const PASSAGES = {
+    monarch: {
+      title: 'Nonfiction · The Three-Thousand-Mile Compass',
+      paragraphs: [
+        'Every autumn, millions of monarch butterflies lift off from meadows in Canada and the northern United States and fly south toward a handful of fir forests high in the mountains of central Mexico. Although a single monarch weighs less than a paper clip, it can travel up to fifty miles in a single day by riding warm columns of rising air called thermals.',
+        'What baffles scientists most is that none of the butterflies making the autumn journey have ever been to Mexico before. Three or four short-lived generations hatch and die during the summer. Then a special "super generation" emerges in late summer—living up to eight times longer than its parents—and navigates straight to the very same groves of trees its great-great-grandparents sheltered in the winter before.',
+        'Biologists have found that monarchs rely on a built-in sun compass inside their antennae, paired with an internal magnetic sensor that works even under thick clouds. Yet their remarkable migration faces growing threats: fewer milkweed plants along highways and sudden winter storms in the mountain sanctuaries.'
+      ]
+    },
+    clockmaker: {
+      title: 'Fiction · The Brass Pocket Watch',
+      paragraphs: [
+        'When Devon accidentally dropped his grandfather’s brass pocket watch onto the flagstone patio, the steady ticking stopped at once. His stomach knotted. He had promised not to take the watch outside, yet he had slipped it into his coat pocket anyway to show his friends at the park.',
+        'For ten long minutes, Devon sat on the porch steps turning the silent watch over in his palms. He considered tucking it back inside the velvet drawer and pretending he had never touched it. Nobody opened that drawer for weeks at a time. Still, every time he pictured his grandfather’s cheerful face, the idea of hiding the truth felt heavier than the brass case itself.',
+        'Taking a slow breath, Devon walked into the kitchen and set the watch beside his grandfather’s teacup. "I broke my promise," Devon said quietly, his voice barely above a whisper. Grandfather studied the dented rim, then looked up at Devon’s reddened cheeks. "A watchmaker can repair a bent gear," he said gently, "but it takes real courage to bring a mistake into the light."'
+      ]
+    },
+    printing: {
+      title: 'History · Movable Type',
+      paragraphs: [
+        'For centuries in Europe, every book had to be copied by hand—letter by painstaking letter—with quill pens and ink. A single thick volume could take a skilled scribe an entire year to finish. Because books were so rare and expensive, only wealthy nobles, monasteries, and a few universities owned them, and most ordinary people never learned to read.',
+        'Around 1440, a German goldsmith named Johannes Gutenberg designed a mechanical printing press using small, reusable metal letters called movable type. Once a printer arranged the letters into a page, the press could stamp hundreds of identical copies in a fraction of the time it took a scribe to write one.',
+        'Within fifty years, millions of books circulated across Europe. Scientists could finally compare measurements and test one another’s discoveries, maps became far more accurate, and everyday families gained access to stories, news, and ideas that had once been locked behind palace walls.'
+      ]
+    },
+    biolum: {
+      title: 'Science · Living Lanterns of the Deep',
+      paragraphs: [
+        'Two thousand feet beneath the ocean’s surface, sunlight fades to complete darkness. Yet this midnight zone is far from pitch-black. Nearly three-quarters of deep-sea creatures produce their own cold light through a chemical reaction called bioluminescence.',
+        'Different animals use this glowing ability for surprisingly different purposes. The anglerfish dangles a luminous lure right above its jaws to attract curious prey. In contrast, the vampire squid releases a dazzling cloud of glowing mucus to startle attackers while it slips away unseen. Even tiny crustaceans flash bright blue sparks to warn predators that they taste terrible.',
+        'Unlike an incandescent lightbulb, which wastes most of its energy as heat, bioluminescence releases almost no warmth—making it one of nature’s most efficient chemical inventions.'
+      ]
+    },
+    garden: {
+      title: 'Persuasive · Why Our School Needs a Rooftop Garden',
+      paragraphs: [
+        'Right now, the flat concrete roof above our school gymnasium sits completely unused, absorbing summer heat and baking the classrooms underneath. Converting even half of that space into a student-tended vegetable garden would solve two problems at once.',
+        'First, layers of soil and leafy plants act as natural insulation, lowering rooftop temperatures by up to thirty degrees and reducing the school’s air-conditioning bills. Second, students could measure rainfall, track plant growth in science class, and harvest fresh herbs and cherry tomatoes for the cafeteria.',
+        'Critics sometimes worry that a rooftop garden requires too much upkeep during summer break. However, nearby elementary schools have solved this easily by partnering with neighborhood volunteers who trade an hour of watering for a basket of fresh produce each week.'
+      ]
+    },
+    poem: {
+      title: 'Poetry · The Night Train',
+      isPoem: true,
+      paragraphs: [
+        'Across the velvet prairies, a silver ribbon gleams,',
+        'The night train hums a lullaby of iron, coal, and dreams.',
+        'Its lantern carves a golden path through shadows tall and deep,',
+        'While towns along the hillside drift quietly to sleep.',
+        'Click-clack, the steady heartbeat counts bridges, creeks, and pines—',
+        'A wandering constellation along two steel lines.'
+      ]
+    },
+    bridges: {
+      title: 'Engineering · Triangles That Hold Up the Sky',
+      paragraphs: [
+        'If you build a square out of four drinking straws and push gently on one corner, the square collapses sideways into a flat diamond. Build a triangle out of three straws, however, and no matter which corner you press, its shape refuses to bend.',
+        'Structural engineers rely on this simple geometric fact when designing truss bridges. By linking dozens of steel triangles together, a truss bridge spreads the crushing weight of heavy freight trains across every beam instead of concentrating stress at a single weak point. That is why a lightweight web of triangles can support far more weight than a solid slab of the same metal.'
+      ]
+    },
+    amelia: {
+      title: 'Biography · Listening to the Wind',
+      paragraphs: [
+        'Long before airplanes had satellite navigation or weather radar, pilots had to read the sky with their own eyes and calculate fuel consumption on paper charts. In 1932, when Amelia Earhart set out to become the first woman to fly solo across the Atlantic Ocean, a fierce storm battered her red Vega aircraft halfway over the water.',
+        'Ice coated her wings, forcing the plane into a steep dive toward the dark waves below before warmer air near the surface melted the frost. Hours later, with flames licking from a cracked exhaust pipe and fuel running dangerously low, Earhart spotted green pastures in Northern Ireland and landed safely in a cow field—proving that grit and preparation could conquer even the harshest skies.'
+      ]
+    },
+    seismograph: {
+      title: 'History of Science · The Bronze Dragon Detector',
+      paragraphs: [
+        'Nearly two thousand years ago in Han Dynasty China, an astronomer and mathematician named Zhang Heng invented the world’s first earthquake detector. Instead of pens and paper rolls, his device was a six-foot-wide bronze vessel encircled by eight sculpted dragons, each holding a small bronze ball lightly in its jaws. Directly beneath each dragon sat an open-mouthed bronze toad.',
+        'Inside the sealed urn hung a finely balanced pendulum. When a distant tremor shook the earth—even hundreds of miles away where no person could feel it—the pendulum swayed toward the shock wave, tripping an internal lever. One dragon’s mouth sprang open, dropping its bronze ball into the toad’s mouth with a loud clang.',
+        'Court officials initially doubted the machine when a ball dropped on a completely calm day in the capital. Three days later, a breathless messenger rode in on horseback to report a major earthquake in the exact western province toward which the dragon had pointed.'
+      ]
+    },
+    glacier: {
+      title: 'Earth Science · Rivers of Slow-Moving Ice',
+      paragraphs: [
+        'At first glance, a mountain glacier looks like a frozen statue wedged between rocky peaks. Yet under the immense weight of centuries of packed snow, the bottom layer of ice softens slightly and creeps downhill like thick honey—sometimes only a few inches a day, and occasionally several feet.',
+        'As this colossal river of ice slides forward, it acts like a giant sheet of sandpaper. Boulders frozen into the underside of the glacier scrape deep grooves into solid bedrock and widen narrow V-shaped river gorges into broad, sweeping U-shaped valleys. When a warmer climate finally causes the ice to melt back, it leaves behind long ridges of gravel and boulders called moraines, marking the farthest edge the glacier ever reached.'
+      ]
+    },
+    hopper: {
+      title: 'Biography · Teaching Computers to Read English',
+      paragraphs: [
+        'In the 1940s and 1950s, early computers filled entire air-conditioned rooms and only understood long strings of binary numbers—ones and zeros. Writing even a simple payroll program took weeks of tedious code, and a single mistyped digit could crash an entire calculation.',
+        'Navy rear admiral and mathematician Grace Hopper believed computers should adapt to humans, not the other way around. Despite skeptics who insisted machines could only do arithmetic, Hopper built the first compiler—a translator program that converted English-like commands into machine code automatically. Her breakthrough paved the way for COBOL and nearly every modern programming language used today.'
+      ]
+    },
+    orchid: {
+      title: 'Fiction · The Greenhouse Key',
+      paragraphs: [
+        'For eight months, Clara misted the spotted green leaves of her moth orchid every morning before school, logging the greenhouse humidity in a spiral notebook. Her older brother teased her mercilessly. "It’s just two leaves and a stick, Clara. Why not enter sunflowers in the county fair? They shoot up in six weeks."',
+        'Clara nearly gave up in April when a late frost cracked a pane of glass near her shelf and chilled the potting bark. Instead, she taped heavy plastic over the crack and moved a clay saucer of warm pebbles underneath the pot to steady the night air. On the morning of the fair, five ivory blossoms unfurled along the arched stem like tiny porcelain butterflies—earning not only a blue ribbon, but a quiet nod of admiration from her brother.'
+      ]
+    },
+    libraries: {
+      title: 'Persuasive · More Than Shelves of Paper',
+      paragraphs: [
+        'Because smartphones can answer trivia questions in two seconds, some town budgets have proposed cutting funding for public libraries. That short-sighted argument misunderstands what modern libraries actually provide.',
+        'First, search engines often bury accurate facts beneath advertisements and unreliable rumors, whereas librarians train young readers to evaluate sources and locate trustworthy research. Second, libraries are among the last indoor public spaces where families can borrow audiobooks, attend robotics workshops, use high-speed internet, and read quietly together without paying a single dollar. Weakening a town’s library weakens its entire community.'
+      ]
+    },
+    harbor_poem: {
+      title: 'Poetry · The Harbor Keeper',
+      isPoem: true,
+      paragraphs: [
+        'When fog rolls in with wool-gray paws and hides the rocky shore,',
+        'The keeper climbs the spiral stairs up eighty steps or more.',
+        'She strikes the match, the Fresnel lens awakes with amber fire,',
+        'And sweeps a golden broom of light above the foaming mire.',
+        'Far out beyond the breaking shoals, a captain steers her prow,',
+        'And whispers thanks to steady hands that guard the harbor now.'
+      ]
+    }
+  };
+
+  const BANK = {
+    eng_reading: [
+      {
+        level: 2, passageKey: 'monarch',
+        prompt: 'Why does the author call the late-summer monarchs a "super generation"?',
+        choices: [
+          'They live much longer than summer monarchs and complete the entire migration to Mexico without having made the trip before.',
+          'They are larger and heavier than birds that migrate during autumn.',
+          'They are the only butterflies that can survive without milkweed plants.',
+          'They fly faster than any other insect by flapping continuously without gliding.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 2 explains that this generation lives up to eight times longer than its parents and navigates straight to the exact Mexican groves.'
+      },
+      {
+        level: 2, passageKey: 'monarch',
+        prompt: 'Which detail from the passage BEST supports the claim that monarchs can navigate even in poor weather?',
+        choices: [
+          'They possess an internal magnetic sensor that works even under thick clouds.',
+          'They ride warm columns of rising air called thermals.',
+          'A single monarch weighs less than a paper clip.',
+          'Three or four short-lived generations hatch during the summer.'
+        ],
+        correct: 0,
+        explain: 'When thick clouds block the sun compass, the internal magnetic sensor still lets monarchs navigate.'
+      },
+      {
+        level: 1, passageKey: 'monarch',
+        prompt: 'In paragraph 1, what are "thermals"?',
+        choices: [
+          'Warm columns of rising air that help butterflies glide long distances',
+          'Tall fir trees in the mountains of central Mexico',
+          'Special scales on a butterfly’s wings that block cold wind',
+          'Wildflower meadows where monarchs lay their eggs'
+        ],
+        correct: 0,
+        explain: 'Paragraph 1 explicitly defines thermals as "warm columns of rising air" that monarchs ride.'
+      },
+      {
+        level: 2, passageKey: 'clockmaker',
+        prompt: 'Which sentence best expresses the THEME of "The Brass Pocket Watch"?',
+        choices: [
+          'Admitting a mistake honestly takes more strength than hiding it.',
+          'Antique objects should always be kept locked in velvet drawers.',
+          'Friends at the park cannot be trusted with valuable items.',
+          'Broken watches are easier to fix than broken friendships.'
+        ],
+        correct: 0,
+        explain: 'Devon’s inner struggle and his grandfather’s final words ("it takes real courage to bring a mistake into the light") directly convey the theme of honesty and courage.'
+      },
+      {
+        level: 2, passageKey: 'clockmaker',
+        prompt: 'What does the author mean by saying "the idea of hiding the truth felt heavier than the brass case itself"?',
+        choices: [
+          'Devon’s guilt about lying was weighing heavily on his conscience.',
+          'The brass watch had become physically heavier after hitting the patio.',
+          'Devon was too tired from playing at the park to carry the watch inside.',
+          'The velvet drawer was too high for Devon to reach safely.'
+        ],
+        correct: 0,
+        explain: 'This metaphor compares emotional guilt to physical weight—hiding the truth bothered Devon deeply.'
+      },
+      {
+        level: 1, passageKey: 'clockmaker',
+        prompt: 'From which point of view is "The Brass Pocket Watch" told?',
+        choices: [
+          'Third-person limited (focused on Devon’s thoughts and feelings)',
+          'First-person (narrated by Devon using "I")',
+          'First-person (narrated by Grandfather)',
+          'Second-person (using "you" throughout)'
+        ],
+        correct: 0,
+        explain: 'The narrator uses "he/Devon" (third person) and reveals Devon’s private thoughts and guilt (limited to Devon).'
+      },
+      {
+        level: 2, passageKey: 'printing',
+        prompt: 'How does the author organize "Movable Type"?',
+        choices: [
+          'Problem and solution / cause and effect showing how the printing press transformed access to knowledge',
+          'Step-by-step instructions on how to carve metal letters',
+          'A debate between two scribes who disagreed about ink recipes',
+          'A fictional dialogue between Gutenberg and a university student'
+        ],
+        correct: 0,
+        explain: 'Paragraph 1 sets up the problem (hand-copying made books rare), paragraph 2 introduces the solution (movable type), and paragraph 3 shows the wide effects.'
+      },
+      {
+        level: 2, passageKey: 'printing',
+        prompt: 'According to the passage, how did the printing press directly help SCIENTISTS?',
+        choices: [
+          'It allowed them to compare measurements and test one another’s discoveries.',
+          'It taught them how to become skilled goldsmiths.',
+          'It gave them faster quill pens for writing notebooks.',
+          'It helped them build larger university libraries.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 3 states that with millions of printed books, "Scientists could finally compare measurements and test one another’s discoveries."'
+      },
+      {
+        level: 2, passageKey: 'biolum',
+        prompt: 'Why does the author mention BOTH the anglerfish and the vampire squid in paragraph 2?',
+        choices: [
+          'To contrast how different deep-sea animals use light for hunting versus defense',
+          'To prove that squids are more intelligent than fish',
+          'To explain why the ocean is colder at two thousand feet',
+          'To show that only large predators can produce light'
+        ],
+        correct: 0,
+        explain: 'The anglerfish uses light to lure prey (hunting), while the vampire squid uses it to startle predators (defense)—showing contrasting purposes.'
+      },
+      {
+        level: 2, passageKey: 'biolum',
+        prompt: 'Based on paragraph 3, why is bioluminescence called "cold light"?',
+        choices: [
+          'Its chemical reaction gives off almost no heat, unlike a traditional lightbulb.',
+          'It only works in freezing polar oceans near icebergs.',
+          'It turns bright blue whenever the water temperature drops.',
+          'It cools down the bodies of deep-sea fish when they swim fast.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 3 contrasts bioluminescence with incandescent bulbs, noting that bioluminescence "releases almost no warmth."'
+      },
+      {
+        level: 2, passageKey: 'garden',
+        prompt: 'Why does the author include paragraph 3 in "Why Our School Needs a Rooftop Garden"?',
+        choices: [
+          'To address a common counterargument (summer upkeep) and offer a practical solution',
+          'To persuade readers to cancel summer break so students can water plants',
+          'To admit that rooftop gardens are too expensive for elementary schools',
+          'To list the exact vegetables that grow best in July'
+        ],
+        correct: 0,
+        explain: 'Strong persuasive writing anticipates an objection ("Critics sometimes worry...") and refutes it with a workable solution (neighborhood volunteers).'
+      },
+      {
+        level: 1, passageKey: 'garden',
+        prompt: 'Which two benefits of a rooftop garden does the author highlight in paragraph 2?',
+        choices: [
+          'Lower cooling costs and hands-on science learning with fresh produce',
+          'Extra parking spaces and a louder gymnasium',
+          'Shorter school days and fewer math tests',
+          'More shade on the playground and new sports equipment'
+        ],
+        correct: 0,
+        explain: 'Paragraph 2 explicitly points to natural insulation (lower air-conditioning bills) and student science/harvesting opportunities.'
+      },
+      {
+        level: 2, passageKey: 'poem',
+        prompt: 'In the final line of "The Night Train," why does the poet call the train "A wandering constellation"?',
+        choices: [
+          'Its glowing windows moving across the dark countryside look like a cluster of moving stars.',
+          'The train is carrying astronomers to a mountain observatory.',
+          'The steel rails are shaped like the Big Dipper.',
+          'The conductor navigates by reading star charts.'
+        ],
+        correct: 0,
+        explain: 'The metaphor compares the train’s lit windows in the dark night to a constellation of stars moving across the sky.'
+      },
+      {
+        level: 2, passageKey: 'poem',
+        prompt: 'Which line from "The Night Train" uses PERSONIFICATION?',
+        choices: [
+          '"The night train hums a lullaby of iron, coal, and dreams."',
+          '"Across the velvet prairies, a silver ribbon gleams,"',
+          '"Along two steel lines."',
+          '"Its lantern carves a golden path"'
+        ],
+        correct: 0,
+        explain: 'Humming a lullaby gives the train a gentle human action (personification).'
+      },
+      {
+        level: 2, passageKey: 'bridges',
+        prompt: 'What is the main reason engineers use triangles instead of squares in truss bridges?',
+        choices: [
+          'Triangles hold their shape under pressure and distribute heavy loads across many beams.',
+          'Triangles require less paint than square frames.',
+          'Squares cannot be made out of steel.',
+          'Triangles make bridges look taller from a distance.'
+        ],
+        correct: 0,
+        explain: 'Unlike squares that collapse sideways, triangles resist bending and spread weight evenly across beams.'
+      },
+      {
+        level: 2, passageKey: 'amelia',
+        prompt: 'What can the reader INFER about flying across the Atlantic in 1932 compared to today?',
+        choices: [
+          'It was far more hazardous because pilots lacked radar and satellite navigation and had to react to sudden mechanical and weather crises alone.',
+          'Airplanes in 1932 flew much higher above storms than modern jets do.',
+          'Pilots in 1932 did not need to plan fuel usage before takeoff.',
+          'Crossing the Atlantic took less than two hours in a small plane.'
+        ],
+        correct: 0,
+        explain: 'The details about paper charts, ice-coated wings, and a cracked exhaust pipe show how dangerous early solo aviation was.'
+      },
+      {
+        level: 2, passageKey: 'seismograph',
+        prompt: 'Why did court officials initially doubt Zhang Heng’s bronze earthquake detector?',
+        choices: [
+          'A bronze ball dropped even though nobody in the capital felt any shaking.',
+          'All eight bronze balls dropped at the exact same moment.',
+          'The bronze vessel was too small for a pendulum to fit inside.',
+          'The messenger had already arrived before the ball fell.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 3 notes that the ball dropped "on a completely calm day in the capital," making officials skeptical until the messenger confirmed a distant quake.'
+      },
+      {
+        level: 2, passageKey: 'seismograph',
+        prompt: 'What did the specific dragon that opened its mouth indicate to observers?',
+        choices: [
+          'The compass direction from which the earthquake shock wave had traveled',
+          'The exact number of buildings damaged by the tremor',
+          'How many days the earthquake would continue',
+          'The temperature of the underground rock'
+        ],
+        correct: 0,
+        explain: 'The pendulum swayed toward the shock wave, releasing the ball from the dragon facing the direction of the distant province.'
+      },
+      {
+        level: 2, passageKey: 'glacier',
+        prompt: 'Why does the author compare a glacier to "a giant sheet of sandpaper"?',
+        choices: [
+          'To help readers visualize how boulders frozen in the moving ice scrape grooves into solid rock and reshape valleys',
+          'To explain that glaciers are made out of dry desert sand',
+          'To show that glaciers melt quickly when rubbed against trees',
+          'To prove that glaciers only form in warm climates'
+        ],
+        correct: 0,
+        explain: 'Just as sandpaper scratches wood, rocks embedded in moving ice grind bedrock and carve wide U-shaped valleys.'
+      },
+      {
+        level: 2, passageKey: 'glacier',
+        prompt: 'According to the passage, what are "moraines"?',
+        choices: [
+          'Long ridges of gravel and boulders left behind when a glacier melts back',
+          'Deep V-shaped canyons carved by fast-moving summer rivers',
+          'Layers of freshly fallen snow at the top of a mountain peak',
+          'Cracks that form in ice when temperatures drop below zero'
+        ],
+        correct: 0,
+        explain: 'The final sentence defines moraines as ridges of gravel and boulders marking the farthest edge the glacier reached.'
+      },
+      {
+        level: 2, passageKey: 'hopper',
+        prompt: 'What problem did Grace Hopper’s compiler solve?',
+        choices: [
+          'It translated English-like commands into binary machine code so programmers did not have to write tedious strings of ones and zeros by hand.',
+          'It shrank room-sized computers so they could fit inside a backpack.',
+          'It replaced human mathematicians with robots aboard Navy ships.',
+          'It cooled down overheated computer rooms without air conditioning.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 2 explains that her compiler automatically converted English-like commands into machine code.'
+      },
+      {
+        level: 2, passageKey: 'hopper',
+        prompt: 'Which character trait BEST describes Grace Hopper based on the passage?',
+        choices: [
+          'Visionary and determined in the face of doubt',
+          'Cautious and hesitant to try new ideas',
+          'Uninterested in mathematics or engineering',
+          'Quick to agree with critics'
+        ],
+        correct: 0,
+        explain: 'Despite skeptics insisting machines could only do arithmetic, Hopper envisioned human-friendly languages and built the first compiler.'
+      },
+      {
+        level: 2, passageKey: 'orchid',
+        prompt: 'How does Clara’s brother change from the beginning of "The Greenhouse Key" to the end?',
+        choices: [
+          'He shifts from teasing Clara about her slow-growing plant to quietly admiring her patience and success.',
+          'He decides to enter his own sunflowers into the county fair.',
+          'He becomes upset that Clara spent too much time in the greenhouse.',
+          'He fixes the cracked greenhouse glass for her in April.'
+        ],
+        correct: 0,
+        explain: 'He teased her mercilessly at the start, but gave her "a quiet nod of admiration" when the orchid bloomed and won a blue ribbon.'
+      },
+      {
+        level: 2, passageKey: 'orchid',
+        prompt: 'Which action best demonstrates Clara’s problem-solving when the April frost hit?',
+        choices: [
+          'She sealed the cracked pane with heavy plastic and placed warm pebbles beneath the pot to keep the air steady.',
+          'She moved the orchid into her brother’s bedroom.',
+          'She switched to growing sunflowers instead.',
+          'She watered the leaves twice as much to melt the frost.'
+        ],
+        correct: 0,
+        explain: 'Paragraph 2 details her two practical fixes: taping plastic over the crack and adding a saucer of warm pebbles.'
+      },
+      {
+        level: 2, passageKey: 'libraries',
+        prompt: 'Which statement BEST summarizes the author’s main argument in "More Than Shelves of Paper"?',
+        choices: [
+          'Public libraries deserve strong funding because they offer trusted research guidance and free community resources that smartphones cannot replace.',
+          'Smartphones should be banned inside elementary schools.',
+          'Libraries should stop buying printed books and only offer robotics workshops.',
+          'Town budgets have too much money and should spend more on advertisements.'
+        ],
+        correct: 0,
+        explain: 'The author refutes the idea that smartphones replace libraries by highlighting librarian expertise and free community access.'
+      },
+      {
+        level: 2, passageKey: 'harbor_poem',
+        prompt: 'What is the rhyme scheme of "The Harbor Keeper"?',
+        choices: ['AABBCC (rhyming couplets)', 'ABABAB', 'ABCBDB', 'Free verse with no rhymes'],
+        correct: 0,
+        explain: 'Each pair of lines rhymes at the end: shore/more (AA), fire/mire (BB), prow/now (CC).'
+      },
+      {
+        level: 2, passageKey: 'harbor_poem',
+        prompt: 'In line 4, what does the metaphor "a golden broom of light" describe?',
+        choices: [
+          'The rotating lighthouse beam sweeping across the dark, foggy ocean',
+          'A wooden broom the keeper uses to sweep the spiral stairs',
+          'Sunlight reflecting off golden sand at noon',
+          'Sparks falling from a campfire on the beach'
+        ],
+        correct: 0,
+        explain: 'The sweeping beam of amber light from the Fresnel lens clears a path through darkness like a broom.'
+      }
+    ],
+
+    eng_vocab: [
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Even after two droughts ruined the hillside crops, the RESILIENT wildflowers pushed through the cracked clay as soon as spring rain returned." What does "resilient" mean?',
+        choices: ['Able to recover quickly from harsh conditions', 'Requiring constant watering indoors', 'Growing only in tropical jungles', 'Unable to survive cold temperatures'],
+        correct: 0,
+        explain: 'Bouncing back after two droughts shows resilience—the ability to recover from hardship.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "When Marcus claimed he had trained his hamster to solve multiplication problems, his sister gave him a SKEPTICAL look and asked for proof." What does "skeptical" mean?',
+        choices: ['Doubtful and not easily convinced', 'Thrilled and eager to celebrate', 'Confused about math rules', 'Relieved to hear good news'],
+        correct: 0,
+        explain: 'Asking for proof of an unlikely claim shows doubt—that is what skeptical means.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The museum curator was METICULOUS as she dusted the thousand-year-old pottery, using a brush no wider than a toothpick." What does "meticulous" mean?',
+        choices: ['Extremely careful and thorough about small details', 'Impatient to finish a chore quickly', 'Rough and careless with fragile tools', 'Uncertain how to begin a task'],
+        correct: 0,
+        explain: 'Using a toothpick-sized brush on ancient pottery illustrates painstaking attention to detail.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The witness’s second statement seemed to CONTRADICT her earlier report, since she first said the car was green and later insisted it was silver." What does "contradict" mean?',
+        choices: ['To say the opposite of an earlier claim', 'To repeat a story word for word', 'To whisper quietly in a crowded room', 'To confirm an idea with new evidence'],
+        correct: 0,
+        explain: 'Saying green first and silver later directly opposes the first statement—to contradict.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Stranded without a proper tent pole, the RESOURCEFUL camper lashed three sturdy fallen branches together to keep the canvas upright." What does "resourceful" mean?',
+        choices: ['Skilled at finding clever ways to solve problems with what is available', 'Wealthy enough to buy expensive gear', 'Unwilling to accept help from teammates', 'Afraid of sleeping outdoors'],
+        correct: 0,
+        explain: 'Improvising a tent pole from fallen branches demonstrates clever problem-solving—being resourceful.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Freezing rain turned the steep mountain switchbacks into a TREACHEROUS route, so the bus driver waited until noon for the salt trucks." What does "treacherous" mean?',
+        choices: ['Hiddenly dangerous and unsafe', 'Scenic and popular with tourists', 'Short and easy to cross', 'Recently paved and smooth'],
+        correct: 0,
+        explain: 'Icy steep roads that force a bus to wait for salt trucks are dangerous and hazardous (treacherous).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Because the directions on the board were AMBIGUOUS, half the teams built a tower out of index cards while the others built a bridge." What does "ambiguous" mean?',
+        choices: ['Unclear or open to more than one interpretation', 'Too faint to read from the back row', 'Written in a foreign language', 'Unfairly long for a ten-minute challenge'],
+        correct: 0,
+        explain: 'Teams interpreting the same prompt in two completely different ways proves the instructions were ambiguous.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Once the beaver dam created a calm pond, frogs, dragonflies, and water lilies began to FLOURISH along the banks." What does "flourish" mean?',
+        choices: ['To grow and thrive healthily', 'To disappear during winter', 'To migrate to deeper water', 'To compete loudly for space'],
+        correct: 0,
+        explain: 'A healthy new habitat allows plants and wildlife to thrive and multiply (flourish).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Seeing dark thunderheads towering overhead, Coach Rivera knew a rain delay was INEVITABLE." What does "inevitable" mean?',
+        choices: ['Certain to happen and impossible to avoid', 'Unlikely to occur before evening', 'Easy to prevent with an umbrella', 'Pleasant and refreshing'],
+        correct: 0,
+        explain: 'Towering thunderheads right overhead make rain unavoidable—inevitable.'
+      },
+      {
+        level: 1,
+        prompt: 'Read the sentence: "Because fresh water is SCARCE in the Sahara, desert foxes get most of their moisture from the food they eat." What does "scarce" mean?',
+        choices: ['In very short supply', 'Frozen underground', 'Salty and undrinkable', 'Easy to find everywhere'],
+        correct: 0,
+        explain: 'Getting moisture from food because water is hard to find shows scarce means rare or in short supply.'
+      },
+      {
+        level: 1,
+        prompt: 'Read the sentence: "Nora was RELUCTANT to dive off the high board at first, pausing twice at the edge before finally leaping." What does "reluctant" mean?',
+        choices: ['Hesitant or unwilling', 'Overconfident and rushed', 'Dizzy from the heat', 'Proud and boastful'],
+        correct: 0,
+        explain: 'Pausing twice before jumping shows hesitation—reluctant.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The watchmaker examined the INTRICATE network of tiny springs and brass wheels through a magnifying lens." What does "intricate" mean?',
+        choices: ['Having many complex, finely detailed parts', 'Worn out and rusted beyond repair', 'Large and simple to assemble', 'Heavy and solid all the way through'],
+        correct: 0,
+        explain: 'Tiny springs and wheels requiring a magnifying lens describe something complex and detailed (intricate).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "To PRESERVE the fragile cave paintings from moisture, park officials installed climate-controlled glass doors." What does "preserve" mean?',
+        choices: ['To protect and keep in good condition over time', 'To repaint in brighter colors', 'To move to a different country', 'To photograph from a distance'],
+        correct: 0,
+        explain: 'Climate-controlled doors protect ancient art from damage so it lasts—that is preserving it.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "After three hours of climbing in thin mountain air, the hikers paused on a flat ledge to catch their breath, their energy nearly DEPLETED." What does "depleted" mean?',
+        choices: ['Used up or greatly reduced', 'Suddenly doubled', 'Saved for later', 'Carefully measured'],
+        correct: 0,
+        explain: 'Climbing for three hours in thin air drains energy until it is almost completely used up (depleted).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Unlike his boisterous cousin who loved telling loud jokes, Owen was RESERVED and preferred listening quietly before speaking." What does "reserved" mean?',
+        choices: ['Quiet and restrained in showing feelings or speaking', 'Rude and unfriendly toward guests', 'Forgetful about important appointments', 'Eager to perform onstage'],
+        correct: 0,
+        explain: 'The contrast word "Unlike" sets "reserved" opposite to "boisterous/loud"—meaning quiet and restrained.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The astronomer’s discovery was PIVOTAL, completely changing how scientists understood the orbits of distant moons." What does "pivotal" mean?',
+        choices: ['Crucially important and causing a major turning point', 'Minor and quickly forgotten', 'Accidental and impossible to repeat', 'Expensive to publish'],
+        correct: 0,
+        explain: 'Completely changing scientific understanding shows the discovery was a crucial turning point (pivotal).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Even when the crowd jeered at the referee’s call, the coach remained COMPOSED and calmly signaled the next play." What does "composed" mean?',
+        choices: ['Calm and in control of one’s emotions', 'Confused about the rules of the game', 'Angry enough to shout back', 'Exhausted from running'],
+        correct: 0,
+        explain: 'Calmly signaling the next play while the crowd jeers shows emotional self-control (composed).'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The river’s LUMINOUS surface shimmered under the full moon, lighting the narrow canyon trail." What does "luminous" mean?',
+        choices: ['Giving off or reflecting bright light', 'Muddy and difficult to see through', 'Frozen into jagged ridges', 'Silent and motionless'],
+        correct: 0,
+        explain: 'Shimmering under the moon and lighting the trail directly points to luminous meaning glowing or bright.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The scientist had to MODIFY the rover’s wheels after tests showed they sank into loose volcanic dust." What does "modify" mean?',
+        choices: ['To make partial changes to improve something', 'To abandon a project completely', 'To copy a design without permission', 'To ship equipment overseas'],
+        correct: 0,
+        explain: 'Adjusting the wheels after a failed test means making targeted changes—modifying the design.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "Her explanation was so CONCISE that she summarized the entire five-page chapter in four clear sentences." What does "concise" mean?',
+        choices: ['Brief, clear, and using no unnecessary words', 'Confusing and missing key facts', 'Long and filled with extra stories', 'Written in poetic rhyme'],
+        correct: 0,
+        explain: 'Summarizing five pages clearly in just four sentences is the definition of being concise.'
+      }
+    ],
+
+    eng_grammar: [
+      {
+        level: 2,
+        prompt: 'Choose the sentence that uses the PAST PROGRESSIVE verb tense correctly.',
+        choices: [
+          'The astronomy club was setting up the telescope when the first meteor streaked past.',
+          'The astronomy club sets up the telescope when the first meteor streaked past.',
+          'The astronomy club will be setting up the telescope when the first meteor streaked past.',
+          'The astronomy club had set up the telescope every Tuesday.'
+        ],
+        correct: 0,
+        explain: 'Past progressive (was/were + -ing) describes an ongoing past action ("was setting up") interrupted by another event ("streaked past").'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct RELATIVE PRONOUN: "The archaeologist ___ notebook was found in the tent had sketched every hieroglyph."',
+        choices: ['whose', 'who’s', 'which', 'whom'],
+        correct: 0,
+        explain: '"Whose" shows possession (the notebook belonging to the archaeologist). "Who’s" is a contraction for "who is."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct RELATIVE ADVERB: "We visited the coastal town ___ my grandmother grew up."',
+        choices: ['where', 'when', 'which', 'whose'],
+        correct: 0,
+        explain: 'Use the relative adverb "where" to refer to a place ("the coastal town").'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence orders multiple adjectives according to standard English conventions?',
+        choices: [
+          'The sculptor carved an enormous smooth marble statue.',
+          'The sculptor carved a marble enormous smooth statue.',
+          'The sculptor carved a smooth marble enormous statue.',
+          'The sculptor carved a marble smooth enormous statue.'
+        ],
+        correct: 0,
+        explain: 'Standard English adjective order places size ("enormous") before texture/quality ("smooth") before material ("marble").'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the best MODAL AUXILIARY to express a polite request for permission: "___ I borrow your protractor for the geometry lab?"',
+        choices: ['May', 'Must', 'Should', 'Will'],
+        correct: 0,
+        explain: '"May" is the standard modal verb for politely asking permission.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct IRREGULAR VERB form: "By the time the bell rang, Elena had already ___ two full pages in her journal."',
+        choices: ['written', 'wrote', 'writed', 'writing'],
+        correct: 0,
+        explain: 'With the helping verb "had," use the past participle "written" (write → wrote → had written).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct IRREGULAR VERB form: "The swimmer has ___ across the chilly bay three summers in a row."',
+        choices: ['swum', 'swam', 'swimmed', 'swimming'],
+        correct: 0,
+        explain: 'With the helping verb "has," use the past participle "swum" (swim → swam → has swum).'
+      },
+      {
+        level: 2,
+        prompt: 'Identify the COMPLETE PREPOSITIONAL PHRASE in this sentence: "During the sudden hailstorm, the hikers sheltered inside a narrow granite cave."',
+        choices: ['inside a narrow granite cave', 'the hikers sheltered', 'narrow granite cave', 'sheltered inside'],
+        correct: 0,
+        explain: 'A prepositional phrase begins with a preposition ("inside") and includes all modifiers up to its object ("cave").'
+      },
+      {
+        level: 1,
+        prompt: 'Which word in this sentence functions as an ADVERB? "The violinist played the difficult solo remarkably well."',
+        choices: ['remarkably', 'difficult', 'solo', 'violinist'],
+        correct: 0,
+        explain: '"Remarkably" modifies the adverb "well" (telling to what degree), so it is an adverb.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses the pronoun clearly with NO ambiguous reference?',
+        choices: [
+          'After Maya handed Chloe the compass, Maya checked the map.',
+          'After Maya handed Chloe the compass, she checked the map.',
+          'When the vase hit the glass table, it cracked in half.',
+          'Carlos told Leo that his bike tire was flat.'
+        ],
+        correct: 0,
+        explain: 'In the other choices, "she," "it," and "his" could refer to two different nouns; naming "Maya" removes ambiguity.'
+      },
+      {
+        level: 1,
+        prompt: 'Choose the correct comparative form: "Of the two trails up the ridge, the north path is much ___."',
+        choices: ['steeper', 'steepest', 'more steeper', 'most steep'],
+        correct: 0,
+        explain: 'When comparing two things, use the comparative form ("steeper"), never "more steeper" or the superlative "steepest."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the sentence with correct SUBJECT–VERB AGREEMENT.',
+        choices: [
+          'A stack of library books on the top shelf belongs to our classroom.',
+          'A stack of library books on the top shelf belong to our classroom.',
+          'The collection of rare stamps were displayed in a locked case.',
+          'Each of the robotics teams have built a different claw.'
+        ],
+        correct: 0,
+        explain: 'Ignore prepositional phrases ("of library books," "on the top shelf") to find the true singular subject "stack," which pairs with "belongs."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct FUTURE PROGRESSIVE verb tense: "Tomorrow at noon, our class ___ the solar eclipse from the courtyard."',
+        choices: ['will be observing', 'was observing', 'observed', 'has observed'],
+        correct: 0,
+        explain: 'Future progressive (will be + -ing) describes an ongoing action happening at a specific time in the future.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct IRREGULAR VERB form: "Before the concert started, the cello string had ___ in half."',
+        choices: ['broken', 'broke', 'breaked', 'breaking'],
+        correct: 0,
+        explain: 'With the helping verb "had," use the past participle "broken" (break → broke → had broken).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct IRREGULAR VERB form: "The migration flock has already ___ south for the winter."',
+        choices: ['flown', 'flew', 'flied', 'flying'],
+        correct: 0,
+        explain: 'With "has," use the past participle "flown" (fly → flew → has flown).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct RELATIVE PRONOUN: "The bridge ___ spans the harbor was completed in 1937."',
+        choices: ['that', 'who', 'whom', 'whose'],
+        correct: 0,
+        explain: 'Use "that" (or "which") for objects/things like a bridge; "who/whom" are for people.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses a COMPOUND PREDICATE correctly without an unnecessary comma?',
+        choices: [
+          'The falcon folded its wings and plunged toward the canyon floor.',
+          'The falcon folded its wings, and plunged toward the canyon floor.',
+          'The falcon, folded its wings and plunged toward the canyon floor.',
+          'The falcon folded, its wings and plunged toward the canyon floor.'
+        ],
+        correct: 0,
+        explain: 'Do not place a comma before "and" when joining two verbs sharing one subject ("folded... and plunged").'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the sentence that uses "fewer" and "less" correctly.',
+        choices: [
+          'There were fewer commuters on the train today, so there was less noise.',
+          'There were less commuters on the train today, so there was fewer noise.',
+          'There were less commuters on the train today, so there was less noise.',
+          'There were fewer commuters on the train today, so there was fewer noise.'
+        ],
+        correct: 0,
+        explain: 'Use "fewer" for countable items (commuters) and "less" for uncountable amounts (noise).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct pronoun to complete the sentence: "Between you and ___, the mystery novel’s ending was a complete surprise."',
+        choices: ['me', 'I', 'myself', 'we'],
+        correct: 0,
+        explain: '"Between" is a preposition, so it requires the object pronoun "me" (not the subject pronoun "I").'
+      },
+      {
+        level: 2,
+        prompt: 'Which word in this sentence is a SUBORDINATING CONJUNCTION? "We stayed inside the observatory until the clouds cleared away."',
+        choices: ['until', 'inside', 'cleared', 'away'],
+        correct: 0,
+        explain: '"Until" introduces the dependent clause "until the clouds cleared away," making it a subordinating conjunction.'
+      }
+    ],
+
+    eng_sentences: [
+      {
+        level: 2,
+        prompt: 'Which sentence correctly fixes this COMMA SPLICE? "The ferry was delayed by thick fog, we played chess in the waiting room."',
+        choices: [
+          'The ferry was delayed by thick fog, so we played chess in the waiting room.',
+          'The ferry was delayed by thick fog we played chess in the waiting room.',
+          'The ferry was delayed by thick fog, therefore we played chess in the waiting room.',
+          'The ferry was delayed by thick fog so, we played chess in the waiting room.'
+        ],
+        correct: 0,
+        explain: 'Join two independent clauses with a comma plus a coordinating conjunction (for, and, nor, but, or, yet, so).'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence punctuates SPLIT DIALOGUE correctly?',
+        choices: [
+          '"If we leave before sunrise," whispered Dad, "we might spot elk by the river."',
+          '"If we leave before sunrise," whispered Dad, "We might spot elk by the river."',
+          '"If we leave before sunrise", whispered Dad, "we might spot elk by the river."',
+          '"If we leave before sunrise," whispered Dad "we might spot elk by the river."'
+        ],
+        correct: 0,
+        explain: 'Put commas inside quotes, place a comma after the tag ("Dad,"), and keep "we" lowercase because the sentence continues.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the best TRANSITION WORD to connect these ideas: "The robotics team tested its sensor twelve times. ___, the robot still veered left near the finish line."',
+        choices: ['However', 'Consequently', 'For example', 'Meanwhile'],
+        correct: 0,
+        explain: '"However" signals an unexpected contrast between thorough testing and still veering off course.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the best TRANSITION WORD: "Heavy snow blocked the mountain pass overnight. ___, morning deliveries arrived three hours late."',
+        choices: ['Consequently', 'Although', 'In contrast', 'Besides'],
+        correct: 0,
+        explain: '"Consequently" (as a result) correctly shows the cause-and-effect link between the snow and late deliveries.'
+      },
+      {
+        level: 2,
+        prompt: 'Which option BEST combines these two choppy sentences into one smooth complex sentence? "The comet appears every seventy-six years. Astronomers prepare their cameras months in advance."',
+        choices: [
+          'Because the comet appears only every seventy-six years, astronomers prepare their cameras months in advance.',
+          'The comet appears every seventy-six years, astronomers prepare their cameras months in advance.',
+          'Appearing every seventy-six years, the cameras are prepared by astronomers.',
+          'The comet appears every seventy-six years, or astronomers prepare their cameras.'
+        ],
+        correct: 0,
+        explain: 'Using the subordinating conjunction "Because" clearly expresses the cause-and-effect relationship with proper comma placement.'
+      },
+      {
+        level: 2,
+        prompt: 'Which of the following is a SENTENCE FRAGMENT?',
+        choices: [
+          'Although the orchestra rehearsed the final symphony all afternoon.',
+          'The orchestra rehearsed the final symphony all afternoon.',
+          'After the curtain rose, the audience grew completely silent.',
+          'Listen closely to the cello solo in the second movement.'
+        ],
+        correct: 0,
+        explain: 'Starting with the subordinating conjunction "Although" creates a dependent clause that cannot stand alone without a main clause.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses commas correctly around an INTRODUCTORY PHRASE?',
+        choices: [
+          'Without checking the tide chart, the kayakers launched into the cove.',
+          'Without checking, the tide chart the kayakers launched into the cove.',
+          'Without checking the tide chart the kayakers, launched into the cove.',
+          'Without, checking the tide chart, the kayakers launched into the cove.'
+        ],
+        correct: 0,
+        explain: 'Place a single comma right after an introductory prepositional phrase of four or more words.'
+      },
+      {
+        level: 1,
+        prompt: 'Which sentence correctly capitalizes a book title?',
+        choices: [
+          'We finished reading "The Island of the Blue Dolphins" last Friday.',
+          'We finished reading "the Island Of The Blue Dolphins" last Friday.',
+          'We finished reading "The island of the blue dolphins" last Friday.',
+          'We finished reading "The Island Of The Blue dolphins" last Friday.'
+        ],
+        correct: 0,
+        explain: 'Capitalize the first word, last word, and all major words; keep short articles/prepositions like "of" and "the" lowercase in the middle.'
+      },
+      {
+        level: 2,
+        prompt: 'Which revision eliminates WORDINESS without losing meaning? Original: "At this exact point in time, the bridge is currently closed due to the fact that crews are paving it."',
+        choices: [
+          'The bridge is closed right now because crews are paving it.',
+          'At this exact point in time, the bridge is closed because of the fact that crews are paving it.',
+          'The bridge is closed.',
+          'Currently at this point in time, paving crews closed the bridge.'
+        ],
+        correct: 0,
+        explain: 'Replacing "At this exact point in time... currently... due to the fact that" with "right now because" keeps every fact while tightening the prose.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence places the modifier correctly so the meaning is clear?',
+        choices: [
+          'Looking through the binoculars, Priya spotted a red-tailed hawk perched on the pine.',
+          'Looking through the binoculars, a red-tailed hawk was spotted perched on the pine.',
+          'Perched on the pine, Priya looked through the binoculars at a hawk.',
+          'Priya spotted a hawk looking through her binoculars perched on the pine.'
+        ],
+        correct: 0,
+        explain: 'The introductory phrase "Looking through the binoculars" must be immediately followed by the person doing the looking ("Priya"), not the hawk.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the best TRANSITION WORD: "Solar panels generate clean electricity during sunny afternoons. ___, wind turbines can keep producing power through the night."',
+        choices: ['Meanwhile', 'Therefore', 'Otherwise', 'Instead of'],
+        correct: 0,
+        explain: '"Meanwhile" smoothly links two parallel, complementary facts happening at different times.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the best TRANSITION WORD: "Bicycling to school reduces traffic congestion. ___, it gives students energizing morning exercise."',
+        choices: ['Furthermore', 'Nevertheless', 'However', 'In contrast'],
+        correct: 0,
+        explain: '"Furthermore" adds a second supporting point in the same direction.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence punctuates a DIRECT QUESTION inside dialogue correctly?',
+        choices: [
+          '"Did you remember to pack the extra batteries?" asked Nadia.',
+          '"Did you remember to pack the extra batteries?," asked Nadia.',
+          '"Did you remember to pack the extra batteries"? asked Nadia.',
+          '"Did you remember to pack the extra batteries," asked Nadia?'
+        ],
+        correct: 0,
+        explain: 'Place the question mark inside the closing quotation marks with no extra comma, and keep "asked" lowercase.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses commas correctly around an APPOSITIVE (extra renaming phrase)?',
+        choices: [
+          'Marie Curie, a pioneering physicist, won two Nobel Prizes in different sciences.',
+          'Marie Curie a pioneering physicist, won two Nobel Prizes in different sciences.',
+          'Marie Curie, a pioneering physicist won two Nobel Prizes in different sciences.',
+          'Marie Curie, a pioneering, physicist won two Nobel Prizes in different sciences.'
+        ],
+        correct: 0,
+        explain: 'Set off a nonessential appositive ("a pioneering physicist") with commas on BOTH sides.'
+      },
+      {
+        level: 2,
+        prompt: 'Which option BEST corrects this RUN-ON sentence? "The submarine descended past the coral reef its floodlights revealed a sunken shipwreck."',
+        choices: [
+          'As the submarine descended past the coral reef, its floodlights revealed a sunken shipwreck.',
+          'The submarine descended past the coral reef, its floodlights revealed a sunken shipwreck.',
+          'The submarine descended past the coral reef and, its floodlights revealed a sunken shipwreck.',
+          'Descending past the coral reef, a sunken shipwreck was revealed.'
+        ],
+        correct: 0,
+        explain: 'Turning the first clause into a dependent clause with "As" and adding a comma fixes the run-on cleanly.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence maintains PARALLEL STRUCTURE in a list?',
+        choices: [
+          'The camp counselors taught us how to pitch a tent, build a safe campfire, and read a compass.',
+          'The camp counselors taught us how to pitch a tent, building a safe campfire, and to read a compass.',
+          'The camp counselors taught us pitching a tent, how to build a campfire, and reading a compass.',
+          'The camp counselors taught us how to pitch a tent, a safe campfire, and reading a compass.'
+        ],
+        correct: 0,
+        explain: 'All three items match the same verb form ("pitch," "build," "read") for crisp parallel structure.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence is punctuated correctly when addressing someone directly?',
+        choices: [
+          'Please hand me the wrench, Mateo, before the pipe leaks.',
+          'Please hand me the wrench Mateo before the pipe leaks.',
+          'Please hand me the wrench, Mateo before the pipe leaks.',
+          'Please, hand me the wrench Mateo, before the pipe leaks.'
+        ],
+        correct: 0,
+        explain: 'A name spoken in direct address in the middle of a sentence takes commas on both sides.'
+      }
+    ],
+
+    eng_word_parts: [
+      {
+        level: 2,
+        prompt: 'The Greek root "chron" means "time." What does it mean to arrange historical events in CHRONOLOGICAL order?',
+        choices: ['In the exact order in which they happened over time', 'In alphabetical order by country name', 'From the most surprising event to the least surprising', 'Grouped by continent on a map'],
+        correct: 0,
+        explain: '"Chron" (time) + "-logical" = arranged in time sequence from earliest to latest.'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "spect" means "to look or watch." Which word means "to examine something carefully"?',
+        choices: ['inspect', 'predict', 'construct', 'transport'],
+        correct: 0,
+        explain: '"In-" (into) + "spect" (look) = inspect, meaning to look closely into something.'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "dict" means "to speak or say." What does it mean to PREDICT the outcome of an experiment?',
+        choices: ['To state beforehand what you think will happen', 'To measure the temperature afterward', 'To write a list of materials', 'To repeat a test three times'],
+        correct: 0,
+        explain: '"Pre-" (before) + "dict" (say) = to say before it happens.'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "struct" means "to build." If a storm causes DESTRUCTION, what has happened?',
+        choices: ['Things have been torn down or ruined', 'New walls have been reinforced', 'Workers have drawn blueprints', 'Roads have been repainted'],
+        correct: 0,
+        explain: '"De-" (down/away) + "struct" (build) = tearing down what was built.'
+      },
+      {
+        level: 2,
+        prompt: 'The Greek root "aud" means "to hear." Why is a large concert hall called an AUDITORIUM?',
+        choices: ['It is a space built for an audience to listen to performances.', 'It is a room with extra-bright spotlights.', 'It is a hallway connecting classrooms.', 'It is a stage built out of oak wood.'],
+        correct: 0,
+        explain: '"Aud" (hear) is the root of audio, audience, and auditorium—a place designed for hearing.'
+      },
+      {
+        level: 2,
+        prompt: 'The Greek roots "auto" (self), "bio" (life), and "graph" (write) combine to form AUTOBIOGRAPHY. What is an autobiography?',
+        choices: ['The story of a person’s life written by that person themselves', 'A biography of a famous inventor written by a historian', 'A science textbook about how cars work', 'A collection of photographs taken in nature'],
+        correct: 0,
+        explain: 'Auto (self) + bio (life) + graph (write) = a life story written by the person who lived it.'
+      },
+      {
+        level: 2,
+        prompt: 'How does adding the suffix "-ment" change the verb "achieve" into "achievement"?',
+        choices: ['It turns an action (verb) into a thing or result (noun).', 'It turns a noun into an adjective.', 'It changes the word to past tense.', 'It reverses the meaning to the opposite.'],
+        correct: 0,
+        explain: 'The suffix "-ment" turns verbs into nouns representing a result or state (achieve → achievement, improve → improvement).'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "cred" means "to believe." If a story sounds INCREDIBLE, what does the word literally mean?',
+        choices: ['Hard to believe because it is so extraordinary', 'Completely boring and ordinary', 'Written in tiny letters', 'Translated from ancient Greek'],
+        correct: 0,
+        explain: '"In-" (not) + "cred" (believe) + "-ible" (able to be) = literally "unbelievable."'
+      },
+      {
+        level: 1,
+        prompt: 'Which prefix means "before" in words like "preview," "preheat," and "precaution"?',
+        choices: ['pre-', 're-', 'dis-', 'mis-'],
+        correct: 0,
+        explain: '"Pre-" means before (preheat = heat before baking).'
+      },
+      {
+        level: 2,
+        prompt: 'The Greek root "geo" means "earth." Which field of study examines Earth’s rocks, canyons, and tectonic plates?',
+        choices: ['geology', 'biology', 'astronomy', 'zoology'],
+        correct: 0,
+        explain: '"Geo" (earth) + "-logy" (study of) = geology.'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "aqua" means "water." What is an AQUEDUCT?',
+        choices: ['A bridge-like channel built to carry fresh water across valleys', 'A diving suit worn in deep oceans', 'A scientific chart of daily rainfall', 'A plant that grows in dry sand'],
+        correct: 0,
+        explain: '"Aqua" (water) + "duct" (lead/carry) = a structure engineered to carry water long distances.'
+      },
+      {
+        level: 2,
+        prompt: 'The Greek root "micro" means "extremely small" and "scope" means "to look." Which tool lets scientists view single cells?',
+        choices: ['microscope', 'telescope', 'periscope', 'stethoscope'],
+        correct: 0,
+        explain: '"Micro" (tiny) + "scope" (look) = microscope.'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "vis" means "to see." If an idea is INVISIBLE, or if a leader has VISION, what connects both words?',
+        choices: ['Both relate to sight or seeing clearly.', 'Both relate to sound and music.', 'Both relate to speed and travel.', 'Both relate to heat and energy.'],
+        correct: 0,
+        explain: 'The root "vis" (also seen in visible, visual, supervise) means "to see."'
+      },
+      {
+        level: 2,
+        prompt: 'What does the prefix "anti-" mean in words like "antifreeze," "antibiotic," and "antisocial"?',
+        choices: ['Against or opposite', 'Underneath or below', 'Before in time', 'Across or through'],
+        correct: 0,
+        explain: '"Anti-" means against or opposing (antifreeze works against freezing).'
+      },
+      {
+        level: 2,
+        prompt: 'The Latin root "scrib/script" means "to write." What is a MANUSCRIPT?',
+        choices: ['An author’s written draft of a book or document', 'A carved marble statue', 'A map of ocean currents', 'A spoken speech with no notes'],
+        correct: 0,
+        explain: '"Manu" (hand) + "script" (written) originally meant a document written by hand, and now refers to a book draft.'
+      },
+      {
+        level: 2,
+        prompt: 'The Greek root "therm" means "heat." What does a THERMOSTAT do inside a building?',
+        choices: ['Regulates and keeps the temperature steady', 'Measures how fast the wind is blowing', 'Records the amount of sunlight each day', 'Filters dust out of the air'],
+        correct: 0,
+        explain: '"Therm" (heat) + "stat" (keep steady) = a device that maintains a set temperature.'
+      },
+      {
+        level: 2,
+        prompt: 'How does the suffix "-ous" change the noun "courage" into "courageous"?',
+        choices: ['It turns a noun into an adjective meaning "full of courage."', 'It turns a noun into a past-tense verb.', 'It makes the noun plural.', 'It reverses the word’s meaning.'],
+        correct: 0,
+        explain: 'The suffix "-ous" forms adjectives meaning "full of" or "having the quality of" (courage → courageous, danger → dangerous).'
+      }
+    ],
+
+    eng_synonyms: [
+      {
+        level: 2,
+        prompt: 'Which word is the MOST PRECISE replacement for "walked" in this sentence? "Trying not to wake the baby, Leo ___ down the creaky wooden stairs."',
+        choices: ['tiptoed', 'marched', 'stomped', 'strolled'],
+        correct: 0,
+        explain: '"Tiptoed" specifically conveys quiet, careful movement, matching the context of not waking the baby.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word carries the STRONGEST intensity on this shade-of-meaning scale: cool → chilly → frigid → ___?',
+        choices: ['subzero', 'breezy', 'crisp', 'mild'],
+        correct: 0,
+        explain: 'The scale moves from mild cold to extreme cold; "subzero" is the most extreme.'
+      },
+      {
+        level: 2,
+        prompt: 'Complete the analogy: "Thermometer is to Temperature as Barometer is to ___."',
+        choices: ['Air Pressure', 'Distance', 'Weight', 'Volume'],
+        correct: 0,
+        explain: 'A thermometer measures temperature; a barometer measures atmospheric (air) pressure.'
+      },
+      {
+        level: 2,
+        prompt: 'Complete the analogy: "Architect is to Blueprint as Composer is to ___."',
+        choices: ['Musical Score', 'Violin', 'Concert Hall', 'Audience'],
+        correct: 0,
+        explain: 'An architect designs a blueprint; a composer writes a musical score.'
+      },
+      {
+        level: 2,
+        prompt: 'Which pair of words are ANTONYMS (opposites)?',
+        choices: ['transparent / opaque', 'fragile / delicate', 'abundant / plentiful', 'cautious / careful'],
+        correct: 0,
+        explain: 'Transparent means light passes clearly through; opaque means no light passes through. All other pairs are synonyms.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word has a POSITIVE connotation compared to "stubborn"?',
+        choices: ['determined', 'bossy', 'reckless', 'careless'],
+        correct: 0,
+        explain: 'Both "stubborn" and "determined" mean refusing to give up, but "determined" has a positive, admiring connotation.'
+      },
+      {
+        level: 1,
+        prompt: 'Which word is the closest SYNONYM for "peculiar"?',
+        choices: ['unusual', 'familiar', 'ordinary', 'ancient'],
+        correct: 0,
+        explain: 'Peculiar means strange or unusual.'
+      },
+      {
+        level: 2,
+        prompt: 'Complete the analogy: "Gills are to Fish as Stomata are to ___."',
+        choices: ['Leaves', 'Birds', 'Rocks', 'Clouds'],
+        correct: 0,
+        explain: 'Fish exchange gases through gills; plant leaves exchange gases through tiny pores called stomata.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word has a MORE POSITIVE connotation than "nosy"?',
+        choices: ['curious', 'pushy', 'reckless', 'greedy'],
+        correct: 0,
+        explain: '"Nosy" implies prying rudely, whereas "curious" expresses healthy, eager interest in learning.'
+      },
+      {
+        level: 2,
+        prompt: 'Which verb is the MOST VIVID replacement for "said" in this sentence? "‘Watch out—the ice is cracking!’ ___ the guide."',
+        choices: ['shouted', 'murmured', 'mumbled', 'sighed'],
+        correct: 0,
+        explain: 'An urgent warning about cracking ice calls for a loud, urgent verb like "shouted."'
+      },
+      {
+        level: 2,
+        prompt: 'Complete the analogy: "Compass is to Direction as Odometer is to ___."',
+        choices: ['Distance', 'Temperature', 'Gravity', 'Brightness'],
+        correct: 0,
+        explain: 'A compass indicates direction; an odometer measures distance traveled.'
+      },
+      {
+        level: 2,
+        prompt: 'Which pair of words are ANTONYMS?',
+        choices: ['ascend / descend', 'observe / notice', 'construct / assemble', 'persuade / convince'],
+        correct: 0,
+        explain: 'Ascend means to go up; descend means to go down. All other pairs are synonyms.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word is the closest SYNONYM for "diligent"?',
+        choices: ['hardworking', 'careless', 'sleepy', 'timid'],
+        correct: 0,
+        explain: 'Diligent describes steady, careful, hardworking effort.'
+      },
+      {
+        level: 2,
+        prompt: 'Order these words from WEAKEST to STRONGEST intensity: damp, drenched, wet.',
+        choices: ['damp → wet → drenched', 'wet → damp → drenched', 'drenched → wet → damp', 'damp → drenched → wet'],
+        correct: 0,
+        explain: 'Damp is slightly moist, wet has more water, and drenched means completely soaked.'
+      }
+    ],
+
+    eng_figurative: [
+      {
+        level: 2,
+        prompt: 'Read the sentence: "During the spelling bee finals, the auditorium was a pressure cooker waiting to whistle." What does this METAPHOR suggest?',
+        choices: [
+          'The tension and nervousness in the room were building up intensely.',
+          'The auditorium was actually being used to cook lunch.',
+          'The air conditioning in the building was broken.',
+          'The audience was whistling loudly at the contestants.'
+        ],
+        correct: 0,
+        explain: 'Comparing the room to a pressure cooker conveys intense, rising emotional tension.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the adage "Don’t count your chickens before they hatch" advise?',
+        choices: [
+          'Do not assume a plan has succeeded before the results actually happen.',
+          'Always feed farm animals early in the morning.',
+          'Keep careful math records when visiting a market.',
+          'Wait until spring to plant a vegetable garden.'
+        ],
+        correct: 0,
+        explain: 'This proverb warns against celebrating or relying on success before it is certain.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the idiom "barking up the wrong tree" mean in this sentence? "If you think Maya hid your sneakers, you’re barking up the wrong tree—she hasn’t been home all afternoon."',
+        choices: [
+          'Blaming the wrong person or pursuing a mistaken idea',
+          'Shouting too loudly in the backyard',
+          'Climbing a tree that is too slippery',
+          'Training a puppy to fetch shoes'
+        ],
+        correct: 0,
+        explain: 'The idiom means looking in the wrong place or accusing the wrong person.'
+      },
+      {
+        level: 2,
+        prompt: 'Identify the sentence that uses HYPERBOLE (deliberate exaggeration for effect).',
+        choices: [
+          'By the end of soccer camp, my cleats weighed a thousand pounds.',
+          'My cleats were coated in thick, sticky mud after the rain.',
+          'The mud clung to my cleats like wet glue.',
+          'The cleats sat quietly by the back door.'
+        ],
+        correct: 0,
+        explain: 'Saying cleats "weighed a thousand pounds" is an intentional exaggeration to emphasize exhaustion.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the proverb "A stitch in time saves nine" teach?',
+        choices: [
+          'Fixing a small problem right away prevents it from becoming a much bigger problem later.',
+          'Sewing by hand is faster than using a machine.',
+          'Nine people can finish a chore faster than one.',
+          'Clocks should be wound every nine hours.'
+        ],
+        correct: 0,
+        explain: 'Mending a tiny tear immediately saves you from having to make nine stitches after it rips further.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the sentence: "The autumn wind snatched the last copper leaves from the maple and sent them cartwheeling down the lane." Which device is used?',
+        choices: ['Personification', 'Alliteration', 'Idiom', 'Onomatopoeia'],
+        correct: 0,
+        explain: 'Giving the wind human actions ("snatched") and the leaves an acrobatic action ("cartwheeling") is personification.'
+      },
+      {
+        level: 1,
+        prompt: 'Which sentence contains a SIMILE?',
+        choices: [
+          'The frozen pond gleamed like a polished silver mirror.',
+          'The frozen pond was a polished silver mirror.',
+          'The cold wind bit at our cheeks.',
+          'The ice cracked with a sharp snap.'
+        ],
+        correct: 0,
+        explain: 'A simile makes a comparison using "like" or "as" ("gleamed like a polished silver mirror").'
+      },
+      {
+        level: 2,
+        prompt: 'What does the idiom "get cold feet" mean? "After practicing his piano solo for weeks, Leo got cold feet right before walking onstage."',
+        choices: [
+          'Suddenly felt nervous and hesitant at the last moment',
+          'Forgot to wear warm socks to the recital',
+          'Decided to play a slower song instead',
+          'Slipped on the polished wooden stage'
+        ],
+        correct: 0,
+        explain: '"Getting cold feet" is an idiom meaning losing nerve or feeling sudden anxiety right before an event.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the proverb "Don’t judge a book by its cover" mean?',
+        choices: [
+          'You cannot know the true worth of someone or something just from its outward appearance.',
+          'Always read the table of contents before buying a novel.',
+          'Hardcover books last longer than paperbacks.',
+          'Colorful illustrations make stories harder to understand.'
+        ],
+        correct: 0,
+        explain: 'This adage warns against forming quick opinions based solely on surface appearance.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the idiom "burn the midnight oil" mean? "The inventors burned the midnight oil to finish their prototype before the science expo."',
+        choices: [
+          'Worked or studied late into the night',
+          'Accidentally spilled lamp oil on their desk',
+          'Woke up early to watch the sunrise',
+          'Built a model engine powered by fuel'
+        ],
+        correct: 0,
+        explain: 'Historically, working late meant keeping an oil lamp lit past midnight—hence working late into the night.'
+      },
+      {
+        level: 2,
+        prompt: 'Read the line: "Silence draped a heavy wool blanket over the snowbound village." Which figurative device is used?',
+        choices: ['Metaphor', 'Simile', 'Onomatopoeia', 'Idiom'],
+        correct: 0,
+        explain: 'Comparing silence directly to a heavy wool blanket without using "like" or "as" is a metaphor.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the idiom "hit the nail on the head" mean? "When Sam guessed that a loose wire caused the blackout, he hit the nail on the head."',
+        choices: [
+          'Identified the exact right answer or cause',
+          'Used a hammer to repair a broken fence',
+          'Made a wild guess that turned out wrong',
+          'Finished a carpentry project early'
+        ],
+        correct: 0,
+        explain: '"Hitting the nail on the head" means being completely accurate or spot-on.'
+      },
+      {
+        level: 2,
+        prompt: 'What does the adage "Practice makes progress" (or "Rome wasn’t built in a day") teach?',
+        choices: [
+          'Great achievements take patience, steady effort, and time.',
+          'Cities should always be constructed out of stone.',
+          'You should finish difficult projects as fast as possible.',
+          'Travelers need a full week to visit Italy.'
+        ],
+        correct: 0,
+        explain: 'This proverb reminds us that meaningful work and mastery develop gradually over time.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses ALLITERATION?',
+        choices: [
+          'Seven silver swallows swooped silently over the stream.',
+          'The swallows flew quickly over the bright blue river.',
+          'The river sang a gentle tune against the stones.',
+          'The birds were arrows shot across the sky.'
+        ],
+        correct: 0,
+        explain: 'Repeating the initial "s" consonant sound across nearby words ("Seven silver swallows swooped silently... stream") is alliteration.'
+      }
+    ],
+
+    eng_spelling: [
+      {
+        level: 2,
+        prompt: 'Choose the sentence that uses a PLURAL POSSESSIVE apostrophe correctly.',
+        choices: [
+          'The three puppies’ water bowls were already empty.',
+          'The three puppie’s water bowls were already empty.',
+          'The three puppies water bowls were already empty.',
+          'The three puppy’s water bowls were already empty.'
+        ],
+        correct: 0,
+        explain: 'For a plural noun ending in -s ("puppies"), place the apostrophe AFTER the s: "puppies’."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct possessive form for an IRREGULAR plural noun: "The ___ coats were lined up neatly outside the science lab."',
+        choices: ['children’s', 'childrens’', 'childrens', 'child’s'],
+        correct: 0,
+        explain: 'Because "children" is already plural and does not end in -s, add ’s: "children’s."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "The sudden frost had a serious ___ on the orange groves."',
+        choices: ['effect', 'affect', 'effective', 'affection'],
+        correct: 0,
+        explain: '"Effect" is usually a noun meaning a result ("a serious effect"). "Affect" is usually a verb meaning to influence.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "Everyone in the chorus arrived early ___ Jonah, whose bus was stuck in traffic."',
+        choices: ['except', 'accept', 'expect', 'aspect'],
+        correct: 0,
+        explain: '"Except" means excluding/other than; "accept" means to receive or agree to.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "Make sure you tighten the knot so you don’t ___ your compass on the trail."',
+        choices: ['lose', 'loose', 'loss', 'loosen'],
+        correct: 0,
+        explain: '"Lose" (one o) is the verb meaning to misplace; "loose" (two o’s) is an adjective meaning not tight.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "The cyclist ___ the red barn just before turning onto the gravel road."',
+        choices: ['passed', 'past', 'paste', 'pass'],
+        correct: 0,
+        explain: '"Passed" is the past-tense verb meaning went by; "past" is used for time gone by or as a preposition ("walked past").'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "___ backpack was left sitting beside the bleachers?"',
+        choices: ['Whose', 'Who’s', 'Whos', 'Whom'],
+        correct: 0,
+        explain: '"Whose" asks about ownership; "Who’s" always means "Who is" or "Who has."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "Our school ___ explained the scientific ___ behind how solar panels generate electricity."',
+        choices: ['principal / principle', 'principle / principal', 'principal / principal', 'principle / principle'],
+        correct: 0,
+        explain: '"Principal" is the head of a school; "principle" is a fundamental rule or scientific law.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word is spelled CORRECTLY?',
+        choices: ['necessary', 'neccessary', 'necesary', 'neccesary'],
+        correct: 0,
+        explain: '"Necessary" has 1 c and 2 s’s (tip: a shirt has 1 Collar and 2 Sleeves).'
+      },
+      {
+        level: 2,
+        prompt: 'Which word is spelled CORRECTLY?',
+        choices: ['definitely', 'definately', 'definetly', 'definitly'],
+        correct: 0,
+        explain: '"Definitely" comes from the root "finite" (de-finite-ly)—no "a"!'
+      },
+      {
+        level: 1,
+        prompt: 'Choose the correct word: "The lizard shed ___ dry skin under the warm rock."',
+        choices: ['its', 'it’s', 'its’', 'is'],
+        correct: 0,
+        explain: '"Its" without an apostrophe is possessive; "it’s" means "it is."'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "The camel crossed the scorching ___ before we stopped for mango ___ at camp."',
+        choices: ['desert / dessert', 'dessert / desert', 'desert / desert', 'dessert / dessert'],
+        correct: 0,
+        explain: '"Desert" (1 s) is the dry region; "dessert" (2 s’s) is the sweet treat (you want two scoops of dessert).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "The parked bus remained ___ while passengers boarded, and Elena wrote a thank-you note on blue ___."',
+        choices: ['stationary / stationery', 'stationery / stationary', 'stationary / stationary', 'stationery / stationery'],
+        correct: 0,
+        explain: '"Stationary" (with an "a" like "at rest") means not moving; "stationery" (with an "e" like "envelope") means writing paper.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "The quarterback ___ the football straight ___ the gusting wind."',
+        choices: ['threw / through', 'through / threw', 'threw / threw', 'through / through'],
+        correct: 0,
+        explain: '"Threw" is the past tense of throw; "through" is the preposition meaning from one side to the other.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word is spelled CORRECTLY?',
+        choices: ['separate', 'seperate', 'seprate', 'seperete'],
+        correct: 0,
+        explain: '"Separate" has "a rat" in the middle: sep-a-rate.'
+      },
+      {
+        level: 2,
+        prompt: 'Which word is spelled CORRECTLY?',
+        choices: ['rhythm', 'rythm', 'rhythym', 'rithm'],
+        correct: 0,
+        explain: '"Rhythm" is spelled r-h-y-t-h-m (tip: Rhythm Has Your Two Hips Moving).'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct plural spelling of "volcano" and "tomato":',
+        choices: ['volcanoes / tomatoes', 'volcanos / tomatos', 'volcano’s / tomato’s', 'volcanyes / tomatyes'],
+        correct: 0,
+        explain: 'Standard plural forms add "-es": volcanoes and tomatoes.'
+      },
+      {
+        level: 2,
+        prompt: 'Choose the correct word: "Before stepping onstage, take a slow ___ and remember to ___ steadily."',
+        choices: ['breath / breathe', 'breathe / breath', 'breath / breath', 'breathe / breathe'],
+        correct: 0,
+        explain: '"Breath" (no final e) is the noun; "breathe" (with final e) is the verb.'
+      },
+      {
+        level: 2,
+        prompt: 'Which sentence uses apostrophes correctly for BOTH a contraction and a possessive?',
+        choices: [
+          'It’s clear that the squirrel’s stash of acorns is hidden inside the oak.',
+          'Its clear that the squirrels’ stash of acorns is hidden inside the oak.',
+          'It’s clear that the squirrels stash of acorns is hidden inside the oak.',
+          'Its’ clear that the squirrel’s stash of acorns is hidden inside the oak.'
+        ],
+        correct: 0,
+        explain: '"It’s" = "It is" (contraction), and "the squirrel’s stash" shows singular possession.'
+      }
+    ]
+  };
+
+  // =========================================================================
+  // PERSISTENCE & ADAPTIVE ENGINE (ngat_mastery_v1)
+  // =========================================================================
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadStore() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    if (!st || typeof st !== 'object') {
+      st = { version: 1, streak: { current: 0, best: 0, lastDate: null }, bestPaceByModule: {}, skills: {}, sessions: [], flaggedNotes: [] };
+    }
+    if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
+    if (!st.bestPaceByModule) st.bestPaceByModule = {};
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', bonusExamTickets: {}, gifts: [] };
+    if (!st.gamify.bonusExamTickets) st.gamify.bonusExamTickets = {};
+    if (!st.skills) st.skills = {};
+    if (!Array.isArray(st.sessions)) st.sessions = [];
+    if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
+    for (const s of SKILLS) {
+      if (!st.skills[s.id]) {
+        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+      }
+    }
+    return st;
+  }
+
+  function saveStore(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function computePriority(sk) {
+    if (!sk || sk.attempts === 0) return 3.0;
+    const rec = sk.recent || [];
+    const acc = rec.length ? rec.reduce((a, b) => a + b.ok, 0) / rec.length : sk.correct / sk.attempts;
+    const days = sk.lastSeen ? (Date.now() - sk.lastSeen) / 86400000 : 2;
+    return 1.0 + (1 - acc) * 3.0 + Math.min(1.5, days / 3);
+  }
+
+  function recordAttempt(skillId, ok, ms) {
+    const st = loadStore();
+    const sk = st.skills[skillId];
+    sk.attempts += 1;
+    if (ok) sk.correct += 1;
+    sk.lastSeen = Date.now();
+    sk.recent.push({ ok: ok ? 1 : 0, ms: Math.min(180000, Math.max(500, Math.round(ms))), ts: Date.now() });
+    if (sk.recent.length > 12) sk.recent.shift();
+
+    const oldTier = sk.tier;
+    const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
+    if (sk.recent.length >= 5 && sinceChange >= 4) {
+      const w6 = sk.recent.slice(-6);
+      const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
+      if (acc >= 0.83 && sk.tier < 5) {
+        sk.tier += 1;
+        sk.lastTierChangeAt = sk.attempts;
+      } else if (acc <= 0.45 && sk.tier > 1) {
+        sk.tier -= 1;
+        sk.lastTierChangeAt = sk.attempts;
+      }
+    }
+    saveStore(st);
+    return { tier: sk.tier, upgraded: sk.tier > oldTier, oldTier };
+  }
+
+  function updateStreak(st) {
+    const today = todayStr();
+    if (st.streak.lastDate === today) return;
+    if (st.streak.lastDate) {
+      const diff = Math.round((new Date(today + 'T00:00:00') - new Date(st.streak.lastDate + 'T00:00:00')) / 86400000);
+      st.streak.current = diff === 1 ? st.streak.current + 1 : 1;
+    } else {
+      st.streak.current = 1;
+    }
+    st.streak.best = Math.max(st.streak.best || 0, st.streak.current);
+    st.streak.lastDate = today;
+  }
+
+  function getExamUnlockStatus(st) {
+    const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const bonus = (st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
+    const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  let audioCtx = null;
+  function playTone(ok) {
+    const st = loadStore();
+    if (st.gamify.soundOn === false) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = ok ? 587 : 240;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.18);
+    } catch (e) {}
+  }
+
+  // =========================================================================
+  // SESSION CONTROLLER
+  // =========================================================================
+  let selectedMode = 'smart';
+  let sessionMode = 'smart';
+  let questions = [];
+  let answers = [];
+  let timesMs = [];
+  let upgrades = [];
+  let curIdx = 0;
+  let qStartTime = 0;
+  let reviewMode = false;
+  let timerInterval = null;
+  let examSecondsLeft = 0;
+
+  const skillSelect = document.getElementById('skillSelect');
+  SKILLS.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name;
+    skillSelect.appendChild(opt);
+  });
+
+  function refreshSetupUI() {
+    const st = loadStore();
+    const u = getExamUnlockStatus(st);
+    const examTag = document.getElementById('examTag');
+    const examDesc = document.getElementById('examDesc');
+    if (u.tickets > 0) {
+      examTag.textContent = `${u.tickets} Ticket Ready`;
+      examDesc.textContent = '25-question timed English assessment (20 minutes).';
+    } else {
+      examTag.textContent = `Locked (${u.intoNext}/10)`;
+      examDesc.textContent = `Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} to unlock.`;
+    }
+    document.getElementById('btnSound').textContent = st.gamify.soundOn === false ? 'Sound Off' : 'Sound On';
+  }
+
+  document.querySelectorAll('.mode-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedMode = btn.dataset.mode;
+      document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b === btn));
+      document.getElementById('skillSelectRow').classList.toggle('hidden', selectedMode !== 'teach');
+    });
+  });
+
+  document.getElementById('btnSound').addEventListener('click', () => {
+    const st = loadStore();
+    st.gamify.soundOn = st.gamify.soundOn === false ? true : false;
+    saveStore(st);
+    refreshSetupUI();
+  });
+
+  function formatChoiceShuffle(item) {
+    const indexed = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
+    const shuf = shuffle(indexed);
+    return {
+      ...item,
+      choices: shuf.map(x => x.text),
+      correctIdx: shuf.findIndex(x => x.isCorrect)
+    };
+  }
+
+  function buildSessionQuestions(mode, chosenSkill) {
+    const st = loadStore();
+    const count = mode === 'exam' ? 25 : 10;
+    const seen = new Set(Array.isArray(st.gamify.seenEng) ? st.gamify.seenEng : []);
+
+    function pickFresh(list, n) {
+      const fresh = list.filter(x => !seen.has(x.prompt));
+      const stale = list.filter(x => seen.has(x.prompt));
+      if (fresh.length >= n) return fresh.slice(0, n);
+      return [...fresh, ...stale].slice(0, n);
+    }
+
+    if (mode === 'teach' && chosenSkill !== 'all') {
+      const meta = SKILLS.find(s => s.id === chosenSkill);
+      const tier = st.skills[chosenSkill].tier || 1;
+      const pool = shuffle(BANK[chosenSkill].map(item => ({ ...item, skillId: chosenSkill, skillName: meta.name, tier })));
+      return pickFresh(pool, Math.min(count, pool.length)).map(formatChoiceShuffle);
+    }
+
+    // Prioritize unseen 4th-grade questions weighted by adaptive skill priority
+    const allItems = [];
+    SKILLS.forEach(s => {
+      const tier = st.skills[s.id].tier || 1;
+      const prio = computePriority(st.skills[s.id]);
+      BANK[s.id].forEach(item => {
+        allItems.push({ ...item, skillId: s.id, skillName: s.name, tier, prio });
+      });
+    });
+
+    const ranked = shuffle(allItems).sort((a, b) => {
+      const aUnseen = seen.has(a.prompt) ? 0 : 5;
+      const bUnseen = seen.has(b.prompt) ? 0 : 5;
+      const aLvl = a.level === 2 ? 1.5 : 0;
+      const bLvl = b.level === 2 ? 1.5 : 0;
+      return (bUnseen + bLvl + b.prio + Math.random()) - (aUnseen + aLvl + a.prio + Math.random());
+    });
+
+    // Ensure balanced coverage across skills (no single passage dominates a 10-Q drill)
+    const picked = [];
+    const skillCounts = {};
+    const maxPerSkill = mode === 'exam' ? 4 : 2;
+    for (const item of ranked) {
+      if (picked.length >= count) break;
+      const sc = skillCounts[item.skillId] || 0;
+      if (sc >= maxPerSkill) continue;
+      picked.push(item);
+      skillCounts[item.skillId] = sc + 1;
+    }
+    return shuffle(picked).map(formatChoiceShuffle);
+  }
+
+  function startSession(mode) {
+    const st = loadStore();
+    if (mode === 'exam') {
+      const u = getExamUnlockStatus(st);
+      if (u.tickets <= 0) {
+        alert(`Complete ${u.needed} more English Smart Drills to unlock the Timed Exam.`);
+        return;
+      }
+    }
+    sessionMode = mode;
+    reviewMode = false;
+    questions = buildSessionQuestions(mode, skillSelect.value);
+    answers = new Array(questions.length).fill(null);
+    timesMs = new Array(questions.length).fill(0);
+    upgrades = [];
+    curIdx = 0;
+
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('summaryScreen').classList.add('hidden');
+    document.getElementById('practiceScreen').classList.remove('hidden');
+    document.getElementById('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Timed Exam';
+    document.getElementById('hdrProgress').classList.remove('hidden');
+
+    clearInterval(timerInterval);
+    if (mode === 'exam') {
+      examSecondsLeft = 20 * 60;
+      document.getElementById('hdrTimer').classList.remove('hidden');
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerLabel();
+        if (examSecondsLeft <= 0) finishSession();
+      }, 1000);
+    } else {
+      document.getElementById('hdrTimer').classList.add('hidden');
+    }
+
+    renderQuestion();
+  }
+
+  function updateTimerLabel() {
+    const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+    const s = Math.max(0, examSecondsLeft) % 60;
+    document.getElementById('hdrTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderQuestion() {
+    const q = questions[curIdx];
+    qStartTime = Date.now();
+
+    document.getElementById('hdrProgress').textContent = `${curIdx + 1} / ${questions.length}`;
+    document.getElementById('paceLabel').textContent = `Question ${curIdx + 1} of ${questions.length}`;
+    document.getElementById('progFill').style.width = `${((curIdx + 1) / questions.length) * 100}%`;
+
+    document.getElementById('qSkillTag').textContent = q.skillName;
+    document.getElementById('qTierTag').textContent = `Tier ${q.tier}`;
+
+    const pBox = document.getElementById('passageBox');
+    const pObj = q.passageKey ? PASSAGES[q.passageKey] : null;
+    if (pObj) {
+      document.getElementById('passageTitle').textContent = pObj.title;
+      const bodyEl = document.getElementById('passageText');
+      bodyEl.className = `passage-body${pObj.isPoem ? ' poem' : ''}`;
+      bodyEl.innerHTML = pObj.paragraphs.map(p => `<p>${p}</p>`).join('');
+      pBox.classList.remove('hidden');
+    } else {
+      pBox.classList.add('hidden');
+    }
+
+    document.getElementById('qPrompt').textContent = q.prompt;
+
+    const answered = answers[curIdx] !== null;
+    const showResult = reviewMode || (answered && sessionMode !== 'exam');
+
+    const grid = document.getElementById('choicesGrid');
+    grid.innerHTML = q.choices.map((c, idx) => {
+      let cls = 'choice-btn';
+      if (showResult) {
+        if (idx === q.correctIdx) cls += ' correct';
+        else if (idx === answers[curIdx]) cls += ' wrong';
+      } else if (idx === answers[curIdx]) {
+        cls += ' selected';
+      }
+      return `<button class="${cls}" data-idx="${idx}" ${showResult ? 'disabled' : ''}>
+        <span class="choice-letter">${String.fromCharCode(65 + idx)}</span>
+        <span>${c}</span>
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+    });
+
+    const exp = document.getElementById('explainBox');
+    const fb = document.getElementById('feedbackBanner');
+    if (showResult) {
+      exp.innerHTML = `<strong>Explanation:</strong> ${q.explain}`;
+      exp.classList.add('show');
+      const isOk = answers[curIdx] === q.correctIdx;
+      fb.textContent = isOk ? 'Correct' : `Incorrect — Answer is ${String.fromCharCode(65 + q.correctIdx)}`;
+      fb.className = `feedback-banner ${isOk ? 'ok' : 'bad'}`;
+    } else {
+      exp.classList.remove('show');
+      fb.className = 'feedback-banner';
+    }
+
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnSubmit = document.getElementById('btnSubmitExam');
+    btnPrev.classList.toggle('hidden', !(reviewMode || sessionMode === 'exam') || curIdx === 0);
+    if (reviewMode) {
+      btnNext.textContent = curIdx < questions.length - 1 ? 'Next →' : 'Back to Summary';
+      btnNext.classList.remove('hidden');
+      btnSubmit.classList.add('hidden');
+    } else if (sessionMode === 'exam') {
+      btnNext.textContent = 'Next →';
+      btnNext.classList.toggle('hidden', curIdx === questions.length - 1);
+      btnSubmit.classList.remove('hidden');
+    } else {
+      btnNext.textContent = curIdx < questions.length - 1 ? 'Next Question →' : 'Finish Session';
+      btnNext.classList.toggle('hidden', !answered);
+      btnSubmit.classList.add('hidden');
+    }
+
+    const nav = document.getElementById('examNav');
+    if (sessionMode === 'exam' || reviewMode) {
+      nav.classList.remove('hidden');
+      nav.innerHTML = questions.map((_, i) => {
+        let c = 'nav-dot';
+        if (i === curIdx) c += ' current';
+        else if (reviewMode) c += answers[i] === questions[i].correctIdx ? ' rev-ok' : ' rev-bad';
+        else if (answers[i] !== null) c += ' answered';
+        return `<button class="${c}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+      nav.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+        curIdx = Number(b.dataset.jump);
+        renderQuestion();
+      }));
+    } else {
+      nav.classList.add('hidden');
+    }
+
+    document.getElementById('noteDrawer').classList.add('hidden');
+  }
+
+  function handleAnswer(idx) {
+    if (reviewMode) return;
+    const elapsed = Date.now() - qStartTime;
+    answers[curIdx] = idx;
+    timesMs[curIdx] += elapsed;
+
+    if (sessionMode !== 'exam') {
+      const q = questions[curIdx];
+      const ok = idx === q.correctIdx;
+      playTone(ok);
+      const res = recordAttempt(q.skillId, ok, timesMs[curIdx]);
+      if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
+    }
+    renderQuestion();
+  }
+
+  function finishSession() {
+    clearInterval(timerInterval);
+    if (sessionMode === 'exam') {
+      questions.forEach((q, i) => {
+        const ok = answers[i] === q.correctIdx;
+        const res = recordAttempt(q.skillId, ok, timesMs[i] || 15000);
+        if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
+      });
+    }
+
+    const st = loadStore();
+    updateStreak(st);
+    const total = questions.length;
+    const correct = questions.reduce((sum, q, i) => sum + (answers[i] === q.correctIdx ? 1 : 0), 0);
+    const medMs = median(timesMs.filter(t => t > 0)) || 12000;
+    const starsEarned = correct * 3 + (correct === total ? 15 : 5);
+    st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
+    if (!st.bestPaceByModule[MODULE_ID] || medMs < st.bestPaceByModule[MODULE_ID]) {
+      st.bestPaceByModule[MODULE_ID] = Math.round(medMs);
+    }
+    st.sessions.push({
+      date: todayStr(),
+      module: MODULE_ID,
+      mode: sessionMode,
+      correct,
+      total,
+      medianMs: Math.round(medMs)
+    });
+    // Record seen prompts so daily practice stays fresh
+    if (!Array.isArray(st.gamify.seenEng)) st.gamify.seenEng = [];
+    questions.forEach(q => {
+      if (!st.gamify.seenEng.includes(q.prompt)) st.gamify.seenEng.push(q.prompt);
+    });
+    const totalBankSize = Object.values(BANK).reduce((a, arr) => a + arr.length, 0);
+    if (st.gamify.seenEng.length >= totalBankSize - 10) st.gamify.seenEng = [];
+    saveStore(st);
+
+    const pct = Math.round((correct / total) * 100);
+    document.getElementById('practiceScreen').classList.add('hidden');
+    document.getElementById('summaryScreen').classList.remove('hidden');
+    document.getElementById('sumScore').textContent = `${correct} / ${total}`;
+    document.getElementById('sumStars').textContent = `+${starsEarned} Stars Earned`;
+    document.getElementById('sumAcc').textContent = `${pct}%`;
+    document.getElementById('sumPace').textContent = `${(medMs / 1000).toFixed(1)}s`;
+    document.getElementById('sumCount').textContent = `${total}`;
+
+    const champEl = document.getElementById('examChampBanner');
+    if (sessionMode === 'exam' && pct >= 95) {
+      champEl.innerHTML = `🏆 95%+ Exam Champion! Incredible ${pct}% score on the Timed English Exam!`;
+      champEl.classList.remove('hidden');
+      fireConfetti();
+      setTimeout(fireConfetti, 450);
+    } else {
+      champEl.classList.add('hidden');
+      if (pct >= 80) fireConfetti();
+    }
+    document.getElementById('upgradeList').innerHTML = upgrades.map(u =>
+      `<div class="upgrade-banner">Tier Up: ${u.name} advanced from Tier ${u.from} → Tier ${u.to}</div>`
+    ).join('');
+  }
+
+  function fireConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    if (!c) return;
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d');
+    const colors = ['#3730A3', '#2F855A', '#FACC15', '#F59E0B', '#38BDF8'];
+    const parts = Array.from({ length: 75 }, () => ({
+      x: Math.random() * c.width, y: -10 - Math.random() * 60,
+      vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+      size: 5 + Math.random() * 5, rot: Math.random() * 6.28,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += 0.1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (++frames < 110) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, c.width, c.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Flagged Notes
+  document.getElementById('btnFlag').addEventListener('click', () => {
+    document.getElementById('noteDrawer').classList.toggle('hidden');
+    document.getElementById('noteInput').focus();
+  });
+  document.getElementById('btnCancelNote').addEventListener('click', () => {
+    document.getElementById('noteDrawer').classList.add('hidden');
+  });
+  document.getElementById('btnSaveNote').addEventListener('click', () => {
+    const txt = document.getElementById('noteInput').value.trim();
+    if (!txt) return;
+    const q = questions[curIdx];
+    const st = loadStore();
+    st.flaggedNotes.push({
+      id: 'n_' + Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      skillId: q.skillId,
+      skillName: q.skillName,
+      tier: q.tier,
+      correctLetter: String.fromCharCode(65 + q.correctIdx),
+      note: txt + ` — "${q.prompt}"`
+    });
+    if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
+    saveStore(st);
+    document.getElementById('noteInput').value = '';
+    document.getElementById('noteDrawer').classList.add('hidden');
+    document.getElementById('btnFlag').textContent = 'Note Saved';
+    setTimeout(() => { document.getElementById('btnFlag').textContent = 'Add Note'; }, 1600);
+  });
+
+  document.getElementById('btnStart').addEventListener('click', () => startSession(selectedMode));
+  document.getElementById('btnPrev').addEventListener('click', () => { if (curIdx > 0) { curIdx--; renderQuestion(); } });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    if (reviewMode) {
+      if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
+      else {
+        document.getElementById('practiceScreen').classList.add('hidden');
+        document.getElementById('summaryScreen').classList.remove('hidden');
+      }
+      return;
+    }
+    if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
+    else finishSession();
+  });
+  document.getElementById('btnSubmitExam').addEventListener('click', () => {
+    const unanswered = answers.filter(a => a === null).length;
+    if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question(s). Submit exam anyway?`)) return;
+    finishSession();
+  });
+  document.getElementById('btnAgain').addEventListener('click', () => startSession(sessionMode));
+  document.getElementById('btnReview').addEventListener('click', () => {
+    reviewMode = true; curIdx = 0;
+    document.getElementById('summaryScreen').classList.add('hidden');
+    document.getElementById('practiceScreen').classList.remove('hidden');
+    renderQuestion();
+  });
+
+  refreshSetupUI();
+  const params = new URLSearchParams(window.location.search);
+  const urlMode = params.get('mode');
+  const urlSkill = params.get('skill');
+  if (urlSkill && SKILLS.some(s => s.id === urlSkill)) skillSelect.value = urlSkill;
+  if (urlMode && ['smart', 'teach', 'exam'].includes(urlMode)) {
+    selectedMode = urlMode;
+    document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === urlMode));
+    document.getElementById('skillSelectRow').classList.toggle('hidden', urlMode !== 'teach');
+    if (urlMode !== 'exam' || getExamUnlockStatus(loadStore()).tickets > 0) {
+      if (urlMode === 'smart' || urlSkill) startSession(urlMode);
+    }
+  }
+})();
+</script>
+</body>
+</html>

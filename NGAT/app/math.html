@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mathematics Practice</title>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .back-link { text-decoration: none; }
+  .pill { border-radius: 999px; }
+  .pill.timer { font-variant-numeric: tabular-nums; }
+  .sound-btn, .scratch-toggle-btn {
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  main {
+    max-width: 920px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px 18px 48px;
+    flex: 1;
+  }
+
+  /* Setup */
+  .setup-card {
+    padding: 28px;
+    max-width: 700px;
+    margin: 20px auto;
+  }
+  .setup-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  .setup-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mode-opt {
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+    touch-action: manipulation;
+  }
+  .mode-opt h3 { margin: 0 0 4px; font-size: 0.96rem; color: var(--text); }
+  .mode-opt span { font-size: 0.8rem; color: var(--muted); display: block; line-height: 1.4; }
+  .mode-pill-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .skill-select-row {
+    margin: 14px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  select {
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    font-family: inherit;
+  }
+
+  /* Progress Bar */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .prog-track { flex: 1; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; transition: width 0.25s; }
+  .pace-subtle { font-size: 0.78rem; color: var(--muted); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  /* Question Stage */
+  .stage-card {
+    padding: 26px;
+    margin-bottom: 18px;
+  }
+  .q-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .q-tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--text-soft);
+  }
+  .q-tag.grade {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .q-prompt {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0 0 18px;
+  }
+  .q-visual {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .q-visual svg { max-width: 100%; height: auto; display: block; }
+
+  /* Answer Choices */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .choices-grid { grid-template-columns: 1fr; }
+  }
+  .choice-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    touch-action: manipulation;
+    min-height: 54px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+  .choice-btn:disabled { cursor: default; }
+  .choice-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface-3);
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .choice-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .choice-btn.selected .choice-letter {
+    background: var(--primary);
+    color: #fff;
+  }
+  .choice-btn.correct {
+    border-color: var(--emerald);
+    background: var(--emerald-bg);
+  }
+  .choice-btn.correct .choice-letter {
+    background: var(--emerald);
+    color: #fff;
+  }
+  .choice-btn.wrong {
+    border-color: var(--rose);
+    background: var(--rose-bg);
+  }
+  .choice-btn.wrong .choice-letter {
+    background: var(--rose);
+    color: #fff;
+  }
+
+  /* Explanation Box */
+  .explain-box {
+    display: none;
+    margin-top: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.5;
+  }
+  .explain-box.show { display: block; }
+  .explain-box strong { color: var(--text); }
+
+  /* Action Bar */
+  .action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .feedback-banner {
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 7px 14px;
+    border-radius: 9px;
+    display: none;
+  }
+  .feedback-banner.ok { display: inline-block; background: var(--emerald-bg); color: var(--emerald); }
+  .feedback-banner.bad { display: inline-block; background: var(--rose-bg); color: var(--rose); }
+
+  /* Scratchpad */
+  .scratch-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .scratch-panel.open { display: block; }
+  .scratch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  #scratchCanvas {
+    width: 100%;
+    height: 170px;
+    background: #FFFFFF;
+    border: 1px dashed var(--border-strong);
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
+    display: block;
+  }
+
+  /* Note Drawer */
+  .note-drawer {
+    margin-top: 12px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .note-drawer input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-family: inherit;
+  }
+
+  /* Exam Nav */
+  .exam-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .nav-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .nav-dot.rev-ok { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .nav-dot.rev-bad { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+
+  /* Summary */
+  .summary-card { padding: 28px; text-align: center; }
+  .score-big { font-size: 2.5rem; margin: 8px 0; }
+  .summary-kpis { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 18px 0; }
+  .sum-pill { background: var(--surface-2); border: 1px solid var(--border); padding: 12px 18px; border-radius: 10px; min-width: 130px; }
+  .sum-pill strong { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .sum-pill span { font-size: 0.76rem; color: var(--muted); }
+  .stars-earned-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    margin: 6px 0 12px;
+  }
+  .upgrade-banner {
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px auto;
+    max-width: 480px;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+  .exam-champ-banner {
+    background: linear-gradient(135deg, #FEF9C3 0%, #DCFCE7 100%);
+    border: 2px solid #FACC15;
+    color: #854D0E;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 12px auto;
+    max-width: 500px;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 95;
+  }
+  .summary-actions-primary { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .summary-actions-secondary { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body class="module-page">
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="hdr-left">
+    <a class="back-link" href="../index.html">← Hub</a>
+    <div class="hdr-title">Mathematics</div>
+  </div>
+  <div class="hdr-right">
+    <button class="scratch-toggle-btn" id="btnScratch" title="Toggle scratchpad">Scratchpad</button>
+    <button class="sound-btn" id="btnSound" title="Toggle sound">Sound On</button>
+    <span class="pill" id="hdrMode">Setup</span>
+    <span class="pill accent hidden" id="hdrProgress">1 / 10</span>
+    <span class="pill timer hidden" id="hdrTimer">00:00</span>
+  </div>
+</header>
+
+<main>
+  <!-- SETUP SCREEN -->
+  <section id="setupScreen" class="setup-card">
+    <h1>Mathematics Practice</h1>
+    <p>Adaptive practice across 8 core math domains with step-by-step explanations and a built-in scratchpad.</p>
+
+    <div class="mode-grid">
+      <button class="mode-opt selected" data-mode="smart">
+        <span class="mode-pill-tag">Recommended</span>
+        <h3>Smart Drill (10 Q)</h3>
+        <span>Adaptive mix targeting weaker skills. Earns Stars &amp; unlocks Exams.</span>
+      </button>
+      <button class="mode-opt" data-mode="teach">
+        <span class="mode-pill-tag">Untimed</span>
+        <h3>Teach Mode</h3>
+        <span>Pick any math topic and see full worked solutions after each question.</span>
+      </button>
+      <button class="mode-opt" data-mode="exam" id="examModeOpt">
+        <span class="mode-pill-tag" id="examTag">Locked</span>
+        <h3>Timed Exam (25 Q)</h3>
+        <span id="examDesc">Complete 10 Smart Drills to unlock a 25-question timed assessment.</span>
+      </button>
+    </div>
+
+    <div class="skill-select-row hidden" id="skillSelectRow">
+      <label for="skillSelect" style="font-size:0.86rem; font-weight:600;">Topic:</label>
+      <select id="skillSelect">
+        <option value="all">All 8 Math Topics (Mixed)</option>
+      </select>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="btnStart">Start Practice</button>
+      <a class="btn btn-outline" href="../index.html">Back to Hub</a>
+    </div>
+  </section>
+
+  <!-- PRACTICE SCREEN -->
+  <section id="practiceScreen" class="hidden">
+    <div class="progress-row">
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%;"></div></div>
+      <div class="pace-subtle" id="paceLabel">Q 1 of 10</div>
+    </div>
+
+    <!-- Scratchpad -->
+    <div class="scratch-panel" id="scratchPanel">
+      <div class="scratch-head">
+        <span>Work Scratchpad (draw or work out calculations)</span>
+        <button class="btn btn-outline btn-sm" id="btnClearScratch">Clear</button>
+      </div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <div class="stage-card">
+      <div class="q-meta-row">
+        <span class="q-tag" id="qSkillTag">Topic</span>
+        <span class="q-tag grade" id="qGradeTag">Tier 1</span>
+      </div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="q-visual hidden" id="qVisual"></div>
+      <div class="choices-grid" id="choicesGrid"></div>
+      <div class="explain-box" id="explainBox"></div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="feedback-banner" id="feedbackBanner"></span>
+        <button class="btn btn-flag btn-sm" id="btnFlag">Add Note</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline hidden" id="btnPrev">Previous</button>
+        <button class="btn btn-primary hidden" id="btnNext">Next Question →</button>
+        <button class="btn btn-emerald hidden" id="btnSubmitExam">Submit Exam</button>
+      </div>
+    </div>
+
+    <div class="note-drawer hidden" id="noteDrawer">
+      <input type="text" id="noteInput" placeholder="Write a note about this question for parent review...">
+      <button class="btn btn-primary btn-sm" id="btnSaveNote">Save Note</button>
+      <button class="btn btn-outline btn-sm" id="btnCancelNote">Cancel</button>
+    </div>
+
+    <div class="exam-nav hidden" id="examNav"></div>
+  </section>
+
+  <!-- SUMMARY SCREEN -->
+  <section id="summaryScreen" class="summary-card hidden">
+    <h2 style="margin:0 0 4px;">Session Complete</h2>
+    <div class="score-big" id="sumScore">0 / 10</div>
+    <div class="stars-earned-box" id="sumStars">+0 Stars Earned</div>
+    <div id="examChampBanner" class="exam-champ-banner hidden"></div>
+    <div id="upgradeList"></div>
+
+    <div class="summary-kpis">
+      <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
+      <div class="sum-pill"><strong id="sumPace">0.0s</strong><span>Median / Q</span></div>
+      <div class="sum-pill"><strong id="sumGradeSplit">10</strong><span>Questions</span></div>
+    </div>
+
+    <div class="summary-actions-primary">
+      <button class="btn btn-primary" id="btnAgain">Practice Again</button>
+      <button class="btn btn-outline" id="btnReview">Review Answers</button>
+      <a class="btn btn-outline" href="../index.html">Back to Hub</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'ngat_mastery_v1';
+  const MODULE_ID = 'math';
+  const SKILLS = [
+    { id: 'math_place_value', name: 'Place Value & Rounding' },
+    { id: 'math_add_sub', name: 'Multi-Digit Addition & Subtraction' },
+    { id: 'math_mult_div', name: 'Multiplication, Division & Factors' },
+    { id: 'math_fractions', name: 'Fractions & Equivalence' },
+    { id: 'math_decimals', name: 'Decimals (Tenths & Hundredths)' },
+    { id: 'math_word_problems', name: 'Multi-Step Word Problems' },
+    { id: 'math_geometry', name: 'Geometry, Area, Perimeter & Angles' },
+    { id: 'math_measurement', name: 'Measurement, Time & Conversions' }
+  ];
+
+  // Utilities
+  const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = arr => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const fmtNum = n => Number(n).toLocaleString('en-US');
+
+  // Always generate full 4th-grade level problems (infinite procedural bank)
+  function pickGrade() {
+    return 4;
+  }
+
+  function makeNumericChoices(correctVal, candidates, formatter = String) {
+    const set = new Set([String(correctVal)]);
+    const list = [correctVal];
+    for (const c of shuffle(candidates)) {
+      if (list.length >= 4) break;
+      const key = String(c);
+      if (!set.has(key) && c !== null && c !== undefined && !Number.isNaN(c)) {
+        set.add(key);
+        list.push(c);
+      }
+    }
+    let bump = 1;
+    while (list.length < 4) {
+      const alt = Number(correctVal) + bump;
+      if (!set.has(String(alt))) { set.add(String(alt)); list.push(alt); }
+      bump = bump > 0 ? -bump : -bump + 1;
+    }
+    const shuffled = shuffle(list);
+    return {
+      choices: shuffled.map(formatter),
+      correctIdx: shuffled.findIndex(x => String(x) === String(correctVal))
+    };
+  }
+
+  // =========================================================================
+  // QUESTION GENERATORS (8 Domains · 30% Grade 3 / 70% Grade 4)
+  // =========================================================================
+
+  function genPlaceValue(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      if (Math.random() < 0.5) {
+        const n = rand(120, 985);
+        const place = Math.random() < 0.5 ? 10 : 100;
+        const ans = Math.round(n / place) * place;
+        const { choices, correctIdx } = makeNumericChoices(ans, [
+          ans + place, ans - place, Math.floor(n / place) * place, Math.ceil(n / place) * place,
+          Math.round(n / (place === 10 ? 100 : 10)) * (place === 10 ? 100 : 10)
+        ], fmtNum);
+        return {
+          grade, prompt: `Round ${fmtNum(n)} to the nearest ${place}.`,
+          choices, correctIdx,
+          explain: `Look at the digit to the right of the ${place}s place in ${fmtNum(n)}. Since we round to the nearest ${place}, ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
+        };
+      } else {
+        const th = rand(1, 9), h = rand(0, 9), t = rand(1, 9), o = rand(1, 9);
+        const n = th * 1000 + h * 100 + t * 10 + o;
+        const ans = h * 100;
+        const { choices, correctIdx } = makeNumericChoices(ans, [h, h * 10, h * 1000, t * 100], fmtNum);
+        return {
+          grade, prompt: `What is the value of the digit ${h} in the number ${fmtNum(n)}?`,
+          choices, correctIdx,
+          explain: `In ${fmtNum(n)}, the digit ${h} is in the hundreds place, so its value is ${h} × 100 = ${fmtNum(ans)}.`
+        };
+      }
+    } else {
+      const subtype = rand(1, 3);
+      if (subtype === 1) {
+        // Rounding to nearest 1,000 or 10,000
+        const place = tier >= 3 ? 10000 : 1000;
+        const n = place === 1000 ? rand(12400, 98600) : rand(124000, 886000);
+        const ans = Math.round(n / place) * place;
+        const { choices, correctIdx } = makeNumericChoices(ans, [
+          ans + place, ans - place, Math.floor(n / place) * place, Math.ceil(n / place) * place
+        ], fmtNum);
+        return {
+          grade, prompt: `Round ${fmtNum(n)} to the nearest ${fmtNum(place)}.`,
+          choices, correctIdx,
+          explain: `Check the digit right after the ${fmtNum(place)}s place. If it is 5 or more, round up; otherwise round down. ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
+        };
+      } else if (subtype === 2) {
+        // 10 times as much relationship (classic Grade 4 CCSS 4.NBT.A.1)
+        const d = rand(2, 9);
+        const mult = pick([10, 100]);
+        const small = d * (mult === 10 ? 100 : 10);
+        const big = small * mult;
+        const { choices, correctIdx } = makeNumericChoices(mult, [mult * 10, mult / 10, 2, 5], x => `${x} times as great`);
+        return {
+          grade, prompt: `How does the value of the digit ${d} in ${fmtNum(big)} compare to the value of the digit ${d} in ${fmtNum(small)}?`,
+          choices, correctIdx,
+          explain: `In ${fmtNum(big)}, the ${d} is worth ${fmtNum(big)}. In ${fmtNum(small)}, it is worth ${fmtNum(small)}. Since ${fmtNum(big)} ÷ ${fmtNum(small)} = ${mult}, it is ${mult} times as great.`
+        };
+      } else {
+        // Expanded form to standard form
+        const ht = rand(1, 8), tt = rand(0, 9), th = rand(1, 9), h = rand(0, 9), o = rand(1, 9);
+        const ans = ht * 100000 + tt * 10000 + th * 1000 + h * 100 + o;
+        const parts = [];
+        parts.push(fmtNum(ht * 100000));
+        if (tt) parts.push(fmtNum(tt * 10000));
+        parts.push(fmtNum(th * 1000));
+        if (h) parts.push(fmtNum(h * 100));
+        parts.push(String(o));
+        const { choices, correctIdx } = makeNumericChoices(ans, [
+          ans + 10, ans - 10 + 100, ht * 100000 + th * 10000 + tt * 1000 + h * 100 + o, ans + 90
+        ], fmtNum);
+        return {
+          grade, prompt: `Write this number in standard form: ${parts.join(' + ')}`,
+          choices, correctIdx,
+          explain: `Line up each place value carefully (watch for zeros in empty places): ${parts.join(' + ')} = ${fmtNum(ans)}.`
+        };
+      }
+    }
+  }
+
+  function genAddSub(tier) {
+    const grade = pickGrade(tier);
+    const isAdd = Math.random() < 0.5;
+    if (grade === 3) {
+      const a = rand(235, 789), b = rand(148, 567);
+      if (isAdd) {
+        const ans = a + b;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans - 10, ans + 10, ans - 100, ans + 100, ans - 1], fmtNum);
+        return { grade, prompt: `Compute: ${fmtNum(a)} + ${fmtNum(b)} = ?`, choices, correctIdx, explain: `Add ones, tens, and hundreds with regrouping: ${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.` };
+      } else {
+        const hi = Math.max(a, b) + 120, lo = Math.min(a, b);
+        const ans = hi - lo;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + 100, ans - 100, ans + 2], fmtNum);
+        return { grade, prompt: `Compute: ${fmtNum(hi)} − ${fmtNum(lo)} = ?`, choices, correctIdx, explain: `Subtract place by place, borrowing when needed: ${fmtNum(hi)} − ${fmtNum(lo)} = ${fmtNum(ans)}.` };
+      }
+    } else {
+      if (isAdd) {
+        const a = rand(12450, 68940), b = rand(4375, 29875);
+        const ans = a + b;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans - 10, ans + 10], fmtNum);
+        return { grade, prompt: `Find the sum: ${fmtNum(a)} + ${fmtNum(b)} = ?`, choices, correctIdx, explain: `Align place values and regroup from right to left: ${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.` };
+      } else {
+        // Subtract across zeros for Grade 4 rigor
+        const hi = rand(4, 9) * 10000 + rand(0, 2) * 100 + rand(0, 9);
+        const lo = rand(12345, hi - 2500);
+        const ans = hi - lo;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans + 10, ans - 10], fmtNum);
+        return { grade, prompt: `Find the difference: ${fmtNum(hi)} − ${fmtNum(lo)} = ?`, choices, correctIdx, explain: `Carefully regroup across zeros: ${fmtNum(hi)} − ${fmtNum(lo)} = ${fmtNum(ans)}. Check by adding ${fmtNum(ans)} + ${fmtNum(lo)} = ${fmtNum(hi)}.` };
+      }
+    }
+  }
+
+  function genMultDiv(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      if (Math.random() < 0.55) {
+        const a = rand(6, 12), b = rand(4, 12);
+        const ans = a * b;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + a, ans - a, ans + b, ans - b, a + b], fmtNum);
+        return { grade, prompt: `What is ${a} × ${b}?`, choices, correctIdx, explain: `${a} groups of ${b} equals ${ans}.` };
+      } else {
+        const b = rand(4, 9), q = rand(5, 12), a = b * q;
+        const { choices, correctIdx } = makeNumericChoices(q, [q + 1, q - 1, q + 2, b], fmtNum);
+        return { grade, prompt: `What is ${a} ÷ ${b}?`, choices, correctIdx, explain: `Since ${b} × ${q} = ${a}, we know ${a} ÷ ${b} = ${q}.` };
+      }
+    } else {
+      const subtype = rand(1, 5);
+      if (subtype === 1) {
+        // 2-digit x 2-digit
+        const a = rand(14, 48), b = rand(12, 34);
+        const ans = a * b;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + a, ans - b, (a + 1) * b], fmtNum);
+        return {
+          grade, prompt: `Multiply: ${a} × ${b} = ?`,
+          choices, correctIdx,
+          explain: `Break ${b} into ${Math.floor(b/10)*10} + ${b%10}: (${a} × ${Math.floor(b/10)*10}) + (${a} × ${b%10}) = ${fmtNum(a * Math.floor(b/10)*10)} + ${fmtNum(a * (b%10))} = ${fmtNum(ans)}.`
+        };
+      } else if (subtype === 5) {
+        // 4-digit x 1-digit
+        const a = rand(1240, 4895), b = rand(3, 9);
+        const ans = a * b;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + b, ans - 10, a * (b - 1)], fmtNum);
+        return {
+          grade, prompt: `Multiply: ${fmtNum(a)} × ${b} = ?`,
+          choices, correctIdx,
+          explain: `Multiply each place value by ${b} with regrouping: ${fmtNum(a)} × ${b} = ${fmtNum(ans)}.`
+        };
+      } else if (subtype === 2) {
+        // Division with remainder
+        const d = rand(4, 9), q = rand(13, 35), r = rand(1, d - 1);
+        const n = d * q + r;
+        const ans = `${q} R ${r}`;
+        const opts = shuffle([ans, `${q} R ${r === 1 ? 2 : r - 1}`, `${q - 1} R ${r}`, `${q + 1} R ${r}`]);
+        return {
+          grade, prompt: `Divide: ${n} ÷ ${d} = ?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `${d} × ${q} = ${d * q}, and ${n} − ${d * q} = ${r} left over. So ${n} ÷ ${d} = ${q} R ${r}.`
+        };
+      } else if (subtype === 3) {
+        // Prime vs Composite
+        const primes = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47];
+        const comps = [15, 21, 25, 27, 33, 35, 39, 45, 49, 51, 57];
+        const p = pick(primes);
+        const c3 = shuffle(comps).slice(0, 3);
+        const opts = shuffle([p, ...c3]).map(String);
+        return {
+          grade, prompt: `Which of the following numbers is a PRIME number?`,
+          choices: opts, correctIdx: opts.indexOf(String(p)),
+          explain: `${p} is prime because its only factors are 1 and ${p}. All other choices can be divided evenly by smaller numbers (like 3, 5, or 7).`
+        };
+      } else {
+        // Factors & multiples
+        const base = pick([6, 7, 8, 9, 12]);
+        const mult = base * rand(4, 9);
+        const wrong = shuffle([mult + 1, mult - 2, mult + 3, mult - 1]).slice(0, 3);
+        const opts = shuffle([mult, ...wrong]).map(String);
+        return {
+          grade, prompt: `Which number is a multiple of ${base}?`,
+          choices: opts, correctIdx: opts.indexOf(String(mult)),
+          explain: `${mult} ÷ ${base} = ${mult / base} with no remainder, so ${mult} is a multiple of ${base}.`
+        };
+      }
+    }
+  }
+
+  function genFractions(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      const den = pick([4, 6, 8]);
+      const num = rand(1, den - 1);
+      const bars = Array.from({ length: den }, (_, i) =>
+        `<rect x="${12 + i * (216 / den)}" y="14" width="${(216 / den) - 2}" height="36" rx="4" fill="${i < num ? '#3730A3' : '#FFFFFF'}" stroke="#18181B" stroke-width="1.8"/>`
+      ).join('');
+      const visual = `<svg width="240" height="64" viewBox="0 0 240 64">${bars}</svg>`;
+      const ans = `${num}/${den}`;
+      const cands = [`${den - num}/${den}`, `${num}/${den + 1}`, `${Math.min(den, num + 1)}/${den}`, `${Math.max(1, num - 1)}/${den}`];
+      const uniq = [ans];
+      for (const c of shuffle(cands)) if (!uniq.includes(c) && uniq.length < 4) uniq.push(c);
+      const opts = shuffle(uniq);
+      return {
+        grade, prompt: `What fraction of the bar is shaded?`, visual,
+        choices: opts, correctIdx: opts.indexOf(ans),
+        explain: `The bar is split into ${den} equal parts and ${num} parts are shaded, which is ${num}/${den}.`
+      };
+    } else {
+      const subtype = rand(1, 4);
+      if (subtype === 4) {
+        // Comparing unlike denominators
+        const pairs = [
+          ['3/4', '5/8', '3/4 > 5/8', '3/4 = 6/8, which is greater than 5/8.'],
+          ['2/3', '5/6', '2/3 < 5/6', '2/3 = 4/6, which is less than 5/6.'],
+          ['4/5', '7/10', '4/5 > 7/10', '4/5 = 8/10, which is greater than 7/10.'],
+          ['5/12', '1/2', '5/12 < 1/2', '1/2 = 6/12, and 5/12 is less than 6/12.'],
+          ['7/8', '3/4', '7/8 > 3/4', '3/4 = 6/8, so 7/8 is greater than 3/4.'],
+          ['2/5', '4/10', '2/5 = 4/10', 'Multiply 2/5 by 2/2 to get 4/10 — they are equivalent.']
+        ];
+        const [f1, f2, ans, why] = pick(pairs);
+        const opts = shuffle([`${f1} > ${f2}`, `${f1} < ${f2}`, `${f1} = ${f2}`, `Cannot be compared`]);
+        return {
+          grade, prompt: `Which comparison between ${f1} and ${f2} is TRUE?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: why
+        };
+      }
+      if (subtype === 1) {
+        // Equivalent fractions
+        const [n, d] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5]]);
+        const k = rand(2, 4);
+        const ans = `${n * k}/${d * k}`;
+        const cands = [`${n * k + 1}/${d * k}`, `${n * k}/${d * k + 1}`, `${n + k}/${d + k}`, `${Math.max(1, n * k - 1)}/${d * k}`];
+        const uniq = [ans];
+        for (const c of shuffle(cands)) if (!uniq.includes(c) && uniq.length < 4) uniq.push(c);
+        const opts = shuffle(uniq);
+        return {
+          grade, prompt: `Which fraction is equivalent to ${n}/${d}?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `Multiply both numerator and denominator by ${k}: (${n} × ${k}) / (${d} × ${k}) = ${ans}.`
+        };
+      } else if (subtype === 2) {
+        // Add fractions with like denominators -> simplify or mixed number
+        const d = pick([6, 8, 10, 12]);
+        const a = rand(2, d - 2), b = rand(2, d - 1);
+        const sum = a + b;
+        const ans = sum > d ? `1 ${sum - d}/${d}` : sum === d ? '1' : `${sum}/${d}`;
+        const opts = shuffle([
+          ans,
+          `${sum}/${d * 2}`,
+          sum > d ? `1 ${Math.max(1, sum - d - 1)}/${d}` : `${Math.max(1, sum - 1)}/${d}`,
+          sum > d ? `2 ${sum - d}/${d}` : `${sum + 1}/${d}`
+        ]);
+        return {
+          grade, prompt: `Add the fractions: ${a}/${d} + ${b}/${d} = ?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `Keep the same denominator (${d}) and add the numerators: ${a} + ${b} = ${sum}, giving ${sum}/${d}${sum > d ? ` = 1 ${sum - d}/${d}` : sum === d ? ' = 1' : ''}.`
+        };
+      } else {
+        // Multiply fraction by whole number (Grade 4 CCSS 4.NF.B.4)
+        const w = rand(2, 5);
+        const d = pick([5, 6, 8, 10]);
+        const n = rand(1, 3);
+        const top = w * n;
+        const ans = `${top}/${d}`;
+        const opts = shuffle([ans, `${top}/${d * w}`, `${w + n}/${d}`, `${top + 1}/${d}`]);
+        return {
+          grade, prompt: `Multiply: ${w} × ${n}/${d} = ?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `Multiply the whole number by the numerator and keep the denominator: (${w} × ${n}) / ${d} = ${ans}.`
+        };
+      }
+    }
+  }
+
+  function genDecimals(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      const dollars = rand(2, 8);
+      const cents = pick([25, 50, 75]);
+      const addD = rand(1, 4), addC = pick([25, 50]);
+      const totalCents = (dollars * 100 + cents) + (addD * 100 + addC);
+      const fmtMoney = c => `$${(c / 100).toFixed(2)}`;
+      const ans = fmtMoney(totalCents);
+      const opts = shuffle([ans, fmtMoney(totalCents + 25), fmtMoney(totalCents - 25), fmtMoney(totalCents + 100)]);
+      return {
+        grade, prompt: `Maya buys a book for ${fmtMoney(dollars * 100 + cents)} and a bookmark for ${fmtMoney(addD * 100 + addC)}. How much does she spend in total?`,
+        choices: opts, correctIdx: opts.indexOf(ans),
+        explain: `Add the dollars and cents carefully: ${fmtMoney(dollars * 100 + cents)} + ${fmtMoney(addD * 100 + addC)} = ${ans}.`
+      };
+    } else {
+      const subtype = rand(1, 3);
+      if (subtype === 1) {
+        // Tenths + Hundredths (Grade 4 CCSS 4.NF.C.5)
+        const t = rand(2, 7), h = rand(11, 29);
+        const total = t * 10 + h;
+        const ans = (total / 100).toFixed(2);
+        const opts = shuffle([ans, `0.${t + h}`, ((t + h) / 100).toFixed(2), ((total + 10) / 100).toFixed(2)]);
+        return {
+          grade, prompt: `Write ${t}/10 + ${h}/100 as a decimal.`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `Rewrite ${t}/10 as ${t * 10}/100. Then ${t * 10}/100 + ${h}/100 = ${total}/100 = ${ans}.`
+        };
+      } else if (subtype === 2) {
+        // Compare decimals (tricky length)
+        const a = rand(3, 8);
+        const big = `0.${a}`;
+        const close1 = `0.${a - 1}9`;
+        const close2 = `0.0${a}`;
+        const close3 = `0.${a - 1}5`;
+        const opts = shuffle([big, close1, close2, close3]);
+        return {
+          grade, prompt: `Which decimal is the GREATEST?`,
+          choices: opts, correctIdx: opts.indexOf(big),
+          explain: `Compare place by place starting at tenths: ${big} = 0.${a}0, which is greater than ${close1}, ${close3}, and ${close2}.`
+        };
+      } else {
+        // Fraction to decimal
+        const num = rand(3, 9);
+        const isHund = Math.random() < 0.6;
+        const ans = isHund ? `0.0${num}` : `0.${num}`;
+        const opts = shuffle([ans, isHund ? `0.${num}` : `0.0${num}`, `${num}.0`, `0.${num}${num}`]);
+        return {
+          grade, prompt: `Which decimal is equal to ${num}/${isHund ? 100 : 10}?`,
+          choices: opts, correctIdx: opts.indexOf(ans),
+          explain: `${num}/${isHund ? 100 : 10} means ${num} ${isHund ? 'hundredths (two places after the decimal point)' : 'tenths (one place after the decimal point)'}, which is ${ans}.`
+        };
+      }
+    }
+  }
+
+  function genWordProblems(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      const boxes = rand(4, 8), perBox = rand(6, 9), extra = rand(5, 14);
+      const ans = boxes * perBox + extra;
+      const { choices, correctIdx } = makeNumericChoices(ans, [ans - extra, boxes * perBox - extra, ans + perBox, boxes + perBox + extra], fmtNum);
+      return {
+        grade, prompt: `A teacher has ${boxes} boxes of colored pencils with ${perBox} pencils in each box, plus ${extra} loose pencils on her desk. How many pencils does she have altogether?`,
+        choices, correctIdx,
+        explain: `First multiply: ${boxes} × ${perBox} = ${boxes * perBox} pencils in boxes. Then add the loose pencils: ${boxes * perBox} + ${extra} = ${ans}.`
+      };
+    } else {
+      const subtype = rand(1, 3);
+      if (subtype === 1) {
+        // Multiplicative comparison (Grade 4)
+        const base = rand(8, 16), mult = rand(3, 6);
+        const other = base * mult;
+        const ans = base + other;
+        const { choices, correctIdx } = makeNumericChoices(ans, [other, base + mult, other - base, ans + base], fmtNum);
+        return {
+          grade, prompt: `Liam read ${base} pages on Monday. On Tuesday, he read ${mult} times as many pages as on Monday. How many pages did he read in total across both days?`,
+          choices, correctIdx,
+          explain: `Tuesday: ${base} × ${mult} = ${other} pages. Total for both days: ${base} + ${other} = ${ans} pages.`
+        };
+      } else if (subtype === 2) {
+        // Interpreting remainders (round up)
+        const cap = pick([6, 8, 9]);
+        const q = rand(5, 9), rem = rand(1, cap - 1);
+        const kids = cap * q + rem;
+        const ans = q + 1;
+        const { choices, correctIdx } = makeNumericChoices(ans, [q, q + 2, rem, q - 1], x => `${x} vans`);
+        return {
+          grade, prompt: `${kids} students are going on a science field trip. Each van holds ${cap} students. What is the fewest number of vans needed so EVERY student has a seat?`,
+          choices, correctIdx,
+          explain: `${kids} ÷ ${cap} = ${q} R ${rem}. ${q} vans only hold ${q * cap} students, so 1 extra van is needed for the remaining ${rem} students: ${q} + 1 = ${ans} vans.`
+        };
+      } else {
+        // 2-step budget/change
+        const items = rand(3, 5), price = rand(12, 19), paid = 100;
+        const cost = items * price;
+        const ans = paid - cost;
+        const { choices, correctIdx } = makeNumericChoices(ans, [cost, ans + 10, ans - 10, paid - price], x => `$${x}`);
+        return {
+          grade, prompt: `A soccer coach buys ${items} new soccer balls at $${price} each and pays with a $100 bill. How much change should the coach receive?`,
+          choices, correctIdx,
+          explain: `Total cost: ${items} × $${price} = $${cost}. Change from $100: $100 − $${cost} = $${ans}.`
+        };
+      }
+    }
+  }
+
+  function genGeometry(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      const w = rand(5, 12), h = rand(3, 9);
+      const askArea = Math.random() < 0.5;
+      const ans = askArea ? w * h : 2 * (w + h);
+      const visual = `<svg width="240" height="110" viewBox="0 0 240 110">
+        <rect x="45" y="20" width="150" height="66" rx="4" fill="#EEF2FF" stroke="#3730A3" stroke-width="2.5"/>
+        <text x="120" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">${w} cm</text>
+        <text x="208" y="57" text-anchor="start" font-size="13" font-weight="700" fill="#18181B">${h} cm</text>
+      </svg>`;
+      const { choices, correctIdx } = makeNumericChoices(ans, [w * h, 2 * (w + h), w + h, ans + 4, ans - 2], x => askArea ? `${x} sq cm` : `${x} cm`);
+      return {
+        grade, prompt: `Find the ${askArea ? 'AREA' : 'PERIMETER'} of the rectangle shown.`, visual,
+        choices, correctIdx,
+        explain: askArea
+          ? `Area = length × width = ${w} × ${h} = ${ans} sq cm.`
+          : `Perimeter = 2 × (${w} + ${h}) = 2 × ${w + h} = ${ans} cm.`
+      };
+    } else {
+      const subtype = rand(1, 3);
+      if (subtype === 1) {
+        // Missing angle on a straight line (180) or right angle (90)
+        const total = Math.random() < 0.5 ? 180 : 90;
+        const part = total === 180 ? rand(35, 145) : rand(20, 70);
+        const ans = total - part;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, 180 - ans, Math.abs(90 - part) + 15], x => `${x}°`);
+        return {
+          grade, prompt: `Two adjacent angles form a ${total === 180 ? 'straight angle (180°)' : 'right angle (90°)'}. One angle measures ${part}°. What is the measure of the other angle?`,
+          choices, correctIdx,
+          explain: `Subtract the known angle from ${total}°: ${total}° − ${part}° = ${ans}°. `
+        };
+      } else if (subtype === 2) {
+        // Missing width given perimeter
+        const l = rand(9, 16), w = rand(4, 10);
+        const perim = 2 * (l + w);
+        const { choices, correctIdx } = makeNumericChoices(w, [w + 2, perim - l, l - w, w * 2], x => `${x} ft`);
+        return {
+          grade, prompt: `A rectangular garden has a perimeter of ${perim} feet and a length of ${l} feet. What is its width?`,
+          choices, correctIdx,
+          explain: `Two lengths use 2 × ${l} = ${2 * l} ft. That leaves ${perim} − ${2 * l} = ${2 * w} ft for the two widths, so one width is ${2 * w} ÷ 2 = ${w} ft.`
+        };
+      } else {
+        // Lines of symmetry / angle classification
+        const deg = rand(95, 165);
+        const opts = shuffle(['Obtuse angle', 'Acute angle', 'Right angle', 'Straight angle']);
+        return {
+          grade, prompt: `An angle measures ${deg}°. How should this angle be classified?`,
+          choices: opts, correctIdx: opts.indexOf('Obtuse angle'),
+          explain: `An angle greater than 90° and less than 180° is an obtuse angle. (${deg}° is between 90° and 180°.)`
+        };
+      }
+    }
+  }
+
+  function genMeasurement(tier) {
+    const grade = pickGrade(tier);
+    if (grade === 3) {
+      const startH = rand(1, 5), startM = pick([10, 15, 20, 25]);
+      const dur = pick([35, 45, 50, 55]);
+      const totM = startM + dur;
+      const endH = startH + Math.floor(totM / 60);
+      const endM = totM % 60;
+      const fmtT = (h, m) => `${h}:${String(m).padStart(2, '0')} PM`;
+      const ans = fmtT(endH, endM);
+      const opts = shuffle([
+        ans,
+        fmtT(endH, (endM + 10) % 60),
+        fmtT(startH, (startM + dur - 15) % 60),
+        fmtT(endH + 1, endM)
+      ]);
+      return {
+        grade, prompt: `Piano practice starts at ${fmtT(startH, startM)} and lasts ${dur} minutes. What time does practice end?`,
+        choices: opts, correctIdx: opts.indexOf(ans),
+        explain: `Add ${dur} minutes to ${fmtT(startH, startM)}: ${startM} + ${dur} = ${totM} minutes = 1 hour and ${endM} minutes, so it ends at ${ans}.`
+      };
+    } else {
+      const convs = [
+        { from: 'feet', to: 'inches', factor: 12, val: rand(4, 11) },
+        { from: 'kilometers', to: 'meters', factor: 1000, val: rand(3, 9) },
+        { from: 'hours', to: 'minutes', factor: 60, val: rand(3, 7) },
+        { from: 'pounds', to: 'ounces', factor: 16, val: rand(3, 6) },
+        { from: 'liters', to: 'milliliters', factor: 1000, val: rand(4, 8) },
+        { from: 'yards', to: 'feet', factor: 3, val: rand(7, 15) }
+      ];
+      const c = pick(convs);
+      const extra = c.factor >= 60 ? pick([0, 15, 30, 500].filter(x => x < c.factor)) : rand(0, c.factor - 1);
+      const ans = c.val * c.factor + extra;
+      const { choices, correctIdx } = makeNumericChoices(ans, [
+        c.val * c.factor, ans + c.factor, Math.max(1, ans - c.factor), c.val * 10 + extra
+      ], x => `${fmtNum(x)} ${c.to}`);
+      const qStr = extra > 0
+        ? `Convert ${c.val} ${c.from} and ${extra} ${c.to} into ${c.to}.`
+        : `How many ${c.to} are in ${c.val} ${c.from}?`;
+      return {
+        grade, prompt: qStr,
+        choices, correctIdx,
+        explain: `Since 1 ${c.from.replace(/s$/, '')} = ${fmtNum(c.factor)} ${c.to}, multiply ${c.val} × ${fmtNum(c.factor)} = ${fmtNum(c.val * c.factor)}${extra > 0 ? `, then add ${extra} = ${fmtNum(ans)} ${c.to}` : ` ${c.to}`}.`
+      };
+    }
+  }
+
+  const GENERATORS = {
+    math_place_value: genPlaceValue,
+    math_add_sub: genAddSub,
+    math_mult_div: genMultDiv,
+    math_fractions: genFractions,
+    math_decimals: genDecimals,
+    math_word_problems: genWordProblems,
+    math_geometry: genGeometry,
+    math_measurement: genMeasurement
+  };
+
+  // =========================================================================
+  // PERSISTENCE & ADAPTIVE ENGINE (ngat_mastery_v1)
+  // =========================================================================
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadStore() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+    if (!st || typeof st !== 'object') {
+      st = { version: 1, streak: { current: 0, best: 0, lastDate: null }, bestPaceByModule: {}, skills: {}, sessions: [], flaggedNotes: [] };
+    }
+    if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
+    if (!st.bestPaceByModule) st.bestPaceByModule = {};
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', bonusExamTickets: {}, gifts: [] };
+    if (!st.gamify.bonusExamTickets) st.gamify.bonusExamTickets = {};
+    if (!st.skills) st.skills = {};
+    if (!Array.isArray(st.sessions)) st.sessions = [];
+    if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
+    for (const s of SKILLS) {
+      if (!st.skills[s.id]) {
+        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+      }
+    }
+    return st;
+  }
+
+  function saveStore(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function computePriority(sk) {
+    if (!sk || sk.attempts === 0) return 3.0;
+    const rec = sk.recent || [];
+    const acc = rec.length ? rec.reduce((a, b) => a + b.ok, 0) / rec.length : sk.correct / sk.attempts;
+    const days = sk.lastSeen ? (Date.now() - sk.lastSeen) / 86400000 : 2;
+    return 1.0 + (1 - acc) * 3.0 + Math.min(1.5, days / 3);
+  }
+
+  function recordAttempt(skillId, ok, ms) {
+    const st = loadStore();
+    const sk = st.skills[skillId];
+    sk.attempts += 1;
+    if (ok) sk.correct += 1;
+    sk.lastSeen = Date.now();
+    sk.recent.push({ ok: ok ? 1 : 0, ms: Math.min(180000, Math.max(500, Math.round(ms))), ts: Date.now() });
+    if (sk.recent.length > 12) sk.recent.shift();
+
+    const oldTier = sk.tier;
+    const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
+    if (sk.recent.length >= 5 && sinceChange >= 4) {
+      const w6 = sk.recent.slice(-6);
+      const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
+      if (acc >= 0.83 && sk.tier < 5) {
+        sk.tier += 1;
+        sk.lastTierChangeAt = sk.attempts;
+      } else if (acc <= 0.45 && sk.tier > 1) {
+        sk.tier -= 1;
+        sk.lastTierChangeAt = sk.attempts;
+      }
+    }
+    saveStore(st);
+    return { tier: sk.tier, upgraded: sk.tier > oldTier, oldTier };
+  }
+
+  function updateStreak(st) {
+    const today = todayStr();
+    if (st.streak.lastDate === today) return;
+    if (st.streak.lastDate) {
+      const diff = Math.round((new Date(today + 'T00:00:00') - new Date(st.streak.lastDate + 'T00:00:00')) / 86400000);
+      st.streak.current = diff === 1 ? st.streak.current + 1 : 1;
+    } else {
+      st.streak.current = 1;
+    }
+    st.streak.best = Math.max(st.streak.best || 0, st.streak.current);
+    st.streak.lastDate = today;
+  }
+
+  function getExamUnlockStatus(st) {
+    const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const bonus = (st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
+    const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
+    const intoNext = smartCount % 10;
+    return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  // Simple WebAudio chime
+  let audioCtx = null;
+  function playTone(ok) {
+    const st = loadStore();
+    if (st.gamify.soundOn === false) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = ok ? 587 : 240;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.18);
+    } catch (e) {}
+  }
+
+  // =========================================================================
+  // SESSION CONTROLLER
+  // =========================================================================
+  let selectedMode = 'smart';
+  let sessionMode = 'smart';
+  let questions = [];
+  let answers = [];
+  let timesMs = [];
+  let upgrades = [];
+  let curIdx = 0;
+  let qStartTime = 0;
+  let reviewMode = false;
+  let timerInterval = null;
+  let examSecondsLeft = 0;
+
+  // Populate skill select
+  const skillSelect = document.getElementById('skillSelect');
+  SKILLS.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.name;
+    skillSelect.appendChild(opt);
+  });
+
+  function refreshSetupUI() {
+    const st = loadStore();
+    const u = getExamUnlockStatus(st);
+    const examTag = document.getElementById('examTag');
+    const examDesc = document.getElementById('examDesc');
+    if (u.tickets > 0) {
+      examTag.textContent = `${u.tickets} Ticket Ready`;
+      examDesc.textContent = '25-question timed Math assessment (20 minutes).';
+    } else {
+      examTag.textContent = `Locked (${u.intoNext}/10)`;
+      examDesc.textContent = `Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} to unlock.`;
+    }
+    document.getElementById('btnSound').textContent = st.gamify.soundOn === false ? 'Sound Off' : 'Sound On';
+  }
+
+  document.querySelectorAll('.mode-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedMode = btn.dataset.mode;
+      document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b === btn));
+      document.getElementById('skillSelectRow').classList.toggle('hidden', selectedMode !== 'teach');
+    });
+  });
+
+  document.getElementById('btnSound').addEventListener('click', () => {
+    const st = loadStore();
+    st.gamify.soundOn = st.gamify.soundOn === false ? true : false;
+    saveStore(st);
+    refreshSetupUI();
+  });
+
+  // Scratchpad
+  const scratchPanel = document.getElementById('scratchPanel');
+  const scratchCanvas = document.getElementById('scratchCanvas');
+  const sctx = scratchCanvas.getContext('2d');
+  let drawing = false;
+  function resizeCanvas() {
+    const rect = scratchCanvas.getBoundingClientRect();
+    if (rect.width > 0) {
+      scratchCanvas.width = rect.width;
+      scratchCanvas.height = rect.height;
+    }
+  }
+  function getPos(e) {
+    const r = scratchCanvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  }
+  scratchCanvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); sctx.beginPath(); sctx.moveTo(p.x, p.y); });
+  scratchCanvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const p = getPos(e);
+    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.strokeStyle = '#18181B';
+    sctx.lineTo(p.x, p.y); sctx.stroke();
+  });
+  window.addEventListener('pointerup', () => { drawing = false; });
+  document.getElementById('btnScratch').addEventListener('click', () => {
+    scratchPanel.classList.toggle('open');
+    document.getElementById('btnScratch').classList.toggle('active', scratchPanel.classList.contains('open'));
+    if (scratchPanel.classList.contains('open')) resizeCanvas();
+  });
+  document.getElementById('btnClearScratch').addEventListener('click', () => {
+    sctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+  });
+
+  function buildSessionQuestions(mode, chosenSkill) {
+    const st = loadStore();
+    const count = mode === 'exam' ? 25 : 10;
+    const out = [];
+    const seenPrompts = new Set();
+
+    for (let i = 0; i < count; i++) {
+      let skillId;
+      if (mode === 'teach' && chosenSkill !== 'all') {
+        skillId = chosenSkill;
+      } else {
+        // Weighted pick by adaptive priority
+        const weights = SKILLS.map(s => computePriority(st.skills[s.id]));
+        const sumW = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * sumW;
+        skillId = SKILLS[0].id;
+        for (let k = 0; k < SKILLS.length; k++) {
+          r -= weights[k];
+          if (r <= 0) { skillId = SKILLS[k].id; break; }
+        }
+      }
+      const tier = st.skills[skillId].tier || 1;
+      let q = null;
+      for (let tries = 0; tries < 10; tries++) {
+        q = GENERATORS[skillId](tier);
+        if (!seenPrompts.has(q.prompt)) break;
+      }
+      seenPrompts.add(q.prompt);
+      const meta = SKILLS.find(s => s.id === skillId);
+      out.push({ ...q, skillId, skillName: meta.name, tier });
+    }
+    return out;
+  }
+
+  function startSession(mode) {
+    const st = loadStore();
+    if (mode === 'exam') {
+      const u = getExamUnlockStatus(st);
+      if (u.tickets <= 0) {
+        alert(`Complete ${u.needed} more Math Smart Drills to unlock the Timed Exam.`);
+        return;
+      }
+    }
+    sessionMode = mode;
+    reviewMode = false;
+    questions = buildSessionQuestions(mode, skillSelect.value);
+    answers = new Array(questions.length).fill(null);
+    timesMs = new Array(questions.length).fill(0);
+    upgrades = [];
+    curIdx = 0;
+
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('summaryScreen').classList.add('hidden');
+    document.getElementById('practiceScreen').classList.remove('hidden');
+    document.getElementById('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Timed Exam';
+    document.getElementById('hdrProgress').classList.remove('hidden');
+
+    clearInterval(timerInterval);
+    if (mode === 'exam') {
+      examSecondsLeft = 20 * 60;
+      document.getElementById('hdrTimer').classList.remove('hidden');
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerLabel();
+        if (examSecondsLeft <= 0) finishSession();
+      }, 1000);
+    } else {
+      document.getElementById('hdrTimer').classList.add('hidden');
+    }
+
+    renderQuestion();
+  }
+
+  function updateTimerLabel() {
+    const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+    const s = Math.max(0, examSecondsLeft) % 60;
+    document.getElementById('hdrTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderQuestion() {
+    const q = questions[curIdx];
+    qStartTime = Date.now();
+    if (scratchPanel.classList.contains('open')) sctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+    document.getElementById('hdrProgress').textContent = `${curIdx + 1} / ${questions.length}`;
+    document.getElementById('paceLabel').textContent = `Question ${curIdx + 1} of ${questions.length}`;
+    document.getElementById('progFill').style.width = `${((curIdx + 1) / questions.length) * 100}%`;
+
+    document.getElementById('qSkillTag').textContent = q.skillName;
+    document.getElementById('qGradeTag').textContent = `Tier ${q.tier}`;
+    document.getElementById('qPrompt').textContent = q.prompt;
+
+    const vis = document.getElementById('qVisual');
+    if (q.visual) { vis.innerHTML = q.visual; vis.classList.remove('hidden'); }
+    else { vis.innerHTML = ''; vis.classList.add('hidden'); }
+
+    const answered = answers[curIdx] !== null;
+    const showResult = reviewMode || (answered && sessionMode !== 'exam');
+
+    const grid = document.getElementById('choicesGrid');
+    grid.innerHTML = q.choices.map((c, idx) => {
+      let cls = 'choice-btn';
+      if (showResult) {
+        if (idx === q.correctIdx) cls += ' correct';
+        else if (idx === answers[curIdx]) cls += ' wrong';
+      } else if (idx === answers[curIdx]) {
+        cls += ' selected';
+      }
+      return `<button class="${cls}" data-idx="${idx}" ${showResult ? 'disabled' : ''}>
+        <span class="choice-letter">${String.fromCharCode(65 + idx)}</span>
+        <span>${c}</span>
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+    });
+
+    const exp = document.getElementById('explainBox');
+    const fb = document.getElementById('feedbackBanner');
+    if (showResult) {
+      exp.innerHTML = `<strong>Solution:</strong> ${q.explain}`;
+      exp.classList.add('show');
+      const isOk = answers[curIdx] === q.correctIdx;
+      fb.textContent = isOk ? 'Correct' : `Incorrect — Answer is ${String.fromCharCode(65 + q.correctIdx)}`;
+      fb.className = `feedback-banner ${isOk ? 'ok' : 'bad'}`;
+    } else {
+      exp.classList.remove('show');
+      fb.className = 'feedback-banner';
+    }
+
+    // Buttons
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnSubmit = document.getElementById('btnSubmitExam');
+    btnPrev.classList.toggle('hidden', !(reviewMode || sessionMode === 'exam') || curIdx === 0);
+    if (reviewMode) {
+      btnNext.textContent = curIdx < questions.length - 1 ? 'Next →' : 'Back to Summary';
+      btnNext.classList.remove('hidden');
+      btnSubmit.classList.add('hidden');
+    } else if (sessionMode === 'exam') {
+      btnNext.textContent = 'Next →';
+      btnNext.classList.toggle('hidden', curIdx === questions.length - 1);
+      btnSubmit.classList.remove('hidden');
+    } else {
+      btnNext.textContent = curIdx < questions.length - 1 ? 'Next Question →' : 'Finish Session';
+      btnNext.classList.toggle('hidden', !answered);
+      btnSubmit.classList.add('hidden');
+    }
+
+    // Exam / Review nav dots
+    const nav = document.getElementById('examNav');
+    if (sessionMode === 'exam' || reviewMode) {
+      nav.classList.remove('hidden');
+      nav.innerHTML = questions.map((_, i) => {
+        let c = 'nav-dot';
+        if (i === curIdx) c += ' current';
+        else if (reviewMode) c += answers[i] === questions[i].correctIdx ? ' rev-ok' : ' rev-bad';
+        else if (answers[i] !== null) c += ' answered';
+        return `<button class="${c}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+      nav.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+        curIdx = Number(b.dataset.jump);
+        renderQuestion();
+      }));
+    } else {
+      nav.classList.add('hidden');
+    }
+
+    document.getElementById('noteDrawer').classList.add('hidden');
+  }
+
+  function handleAnswer(idx) {
+    if (reviewMode) return;
+    const elapsed = Date.now() - qStartTime;
+    answers[curIdx] = idx;
+    timesMs[curIdx] += elapsed;
+
+    if (sessionMode !== 'exam') {
+      const q = questions[curIdx];
+      const ok = idx === q.correctIdx;
+      playTone(ok);
+      const res = recordAttempt(q.skillId, ok, timesMs[curIdx]);
+      if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
+    }
+    renderQuestion();
+  }
+
+  function finishSession() {
+    clearInterval(timerInterval);
+    if (sessionMode === 'exam') {
+      questions.forEach((q, i) => {
+        const ok = answers[i] === q.correctIdx;
+        const res = recordAttempt(q.skillId, ok, timesMs[i] || 15000);
+        if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
+      });
+    }
+
+    const st = loadStore();
+    updateStreak(st);
+    const total = questions.length;
+    const correct = questions.reduce((sum, q, i) => sum + (answers[i] === q.correctIdx ? 1 : 0), 0);
+    const medMs = median(timesMs.filter(t => t > 0)) || 12000;
+    const starsEarned = correct * 3 + (correct === total ? 15 : 5);
+    st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
+    if (!st.bestPaceByModule[MODULE_ID] || medMs < st.bestPaceByModule[MODULE_ID]) {
+      st.bestPaceByModule[MODULE_ID] = Math.round(medMs);
+    }
+    st.sessions.push({
+      date: todayStr(),
+      module: MODULE_ID,
+      mode: sessionMode,
+      correct,
+      total,
+      medianMs: Math.round(medMs)
+    });
+    saveStore(st);
+
+    const g3Count = questions.filter(q => q.grade === 3).length;
+    const g4Count = questions.filter(q => q.grade === 4).length;
+
+    const pct = Math.round((correct / total) * 100);
+    document.getElementById('practiceScreen').classList.add('hidden');
+    document.getElementById('summaryScreen').classList.remove('hidden');
+    document.getElementById('sumScore').textContent = `${correct} / ${total}`;
+    document.getElementById('sumStars').textContent = `+${starsEarned} Stars Earned`;
+    document.getElementById('sumAcc').textContent = `${pct}%`;
+    document.getElementById('sumPace').textContent = `${(medMs / 1000).toFixed(1)}s`;
+    document.getElementById('sumGradeSplit').textContent = `${total}`;
+    const champEl = document.getElementById('examChampBanner');
+    if (sessionMode === 'exam' && pct >= 95) {
+      champEl.innerHTML = `🏆 95%+ Exam Champion! Incredible ${pct}% score on the Timed Math Exam!`;
+      champEl.classList.remove('hidden');
+      fireConfetti();
+      setTimeout(fireConfetti, 450);
+    } else {
+      champEl.classList.add('hidden');
+      if (pct >= 80) fireConfetti();
+    }
+    document.getElementById('upgradeList').innerHTML = upgrades.map(u =>
+      `<div class="upgrade-banner">Tier Up: ${u.name} advanced from Tier ${u.from} → Tier ${u.to}</div>`
+    ).join('');
+  }
+
+  function fireConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    if (!c) return;
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d');
+    const colors = ['#3730A3', '#2F855A', '#FACC15', '#F59E0B', '#38BDF8'];
+    const parts = Array.from({ length: 75 }, () => ({
+      x: Math.random() * c.width, y: -10 - Math.random() * 60,
+      vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5,
+      size: 5 + Math.random() * 5, rot: Math.random() * 6.28,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += 0.1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (++frames < 110) requestAnimationFrame(step);
+      else ctx.clearRect(0, 0, c.width, c.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Flagged Notes
+  document.getElementById('btnFlag').addEventListener('click', () => {
+    document.getElementById('noteDrawer').classList.toggle('hidden');
+    document.getElementById('noteInput').focus();
+  });
+  document.getElementById('btnCancelNote').addEventListener('click', () => {
+    document.getElementById('noteDrawer').classList.add('hidden');
+  });
+  document.getElementById('btnSaveNote').addEventListener('click', () => {
+    const txt = document.getElementById('noteInput').value.trim();
+    if (!txt) return;
+    const q = questions[curIdx];
+    const st = loadStore();
+    st.flaggedNotes.push({
+      id: 'n_' + Date.now(),
+      date: todayStr(),
+      module: MODULE_ID,
+      skillId: q.skillId,
+      skillName: q.skillName,
+      tier: q.tier,
+      correctLetter: String.fromCharCode(65 + q.correctIdx),
+      note: txt + ` — "${q.prompt}"`
+    });
+    if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
+    saveStore(st);
+    document.getElementById('noteInput').value = '';
+    document.getElementById('noteDrawer').classList.add('hidden');
+    document.getElementById('btnFlag').textContent = 'Note Saved';
+    setTimeout(() => { document.getElementById('btnFlag').textContent = 'Add Note'; }, 1600);
+  });
+
+  document.getElementById('btnStart').addEventListener('click', () => startSession(selectedMode));
+  document.getElementById('btnPrev').addEventListener('click', () => { if (curIdx > 0) { curIdx--; renderQuestion(); } });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    if (reviewMode) {
+      if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
+      else {
+        document.getElementById('practiceScreen').classList.add('hidden');
+        document.getElementById('summaryScreen').classList.remove('hidden');
+      }
+      return;
+    }
+    if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
+    else finishSession();
+  });
+  document.getElementById('btnSubmitExam').addEventListener('click', () => {
+    const unanswered = answers.filter(a => a === null).length;
+    if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question(s). Submit exam anyway?`)) return;
+    finishSession();
+  });
+  document.getElementById('btnAgain').addEventListener('click', () => startSession(sessionMode));
+  document.getElementById('btnReview').addEventListener('click', () => {
+    reviewMode = true; curIdx = 0;
+    document.getElementById('summaryScreen').classList.add('hidden');
+    document.getElementById('practiceScreen').classList.remove('hidden');
+    renderQuestion();
+  });
+
+  // URL params (?mode=smart|teach|exam&skill=...)
+  refreshSetupUI();
+  const params = new URLSearchParams(window.location.search);
+  const urlMode = params.get('mode');
+  const urlSkill = params.get('skill');
+  if (urlSkill && SKILLS.some(s => s.id === urlSkill)) skillSelect.value = urlSkill;
+  if (urlMode && ['smart', 'teach', 'exam'].includes(urlMode)) {
+    selectedMode = urlMode;
+    document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === urlMode));
+    document.getElementById('skillSelectRow').classList.toggle('hidden', urlMode !== 'teach');
+    if (urlMode !== 'exam' || getExamUnlockStatus(loadStore()).tickets > 0) {
+      if (urlMode === 'smart' || urlSkill) startSession(urlMode);
+    }
+  }
+})();
+</script>
+</body>
+</html>
