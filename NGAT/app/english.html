@@ -141,13 +141,116 @@
     line-height: 1.7;
     color: var(--text);
   }
+  .passage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
   .passage-title {
     font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--accent);
-    margin-bottom: 8px;
+    margin: 0;
+  }
+  .read-pace-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wpm-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wpm-pill.fast {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+  .btn-read-done {
+    border: 1px solid var(--primary-border);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-read-done:hover { background: var(--primary); color: var(--primary-text); }
+
+  /* Writing Lab */
+  .writing-area {
+    width: 100%;
+    min-height: 150px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .writing-area:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.1);
+  }
+  .writing-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .writing-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .w-check {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-soft);
+  }
+  .w-check.pass {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .model-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text);
   }
   .passage-body p {
     margin: 0 0 10px;
@@ -380,6 +483,11 @@
         <h3>Timed Exam (25 Q)</h3>
         <span id="examDesc">Complete 10 Smart Drills to unlock a 25-question timed English assessment.</span>
       </button>
+      <button class="mode-opt" data-mode="writing">
+        <span class="mode-pill-tag">Writing Lab</span>
+        <h3>Writing Skills (3 Prompts)</h3>
+        <span>Write short paragraphs, revise sentences, and get instant Writing Coach feedback.</span>
+      </button>
     </div>
 
     <div class="skill-select-row hidden" id="skillSelectRow">
@@ -391,6 +499,7 @@
 
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <button class="btn btn-primary" id="btnStart">Start Practice</button>
+      <a class="btn btn-outline" href="dictation.html">Dictation &amp; Typing Studio</a>
       <a class="btn btn-outline" href="../index.html">Back to Home</a>
     </div>
   </section>
@@ -408,11 +517,25 @@
         <span class="q-tag tier" id="qTierTag">Tier 1</span>
       </div>
       <div class="passage-box hidden" id="passageBox">
-        <div class="passage-title" id="passageTitle">Reading Passage</div>
+        <div class="passage-head">
+          <div class="passage-title" id="passageTitle">Reading Passage</div>
+          <div class="read-pace-bar">
+            <span class="wpm-pill" id="wpmPill">0 words · Goal 130+ WPM</span>
+            <button type="button" class="btn-read-done" id="btnReadDone">Finished Reading ✓</button>
+          </div>
+        </div>
         <div class="passage-body" id="passageText"></div>
       </div>
       <div class="q-prompt" id="qPrompt"></div>
       <div class="choices-grid" id="choicesGrid"></div>
+      <div id="writingBox" class="hidden">
+        <textarea id="writingInput" class="writing-area" placeholder="Write 2–4 complete, clear sentences here..."></textarea>
+        <div class="writing-meta">
+          <span id="writingCounter">0 words · 0 sentences</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCheckWriting">Check My Writing</button>
+        </div>
+        <div id="writingFeedback" class="hidden"></div>
+      </div>
       <div class="explain-box" id="explainBox"></div>
     </div>
 
@@ -448,7 +571,7 @@
     <div class="summary-kpis">
       <div class="sum-pill"><strong id="sumAcc">0%</strong><span>Accuracy</span></div>
       <div class="sum-pill"><strong id="sumPace">0.0s</strong><span>Median / Q</span></div>
-      <div class="sum-pill"><strong id="sumCount">10</strong><span>Questions</span></div>
+      <div class="sum-pill"><strong id="sumWpm">—</strong><span>Reading Pace</span></div>
     </div>
 
     <div class="summary-actions-primary">
@@ -2076,6 +2199,48 @@
   }
 
   // =========================================================================
+  // INTERACTIVE WRITING PROMPTS (Short-Response Writing Lab)
+  // =========================================================================
+  const WRITING_PROMPTS = [
+    {
+      skillName: 'Persuasive Writing',
+      prompt: 'Write 3–4 sentences persuading your principal to add a 15-minute afternoon reading club. Give at least TWO clear reasons and use a transition word (like "First," "Furthermore," or "Because").',
+      minWords: 25,
+      model: 'Our school should add a 15-minute afternoon reading club because it helps students relax and strengthen their vocabulary. First, reading quietly for a few minutes each day builds stronger comprehension across every subject. Furthermore, students who discuss books with friends often discover exciting new genres they would never have tried alone.'
+    },
+    {
+      skillName: 'Vivid Revision',
+      prompt: 'Rewrite this boring sentence into 2–3 vivid sentences using strong action verbs and sensory details: "The dog went outside in the rain and got wet."',
+      minWords: 20,
+      model: 'Bursting through the back door, the golden retriever bounded across the glistening lawn as fat raindrops drummed against the fence. Within seconds, muddy splashes freckled his coat, and he shook a shimmering spray of water across the porch.'
+    },
+    {
+      skillName: 'Sentence Combining',
+      prompt: 'Combine these choppy facts into one smooth 2–3 sentence paragraph using transition words: "Monarch butterflies weigh less than a paper clip. They fly thousands of miles to Mexico. They ride warm air currents called thermals. They use a sun compass in their antennae."',
+      minWords: 24,
+      model: 'Although monarch butterflies weigh less than a paper clip, they migrate thousands of miles south to Mexico each autumn. To conserve energy, they glide on warm air currents called thermals while navigating with a built-in sun compass in their antennae.'
+    },
+    {
+      skillName: 'Dialogue Craft',
+      prompt: 'Write a short 3-sentence scene between two hikers who spot a strange track on a muddy trail. Include at least ONE line of properly punctuated dialogue with quotation marks and a speaker tag.',
+      minWords: 24,
+      model: 'Maya knelt beside the muddy stream bank and traced the edge of a wide, clawed footprint with her finger. "Look how fresh this track is," she whispered, glancing toward the dense pine trees. "Whatever walked past here couldn’t have left more than ten minutes ago."'
+    },
+    {
+      skillName: 'Compare & Contrast',
+      prompt: 'Write 3–4 sentences comparing a printed book and a digital tablet for reading. Use at least ONE contrast word (like "However," "Although," or "While").',
+      minWords: 25,
+      model: 'Both printed books and digital tablets let readers explore new worlds, yet each format has distinct strengths. While a tablet can hold hundreds of stories in one lightweight device, a printed book never runs out of battery or strains your eyes with glare. However, many readers enjoy using both depending on whether they are traveling or relaxing at home.'
+    },
+    {
+      skillName: 'Informational Summary',
+      prompt: 'Explain in 3–4 clear sentences how a habit—like practicing math or playing an instrument for 10 minutes every day—leads to mastery over time. Use a transition word like "Therefore" or "Over time."',
+      minWords: 25,
+      model: 'Practicing a skill for just ten minutes a day builds stronger memory than cramming for an hour once a week. Each short session reinforces neural pathways without tiring out your brain. Over time, those small daily efforts add up to confident, lasting mastery.'
+    }
+  ];
+
+  // =========================================================================
   // SESSION CONTROLLER
   // =========================================================================
   let selectedMode = 'smart';
@@ -2083,6 +2248,11 @@
   let questions = [];
   let answers = [];
   let timesMs = [];
+  let readingWpms = [];
+  let passageStartTime = 0;
+  let passageWordCount = 0;
+  let passageReadDone = false;
+  let readTickInterval = null;
   let upgrades = [];
   let curIdx = 0;
   let qStartTime = 0;
@@ -2191,7 +2361,7 @@
 
   function startSession(mode) {
     const st = loadStore();
-    if (mode === 'exam') {
+    if (mode === 'exam' && !isDailyExam) {
       const u = getExamUnlockStatus(st);
       if (u.tickets <= 0) {
         alert(`Complete ${u.needed} more English Smart Drills to unlock the Timed Exam.`);
@@ -2200,16 +2370,21 @@
     }
     sessionMode = mode;
     reviewMode = false;
-    questions = buildSessionQuestions(mode, skillSelect.value);
+    if (mode === 'writing') {
+      questions = shuffle(WRITING_PROMPTS).slice(0, 3).map(w => ({ ...w, isWriting: true, skillId: 'eng_sentences', tier: 3 }));
+    } else {
+      questions = buildSessionQuestions(mode, skillSelect.value);
+    }
     answers = new Array(questions.length).fill(null);
     timesMs = new Array(questions.length).fill(0);
+    readingWpms = [];
     upgrades = [];
     curIdx = 0;
 
     document.getElementById('setupScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.add('hidden');
     document.getElementById('practiceScreen').classList.remove('hidden');
-    document.getElementById('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : 'Timed Exam';
+    document.getElementById('hdrMode').textContent = mode === 'smart' ? 'Smart Drill' : mode === 'teach' ? 'Teach Mode' : mode === 'writing' ? 'Writing Lab' : 'Timed Exam';
     document.getElementById('hdrProgress').classList.remove('hidden');
 
     clearInterval(timerInterval);
@@ -2235,16 +2410,85 @@
     document.getElementById('hdrTimer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
+  function stopReadTimer() {
+    clearInterval(readTickInterval);
+    readTickInterval = null;
+  }
+
+  function finishPassageRead() {
+    if (!passageWordCount || passageReadDone) return;
+    passageReadDone = true;
+    stopReadTimer();
+    const secs = Math.max(4, (Date.now() - passageStartTime) / 1000);
+    const wpm = Math.min(350, Math.round((passageWordCount / secs) * 60));
+    readingWpms.push(wpm);
+    const pill = document.getElementById('wpmPill');
+    const btn = document.getElementById('btnReadDone');
+    pill.textContent = `${wpm} WPM ${wpm >= 130 ? '· Fluent pace!' : '· Aim for 130+ WPM'}`;
+    pill.classList.toggle('fast', wpm >= 130);
+    btn.classList.add('hidden');
+  }
+  document.getElementById('btnReadDone').addEventListener('click', finishPassageRead);
+
+  function evaluateWriting(text, minWords) {
+    const clean = text.trim();
+    const words = clean ? clean.split(/\s+/).length : 0;
+    const sentences = (clean.match(/[.!?]+/g) || []).length;
+    const startsCap = /^[A-Z"“]/.test(clean);
+    const endsPunct = /[.!?"”]$/.test(clean);
+    const hasTransition = /\b(first|second|next|then|however|although|because|therefore|furthermore|meanwhile|finally|while|instead|since|for example|over time|yet)\b/i.test(clean);
+    const checks = [
+      { label: `Length (${words} / ${minWords}+ words)`, ok: words >= minWords },
+      { label: `Complete sentences (${sentences} found)`, ok: sentences >= 2 },
+      { label: 'Capitalization & ending punctuation', ok: startsCap && endsPunct },
+      { label: 'Strong transition / connector word', ok: hasTransition }
+    ];
+    const score = checks.filter(c => c.ok).length;
+    return { words, sentences, checks, passed: score >= 3, score };
+  }
+
+  document.getElementById('writingInput').addEventListener('input', () => {
+    const val = document.getElementById('writingInput').value.trim();
+    const w = val ? val.split(/\s+/).length : 0;
+    const s = (val.match(/[.!?]+/g) || []).length;
+    document.getElementById('writingCounter').textContent = `${w} word${w === 1 ? '' : 's'} · ${s} sentence${s === 1 ? '' : 's'}`;
+  });
+
+  document.getElementById('btnCheckWriting').addEventListener('click', () => {
+    const q = questions[curIdx];
+    const text = document.getElementById('writingInput').value;
+    const res = evaluateWriting(text, q.minWords || 22);
+    answers[curIdx] = res.passed ? 1 : 0;
+    timesMs[curIdx] += Date.now() - qStartTime;
+    playTone(res.passed);
+    recordAttempt('eng_sentences', res.passed, timesMs[curIdx]);
+
+    const fbWrap = document.getElementById('writingFeedback');
+    fbWrap.classList.remove('hidden');
+    fbWrap.innerHTML = `
+      <div class="writing-checks">
+        ${res.checks.map(c => `<div class="w-check ${c.ok ? 'pass' : ''}">${c.ok ? '✓' : '○'} ${c.label}</div>`).join('')}
+      </div>
+      <div class="model-box"><strong>Model Strong Response:</strong><br>${q.model}</div>
+    `;
+    const fb = document.getElementById('feedbackBanner');
+    fb.textContent = res.passed ? `Great writing (${res.score}/4 checks)!` : `Keep polishing (${res.score}/4 checks) — compare with the model below.`;
+    fb.className = `feedback-banner ${res.passed ? 'ok' : 'bad'}`;
+    document.getElementById('btnNext').textContent = curIdx < questions.length - 1 ? 'Next Prompt →' : 'Finish Writing Lab';
+    document.getElementById('btnNext').classList.remove('hidden');
+  });
+
   function renderQuestion() {
     const q = questions[curIdx];
     qStartTime = Date.now();
+    stopReadTimer();
 
     document.getElementById('hdrProgress').textContent = `${curIdx + 1} / ${questions.length}`;
     document.getElementById('paceLabel').textContent = `Question ${curIdx + 1} of ${questions.length}`;
     document.getElementById('progFill').style.width = `${((curIdx + 1) / questions.length) * 100}%`;
 
     document.getElementById('qSkillTag').textContent = q.skillName;
-    document.getElementById('qTierTag').textContent = `Tier ${q.tier}`;
+    document.getElementById('qTierTag').textContent = q.isWriting ? 'Writing Coach' : `Tier ${q.tier}`;
 
     const pBox = document.getElementById('passageBox');
     const pObj = q.passageKey ? PASSAGES[q.passageKey] : null;
@@ -2254,16 +2498,55 @@
       bodyEl.className = `passage-body${pObj.isPoem ? ' poem' : ''}`;
       bodyEl.innerHTML = pObj.paragraphs.map(p => `<p>${p}</p>`).join('');
       pBox.classList.remove('hidden');
+
+      passageWordCount = pObj.paragraphs.join(' ').trim().split(/\s+/).length;
+      passageStartTime = Date.now();
+      passageReadDone = reviewMode;
+      const pill = document.getElementById('wpmPill');
+      const btnDone = document.getElementById('btnReadDone');
+      pill.classList.remove('fast');
+      if (reviewMode) {
+        pill.textContent = `${passageWordCount} words`;
+        btnDone.classList.add('hidden');
+      } else {
+        pill.textContent = `${passageWordCount} words · 0s`;
+        btnDone.classList.remove('hidden');
+        readTickInterval = setInterval(() => {
+          const s = Math.floor((Date.now() - passageStartTime) / 1000);
+          pill.textContent = `${passageWordCount} words · ${s}s · Goal 130+ WPM`;
+        }, 1000);
+      }
     } else {
+      passageWordCount = 0;
       pBox.classList.add('hidden');
     }
 
     document.getElementById('qPrompt').textContent = q.prompt;
 
+    const grid = document.getElementById('choicesGrid');
+    const wBox = document.getElementById('writingBox');
+    if (q.isWriting) {
+      grid.innerHTML = '';
+      grid.classList.add('hidden');
+      wBox.classList.remove('hidden');
+      document.getElementById('writingInput').value = '';
+      document.getElementById('writingCounter').textContent = '0 words · 0 sentences';
+      document.getElementById('writingFeedback').classList.add('hidden');
+      document.getElementById('explainBox').classList.remove('show');
+      document.getElementById('feedbackBanner').className = 'feedback-banner';
+      document.getElementById('btnPrev').classList.add('hidden');
+      document.getElementById('btnNext').classList.add('hidden');
+      document.getElementById('btnSubmitExam').classList.add('hidden');
+      document.getElementById('examNav').classList.add('hidden');
+      return;
+    }
+
+    grid.classList.remove('hidden');
+    wBox.classList.add('hidden');
+
     const answered = answers[curIdx] !== null;
     const showResult = reviewMode || (answered && sessionMode !== 'exam');
 
-    const grid = document.getElementById('choicesGrid');
     grid.innerHTML = q.choices.map((c, idx) => {
       let cls = 'choice-btn';
       if (showResult) {
@@ -2336,6 +2619,7 @@
 
   function handleAnswer(idx) {
     if (reviewMode) return;
+    if (passageWordCount > 0 && !passageReadDone) finishPassageRead();
     const elapsed = Date.now() - qStartTime;
     answers[curIdx] = idx;
     timesMs[curIdx] += elapsed;
@@ -2363,7 +2647,9 @@
     const st = loadStore();
     updateStreak(st);
     const total = questions.length;
-    const correct = questions.reduce((sum, q, i) => sum + (answers[i] === q.correctIdx ? 1 : 0), 0);
+    const correct = sessionMode === 'writing'
+      ? answers.reduce((sum, a) => sum + (a === 1 ? 1 : 0), 0)
+      : questions.reduce((sum, q, i) => sum + (answers[i] === q.correctIdx ? 1 : 0), 0);
     const medMs = median(timesMs.filter(t => t > 0)) || 12000;
     const starsEarned = correct * 3 + (correct === total ? 15 : 5);
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
@@ -2381,20 +2667,22 @@
     // Record seen prompts so daily practice stays fresh
     if (!Array.isArray(st.gamify.seenEng)) st.gamify.seenEng = [];
     questions.forEach(q => {
-      if (!st.gamify.seenEng.includes(q.prompt)) st.gamify.seenEng.push(q.prompt);
+      if (!q.isWriting && !st.gamify.seenEng.includes(q.prompt)) st.gamify.seenEng.push(q.prompt);
     });
     const totalBankSize = Object.values(BANK).reduce((a, arr) => a + arr.length, 0);
     if (st.gamify.seenEng.length >= totalBankSize - 10) st.gamify.seenEng = [];
     saveStore(st);
 
     const pct = Math.round((correct / total) * 100);
+    const avgWpm = readingWpms.length ? Math.round(readingWpms.reduce((a, b) => a + b, 0) / readingWpms.length) : null;
+    stopReadTimer();
     document.getElementById('practiceScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.remove('hidden');
     document.getElementById('sumScore').textContent = `${correct} / ${total}`;
     document.getElementById('sumStars').textContent = `+${starsEarned} Stars Earned`;
     document.getElementById('sumAcc').textContent = `${pct}%`;
     document.getElementById('sumPace').textContent = `${(medMs / 1000).toFixed(1)}s`;
-    document.getElementById('sumCount').textContent = `${total}`;
+    document.getElementById('sumWpm').textContent = avgWpm ? `${avgWpm} WPM` : '—';
 
     const champEl = document.getElementById('examChampBanner');
     if (sessionMode === 'exam' && pct >= 95) {
@@ -2496,17 +2784,22 @@
     renderQuestion();
   });
 
-  refreshSetupUI();
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
+  const isDailyExam = params.get('daily') === '1';
+  refreshSetupUI();
+  if (isDailyExam) {
+    document.getElementById('examTag').textContent = 'Daily Exam Ready';
+    document.getElementById('examDesc').textContent = '25-question timed English exam (20 minutes). Aim for 95%+!';
+  }
   if (urlSkill && SKILLS.some(s => s.id === urlSkill)) skillSelect.value = urlSkill;
-  if (urlMode && ['smart', 'teach', 'exam'].includes(urlMode)) {
+  if (urlMode && ['smart', 'teach', 'exam', 'writing'].includes(urlMode)) {
     selectedMode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === urlMode));
     document.getElementById('skillSelectRow').classList.toggle('hidden', urlMode !== 'teach');
-    if (urlMode !== 'exam' || getExamUnlockStatus(loadStore()).tickets > 0) {
-      if (urlMode === 'smart' || urlSkill) startSession(urlMode);
+    if (urlMode !== 'exam' || isDailyExam || getExamUnlockStatus(loadStore()).tickets > 0) {
+      if (urlMode === 'smart' || urlMode === 'writing' || urlSkill || isDailyExam) startSession(urlMode);
     }
   }
 })();

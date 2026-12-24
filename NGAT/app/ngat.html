@@ -1104,6 +1104,26 @@
       </div>
     </div>
 
+    <!-- AI Dictation Evaluator Settings (OpenRouter / Gemini) -->
+    <div class="card">
+      <h3>AI Dictation Evaluator (OpenRouter / Gemini)</h3>
+      <p style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">
+        Optional: Paste a free <strong>OpenRouter</strong> API key (e.g. <code>google/gemini-2.0-flash-exp:free</code>) or a <strong>Google Gemini</strong> API key to evaluate dictated typing passages with AI feedback. Saved locally in this browser only.
+      </p>
+      <div class="form-row">
+        <select id="aiProviderSelect" aria-label="AI Provider">
+          <option value="openrouter">OpenRouter (Free models)</option>
+          <option value="gemini">Google Gemini Direct</option>
+        </select>
+        <input type="text" id="aiModelInput" placeholder="Model ID (e.g. google/gemini-2.0-flash-exp:free)" style="flex:1; min-width:210px;">
+      </div>
+      <div class="form-row">
+        <input type="password" id="aiApiKeyInput" placeholder="Paste OpenRouter or Gemini API Key" style="flex:1; min-width:220px; padding:9px 12px; border-radius:9px; border:1px solid var(--border-strong); font-size:0.86rem; background:var(--surface); color:var(--text);">
+        <button class="btn btn-primary btn-sm" id="btnSaveAiKey">Save Key</button>
+        <a class="btn btn-outline btn-sm" href="dictation.html">Open Dictation Studio →</a>
+      </div>
+    </div>
+
     <!-- Appearance / Theme Switcher -->
     <div class="card">
       <h3>Appearance &amp; Theme</h3>
@@ -1685,6 +1705,13 @@
 
     // Parent Tab: Email & Focus / Raise-the-Bar Insights
     document.getElementById('parentEmailInput').value = st.gamify.parentEmail || '';
+    const aiCfg = st.gamify.aiEval || { provider: 'openrouter', apiKey: '', model: 'google/gemini-2.0-flash-exp:free' };
+    const provSel = document.getElementById('aiProviderSelect');
+    const modInp = document.getElementById('aiModelInput');
+    const keyInp = document.getElementById('aiApiKeyInput');
+    if (provSel) provSel.value = aiCfg.provider || 'openrouter';
+    if (modInp) modInp.value = aiCfg.model || (aiCfg.provider === 'gemini' ? 'gemini-2.0-flash' : 'google/gemini-2.0-flash-exp:free');
+    if (keyInp) keyInp.value = aiCfg.apiKey || '';
     const { focus, raiseBar } = analyzeSkills(st);
     document.getElementById('focusAreasList').innerHTML = focus.length
       ? focus.slice(0, 6).map(f => `<div class="gift-admin-row"><div><strong>${f.name}</strong><div style="font-size:0.76rem; color:var(--muted);">${f.module} · Tier ${f.tier} · ${f.attempts} Q</div></div><span class="badge" style="background:var(--rose-bg); color:var(--rose);">${f.pct}%</span></div>`).join('')
@@ -1809,6 +1836,28 @@
     saveState(fresh);
     showToast('Parent email saved.');
   });
+
+  const btnSaveAi = document.getElementById('btnSaveAiKey');
+  if (btnSaveAi) {
+    document.getElementById('aiProviderSelect').addEventListener('change', (e) => {
+      const modInp = document.getElementById('aiModelInput');
+      if (e.target.value === 'gemini' && (!modInp.value || modInp.value.includes('/'))) {
+        modInp.value = 'gemini-2.0-flash';
+      } else if (e.target.value === 'openrouter' && (!modInp.value || !modInp.value.includes('/'))) {
+        modInp.value = 'google/gemini-2.0-flash-exp:free';
+      }
+    });
+    btnSaveAi.addEventListener('click', () => {
+      const fresh = loadState();
+      fresh.gamify.aiEval = {
+        provider: document.getElementById('aiProviderSelect').value,
+        model: document.getElementById('aiModelInput').value.trim(),
+        apiKey: document.getElementById('aiApiKeyInput').value.trim()
+      };
+      saveState(fresh);
+      showToast('AI evaluator settings saved locally.');
+    });
+  }
   document.getElementById('btnEmailReport').addEventListener('click', () => openEmailReport(loadState()));
   document.getElementById('btnShareReport').addEventListener('click', async () => {
     const text = buildProgressReportText(loadState());

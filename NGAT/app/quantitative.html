@@ -1666,6 +1666,7 @@
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
+  const isDailyExam = params.get('daily') === '1';
   if (['smart', 'teach', 'exam'].includes(urlMode)) {
     mode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
@@ -1677,9 +1678,9 @@
   function syncSetupUI() {
     const u = getExamUnlockStatus(loadStore());
     const examBtn = $('examModeBtn');
-    if (u.tickets > 0) {
+    if (u.tickets > 0 || isDailyExam) {
       examBtn.style.opacity = '1';
-      $('examModeTitle').textContent = `🎟️ Exam Mode (${u.tickets} Ready)`;
+      $('examModeTitle').textContent = isDailyExam ? '🎟️ Today’s Daily Exam (Ready)' : `🎟️ Exam Mode (${u.tickets} Ready)`;
       $('examModeDesc').textContent = '40 questions • 30 minutes • Zero feedback until final review.';
     } else {
       examBtn.style.opacity = '0.62';
@@ -1698,7 +1699,7 @@
     btn.addEventListener('click', () => {
       if (btn.dataset.mode === 'exam') {
         const u = getExamUnlockStatus(loadStore());
-        if (u.tickets <= 0) {
+        if (u.tickets <= 0 && !isDailyExam) {
           alert(`Exam Mode is locked! Complete ${u.needed} more Smart Drill${u.needed === 1 ? '' : 's'} (${u.intoNext}/10 done) to unlock an Official 40-Question Exam Ticket.`);
           return;
         }

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dictation &amp; Typing Studio</title>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 12px; }
+  .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .back-link { text-decoration: none; }
+  .pill { border-radius: 999px; }
+
+  main {
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 18px 56px;
+    flex: 1;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card h1, .card h2 {
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .card h1 { font-size: 1.38rem; }
+  .card h2 { font-size: 1.1rem; }
+  .subtext {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* Audio Controls */
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .speed-select {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .sent-indicator {
+    margin-left: auto;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Typing Area (spellcheck off so real spelling is tested) */
+  .dict-textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    resize: vertical;
+  }
+  .dict-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.1);
+  }
+  .typing-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .word-counter {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Evaluation Diff & AI Coach */
+  .score-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .metric-box {
+    flex: 1;
+    min-width: 130px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .metric-box strong {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-box span {
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .diff-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .diff-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .w-ok { color: var(--text); }
+  .w-miss {
+    background: var(--rose-bg);
+    color: var(--rose);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-decoration: underline wavy var(--rose);
+  }
+
+  .ai-card {
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  .ai-card-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body class="module-page">
+
+<header>
+  <div class="hdr-left">
+    <a class="back-link" href="../index.html">← Home</a>
+    <div class="hdr-title">Dictation &amp; Typing Studio</div>
+  </div>
+  <div class="hdr-right">
+    <span class="pill accent" id="hdrPassage">Passage 1 / 12</span>
+    <span class="pill" id="hdrAiBadge">AI Coach: Local</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h1 id="passageHeading">Listen &amp; Type</h1>
+    <p class="subtext">Listen to the paragraph (full or sentence-by-sentence), type it as accurately as you can with proper spelling and punctuation, then submit for feedback.</p>
+
+    <div class="audio-bar">
+      <button type="button" class="btn btn-primary btn-sm" id="btnPlayAll">Play Full Paragraph</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnPlaySentence">Read Next Sentence</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnRepeatSentence">Repeat Sentence</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnStopAudio">Stop</button>
+      <select class="speed-select" id="speedSelect" aria-label="Dictation speed">
+        <option value="0.72">Slow (0.72×)</option>
+        <option value="0.85" selected>Steady (0.85×)</option>
+        <option value="1.0">Normal (1.0×)</option>
+      </select>
+      <span class="sent-indicator" id="sentIndicator">Sentence 0 / 3</span>
+    </div>
+
+    <textarea
+      id="typingArea"
+      class="dict-textarea"
+      placeholder="Click 'Read Next Sentence' or 'Play Full Paragraph' above, then type what you hear..."
+      spellcheck="false"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+    ></textarea>
+
+    <div class="typing-foot">
+      <div class="word-counter" id="wordCounter">0 words typed</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnNewPassage">Switch Passage</button>
+        <button type="button" class="btn btn-primary" id="btnSubmit">Submit &amp; Evaluate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS & AI EVALUATION -->
+  <section class="card hidden" id="resultCard">
+    <h2>Evaluation &amp; Coaching</h2>
+    <div class="score-row">
+      <div class="metric-box"><strong id="resAcc">0%</strong><span>Word Accuracy</span></div>
+      <div class="metric-box"><strong id="resPunct">0%</strong><span>Punctuation &amp; Caps</span></div>
+      <div class="metric-box"><strong id="resWpm">0 WPM</strong><span>Typing Speed</span></div>
+    </div>
+
+    <div class="diff-box">
+      <div class="diff-label">Target Paragraph (Highlighted words were missed or misspelled)</div>
+      <div id="diffOutput"></div>
+    </div>
+
+    <div class="ai-card" id="aiFeedbackBox">
+      <div class="ai-card-title" id="aiFeedbackTitle">AI Writing Coach</div>
+      <div id="aiFeedbackBody">Checking...</div>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+      <button type="button" class="btn btn-primary" id="btnTryNext">Next Dictation Passage →</button>
+      <button type="button" class="btn btn-outline" id="btnRetrySame">Retry Same Passage</button>
+      <a class="btn btn-outline" href="../index.html">Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'ngat_mastery_v1';
+
+  const PASSAGES = [
+    {
+      title: 'The Autumn Monarchs',
+      text: 'Every autumn, millions of monarch butterflies fly south to the mountain forests of Mexico. Although a single butterfly weighs less than a paper clip, it rides warm air currents called thermals for miles. Scientists discovered that monarchs use a sun compass inside their antennae to stay on course.'
+    },
+    {
+      title: 'The Midnight Lighthouse',
+      text: 'Before modern satellites existed, ship captains relied on tall coastal lighthouses to avoid jagged reefs. Each lighthouse flashed its own unique pattern of light across the dark water. Because of those steady beams, sailors could always tell which stretch of coast they were passing.'
+    },
+    {
+      title: 'A Rainy Trail Discovery',
+      text: 'Maya knelt beside the muddy stream and traced a wide footprint with her finger. "Look how fresh this track is," she whispered to her brother. Overhead, a red-tailed hawk circled silently above the tall pine trees.'
+    },
+    {
+      title: 'Living Lanterns',
+      text: 'Two thousand feet beneath the ocean surface, sunlight fades into complete darkness. Yet nearly three-quarters of deep-sea animals produce their own cold light through bioluminescence. Unlike an ordinary lightbulb, this natural glow wastes almost no energy as heat.'
+    },
+    {
+      title: 'Triangles in Bridges',
+      text: 'If you press gently on the corner of a square frame, it easily tilts sideways. A triangle, however, refuses to bend no matter where you push. Engineers link dozens of steel triangles together so bridges can carry heavy freight trains safely.'
+    },
+    {
+      title: 'The Patient Gardener',
+      text: 'For eight months, Clara misted the green leaves of her orchid every morning before school. When a late frost cracked the greenhouse glass, she taped heavy plastic over the gap. By the morning of the county fair, five bright white blossoms had opened along the stem.'
+    },
+    {
+      title: 'The Ancient Earthquake Detector',
+      text: 'Nearly two thousand years ago, a Chinese astronomer built the first earthquake detector out of bronze. Eight sculpted dragons encircled the vessel, each holding a small metal ball in its jaws. When a distant tremor shook the ground, one dragon dropped its ball to point toward the quake.'
+    },
+    {
+      title: 'Rivers of Slow Ice',
+      text: 'Under the heavy weight of packed snow, a mountain glacier slowly creeps downhill like thick honey. Boulders frozen underneath the ice scrape deep grooves into solid rock. Over thousands of years, these moving ice rivers carve wide, sweeping valleys.'
+    },
+    {
+      title: 'The Spelling Bee Finals',
+      text: 'During the final round of the spelling bee, the auditorium grew completely quiet. Jonah took a slow breath and pictured the word "necessary" in his mind. When the judges smiled and nodded, his classmates burst into applause.'
+    },
+    {
+      title: 'A Useful Habit',
+      text: 'Practicing a new skill for ten minutes each afternoon builds stronger memory than cramming at the last minute. Short, steady sessions help your brain connect ideas without getting tired. Over time, small daily habits lead to lasting confidence.'
+    },
+    {
+      title: 'The Rooftop Garden',
+      text: 'Converting a flat concrete roof into a vegetable garden helps a school in two important ways. Layers of soil and leafy plants keep the classrooms cooler during hot afternoons. Meanwhile, students can measure rainfall and harvest fresh tomatoes for lunch.'
+    },
+    {
+      title: 'Packing for Camp',
+      text: 'Before leaving for the weekend campout, Devon checked his backpack twice. He packed a brass compass, a folded trail map, and two extra water bottles. "We will reach the ridge before sunset," he told his sister with a grin.'
+    }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (e) {}
+    return { version: 1, streak: { current: 0, best: 0, lastDate: null }, gamify: {}, skills: {}, sessions: [] };
+  }
+
+  function saveStore(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function getAiConfig() {
+    const st = loadStore();
+    return (st.gamify && st.gamify.aiEval) || { provider: 'openrouter', apiKey: '', model: 'google/gemini-2.0-flash-exp:free' };
+  }
+
+  let curIndex = Math.floor(Math.random() * PASSAGES.length);
+  let sentences = [];
+  let sentIdx = 0;
+  let typingStartedAt = 0;
+
+  function splitSentences(text) {
+    return text.match(/[^.!?]+[.!?]+(?:\s*"|\s*”)?/g)?.map(s => s.trim()) || [text];
+  }
+
+  function loadPassage(idx) {
+    curIndex = (idx + PASSAGES.length) % PASSAGES.length;
+    const p = PASSAGES[curIndex];
+    sentences = splitSentences(p.text);
+    sentIdx = 0;
+    typingStartedAt = 0;
+    window.speechSynthesis && window.speechSynthesis.cancel();
+
+    document.getElementById('hdrPassage').textContent = `Passage ${curIndex + 1} / ${PASSAGES.length}`;
+    document.getElementById('passageHeading').textContent = `Dictation: ${p.title}`;
+    document.getElementById('sentIndicator').textContent = `Sentence 0 / ${sentences.length}`;
+    document.getElementById('typingArea').value = '';
+    document.getElementById('wordCounter').textContent = '0 words typed';
+    document.getElementById('resultCard').classList.add('hidden');
+
+    const cfg = getAiConfig();
+    const badge = document.getElementById('hdrAiBadge');
+    badge.textContent = cfg.apiKey ? `AI Coach: ${cfg.provider === 'gemini' ? 'Gemini' : 'OpenRouter'}` : 'AI Coach: Built-in';
+  }
+
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('Speech synthesis is not supported in this browser.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = parseFloat(document.getElementById('speedSelect').value) || 0.85;
+    utter.lang = 'en-US';
+    window.speechSynthesis.speak(utter);
+  }
+
+  document.getElementById('btnPlayAll').addEventListener('click', () => {
+    speakText(PASSAGES[curIndex].text);
+    document.getElementById('sentIndicator').textContent = `Full paragraph (${sentences.length} sentences)`;
+  });
+  document.getElementById('btnPlaySentence').addEventListener('click', () => {
+    if (sentIdx >= sentences.length) sentIdx = 0;
+    speakText(sentences[sentIdx]);
+    sentIdx++;
+    document.getElementById('sentIndicator').textContent = `Sentence ${sentIdx} / ${sentences.length}`;
+  });
+  document.getElementById('btnRepeatSentence').addEventListener('click', () => {
+    const target = Math.max(0, sentIdx - 1);
+    speakText(sentences[target]);
+    document.getElementById('sentIndicator').textContent = `Sentence ${target + 1} / ${sentences.length}`;
+  });
+  document.getElementById('btnStopAudio').addEventListener('click', () => {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+  });
+
+  document.getElementById('typingArea').addEventListener('input', () => {
+    if (!typingStartedAt) typingStartedAt = Date.now();
+    const val = document.getElementById('typingArea').value.trim();
+    const words = val ? val.split(/\s+/).length : 0;
+    document.getElementById('wordCounter').textContent = `${words} word${words === 1 ? '' : 's'} typed`;
+  });
+
+  function normWord(w) {
+    return w.toLowerCase().replace(/[^a-z0-9']/g, '');
+  }
+
+  function computeLocalDiff(original, typed) {
+    const origWords = original.trim().split(/\s+/);
+    const typedWords = typed.trim() ? typed.trim().split(/\s+/) : [];
+    const typedNormSet = new Set(typedWords.map(normWord));
+
+    // Order-aware greedy alignment
+    let tPtr = 0;
+    let matchedWords = 0;
+    let exactPunctCaps = 0;
+    const htmlParts = [];
+
+    for (let i = 0; i < origWords.length; i++) {
+      const ow = origWords[i];
+      const on = normWord(ow);
+      let foundIdx = -1;
+      for (let j = tPtr; j < Math.min(typedWords.length, tPtr + 5); j++) {
+        if (normWord(typedWords[j]) === on) {
+          foundIdx = j;
+          break;
+        }
+      }
+      if (foundIdx !== -1) {
+        matchedWords++;
+        if (typedWords[foundIdx] === ow) exactPunctCaps++;
+        tPtr = foundIdx + 1;
+        htmlParts.push(`<span class="w-ok">${ow}</span>`);
+      } else {
+        htmlParts.push(`<span class="w-miss" title="Missed or misspelled">${ow}</span>`);
+      }
+    }
+
+    const wordAcc = Math.round((matchedWords / Math.max(1, origWords.length)) * 100);
+    const punctAcc = Math.round((exactPunctCaps / Math.max(1, origWords.length)) * 100);
+    return { wordAcc, punctAcc, html: htmlParts.join(' '), totalWords: origWords.length, typedCount: typedWords.length };
+  }
+
+  async function runAiEvaluation(original, typed) {
+    const cfg = getAiConfig();
+    const titleEl = document.getElementById('aiFeedbackTitle');
+    const bodyEl = document.getElementById('aiFeedbackBody');
+
+    if (!cfg.apiKey) {
+      titleEl.textContent = 'AI Writing Coach (Optional Setup)';
+      bodyEl.textContent = 'Add a free OpenRouter API key or Gemini API key in Parent & Tools → Parent to get personalized AI coaching on spelling, punctuation, and capitalization after every dictation.';
+      return null;
+    }
+
+    titleEl.textContent = `AI Writing Coach (${cfg.provider === 'gemini' ? 'Gemini' : 'OpenRouter'})`;
+    bodyEl.textContent = 'Evaluating with AI...';
+
+    const promptText = `You are a warm, encouraging 4th-grade English teacher evaluating a student's dictation typing exercise.
+Compare the ORIGINAL paragraph with what the STUDENT TYPED.
+Give brief, clear feedback in 4 short bullet points:
+1. Overall praise (1 short sentence)
+2. Spelling mistakes (list exact misspelled words -> correct spelling, or say "No spelling errors!")
+3. Punctuation & Capitalization (commas, periods, quotes, capitals)
+4. One simple tip for next time
+
+ORIGINAL:
+${original}
+
+STUDENT TYPED:
+${typed}`;
+
+    try {
+      let reply = '';
+      if (cfg.provider === 'gemini') {
+        const model = cfg.model || 'gemini-2.0-flash';
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const data = await res.json();
+        reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!reply && data?.error?.message) throw new Error(data.error.message);
+      } else {
+        const model = cfg.model || 'google/gemini-2.0-flash-exp:free';
+        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${cfg.apiKey}`,
+            'HTTP-Referer': window.location.origin || 'http://localhost',
+            'X-Title': "Dhruv's Personal Learning Plan"
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: promptText }]
+          })
+        });
+        const data = await res.json();
+        reply = data?.choices?.[0]?.message?.content || '';
+        if (!reply && data?.error?.message) throw new Error(data.error.message);
+      }
+      bodyEl.textContent = reply || 'Evaluation completed.';
+      return reply;
+    } catch (err) {
+      bodyEl.textContent = `Could not reach AI service (${err.message}). Your local word-by-word evaluation above is saved!`;
+      return null;
+    }
+  }
+
+  document.getElementById('btnSubmit').addEventListener('click', async () => {
+    const typed = document.getElementById('typingArea').value.trim();
+    if (!typed) {
+      alert('Type what you heard first before submitting!');
+      return;
+    }
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    const original = PASSAGES[curIndex].text;
+    const diff = computeLocalDiff(original, typed);
+    const elapsedMin = Math.max(0.15, (Date.now() - (typingStartedAt || Date.now() - 30000)) / 60000);
+    const wpm = Math.min(120, Math.round(diff.typedCount / elapsedMin));
+
+    document.getElementById('resAcc').textContent = `${diff.wordAcc}%`;
+    document.getElementById('resPunct').textContent = `${diff.punctAcc}%`;
+    document.getElementById('resWpm').textContent = `${wpm} WPM`;
+    document.getElementById('diffOutput').innerHTML = diff.html;
+    document.getElementById('resultCard').classList.remove('hidden');
+
+    const aiReply = await runAiEvaluation(original, typed);
+
+    // Save dictation record
+    const st = loadStore();
+    if (!Array.isArray(st.dictationLog)) st.dictationLog = [];
+    st.dictationLog.push({
+      date: todayStr(),
+      title: PASSAGES[curIndex].title,
+      wordAcc: diff.wordAcc,
+      punctAcc: diff.punctAcc,
+      wpm,
+      typed,
+      aiFeedback: aiReply || ''
+    });
+    if (st.dictationLog.length > 50) st.dictationLog.shift();
+    if (!st.gamify) st.gamify = { stars: 0 };
+    st.gamify.stars = (st.gamify.stars || 0) + (diff.wordAcc >= 90 ? 15 : 8);
+    saveStore(st);
+  });
+
+  document.getElementById('btnNewPassage').addEventListener('click', () => loadPassage(curIndex + 1));
+  document.getElementById('btnTryNext').addEventListener('click', () => loadPassage(curIndex + 1));
+  document.getElementById('btnRetrySame').addEventListener('click', () => loadPassage(curIndex));
+
+  loadPassage(curIndex);
+})();
+</script>
+</body>
+</html>

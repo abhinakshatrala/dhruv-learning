@@ -12,15 +12,16 @@
   }
 
   main {
-    max-width: 960px;
-    margin: 32px auto 0;
+    max-width: 1060px;
+    margin: 26px auto 0;
     padding: 0 24px;
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .streak-pill {
     display: inline-flex;
@@ -28,11 +29,12 @@
     gap: 6px;
     background: var(--surface-2);
     border: 1px solid var(--border);
-    padding: 6px 13px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
   }
   .streak-dot {
     width: 8px;
@@ -41,32 +43,168 @@
     background: var(--accent);
   }
 
-  /* Today Section */
-  .today-card {
+  /* ========================================================================
+     1. TOP 7-DAY MOMENTUM STRIP
+     ======================================================================== */
+  .week-strip-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 18px 20px;
     box-shadow: var(--shadow);
-    margin-bottom: 32px;
+    margin-bottom: 22px;
   }
-  .today-head {
+  .week-strip-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .week-strip-head h2 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .week-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .week-days { gap: 6px; }
+  }
+  .day-pill {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .day-pill:hover {
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+  .day-pill.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .day-pill.complete {
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+  .day-pill.complete.selected {
+    border-color: var(--accent);
+  }
+  .day-dow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .day-pill.is-today .day-dow {
+    color: var(--primary);
+  }
+  .day-num {
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .day-bar-mini {
+    width: 100%;
+    max-width: 56px;
+    height: 5px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .day-bar-mini-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  .day-score {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+    min-height: 15px;
+  }
+  .day-star {
+    color: #CA8A04;
+    font-weight: 800;
+  }
+  .day-detail-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .day-detail-bar strong { color: var(--text); }
+
+  /* ========================================================================
+     2. TWO-COLUMN MAIN WORKSPACE (Today's Plan + 7-Day Habit Chain)
+     ======================================================================== */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 34px;
+  }
+  @media (max-width: 860px) {
+    .workspace-grid { grid-template-columns: 1fr; }
+  }
+
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 12px;
   }
-  .today-head h2 {
+  .panel-head h2 {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: 1.18rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text);
   }
   .today-count {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
@@ -77,7 +215,7 @@
     background: var(--surface-3);
     border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .today-fill {
     height: 100%;
@@ -86,26 +224,30 @@
     transition: width 0.35s ease;
   }
 
-  /* Clean 3-Row Daily List */
+  /* Today's 6-Row Checklist */
   .todo-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
   .todo-row {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 15px 18px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     transition: border-color 0.15s, background 0.15s;
   }
   .todo-row:hover {
     border-color: var(--border-strong);
     background: var(--surface);
+  }
+  .todo-row.is-exam {
+    border-color: var(--primary-border);
+    background: var(--primary-soft);
   }
   .todo-row.done {
     background: var(--accent-soft);
@@ -114,13 +256,13 @@
   .todo-left {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     min-width: 0;
   }
   .todo-check {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     border: 1.5px solid var(--border-strong);
     background: var(--surface);
     color: var(--muted);
@@ -128,7 +270,11 @@
     place-items: center;
     flex-shrink: 0;
     font-weight: 700;
-    font-size: 0.86rem;
+    font-size: 0.82rem;
+  }
+  .todo-row.is-exam .todo-check {
+    border-color: var(--primary);
+    color: var(--primary);
   }
   .todo-row.done .todo-check {
     background: var(--accent);
@@ -136,13 +282,13 @@
     color: #FFFFFF;
   }
   .todo-title {
-    font-size: 1.02rem;
+    font-size: 0.96rem;
     font-weight: 700;
     color: var(--text);
     line-height: 1.25;
   }
   .todo-sub {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--muted);
     margin-top: 2px;
   }
@@ -151,11 +297,88 @@
     font-weight: 600;
   }
   .todo-cta {
-    min-width: 112px;
+    min-width: 96px;
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
     flex-shrink: 0;
   }
 
-  /* 30-Day Performance Section */
+  /* Habit Chain Matrix (6 rows x 7 days) */
+  .habit-sub {
+    margin: -4px 0 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .habit-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 7px;
+  }
+  .habit-table th {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-align: center;
+    padding: 0 2px 4px;
+  }
+  .habit-table th:first-child {
+    text-align: left;
+    padding-left: 0;
+  }
+  .habit-table td {
+    text-align: center;
+    padding: 4px 2px;
+  }
+  .habit-table td:first-child {
+    text-align: left;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    padding-left: 0;
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+  .h-cell {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .h-cell.done {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .h-cell.star {
+    background: #FEF9C3;
+    border-color: #FACC15;
+    color: #854D0E;
+  }
+  .habit-legend {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+
+  /* ========================================================================
+     3. PAST 30 DAYS SUBJECT LINE PLOTS
+     ======================================================================== */
   .stats-head {
     display: flex;
     align-items: baseline;
@@ -171,12 +394,11 @@
     letter-spacing: -0.015em;
   }
   .stats-note {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 500;
     color: var(--muted);
   }
 
-  /* 95%+ Exam Celebration Banner */
   .celebrate-banner {
     background: linear-gradient(135deg, #FEFCE8 0%, #F0FDF4 100%);
     border: 1.5px solid #FACC15;
@@ -190,49 +412,23 @@
     flex-wrap: wrap;
     box-shadow: var(--shadow);
   }
-  .celebrate-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .celebrate-left { display: flex; align-items: center; gap: 12px; }
   .celebrate-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: #FEF08A;
-    color: #A16207;
-    display: grid;
-    place-items: center;
-    font-size: 1.25rem;
-    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #FEF08A; color: #A16207;
+    display: grid; place-items: center; font-size: 1.25rem; flex-shrink: 0;
   }
-  .celebrate-title {
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .celebrate-sub {
-    font-size: 0.8rem;
-    color: var(--text-soft);
-    margin-top: 1px;
-  }
+  .celebrate-title { font-size: 0.94rem; font-weight: 700; color: var(--text); }
+  .celebrate-sub { font-size: 0.8rem; color: var(--text-soft); margin-top: 1px; }
   .exam-star-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #FEF9C3;
-    color: #854D0E;
-    border: 1px solid #FDE047;
-    padding: 2px 9px;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047;
+    padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
   }
 
-  /* Clean Subject Charts Grid */
   .subject-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
   }
   .subj-card {
@@ -249,55 +445,31 @@
     border-color: #FDE047;
     background: linear-gradient(180deg, #FFFFFF 70%, #FEFCE8 100%);
   }
-  .subj-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .subj-name {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .subj-acc {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
+  .subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .subj-name { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+  .subj-acc { font-size: 1.12rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
   .subj-chart-wrap {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 6px 4px;
   }
-  .subj-chart-wrap svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
+  .subj-chart-wrap svg { width: 100%; height: auto; display: block; }
   .subj-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.76rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 600px) {
-    main { padding: 0 16px; margin-top: 20px; }
-    .today-card { padding: 18px; }
-    .todo-row { flex-wrap: wrap; }
-    .todo-cta { width: 100%; }
+    main { padding: 0 14px; margin-top: 18px; }
+    .panel-card, .week-strip-card { padding: 16px; }
   }
 </style>
 </head>
 <body>
 
 <header class="app-header">
-  <div class="header-inner" style="max-width:960px;">
+  <div class="header-inner" style="max-width:1060px;">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="22,42 26,18 44,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="78,42 74,18 56,32" fill="#EA580C" stroke="#18181B" stroke-width="2.5"/><polygon points="20,44 80,44 50,84" fill="#F97316" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/><polygon points="34,62 66,62 50,84" fill="#FFFFFF"/><circle cx="40" cy="52" r="3.5" fill="#18181B"/><circle cx="60" cy="52" r="3.5" fill="#18181B"/><circle cx="50" cy="79" r="4" fill="#18181B"/></svg></div>
       <div>
@@ -316,25 +488,52 @@
         <option value="nordic">Nordic Minimal</option>
         <option value="midnight">Midnight Academy</option>
       </select>
+      <a class="btn btn-outline btn-sm" href="app/dictation.html">Dictation</a>
       <a class="btn btn-outline btn-sm" href="app/ngat.html">Parent &amp; Tools</a>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- DAILY LIST: 5 TASKS -->
-  <section class="today-card">
-    <div class="today-head">
-      <h2 id="todayHeading">Today's Plan</h2>
-      <div class="today-count" id="todayCount"><strong>0 / 5</strong> done</div>
+  <!-- 1. LAST 7 DAYS MOMENTUM STRIP -->
+  <section class="week-strip-card" aria-label="Last 7 days overview">
+    <div class="week-strip-head">
+      <h2>Last 7 Days</h2>
+      <div class="week-meta" id="weekMeta">0 sessions · — avg</div>
     </div>
-    <div class="today-track">
-      <div class="today-fill" id="todayFill" style="width:0%;"></div>
-    </div>
-    <div class="todo-list" id="todoList"></div>
+    <div class="week-days" id="weekDays"></div>
+    <div class="day-detail-bar" id="dayDetailBar">Tap any day above to see what you practiced.</div>
   </section>
 
-  <!-- PAST 30 DAYS PERFORMANCE (NGAT, ENGLISH, MATH) -->
+  <!-- 2. TWO-COLUMN CORE: TODAY'S PLAN + 7-DAY HABIT CHAIN -->
+  <section class="workspace-grid">
+    <!-- Left: Today's 6 Tasks -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2 id="todayHeading">Today's Plan</h2>
+        <div class="today-count" id="todayCount"><strong>0 / 6</strong> done</div>
+      </div>
+      <div class="today-track">
+        <div class="today-fill" id="todayFill" style="width:0%;"></div>
+      </div>
+      <div class="todo-list" id="todoList"></div>
+    </div>
+
+    <!-- Right: 7-Day Habit Chain Matrix -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>Weekly Habit Chain</h2>
+      </div>
+      <p class="habit-sub">Fill in a green check for each subject — don't break the chain!</p>
+      <table class="habit-table" id="habitTable"></table>
+      <div class="habit-legend">
+        <span>✓ Done · ★ 95%+ Exam</span>
+        <span id="habitTotalTxt">0 / 42 this week</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PAST 30 DAYS PERFORMANCE LINE PLOTS -->
   <section>
     <div class="stats-head">
       <h3>Past 30 Days</h3>
@@ -351,20 +550,40 @@
 
   const STORAGE_KEY = 'ngat_mastery_v1';
   const DAILY_MODULES = [
-    { id: 'nonverbal', name: 'NGAT Nonverbal', desc: '10 visual logic puzzles', href: 'app/nonverbal.html?mode=smart', color: '#3730A3' },
-    { id: 'quantitative', name: 'NGAT Quantitative', desc: '10 number pattern puzzles', href: 'app/quantitative.html?mode=smart', color: '#3730A3' },
-    { id: 'verbal', name: 'NGAT Verbal', desc: '10 picture-group puzzles', href: 'app/verbal.html?mode=smart', color: '#3730A3' },
-    { id: 'english', name: 'English', desc: '10 reading & language questions', href: 'app/english.html?mode=smart', color: '#2F855A' },
-    { id: 'math', name: 'Math', desc: '10 math questions', href: 'app/math.html?mode=smart', color: '#2F855A' }
+    { id: 'nonverbal', name: 'NGAT Nonverbal', short: 'Nonverbal', desc: '10 visual logic puzzles', href: 'app/nonverbal.html?mode=smart', color: '#3730A3' },
+    { id: 'quantitative', name: 'NGAT Quantitative', short: 'Quantitative', desc: '10 number pattern puzzles', href: 'app/quantitative.html?mode=smart', color: '#3730A3' },
+    { id: 'verbal', name: 'NGAT Verbal', short: 'Verbal', desc: '10 picture-group puzzles', href: 'app/verbal.html?mode=smart', color: '#3730A3' },
+    { id: 'english', name: 'English', short: 'English', desc: '10 reading & language questions', href: 'app/english.html?mode=smart', color: '#2F855A' },
+    { id: 'math', name: 'Math', short: 'Math', desc: '10 math questions', href: 'app/math.html?mode=smart', color: '#2F855A' }
   ];
 
-  function todayStr() {
-    const d = new Date();
+  function toDateStr(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  function formatFriendlyDate() {
-    return new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  function todayStr() {
+    return toDateStr(new Date());
+  }
+
+  function formatFriendlyDate(d = new Date()) {
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  }
+
+  function getLast7Days() {
+    const out = [];
+    const now = new Date();
+    for (let offset = 6; offset >= 0; offset--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+      out.push({
+        dateStr: toDateStr(d),
+        dow: offset === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' }),
+        shortDow: d.toLocaleDateString('en-US', { weekday: 'narrow' }),
+        dayNum: d.getDate(),
+        friendly: formatFriendlyDate(d),
+        isToday: offset === 0
+      });
+    }
+    return out;
   }
 
   function isWithinLast30Days(dateStr) {
@@ -386,24 +605,13 @@
     return { streak: { current: 0, best: 0 }, sessions: [] };
   }
 
-  function pickNextNgat(sessions) {
-    const counts = { nonverbal: 0, quantitative: 0, verbal: 0 };
-    sessions.filter(s => isWithinLast30Days(s.date)).forEach(s => {
-      if (counts[s.module] !== undefined) counts[s.module]++;
-    });
-    return [...NGAT_MODS].sort((a, b) => counts[a] - counts[b])[0];
-  }
-
   function buildLineSVG(subSess, lineColor) {
     const W = 280, H = 122, padL = 32, padR = 12, padT = 14, padB = 20;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const yFor = pct => padT + plotH - (Math.max(0, Math.min(100, pct)) / 100) * plotH;
 
-    const y95 = yFor(95);
-    const y50 = yFor(50);
-    const y0 = yFor(0);
-
+    const y95 = yFor(95), y50 = yFor(50), y0 = yFor(0);
     const grid = `
       <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>
       <line x1="${padL}" y1="${y50.toFixed(1)}" x2="${W - padR}" y2="${y50.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>
@@ -457,38 +665,114 @@
     return `<svg viewBox="0 0 ${W} ${H}">${grid}${linePath}${markers}${xLabels}</svg>`;
   }
 
+  let selectedDayStr = todayStr();
+
   function render() {
     const st = loadState();
     const sessions = Array.isArray(st.sessions) ? st.sessions : [];
     const today = todayStr();
+    const days7 = getLast7Days();
 
     document.getElementById('hdrDate').textContent = formatFriendlyDate();
     const streak = (st.streak && st.streak.current) || 0;
     document.getElementById('streakTxt').textContent = `${streak}-day streak`;
 
+    // Helper: per-day summary
+    function summarizeDay(dateStr) {
+      const ds = sessions.filter(s => s.date === dateStr);
+      const drillsDone = DAILY_MODULES.filter(m => ds.some(s => s.module === m.id && s.mode !== 'exam')).length;
+      const exams = ds.filter(s => s.mode === 'exam');
+      const doneTasks = drillsDone + (exams.length > 0 ? 1 : 0);
+      const totQ = ds.reduce((a, s) => a + (s.total || 0), 0);
+      const totC = ds.reduce((a, s) => a + (s.correct || 0), 0);
+      const avgPct = totQ ? Math.round((totC / totQ) * 100) : null;
+      const hasStarExam = exams.some(s => s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95);
+      return { ds, drillsDone, exams, doneTasks, avgPct, hasStarExam };
+    }
+
+    // 1. Render Last 7 Days Strip
+    const weekSessions = sessions.filter(s => days7.some(d => d.dateStr === s.date));
+    const wQ = weekSessions.reduce((a, s) => a + (s.total || 0), 0);
+    const wC = weekSessions.reduce((a, s) => a + (s.correct || 0), 0);
+    document.getElementById('weekMeta').textContent = `${weekSessions.length} session${weekSessions.length === 1 ? '' : 's'} · ${wQ ? Math.round((wC / wQ) * 100) + '% avg' : '— avg'}`;
+
+    document.getElementById('weekDays').innerHTML = days7.map(d => {
+      const sum = summarizeDay(d.dateStr);
+      const isSel = d.dateStr === selectedDayStr;
+      const pctBar = Math.round((sum.doneTasks / 6) * 100);
+      return `
+        <button type="button" class="day-pill ${d.isToday ? 'is-today' : ''} ${sum.doneTasks === 6 ? 'complete' : ''} ${isSel ? 'selected' : ''}" data-day="${d.dateStr}">
+          <span class="day-dow">${d.dow}</span>
+          <span class="day-num">${d.dayNum}</span>
+          <div class="day-bar-mini"><div class="day-bar-mini-fill" style="width:${pctBar}%;"></div></div>
+          <span class="day-score">${sum.hasStarExam ? '<span class="day-star">★</span> ' : ''}${sum.avgPct !== null ? sum.avgPct + '%' : '—'}</span>
+        </button>
+      `;
+    }).join('');
+
+    document.querySelectorAll('[data-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedDayStr = btn.dataset.day;
+        render();
+      });
+    });
+
+    const selDayObj = days7.find(d => d.dateStr === selectedDayStr) || days7[6];
+    const selSum = summarizeDay(selDayObj.dateStr);
+    const detailBar = document.getElementById('dayDetailBar');
+    if (!selSum.ds.length) {
+      detailBar.innerHTML = `<span><strong>${selDayObj.friendly}:</strong> No sessions recorded yet.</span><span>0 / 6 tasks</span>`;
+    } else {
+      const modNames = [...new Set(selSum.ds.map(s => {
+        const m = DAILY_MODULES.find(x => x.id === s.module);
+        return (m ? m.short : s.module) + (s.mode === 'exam' ? ' Exam' : '');
+      }))].join(', ');
+      detailBar.innerHTML = `
+        <span><strong>${selDayObj.friendly}:</strong> ${modNames}</span>
+        <span><strong>${selSum.doneTasks} / 6 tasks</strong> · ${selSum.avgPct}% avg${selSum.hasStarExam ? ' · ★ 95%+ Exam!' : ''}</span>
+      `;
+    }
+
+    // 2A. Today's 6-Row Plan
     const todaySessions = sessions.filter(s => s.date === today);
     const bestPct = arr => Math.max(...arr.map(s => Math.round((s.correct / Math.max(1, s.total)) * 100)));
+    const dayIndex = Math.floor(new Date(today + 'T00:00:00').getTime() / 86400000) % DAILY_MODULES.length;
+    const examMod = DAILY_MODULES[dayIndex];
+    const examHref = examMod.href.replace('mode=smart', 'mode=exam&daily=1');
+    const todayExams = todaySessions.filter(s => s.mode === 'exam');
+    const examDone = todayExams.length > 0;
+    const examBest = examDone ? bestPct(todayExams) : null;
 
-    const tasks = DAILY_MODULES.map(m => {
-      const modToday = todaySessions.filter(s => s.module === m.id);
-      return {
-        title: m.name,
-        sub: modToday.length ? `Done today · ${bestPct(modToday)}%` : m.desc,
-        done: modToday.length > 0,
-        href: m.href
-      };
-    });
+    const tasks = [
+      ...DAILY_MODULES.map(m => {
+        const modToday = todaySessions.filter(s => s.module === m.id && s.mode !== 'exam');
+        return {
+          title: m.name,
+          sub: modToday.length ? `Done today · ${bestPct(modToday)}%` : m.desc,
+          done: modToday.length > 0,
+          href: m.href
+        };
+      }),
+      {
+        title: `Daily Exam · ${examMod.name}`,
+        sub: examDone
+          ? `Exam complete · ${examBest}%${examBest >= 95 ? ' ★ 95%+ Champion!' : ''}`
+          : 'End-of-day timed exam · Aim for 95%+',
+        done: examDone,
+        href: examHref,
+        isExam: true
+      }
+    ];
 
     const doneCount = tasks.filter(t => t.done).length;
     document.getElementById('todayCount').innerHTML = `<strong>${doneCount} / ${tasks.length}</strong> done`;
     document.getElementById('todayFill').style.width = `${Math.round((doneCount / tasks.length) * 100)}%`;
-    document.getElementById('todayHeading').textContent =
-      doneCount === tasks.length ? 'All 5 done for today!' : "Today's Plan";
+    document.getElementById('todayHeading').textContent = doneCount === tasks.length ? 'All done for today!' : "Today's Plan";
 
-    const checkSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const checkSVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
     document.getElementById('todoList').innerHTML = tasks.map((t, i) => `
-      <div class="todo-row ${t.done ? 'done' : ''}">
+      <div class="todo-row ${t.isExam ? 'is-exam' : ''} ${t.done ? 'done' : ''}">
         <div class="todo-left">
           <div class="todo-check">${t.done ? checkSVG : (i + 1)}</div>
           <div>
@@ -502,7 +786,29 @@
       </div>
     `).join('');
 
-    // Past 30 Days for all 5 subjects
+    // 2B. Weekly Habit Chain Matrix (6 rows x 7 days)
+    const habitRows = [
+      ...DAILY_MODULES.map(m => ({ label: m.short, check: ds => ds.filter(s => s.module === m.id && s.mode !== 'exam') })),
+      { label: 'Daily Exam', isExam: true, check: ds => ds.filter(s => s.mode === 'exam') }
+    ];
+    let weeklyChecks = 0;
+    const thead = `<thead><tr><th>Subject</th>${days7.map(d => `<th>${d.isToday ? '★' : d.shortDow}</th>`).join('')}</tr></thead>`;
+    const tbody = `<tbody>${habitRows.map(r => {
+      const cells = days7.map(d => {
+        const ds = sessions.filter(s => s.date === d.dateStr);
+        const matches = r.check(ds);
+        if (!matches.length) return `<td><span class="h-cell" title="${d.friendly}: Not done">·</span></td>`;
+        weeklyChecks++;
+        const best = bestPct(matches);
+        const isStar = r.isExam && best >= 95;
+        return `<td><span class="h-cell ${isStar ? 'star' : 'done'}" title="${d.friendly} · ${r.label}: ${best}%">${isStar ? '★' : '✓'}</span></td>`;
+      }).join('');
+      return `<tr><td>${r.label}</td>${cells}</tr>`;
+    }).join('')}</tbody>`;
+    document.getElementById('habitTable').innerHTML = thead + tbody;
+    document.getElementById('habitTotalTxt').textContent = `${weeklyChecks} / 42 this week`;
+
+    // 3. Past 30 Days Subject Line Plots
     const last30 = sessions.filter(s => isWithinLast30Days(s.date));
     const starExams = last30.filter(s => s.mode === 'exam' && s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95);
     const celWrap = document.getElementById('examCelebrationWrap');

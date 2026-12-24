@@ -1289,7 +1289,7 @@
 
   function startSession(mode) {
     const st = loadStore();
-    if (mode === 'exam') {
+    if (mode === 'exam' && !isDailyExam) {
       const u = getExamUnlockStatus(st);
       if (u.tickets <= 0) {
         alert(`Complete ${u.needed} more Math Smart Drills to unlock the Timed Exam.`);
@@ -1584,17 +1584,22 @@
   });
 
   // URL params (?mode=smart|teach|exam&skill=...)
-  refreshSetupUI();
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
+  const isDailyExam = params.get('daily') === '1';
+  refreshSetupUI();
+  if (isDailyExam) {
+    document.getElementById('examTag').textContent = 'Daily Exam Ready';
+    document.getElementById('examDesc').textContent = '25-question timed Math exam (20 minutes). Aim for 95%+!';
+  }
   if (urlSkill && SKILLS.some(s => s.id === urlSkill)) skillSelect.value = urlSkill;
   if (urlMode && ['smart', 'teach', 'exam'].includes(urlMode)) {
     selectedMode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === urlMode));
     document.getElementById('skillSelectRow').classList.toggle('hidden', urlMode !== 'teach');
-    if (urlMode !== 'exam' || getExamUnlockStatus(loadStore()).tickets > 0) {
-      if (urlMode === 'smart' || urlSkill) startSession(urlMode);
+    if (urlMode !== 'exam' || isDailyExam || getExamUnlockStatus(loadStore()).tickets > 0) {
+      if (urlMode === 'smart' || urlSkill || isDailyExam) startSession(urlMode);
     }
   }
 })();
