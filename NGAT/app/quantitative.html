@@ -385,8 +385,8 @@
     place-items: center;
     pointer-events: none;
   }
-  .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
-  .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
+  .choice-btn.correct .choice-letter { background: var(--emerald); color: var(--primary-text); }
+  .choice-btn.wrong .choice-letter { background: var(--rose); color: var(--primary-text); }
   .choice-btn svg { width: 88%; height: 86px; display: block; }
 
   .action-bar {
@@ -703,6 +703,20 @@
     border-color: var(--emerald);
   }
   .tb-btn.done { background: var(--yellow); color: var(--navy); }
+  .strip-op { color: var(--navy); }
+  html[data-theme="midnight"] .scratch-toolbar {
+    background: #1E293B;
+    color: #F1F5F9;
+    border: 1px solid var(--border-strong);
+  }
+  html[data-theme="midnight"] .scratch-toolbar .tb-btn {
+    background: rgba(248, 250, 252, 0.14);
+    color: #F1F5F9;
+  }
+  html[data-theme="midnight"] .scratch-toolbar .tb-btn.done {
+    background: #FACC15;
+    color: #0F172A;
+  }
 
   .hidden { display: none !important; }
 </style>
@@ -907,11 +921,15 @@
 
     const oldTier = sk.tier;
     const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
-    if (sk.recent.length >= 5 && sinceChange >= 4) {
+    const fast = !!(st.gamify && st.gamify.fastTrack);
+    if (fast && sk.tier < 5 && sk.recent.length >= 3 && sinceChange >= 3 && sk.recent.slice(-3).every(x => x.ok === 1)) {
+      sk.tier += 1;
+      sk.lastTierChangeAt = sk.attempts;
+    } else if (sk.recent.length >= 5 && sinceChange >= 4) {
       const w6 = sk.recent.slice(-6);
       const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
       const med = median(w6.map(x => x.ms));
-      const speedCap = sk.tier <= 2 ? 35000 : 35000;
+      const speedCap = 35000;
       if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
         sk.tier += 1;
         sk.lastTierChangeAt = sk.attempts;
@@ -1273,11 +1291,6 @@
       }
       grid = [r0, r0 + dx, r1, r1 + dx, r2, '?'];
       answer = r2 + dx;
-      // Exclude any accidental multiplicative answer from distractors
-      if ((r0 + dx) % r0 === 0) {
-        const m = (r0 + dx) / r0;
-        if (r2 * m !== answer) exclude.push(r2 * m);
-      }
       steps = [
         `Look across Row 1: ${r0} + ${dx} = ${r0 + dx}.`,
         `Row 2 confirms the rule: ${r1} + ${dx} = ${r1 + dx}!`,
@@ -1286,10 +1299,14 @@
     } else if (tier === 2) {
       // 3x3 Col1 + Col2 = Col3
       size = 3;
-      const rows = [0, 1, 2].map(() => {
-        const a = randInt(3, 14), b = randInt(2, 13);
-        return [a, b, a + b];
-      });
+      let rows;
+      for (let guard = 0; guard < 80; guard++) {
+        rows = [0, 1, 2].map(() => {
+          const a = randInt(3, 14), b = randInt(2, 13);
+          return [a, b, a + b];
+        });
+        if (rows[0][2] !== rows[1][2] && !(rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1])) break;
+      }
       const missCol = Math.random() < 0.45 ? pick([0, 1]) : 2;
       const r3 = [...rows[2]];
       answer = r3[missCol];
@@ -1306,10 +1323,16 @@
     } else if (tier === 3) {
       // 3x3 Col1 - Col2 = Col3
       size = 3;
-      const rows = [0, 1, 2].map(() => {
-        const b = randInt(4, 15), c = randInt(3, 14);
-        return [b + c, b, c];
-      });
+      let rows;
+      for (let guard = 0; guard < 80; guard++) {
+        rows = [0, 1, 2].map(() => {
+          const b = randInt(4, 15), c = randInt(3, 14);
+          return [b + c, b, c];
+        });
+        const s0 = rows[0][0] + rows[0][1] + rows[0][2];
+        const s1 = rows[1][0] + rows[1][1] + rows[1][2];
+        if (s0 !== s1 && !(rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1])) break;
+      }
       grid = [rows[0][0], rows[0][1], rows[0][2], rows[1][0], rows[1][1], rows[1][2], rows[2][0], rows[2][1], '?'];
       answer = rows[2][2];
       steps = [
@@ -1323,10 +1346,18 @@
       size = 3;
       const twoStep = tier === 5 || Math.random() < 0.5;
       if (twoStep) {
-        const rows = [0, 1, 2].map(() => {
-          const a = randInt(2, 9), b = randInt(2, 12);
-          return [a, b, 2 * a + b];
-        });
+        let rows;
+        for (let guard = 0; guard < 80; guard++) {
+          rows = [0, 1, 2].map(() => {
+            const a = randInt(2, 9), b = randInt(2, 12);
+            return [a, b, 2 * a + b];
+          });
+          // Prevent constant (c - a - b) ambiguity (a+b+k), a+2b (when a=b in both rows), and identical clue rows
+          if (rows[0][0] !== rows[1][0] && rows[0][2] !== rows[1][2] &&
+              !(rows[0][0] === rows[0][1] && rows[1][0] === rows[1][1]) &&
+              rows[0][0] !== rows[0][1] && rows[1][0] !== rows[1][1] &&
+              (rows[0][0] + rows[0][1] + rows[0][2] !== rows[1][0] + rows[1][1] + rows[1][2])) break;
+        }
         grid = [rows[0][0], rows[0][1], rows[0][2], rows[1][0], rows[1][1], rows[1][2], rows[2][0], rows[2][1], '?'];
         answer = rows[2][2];
         steps = [
@@ -1337,10 +1368,17 @@
         ];
       } else {
         const k = randInt(2, 6);
-        const rows = [0, 1, 2].map(() => {
-          const a = randInt(4, 15), b = randInt(3, 14);
-          return [a, b, a + b + k];
-        });
+        let rows;
+        for (let guard = 0; guard < 80; guard++) {
+          rows = [0, 1, 2].map(() => {
+            const a = randInt(4, 15), b = randInt(3, 14);
+            return [a, b, a + b + k];
+          });
+          // Prevent accidental 2a+b = c or constant row sum or identical clue rows
+          if (!(rows[0][0] === k && rows[1][0] === k) &&
+              !(rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1]) &&
+              (rows[0][0] + rows[0][1] + rows[0][2] !== rows[1][0] + rows[1][1] + rows[1][2])) break;
+        }
         grid = [rows[0][0], rows[0][1], rows[0][2], rows[1][0], rows[1][1], rows[1][2], rows[2][0], rows[2][1], '?'];
         answer = rows[2][2];
         steps = [
@@ -1380,10 +1418,18 @@
       ];
     } else if (tier === 3) {
       size = 3;
-      const rows = [0, 1, 2].map(() => {
-        const a = randInt(2, 7), b = randInt(2, 8);
-        return [a, b, a * b];
-      });
+      let rows;
+      for (let guard = 0; guard < 80; guard++) {
+        rows = [0, 1, 2].map(() => {
+          const a = randInt(2, 7), b = randInt(2, 8);
+          return [a, b, a * b];
+        });
+        const diff0 = rows[0][2] - rows[0][0] - rows[0][1];
+        const diff1 = rows[1][2] - rows[1][0] - rows[1][1];
+        const sum0 = rows[0][0] + rows[0][1] + rows[0][2];
+        const sum1 = rows[1][0] + rows[1][1] + rows[1][2];
+        if (diff0 !== diff1 && sum0 !== sum1 && !(rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1])) break;
+      }
       const missCol = Math.random() < 0.45 ? 1 : 2;
       const r3 = [...rows[2]];
       answer = r3[missCol];
@@ -1401,10 +1447,15 @@
       // Tier 4-5: (Col1 + Col2) * m = Col3
       size = 3;
       const m = tier === 5 ? pick([2, 3]) : 2;
-      const rows = [0, 1, 2].map(() => {
-        const a = randInt(2, 8), b = randInt(2, 8);
-        return [a, b, (a + b) * m];
-      });
+      let rows;
+      for (let guard = 0; guard < 80; guard++) {
+        rows = [0, 1, 2].map(() => {
+          const a = randInt(2, 8), b = randInt(2, 8);
+          return [a, b, (a + b) * m];
+        });
+        if (rows[0][0] + rows[0][1] !== rows[1][0] + rows[1][1] &&
+            !(rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1])) break;
+      }
       grid = [rows[0][0], rows[0][1], rows[0][2], rows[1][0], rows[1][1], rows[1][2], rows[2][0], rows[2][1], '?'];
       answer = rows[2][2];
       steps = [
@@ -1422,15 +1473,26 @@
   function genMatrixConst(tier) {
     const size = 3;
     let grid, answer, steps;
-    if (tier <= 3 && Math.random() < 0.65) {
+    if (tier <= 3 && (tier === 1 || Math.random() < 0.65)) {
       // Constant row sum S
       const targetSum = tier === 1 ? randInt(12, 18) : randInt(20, 36);
-      const rows = [0, 1, 2].map(() => {
-        const a = randInt(2, Math.floor(targetSum / 3));
-        const b = randInt(2, Math.floor(targetSum / 2));
-        const c = targetSum - a - b;
-        return c >= 1 ? [a, b, c] : [3, 4, targetSum - 7];
-      });
+      let rows;
+      for (let guard = 0; guard < 100; guard++) {
+        rows = [0, 1, 2].map(() => {
+          const a = randInt(2, Math.floor(targetSum / 3));
+          const b = randInt(2, Math.floor(targetSum / 2));
+          const c = targetSum - a - b;
+          return c >= 1 ? [a, b, c] : [3, 4, targetSum - 7];
+        });
+        const dupR = rows[0][0] === rows[1][0] && rows[0][1] === rows[1][1];
+        const addR = (rows[0][0] + rows[0][1] === rows[0][2]) && (rows[1][0] + rows[1][1] === rows[1][2]);
+        const subR = (rows[0][0] - rows[0][1] === rows[0][2]) && (rows[1][0] - rows[1][1] === rows[1][2]);
+        const colSumSame = (rows[0][0] + rows[1][0] + rows[2][0]) === (rows[0][1] + rows[1][1] + rows[2][1]);
+        const prodR = (rows[0][0] * rows[0][1] === rows[0][2]) && (rows[1][0] * rows[1][1] === rows[1][2]);
+        const apR = (rows[0][1] - rows[0][0] === rows[0][2] - rows[0][1]) && (rows[1][1] - rows[1][0] === rows[1][2] - rows[1][1]);
+        const twoAplusB = (2 * rows[0][0] + rows[0][1] === rows[0][2]) && (2 * rows[1][0] + rows[1][1] === rows[1][2]);
+        if (!dupR && !addR && !subR && !colSumSame && !prodR && !apR && !twoAplusB) break;
+      }
       const missCol = tier >= 2 && Math.random() < 0.5 ? pick([0, 1]) : 2;
       const r3 = [...rows[2]];
       answer = r3[missCol];
@@ -1443,18 +1505,32 @@
         `Row 3 already has ${other2[0]} + ${other2[1]} = ${other2[0] + other2[1]}, so we need ${answer} more!`
       ];
     } else {
-      // 3x3 True Magic Square (scaled/shifted from Lo Shu)
-      const base = [8, 1, 6, 3, 5, 7, 4, 9, 2];
-      const shift = randInt(0, tier >= 4 ? 8 : 3);
-      const mult = tier >= 4 ? pick([1, 2]) : 1;
-      const sq = base.map(v => v * mult + shift);
+      // 3x3 True Magic Square (D4-transformed Lo Shu, scaled/shifted, varied ? slot)
+      const orient = pick([
+        [8, 1, 6, 3, 5, 7, 4, 9, 2],
+        [6, 1, 8, 7, 5, 3, 2, 9, 4],
+        [4, 9, 2, 3, 5, 7, 8, 1, 6],
+        [2, 9, 4, 7, 5, 3, 6, 1, 8],
+        [6, 7, 2, 1, 5, 9, 8, 3, 4],
+        [2, 7, 6, 9, 5, 1, 4, 3, 8],
+        [8, 3, 4, 1, 5, 9, 6, 7, 2],
+        [4, 3, 8, 9, 5, 1, 2, 7, 6]
+      ]);
+      const shift = randInt(0, tier >= 4 ? 10 : 4);
+      const mult = tier >= 5 ? pick([1, 2, 3]) : tier === 4 ? pick([1, 2]) : 1;
+      const sq = orient.map(v => v * mult + shift);
       const magicSum = sq[0] + sq[1] + sq[2];
-      grid = [...sq.slice(0, 8), '?'];
-      answer = sq[8];
+      const missIdx = tier >= 4 ? pick([6, 7, 8, 5, 4]) : 8;
+      grid = sq.map((v, i) => (i === missIdx ? '?' : v));
+      answer = sq[missIdx];
+      const missRow = Math.floor(missIdx / 3);
+      const clueRows = [0, 1, 2].filter(r => r !== missRow);
+      const cA = clueRows[0] * 3, cB = clueRows[1] * 3, mR = missRow * 3;
+      const other2 = [sq[mR], sq[mR + 1], sq[mR + 2]].filter((_, i) => i !== (missIdx % 3));
       steps = [
         `Magic Square! Every row, column, and diagonal adds up to ${magicSum}.`,
-        `Row 1: ${sq[0]} + ${sq[1]} + ${sq[2]} = ${magicSum}. Row 2 confirms the rule: ${sq[3]} + ${sq[4]} + ${sq[5]} = ${magicSum}.`,
-        `Row 3 already has ${sq[6]} + ${sq[7]} = ${sq[6] + sq[7]}, so we need ${answer} more!`
+        `Row ${clueRows[0] + 1}: ${sq[cA]} + ${sq[cA + 1]} + ${sq[cA + 2]} = ${magicSum}. Row ${clueRows[1] + 1} confirms: ${sq[cB]} + ${sq[cB + 1]} + ${sq[cB + 2]} = ${magicSum}.`,
+        `Row ${missRow + 1} already has ${other2[0]} + ${other2[1]} = ${other2[0] + other2[1]}, so we need ${answer} more!`
       ];
     }
     const { optionsHTML, correctIndex } = makeNumericOptions(answer, 1);
@@ -1499,11 +1575,52 @@
       };
     }
 
-    // Tier 3-5: 3-scale numeric or multi-shape equilibrium
-    const unitVal = randInt(2, tier >= 4 ? 6 : 4);
-    const bMult = randInt(2, 3);
+    // Tier 4-5: 40% Tilted Inequality Balance Scales (Heaviest / Lightest reasoning!)
+    if (tier >= 4 && Math.random() < 0.4) {
+      const [light, mid, heavy] = shuffle(['circle', 'square', 'triangle', 'diamond', 'star']).slice(0, 3);
+      const askHeaviest = Math.random() < 0.5;
+      const drawTilt = (leftSh, rightSh, heavierLeft) => {
+        const ang = heavierLeft ? -11 : 11;
+        const lIcon = drawShapeGroupOptionSVG(leftSh, 1).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+        const rIcon = drawShapeGroupOptionSVG(rightSh, 1).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+        return `<svg viewBox="0 0 260 96" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="130,52 118,84 142,84" fill="#1E293B"/>
+          <g transform="rotate(${ang} 130 52)">
+            <line x1="28" y1="52" x2="232" y2="52" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+            <g transform="translate(24,0) scale(0.54)">${lIcon}</g>
+            <g transform="translate(182,0) scale(0.54)">${rIcon}</g>
+          </g>
+          <text x="130" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">${heavierLeft ? 'LEFT IS HEAVIER ↓' : '↓ RIGHT IS HEAVIER'}</text>
+        </svg>`;
+      };
+      const flip1 = Math.random() < 0.5;
+      const flip2 = Math.random() < 0.5;
+      const s1 = flip1 ? drawTilt(heavy, mid, true) : drawTilt(mid, heavy, false);
+      const s2 = flip2 ? drawTilt(mid, light, true) : drawTilt(light, mid, false);
+      const qCard = `<div style="font-size:1rem;font-weight:800;text-align:center;padding:8px;">Which shape is the <span style="color:#4F46E5;">${askHeaviest ? 'HEAVIEST' : 'LIGHTEST'}</span>?</div>`;
+      const allOpts = shuffle(['circle', 'square', 'triangle', 'diamond', 'star']);
+      const target = askHeaviest ? heavy : light;
+      return {
+        skillId: 'qt_balance',
+        skillName: 'Balance Scale Inequalities',
+        type: 'balance',
+        scales: [s1, s2, qCard],
+        optionsHTML: allOpts.map(sh => drawShapeGroupOptionSVG(sh, 1)),
+        correctIndex: allOpts.indexOf(target),
+        steps: [
+          `On a tilted scale, the LOWER side is heavier!`,
+          `From both scales: ${LABELS[heavy]} > ${LABELS[mid]} > ${LABELS[light]}.`,
+          `So the ${askHeaviest ? 'HEAVIEST' : 'LIGHTEST'} shape is the ${LABELS[target]}!`
+        ],
+        _fp: `bal_ineq:${askHeaviest ? 'H' : 'L'}:${light}${mid}${heavy}:${flip1?1:0}${flip2?1:0}`
+      };
+    }
+
+    // Tier 3-5: 3-scale numeric or multi-shape equilibrium (expanded range for higher variety!)
+    const unitVal = randInt(2, tier >= 5 ? 9 : tier >= 4 ? 7 : 5);
+    const bMult = randInt(2, tier >= 4 ? 4 : 3);
     const bVal = unitVal * bMult; // e.g., 1 B = bMult * A
-    const cVal = bVal + unitVal * randInt(1, 2); // 1 C = 1 B + k*A
+    const cVal = bVal + unitVal * randInt(1, tier >= 4 ? 3 : 2); // 1 C = 1 B + k*A
     const k = (cVal - bVal) / unitVal;
     const askTwo = tier >= 4;
     const answer = askTwo ? (cVal + bVal) : (cVal + unitVal);
@@ -1525,15 +1642,85 @@
       steps: [
         `Start at the top! 1 ${LABELS[A]} = ${unitVal}.`,
         `Scale 2: 1 ${LABELS[B]} = ${bMult} × ${unitVal} = ${bVal}.`,
-        `Scale 3: 1 ${LABELS[C]} = ${bVal} + ${k * unitVal} = ${cVal}.`,
+        `Scale 3: 1 ${LABELS[C]} = ${bVal} + ${k === 1 ? unitVal : `${k} × ${unitVal} (${k * unitVal})`} = ${cVal}.`,
         `Last scale: ${cVal} + ${askTwo ? bVal : unitVal} = ${answer}!`
       ],
       _fp: `bal:t${tier}:${unitVal}:${bMult}:${k}:${askTwo}`
     };
   }
 
-  // --- 5. Number-Shape Hybrid Sequences ---
+  // --- 5. Number-Shape Hybrid Sequences + Stretch Number Series & Number Machines ---
   function genHybridSeq(tier) {
+    // Tier 4-5 Brain-Benders: 35% Standalone Number Series, 30% Input-Output Number Machine
+    if (tier >= 3 && Math.random() < 0.35) {
+      // Standalone growing-difference, alternating, or multiply-offset series
+      const kind = pick(tier >= 4 ? ['grow', 'alt', 'mult_sub'] : ['grow', 'alt']);
+      let seq, ans, steps, fp;
+      if (kind === 'grow') {
+        const start = randInt(1, 8), step0 = randInt(1, 3), inc = tier >= 5 ? randInt(1, 3) : randInt(1, 2);
+        seq = [start];
+        let step = step0;
+        for (let i = 0; i < 4; i++) { seq.push(seq[seq.length - 1] + step); step += inc; }
+        ans = seq.pop();
+        steps = [
+          `Find the jump between each pair of numbers: +${step0}, +${step0 + inc}, +${step0 + 2 * inc}…`,
+          `The jump grows by +${inc} each time!`,
+          `Next jump is +${step0 + 3 * inc}, so ${seq[3]} + ${step0 + 3 * inc} = ${ans}!`
+        ];
+        fp = `series:grow:${start}:${step0}:${inc}`;
+      } else if (kind === 'alt') {
+        const start = randInt(4, 14), up = randInt(3, 8), down = randInt(1, up - 1);
+        seq = [start];
+        for (let i = 0; i < 5; i++) seq.push(seq[seq.length - 1] + (i % 2 === 0 ? up : -down));
+        ans = seq.pop();
+        steps = [
+          `The jumps alternate: +${up}, then −${down}, repeating!`,
+          `Check: ${seq[0]} + ${up} = ${seq[1]}, ${seq[1]} − ${down} = ${seq[2]}, ${seq[2]} + ${up} = ${seq[3]}, ${seq[3]} − ${down} = ${seq[4]}.`,
+          `Next step is +${up}: ${seq[4]} + ${up} = ${ans}!`
+        ];
+        fp = `series:alt:${start}:${up}:${down}`;
+      } else {
+        const start = randInt(2, 5), m = 2, sub = randInt(1, 2);
+        seq = [start];
+        for (let i = 0; i < 4; i++) seq.push(seq[seq.length - 1] * m - sub);
+        ans = seq.pop();
+        steps = [
+          `Two-step pattern: DOUBLE the number, then subtract ${sub}!`,
+          `Check: (${seq[0]} × 2) − ${sub} = ${seq[1]}, then (${seq[1]} × 2) − ${sub} = ${seq[2]}.`,
+          `Next: (${seq[3]} × 2) − ${sub} = ${ans}!`
+        ];
+        fp = `series:ms:${start}:${m}:${sub}`;
+      }
+      const { optionsHTML, correctIndex } = makeNumericOptions(ans, 1);
+      return { skillId: 'qt_hybrid_seq', skillName: 'Number Series (Stretch)', type: 'series', seq, optionsHTML, correctIndex, steps, _fp: fp };
+    }
+    if (tier >= 4 && Math.random() < 0.45) {
+      // Input-Output Number Machine: Rule y = m*x + b (or m*x - b)
+      const m = pick(tier === 5 ? [2, 3, 4] : [2, 3]);
+      const add = Math.random() < 0.55;
+      const b = randInt(1, 5);
+      const inputs = shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).sort((x, y) => x - y);
+      const fn = x => add ? (x * m + b) : (x * m - b);
+      const pairs = inputs.map(x => [x, fn(x)]);
+      const ans = pairs[3][1];
+      const { optionsHTML, correctIndex } = makeNumericOptions(ans, 1);
+      return {
+        skillId: 'qt_hybrid_seq',
+        skillName: 'Number Machine (Stretch)',
+        type: 'machine',
+        pairs: pairs.slice(0, 3),
+        targetIn: pairs[3][0],
+        optionsHTML,
+        correctIndex,
+        steps: [
+          `Find the secret rule that turns IN into OUT on every row!`,
+          `Rule: multiply IN by ${m}, then ${add ? `add ${b}` : `subtract ${b}`}. Check Row 1: ${pairs[0][0]} × ${m} ${add ? '+' : '−'} ${b} = ${pairs[0][1]}. Row 2: ${pairs[1][0]} × ${m} ${add ? '+' : '−'} ${b} = ${pairs[1][1]}.`,
+          `Apply to ${pairs[3][0]}: (${pairs[3][0]} × ${m}) ${add ? '+' : '−'} ${b} = ${ans}!`
+        ],
+        _fp: `mach:${m}:${add ? '+' : '-'}${b}:${inputs.join(',')}`
+      };
+    }
+
     const sidesPool = [3, 4, 5, 6];
     const op = tier === 1 ? 'add' : tier <= 3 ? 'mult' : 'mult_plus';
     const k = op === 'mult_plus' ? randInt(1, 5) : 0;
@@ -1549,8 +1736,11 @@
       }
       const d1 = frames[1].val - frames[0].val;
       const d2 = frames[2].val - frames[1].val;
-      // Avoid accidental equal consecutive differences in the first 3 frames
-      if (d1 !== d2) break;
+      // Avoid accidental equal consecutive differences or constant (val - sides - inner) in the first 3 frames
+      const off0 = frames[0].val - frames[0].sides - frames[0].inner;
+      const off1 = frames[1].val - frames[1].sides - frames[1].inner;
+      const off2 = frames[2].val - frames[2].sides - frames[2].inner;
+      if (d1 !== d2 && !(off0 === off1 && off1 === off2)) break;
     }
     const last = frames[3];
     const answer = last.val;
@@ -1566,17 +1756,17 @@
       ? 'Count the sides of each shape, then MULTIPLY by the number inside!'
       : `Count the sides of each shape, multiply by the inside number, then add ${k}!`;
 
-    const f0 = frames[0];
+    const f0 = frames[0], f1 = frames[1];
     const exText = op === 'add'
-      ? `Example 1: ${f0.sides} sides + ${f0.inner} = ${f0.val}`
+      ? `Check Frame 1: ${f0.sides} + ${f0.inner} = ${f0.val}. Frame 2 confirms: ${f1.sides} + ${f1.inner} = ${f1.val}.`
       : op === 'mult'
-      ? `Example 1: ${f0.sides} sides × ${f0.inner} = ${f0.val}`
-      : `Example 1: (${f0.sides} × ${f0.inner}) + ${k} = ${f0.val}`;
+      ? `Check Frame 1: ${f0.sides} × ${f0.inner} = ${f0.val}. Frame 2 confirms: ${f1.sides} × ${f1.inner} = ${f1.val}.`
+      : `Check Frame 1: (${f0.sides} × ${f0.inner} = ${f0.sides * f0.inner}) + ${k} = ${f0.val}. Frame 2 confirms: (${f1.sides} × ${f1.inner} = ${f1.sides * f1.inner}) + ${k} = ${f1.val}.`;
     const ansText = op === 'add'
       ? `Missing: ${last.sides} sides + ${last.inner} = ${answer}`
       : op === 'mult'
       ? `Missing: ${last.sides} sides × ${last.inner} = ${answer}`
-      : `Missing: (${last.sides} × ${last.inner}) + ${k} = ${answer}`;
+      : `Missing: (${last.sides} × ${last.inner} = ${last.sides * last.inner}) + ${k} = ${answer}`;
 
     return {
       skillId: 'qt_hybrid_seq',
@@ -1594,19 +1784,19 @@
   function genDomino(tier) {
     let items, correctDom, steps, layout, fp;
     if (tier <= 2) {
-      // 4-step domino strip: keep pips within standard 0–6 domino range
+      // 4-step domino strip: keep pips within standard 0–6 domino range (expanded start/step variety!)
       layout = 'strip';
-      const dTop = pick([1, 2]);
-      const dBot = pick([1, -1]);
-      const startTop = dTop === 2 ? 0 : randInt(0, 3);
-      const startBot = dBot === -1 ? randInt(3, 6) : randInt(0, 3);
+      const dTop = pick([1, -1, 2]);
+      const dBot = pick([1, -1, 2, -2].filter(d => !(d === dTop && Math.abs(d) === 1) || Math.random() < 0.6));
+      const startTop = dTop === 2 ? 0 : dTop === -1 ? randInt(3, 6) : randInt(0, 3);
+      const startBot = dBot === 2 ? 0 : dBot === -2 ? 6 : dBot === -1 ? randInt(3, 6) : randInt(0, 3);
       items = [];
       for (let i = 0; i < 3; i++) items.push([startTop + i * dTop, startBot + i * dBot]);
       correctDom = [startTop + 3 * dTop, startBot + 3 * dBot];
       steps = [
         `Look at the TOP dots and BOTTOM dots separately!`,
-        `Top dots go ${dTop > 0 ? 'up' : 'down'} by ${Math.abs(dTop)} each step → ${correctDom[0]} dots.`,
-        `Bottom dots go ${dBot > 0 ? 'up' : 'down'} by ${Math.abs(dBot)} each step → ${correctDom[1]} dots.`
+        `Top dots: ${items.map(d => d[0]).join(' → ')} → ? (goes ${dTop > 0 ? 'up' : 'down'} by ${Math.abs(dTop)}) = ${correctDom[0]} dots.`,
+        `Bottom dots: ${items.map(d => d[1]).join(' → ')} → ? (goes ${dBot > 0 ? 'up' : 'down'} by ${Math.abs(dBot)}) = ${correctDom[1]} dots.`
       ];
       fp = `dom:strip:${startTop},${startBot},${dTop},${dBot}`;
     } else {
@@ -1691,22 +1881,16 @@
     { pN: 1, pD: 2, bN: 3, bD: 6, name: 'half (1/2 = 3/6)' },
     { pN: 1, pD: 2, bN: 4, bD: 8, name: 'half (1/2 = 4/8)' },
     { pN: 1, pD: 2, bN: 5, bD: 10, name: 'half (1/2 = 5/10)' },
-    { pN: 1, pD: 2, bN: 6, bD: 12, name: 'half (1/2 = 6/12)' },
     { pN: 1, pD: 3, bN: 2, bD: 6, name: 'one-third (1/3 = 2/6)' },
     { pN: 1, pD: 3, bN: 3, bD: 9, name: 'one-third (1/3 = 3/9)' },
-    { pN: 1, pD: 3, bN: 4, bD: 12, name: 'one-third (1/3 = 4/12)' },
     { pN: 2, pD: 3, bN: 4, bD: 6, name: 'two-thirds (2/3 = 4/6)' },
     { pN: 2, pD: 3, bN: 6, bD: 9, name: 'two-thirds (2/3 = 6/9)' },
-    { pN: 2, pD: 3, bN: 8, bD: 12, name: 'two-thirds (2/3 = 8/12)' },
     { pN: 1, pD: 4, bN: 2, bD: 8, name: 'one-quarter (1/4 = 2/8)' },
-    { pN: 1, pD: 4, bN: 3, bD: 12, name: 'one-quarter (1/4 = 3/12)' },
     { pN: 3, pD: 4, bN: 6, bD: 8, name: 'three-quarters (3/4 = 6/8)' },
-    { pN: 3, pD: 4, bN: 9, bD: 12, name: 'three-quarters (3/4 = 9/12)' },
     { pN: 1, pD: 5, bN: 2, bD: 10, name: 'one-fifth (1/5 = 2/10)' },
     { pN: 2, pD: 5, bN: 4, bD: 10, name: 'two-fifths (2/5 = 4/10)' },
     { pN: 3, pD: 5, bN: 6, bD: 10, name: 'three-fifths (3/5 = 6/10)' },
-    { pN: 4, pD: 5, bN: 8, bD: 10, name: 'four-fifths (4/5 = 8/10)' },
-    { pN: 1, pD: 6, bN: 2, bD: 12, name: 'one-sixth (1/6 = 2/12)' }
+    { pN: 4, pD: 5, bN: 8, bD: 10, name: 'four-fifths (4/5 = 8/10)' }
   ];
 
   function genFractions(tier) {
@@ -1731,7 +1915,8 @@
         if (!usedRatio.has(r)) { usedRatio.add(r); optDefs.push({ n, d, ok: false }); }
       }
       const shuf = shuffle(optDefs);
-      return {
+    const mult = chosen.bD / chosen.pD;
+    return {
         skillId: 'qt_fractions',
         skillName: 'Visual Fractions & Shaded Areas',
         type: 'fraction_eq',
@@ -1741,15 +1926,43 @@
         correctIndex: shuf.findIndex(o => o.ok),
         steps: [
           `Look at how much of the circle is shaded: ${chosen.pN} out of ${chosen.pD} slices.`,
-          `Find the bar with the EXACT same shaded amount: ${chosen.name}!`,
+          `Multiply top and bottom by ${mult}: (${chosen.pN}×${mult})/(${chosen.pD}×${mult}) = ${chosen.bN}/${chosen.bD} (${chosen.name})!`,
           `${chosen.bN} out of ${chosen.bD} bar pieces matches!`
         ],
         _fp: `frac_eq:${chosen.pN}/${chosen.pD}=${chosen.bN}/${chosen.bD}`
       };
     }
 
-    // Tier 3-5: Visual Fraction Addition (Pie A + Pie B = ?)
-    const den = pick([6, 8]);
+    // Tier 4-5 Stretch: 40% Visual Fraction Subtraction (Pie A - Pie B = ?) or Sums >= 1
+    if (tier >= 4 && Math.random() < 0.4) {
+      const den = pick([5, 6, 8, 10]);
+      const a = randInt(Math.floor(den / 2) + 1, den);
+      const b = randInt(1, a - 1);
+      const diff = a - b;
+      const optNums = new Set([diff]);
+      for (const n of shuffle([...Array(den).keys()].map(i => i + 1))) {
+        if (optNums.size >= 5) break;
+        optNums.add(n);
+      }
+      const shuf = shuffle([...optNums]);
+      return {
+        skillId: 'qt_fractions',
+        skillName: 'Visual Fractions & Shaded Areas',
+        type: 'fraction_add',
+        promptSVGs: [drawFractionPieSVG(a, den, col), drawFractionPieSVG(b, den, col)],
+        opSym: '−',
+        optionsHTML: shuf.map(n => drawFractionPieSVG(n, den, col)),
+        correctIndex: shuf.indexOf(diff),
+        steps: [
+          `Count the shaded slices in each circle (both split into ${den} equal slices).`,
+          `Subtract the second circle from the first: ${a}/${den} − ${b}/${den} = ${diff}/${den}!`
+        ],
+        _fp: `frac_sub:${den}:${a}-${b}`
+      };
+    }
+
+    // Tier 3-5: Visual Fraction Addition (Pie A + Pie B = ?) — expanded denominators 5, 6, 8, 10!
+    const den = pick([5, 6, 8, 10]);
     const a = randInt(1, Math.floor(den / 2));
     const b = randInt(1, den - a - 1);
     const sum = a + b;
@@ -2016,15 +2229,37 @@
     } else if (q.type === 'fraction_eq') {
       stage.innerHTML = `<div class="strip-wrap" style="gap:16px;">
         <div class="strip-cell" style="width:118px;height:118px;">${q.promptSVGs[0]}</div>
-        <span style="font-size:2.2rem;font-weight:900;color:#1E293B;">=</span>
+        <span class="strip-op" style="font-size:2.2rem;font-weight:900;">=</span>
         <div class="strip-cell missing" style="width:118px;height:118px;"><span style="font-size:2.4rem;font-weight:900;color:#4F46E5;">?</span></div>
+      </div>`;
+    } else if (q.type === 'series') {
+      stage.innerHTML = `<div class="strip-wrap" style="gap:10px;">
+        ${q.seq.map(v => `<div class="num-cell" style="width:66px;height:66px;font-size:1.45rem;">${v}</div>`).join('')}
+        <div class="num-cell missing" style="width:66px;height:66px;font-size:1.6rem;">?</div>
+      </div>`;
+    } else if (q.type === 'machine') {
+      const rows = q.pairs.map(([x, y]) =>
+        `<div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+          <div class="num-cell" style="width:58px;height:52px;font-size:1.25rem;">${x}</div>
+          <span class="strip-op" style="font-size:1.3rem;font-weight:900;">→ [ ? ] →</span>
+          <div class="num-cell" style="width:58px;height:52px;font-size:1.25rem;">${y}</div>
+        </div>`
+      ).join('');
+      stage.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="text-align:center;font-size:0.78rem;font-weight:800;letter-spacing:0.06em;color:var(--muted);">IN → SECRET MACHINE → OUT</div>
+        ${rows}
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+          <div class="num-cell" style="width:58px;height:52px;font-size:1.25rem;border-color:var(--primary);">${q.targetIn}</div>
+          <span class="strip-op" style="font-size:1.3rem;font-weight:900;">→ [ ? ] →</span>
+          <div class="num-cell missing" style="width:58px;height:52px;font-size:1.4rem;">?</div>
+        </div>
       </div>`;
     } else if (q.type === 'fraction_add') {
       stage.innerHTML = `<div class="strip-wrap" style="gap:12px;">
         <div class="strip-cell" style="width:112px;height:112px;">${q.promptSVGs[0]}</div>
-        <span style="font-size:2rem;font-weight:900;color:#1E293B;">+</span>
+        <span class="strip-op" style="font-size:2rem;font-weight:900;">${q.opSym || '+'}</span>
         <div class="strip-cell" style="width:112px;height:112px;">${q.promptSVGs[1]}</div>
-        <span style="font-size:2rem;font-weight:900;color:#1E293B;">=</span>
+        <span class="strip-op" style="font-size:2rem;font-weight:900;">=</span>
         <div class="strip-cell missing" style="width:112px;height:112px;"><span style="font-size:2.4rem;font-weight:900;color:#4F46E5;">?</span></div>
       </div>`;
     } else if (q.type === 'domino') {

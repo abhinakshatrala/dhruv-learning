@@ -224,6 +224,9 @@
     border-radius: 14px;
     border: 2px solid var(--navy);
   }
+  @media (max-width: 520px) {
+    .serial-strip { flex-wrap: wrap; }
+  }
   .serial-strip {
     display: flex;
     align-items: center;
@@ -337,7 +340,7 @@
     background: var(--surface);
     border: 2.5px solid var(--border);
     border-radius: 14px;
-    padding: 10px;
+    padding: 30px 10px 10px;
     aspect-ratio: 1 / 1;
     cursor: pointer;
     position: relative;
@@ -392,8 +395,8 @@
     place-items: center;
     padding: 4px;
   }
-  .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
-  .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
+  .choice-btn.correct .choice-letter { background: var(--emerald); color: var(--primary-text); }
+  .choice-btn.wrong .choice-letter { background: var(--rose); color: var(--primary-text); }
   .choice-btn svg { width: 92%; height: 92%; display: block; }
 
   .action-bar {
@@ -896,7 +899,11 @@
     // Adaptive Tier Adjustment (Levels 1..5)
     const oldTier = sk.tier;
     const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
-    if (sk.recent.length >= 5 && sinceChange >= 4) {
+    const fast = !!(st.gamify && st.gamify.fastTrack);
+    if (fast && sk.tier < 5 && sk.recent.length >= 3 && sinceChange >= 3 && sk.recent.slice(-3).every(x => x.ok === 1)) {
+      sk.tier += 1;
+      sk.lastTierChangeAt = sk.attempts;
+    } else if (sk.recent.length >= 5 && sinceChange >= 4) {
       const window6 = sk.recent.slice(-6);
       const acc = window6.reduce((a, b) => a + b.ok, 0) / window6.length;
       const med = median(window6.map(x => x.ms));
@@ -1378,17 +1385,26 @@
     const stepChoices = tier === 1 ? [90, -90, 180] : tier === 2 ? [90, -90, 180, 45] : [45, 90, -90, 135, 180];
     const stepCol = pick(stepChoices);
     const stepRow = tier >= 4 ? pick([90, -90, 45]) : 0;
-    const baseRot = pick([0, 45, 90, 180, 270]);
+    const baseRot = tier === 1 ? pick([0, 90, 180, 270]) : pick([0, 45, 90, 180, 270]);
+    const useUniformScale = (stepCol % 90 !== 0) || (stepRow % 90 !== 0) || (baseRot % 90 !== 0);
 
     const norm = a => ((a % 360) + 360) % 360;
-    const render = st => svgWrap(drawDirectionalGlyph(glyph, COLORS[st.color], accent, norm(st.rot), false, false, frameType));
+    const render = st => {
+      const r = norm(st.rot);
+      const inner = drawDirectionalGlyph(glyph, COLORS[st.color], accent, r, false, false, frameType);
+      // Normalize scale uniformly when diagonal rotations appear so size is never a distractor giveaway
+      if (useUniformScale && r % 90 === 0) {
+        return svgWrap(`<g transform="translate(50 50) scale(0.84) translate(-50 -50)">${inner}</g>`);
+      }
+      return svgWrap(inner);
+    };
     const sig = st => `${glyph}|${st.color}|${norm(st.rot)}`;
 
     const rotWord = deg => deg === 90 ? '1 quarter-turn clockwise'
       : deg === -90 ? '1 quarter-turn backwards'
-      : deg === 180 ? 'halfway around (upside-down!)'
-      : deg === 45 ? '1 tiny corner turn (45°)'
-      : deg === 135 ? '3 tiny corner turns (135°)'
+      : deg === 180 ? '1 half-turn (180°)'
+      : deg === 45 ? '1 tiny corner turn clockwise (45°)'
+      : deg === 135 ? '3 tiny corner turns clockwise (135°)'
       : `${deg}°`;
 
     const POINTER_GLYPHS = new Set(['arrow', 'flag', 'clock_hand', 'chevron_dot']);
@@ -1422,19 +1438,22 @@
         }
       }
       correctState = { color, rot: norm(baseRot + 2 * stepCol + 2 * stepRow) };
-      callouts = [{ arrow: '→', text: `Going across: turn it ${rotWord(stepCol)} each step.` }];
-      if (stepRow !== 0) callouts.push({ arrow: '↓', text: `Going down: turn it ${rotWord(stepRow)} each step.` });
+      callouts = [
+        { arrow: '→', text: `Check Row 1: turn it ${rotWord(stepCol)} each step.` },
+        { arrow: '✓', text: `Row 2 follows the exact same turn — apply it to Row 3!` }
+      ];
+      if (stepRow !== 0) callouts.push({ arrow: '↓', text: `Going down: also turn it ${rotWord(stepRow)} each step.` });
     }
 
     const expectedSig = sig(correctState);
+    const shuffledOffsets = shuffle([45, 90, 135, 180, 225, 270, 315]);
     const { optionsSVG, correctIndex } = buildValidatedOptions(
       correctState,
       render,
       sig,
       cand => sig(cand) === expectedSig,
       (attempt) => {
-        const offsets = [45, 90, 135, 180, 225, 270, 315];
-        const rot = norm(correctState.rot + offsets[attempt % offsets.length]);
+        const rot = norm(correctState.rot + shuffledOffsets[attempt % shuffledOffsets.length]);
         const col = attempt > 14 ? pick(['navy', 'teal', 'yellow']) : correctState.color;
         return { color: col, rot };
       }
@@ -1475,7 +1494,7 @@
       };
       const desc = mode === 'flipX' ? 'Mirror trick! Flip the shape sideways (left ↔ right).'
         : mode === 'flipY' ? 'Mirror trick! Flip the shape upside-down (top ↔ bottom).'
-        : 'Double mirror trick! Flip it BOTH sideways and upside-down.';
+        : 'Double mirror trick! Flip sideways AND top-to-bottom (looks like a 180° half-turn).';
       callouts = [{ arrow: '⇄', text: desc }];
     } else {
       // 3x3: alternating horizontal flip per row offset (checkerboard), optional vertical flip on middle row
@@ -1489,8 +1508,10 @@
         }
       }
       correctState = { color, fx: ((2 + 2) % 2) === 1, fy: flipRows ? (2 === 1) : false, rot: 0 };
-      callouts = [{ arrow: '⇄', text: 'Mirror trick! Each step across flips sideways (left ↔ right)—and each new row shifts over like a checkerboard!' }];
-      if (flipRows) callouts.push({ arrow: '⇅', text: 'The middle row is flipped upside-down; top and bottom rows face the same way.' });
+      callouts = [
+        { arrow: '⇄', text: 'Check Row 1: each step flips sideways (left ↔ right). Row 2 confirms the checkerboard shift!' }
+      ];
+      if (flipRows) callouts.push({ arrow: '⇅', text: 'The middle row is also flipped upside-down; top and bottom rows face the same way.' });
     }
 
     const expectedSig = sig(correctState);
@@ -1616,10 +1637,11 @@
           const c = a & (~b);
           if (c > 0 && b > 0 && c !== a) return [a, b, c];
         } else {
+          // True non-subset XOR: guarantee both overlap (a & b != 0) AND a piece only in Box 2 (b & ~a != 0)
           const a = randomMask(2, Math.min(5, bits - 1));
           const b = randomMask(2, Math.min(5, bits - 1));
           const c = a ^ b;
-          if (c > 0 && (!requireOverlap || (a & b) !== 0)) return [a, b, c];
+          if (c > 0 && (!requireOverlap || ((a & b) !== 0 && (b & (~a)) !== 0))) return [a, b, c];
         }
       }
       // Deterministic safe fallbacks
@@ -1638,7 +1660,7 @@
 
     const rows = [
       makeArithRow(op, op === 'add' || op === 'xor'),
-      makeArithRow(op, false),
+      makeArithRow(op, op === 'add' || op === 'xor'),
       makeArithRow(op, false)
     ];
 
@@ -1656,9 +1678,12 @@
       sig,
       cand => cand === correctState,
       (attempt) => {
-        if (attempt === 0) return rows[2][0] | rows[2][1];
-        if (attempt === 1) return rows[2][0] ^ rows[2][1];
-        if (attempt === 2) return rows[2][0] & rows[2][1];
+        if (attempt === 0) return (rows[2][0] | rows[2][1]) || 1;
+        if (attempt === 1) return (rows[2][0] ^ rows[2][1]) || 1;
+        if (attempt === 2) {
+          const inter = rows[2][0] & rows[2][1];
+          return inter === 0 ? ((rows[2][0] | rows[2][1]) ^ 1) || 1 : inter;
+        }
         // Flip 1 or 2 bits of correct answer
         let m = correctState ^ (1 << randInt(0, bits - 1));
         if (attempt > 10) m ^= (1 << randInt(0, bits - 1));
@@ -1667,10 +1692,10 @@
     );
 
     const opDesc = op === 'add'
-      ? 'Stack Box 1 + Box 2 together to build Box 3!'
+      ? 'Check Row 1 & Row 2: stack Box 1 + Box 2 together to build Box 3!'
       : op === 'sub'
-      ? 'Start with Box 1, then erase the pieces from Box 2 to get Box 3!'
-      : 'Magic disappearing trick! Stack Box 1 and Box 2—any pieces in the SAME spot vanish!';
+      ? 'Check Row 1 & Row 2: start with Box 1, then erase the pieces from Box 2 to get Box 3!'
+      : 'Check Row 1 & Row 2: stack Box 1 and Box 2—pieces in the SAME spot cancel out, others stay!';
 
     return {
       skillId: 'nv_arithmetic',
@@ -1688,6 +1713,54 @@
     const shapes = shuffle(['circle', 'square', 'triangle', 'diamond', 'hexagon', 'pentagon', 'star', 'plus', 'octagon', 'bowtie']).slice(0, 3);
     const color = pick(['navy', 'teal', 'yellow']);
     const fills = tier <= 2 ? ['solid', 'striped', 'empty'] : shuffle(FILL_KEYS).slice(0, 3);
+    const fillLabel = f => f === 'empty' ? 'blank/white' : f;
+
+    // Tier 4-5 Brain-Bender: 35% True Black↔White Pattern Inversion (2x2 or 3x3!)
+    if (tier >= 4 && Math.random() < 0.35) {
+      const shA = shapes[0], shB = shapes[1];
+      const renderInv = st => {
+        const bg = st.inv ? COLORS.navy : '#FFFFFF';
+        const fg = st.inv ? '#FFFFFF' : COLORS.navy;
+        const inner = drawBasicShape(st.shape, 50, 50, 26, fg, 2.8);
+        return svgWrap(`<rect x="10" y="10" width="80" height="80" rx="8" fill="${bg}" stroke="${COLORS.navy}" stroke-width="3"/>${inner}`);
+      };
+      const sigInv = st => `${st.shape}|${st.inv ? 1 : 0}`;
+      const cellsInv = [
+        renderInv({ shape: shA, inv: false }),
+        renderInv({ shape: shA, inv: true }),
+        renderInv({ shape: shB, inv: false })
+      ];
+      const ansInv = { shape: shB, inv: true };
+      const { optionsSVG, correctIndex } = buildValidatedOptions(
+        ansInv,
+        renderInv,
+        sigInv,
+        cand => sigInv(cand) === sigInv(ansInv),
+        (attempt) => {
+          const opts = [
+            { shape: shB, inv: false },
+            { shape: shA, inv: true },
+            { shape: shA, inv: false },
+            { shape: shapes[2], inv: true },
+            { shape: shapes[2], inv: false }
+          ];
+          return opts[attempt % opts.length];
+        }
+      );
+      return {
+        skillId: 'nv_shading',
+        skillName: 'Pattern Inversion (Stretch)',
+        format: 'analogy2x2',
+        cells: cellsInv,
+        optionsSVG,
+        correctIndex,
+        callouts: [
+          { arrow: '◐', text: 'Top row: background and shape SWAP dark ↔ white (invert colors)!' },
+          { arrow: '✓', text: 'Do the exact same color swap on the bottom shape!' }
+        ]
+      };
+    }
+
     const format = pick(['matrix3x3', 'serial']);
 
     const render = st => {
@@ -1714,7 +1787,9 @@
         fill: shiftShape ? fills[(2 + 4) % 3] : fills[(2 + 2) % 3],
         color
       };
-      callouts = [{ arrow: '→', text: `One of each! Every row needs all 3 fills (${fills.join(', ')})—spot the missing one!` }];
+      callouts = [
+        { arrow: '→', text: `Check Row 1 & Row 2: every row needs all 3 fills (${fills.map(fillLabel).join(', ')}) — pick the missing one!` }
+      ];
       if (shiftShape) callouts.push({ arrow: '↘', text: 'Every row also uses all 3 shapes once—shifted on its own pattern!' });
     } else {
       const seqFills = shuffle(FILL_KEYS).slice(0, 3);
@@ -1724,10 +1799,11 @@
         cells.push(render({ shape: sh, fill: seqFills[i % 3], color }));
       }
       correctState = { shape: sh, fill: seqFills[(len - 1) % 3], color };
-      callouts = [{ arrow: '→', text: `The shading repeats in a 1-2-3 pattern (${seqFills.join(' → ')})—see which fill comes next!` }];
+      callouts = [{ arrow: '→', text: `The shading repeats in a 1-2-3 pattern (${seqFills.map(fillLabel).join(' → ')})—see which fill comes next!` }];
     }
 
     const expectedSig = sig(correctState);
+    const allowedFills = tier <= 2 ? fills : FILL_KEYS;
     const { optionsSVG, correctIndex } = buildValidatedOptions(
       correctState,
       render,
@@ -1735,7 +1811,7 @@
       cand => sig(cand) === expectedSig,
       () => ({
         shape: Math.random() < 0.65 ? correctState.shape : pick(shapes),
-        fill: pick(FILL_KEYS),
+        fill: pick(allowedFills),
         color: Math.random() < 0.8 ? correctState.color : pick(['navy', 'teal', 'yellow'])
       })
     );
@@ -1752,7 +1828,7 @@
 
     const render = st => {
       const outer = drawBasicShape(st.outSh, 50, 50, 35, COLORS[st.outCol], 3.2);
-      const inner = drawBasicShape(st.inSh, 50, 50, 16, COLORS[st.inCol], 2.8);
+      const inner = drawBasicShape(st.inSh, 50, 50, 10.5, COLORS[st.inCol], 2.5);
       return svgWrap(outer + inner);
     };
     const sig = st => `${st.outSh}|${st.outCol}|${st.inSh}|${st.inCol}`;
@@ -1797,8 +1873,8 @@
       }
       correctState = { outSh: rowSh[2], inSh: colSh[2], outCol: cA, inCol: cB };
       callouts = [
-        { arrow: '→', text: 'The big outside shape stays the same in each row, and the little inside shape matches its column.' },
-        { arrow: '⇄', text: 'Outside and inside colors trade back and forth like a checkerboard!' }
+        { arrow: '→', text: 'Check Row 1 & Row 2: outside shape matches its row, inside shape matches its column!' },
+        { arrow: '⇄', text: 'Outside and inside colors trade back and forth like a checkerboard—check Row 2, then solve Row 3!' }
       ];
     }
 
@@ -1970,6 +2046,30 @@
       }
     }
 
+    // Tier 4-5 Stretch: Alternating (+1, +2, +1, +2) Dot Strip!
+    if (tier >= 4 && mode === 'dots' && format === 'serial' && Math.random() < 0.5) {
+      const start = randInt(1, 2);
+      const vals = [start, start + 1, start + 3, start + 4, start + 6];
+      const cellsAlt = vals.slice(0, 4).map(v => renderDots({ val: v, color }));
+      const ansAlt = { val: vals[4], color };
+      const { optionsSVG, correctIndex } = buildValidatedOptions(
+        ansAlt,
+        renderDots,
+        st => `${st.val}|${st.color}`,
+        cand => cand.val === ansAlt.val && cand.color === ansAlt.color,
+        () => ({ val: randInt(1, 9), color })
+      );
+      return {
+        skillId: 'nv_progression',
+        skillName: 'Count & Geometric Progression',
+        format: 'serial',
+        cells: cellsAlt,
+        optionsSVG,
+        correctIndex,
+        callouts: [{ arrow: '→', text: `Alternating jumps! Dots go +1, then +2, then +1, then +2 (${vals.slice(0, 4).join(' → ')} → ${vals[4]})!` }]
+      };
+    }
+
     const expectedSig = sig(correctState);
     const minV = mode === 'sides' ? 3 : 1;
     const maxV = mode === 'dots' ? 9 : mode === 'sides' ? 8 : 5;
@@ -2008,15 +2108,15 @@
             <circle cx="150" cy="150" r="138" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
             <circle cx="150" cy="150" r="96" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
             <circle cx="150" cy="150" r="54" fill="${colC}" stroke="${COLORS.navy}" stroke-width="5"/>
-            <line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>
-            <line x1="300" y1="0" x2="0" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>`;
+            <line x1="0" y1="0" x2="300" y2="300" stroke="#FFFFFF" stroke-width="9"/><line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="4.5"/>
+            <line x1="300" y1="0" x2="0" y2="300" stroke="#FFFFFF" stroke-width="9"/><line x1="300" y1="0" x2="0" y2="300" stroke="${COLORS.navy}" stroke-width="4.5"/>`;
         }
         if (kind === 'diamond_quilt') {
           return `<rect x="0" y="0" width="300" height="300" fill="${colC}"/>
             <polygon points="150,14 286,150 150,286 14,150" fill="${colA}" stroke="${COLORS.navy}" stroke-width="6"/>
             <polygon points="150,62 238,150 150,238 62,150" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
-            <line x1="150" y1="0" x2="150" y2="300" stroke="${COLORS.navy}" stroke-width="5"/>
-            <line x1="0" y1="150" x2="300" y2="150" stroke="${COLORS.navy}" stroke-width="5"/>
+            <line x1="150" y1="0" x2="150" y2="300" stroke="#FFFFFF" stroke-width="8"/><line x1="150" y1="0" x2="150" y2="300" stroke="${COLORS.navy}" stroke-width="4"/>
+            <line x1="0" y1="150" x2="300" y2="150" stroke="#FFFFFF" stroke-width="8"/><line x1="0" y1="150" x2="300" y2="150" stroke="${COLORS.navy}" stroke-width="4"/>
             <circle cx="42" cy="42" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
             <circle cx="258" cy="42" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
             <circle cx="42" cy="258" r="18" fill="${colB}" stroke="${COLORS.navy}" stroke-width="4"/>
@@ -2078,7 +2178,7 @@
             <rect x="26" y="26" width="248" height="248" fill="#FFFFFF" stroke="${COLORS.navy}" stroke-width="5"/>
             <rect x="64" y="64" width="172" height="172" fill="${colA}" stroke="${COLORS.navy}" stroke-width="5"/>
             <rect x="108" y="108" width="84" height="84" fill="${colB}" stroke="${COLORS.navy}" stroke-width="5"/>
-            <line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="6"/>`;
+            <line x1="0" y1="0" x2="300" y2="300" stroke="#FFFFFF" stroke-width="9"/><line x1="0" y1="0" x2="300" y2="300" stroke="${COLORS.navy}" stroke-width="4.5"/>`;
         }
         // cross_quilt
         return `<rect x="0" y="0" width="300" height="300" fill="#FFFFFF"/>
@@ -2104,19 +2204,22 @@
 
       const renderTile = st => {
         const sc = st.swap ? swapScene : mainScene;
-        return crop(sc, st.vx, st.vy);
+        const inner = crop(sc, st.vx, st.vy);
+        if (st.rot) return svgWrap(`<g transform="translate(50 50) rotate(${st.rot}) translate(-50 -50)">${inner.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`);
+        return inner;
       };
-      const correctState = { vx: 200, vy: 200, swap: false };
-      const sig = st => `${st.vx}|${st.vy}|${st.swap ? 1 : 0}`;
-      const cands = [
-        { vx: 0, vy: 0, swap: false },
-        { vx: 200, vy: 0, swap: false },
-        { vx: 0, vy: 200, swap: false },
-        { vx: 200, vy: 200, swap: true },
-        { vx: 100, vy: 100, swap: false },
-        { vx: 100, vy: 200, swap: false },
-        { vx: 200, vy: 100, swap: false }
-      ];
+      const correctState = { vx: 200, vy: 200, swap: false, rot: 0 };
+      const sig = st => `${st.vx}|${st.vy}|${st.swap ? 1 : 0}|${st.rot || 0}`;
+      const cands = shuffle([
+        { vx: 0, vy: 0, swap: false, rot: 0 },
+        { vx: 200, vy: 0, swap: false, rot: 0 },
+        { vx: 0, vy: 200, swap: false, rot: 0 },
+        { vx: 200, vy: 200, swap: true, rot: 0 },
+        { vx: 200, vy: 200, swap: false, rot: 90 },
+        { vx: 200, vy: 200, swap: false, rot: 180 },
+        { vx: 100, vy: 200, swap: false, rot: 0 },
+        { vx: 200, vy: 100, swap: false, rot: 0 }
+      ]);
       const { optionsSVG, correctIndex } = buildValidatedOptions(
         correctState,
         renderTile,
@@ -2145,30 +2248,32 @@
         : [randInt(2, 3), randInt(2, 3)];
 
       function unfoldHoles(pts, foldList) {
-        let res = pts.map(p => [...p]);
+        let res = pts.map(p => [p[0], p[1], false]);
         for (let i = foldList.length - 1; i >= 0; i--) {
           const f = foldList[i];
-          const extra = res.map(([r, c]) => f === 'V' ? [r, 3 - c] : [3 - r, c]);
+          const extra = res.map(([r, c, fy]) => f === 'V' ? [r, 3 - c, fy] : [3 - r, c, !fy]);
           res = res.concat(extra);
         }
         // Deduplicate
         const map = new Map();
-        res.forEach(([r, c]) => map.set(`${r},${c}`, [r, c]));
+        res.forEach(([r, c, fy]) => map.set(`${r},${c}`, [r, c, fy]));
         return [...map.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       }
 
-      const drawHole = (r, c) => {
+      const drawHole = (r, c, flipY = false) => {
         const cx = 20 + c * 20, cy = 20 + r * 20;
         if (holeShape === 'circle') return `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#1E293B"/>`;
         if (holeShape === 'square') return `<rect x="${cx - 6}" y="${cy - 6}" width="12" height="12" fill="#1E293B"/>`;
-        return `<polygon points="${cx},${cy - 7} ${cx + 7},${cy + 6} ${cx - 7},${cy + 6}" fill="#1E293B"/>`;
+        return flipY
+          ? `<polygon points="${cx},${cy + 7} ${cx + 7},${cy - 6} ${cx - 7},${cy - 6}" fill="#1E293B"/>`
+          : `<polygon points="${cx},${cy - 7} ${cx + 7},${cy + 6} ${cx - 7},${cy + 6}" fill="#1E293B"/>`;
       };
 
       const renderUnfolded = st => {
         let s = `<rect x="10" y="10" width="80" height="80" rx="4" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>`;
         s += `<line x1="50" y1="10" x2="50" y2="90" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3 3"/>`;
         s += `<line x1="10" y1="50" x2="90" y2="50" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3 3"/>`;
-        for (const [r, c] of st.holes) s += drawHole(r, c);
+        for (const [r, c, fy] of st.holes) s += drawHole(r, c, !!fy);
         return svgWrap(s);
       };
 
@@ -2214,19 +2319,32 @@
       const sig = st => st.holes.map(([r, c]) => `${r}:${c}`).sort().join('|');
       const expectedSig = sig(correctState);
 
+      // Structured near-miss distractors (single-fold only, shifted hole, wrong mirror) before random fallbacks
+      const nearMisses = [];
+      if (folds.length === 2) {
+        nearMisses.push({ holes: unfoldHoles([punch], ['V']) });
+        nearMisses.push({ holes: unfoldHoles([punch], ['H']) });
+      }
+      const shiftedR = Math.max(0, Math.min(3, punch[0] === 2 ? 3 : 2));
+      const shiftedC = Math.max(0, Math.min(3, punch[1] === 2 ? 3 : 2));
+      if (shiftedR !== punch[0]) nearMisses.push({ holes: unfoldHoles([[shiftedR, punch[1]]], folds) });
+      if (shiftedC !== punch[1]) nearMisses.push({ holes: unfoldHoles([[punch[0], shiftedC]], folds) });
+      nearMisses.push({ holes: [[punch[0], punch[1], false]] });
+
       const { optionsSVG, correctIndex } = buildValidatedOptions(
         correctState,
         renderUnfolded,
         sig,
         cand => sig(cand) === expectedSig,
-        () => {
+        (attempt) => {
+          if (attempt < nearMisses.length) return nearMisses[attempt];
           const count = correctHoles.length;
           const pts = [];
           const used = new Set();
           while (pts.length < count) {
             const r = randInt(0, 3), c = randInt(0, 3);
             const k = `${r},${c}`;
-            if (!used.has(k)) { used.add(k); pts.push([r, c]); }
+            if (!used.has(k)) { used.add(k); pts.push([r, c, false]); }
           }
           return { holes: pts };
         }
@@ -2266,7 +2384,7 @@
       { name: 'hourglass_pair', pieces: [`<polygon points="24,18 76,18 50,50" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="24,82 76,82 50,50" fill="${COLORS[colorB]}" ${s3}/>`, `<circle cx="50" cy="50" r="8" fill="${COLORS[colorC]}" ${s3}/>`] },
       { name: 'windmill_cross', pieces: [`<rect x="40" y="14" width="20" height="72" fill="${COLORS[colorA]}" ${s3}/>`, `<rect x="14" y="40" width="72" height="20" fill="${COLORS[colorB]}" ${s3}/>`, `<circle cx="50" cy="50" r="11" fill="${COLORS[colorC]}" ${s3}/>`] },
       { name: 'twin_peaks', pieces: [`<polygon points="16,66 36,24 56,66" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="44,66 64,24 84,66" fill="${COLORS[colorB]}" ${s3}/>`, `<rect x="16" y="66" width="68" height="16" fill="${COLORS[colorC]}" ${s3}/>`] },
-      { name: 'boat_hull', pieces: [`<polygon points="16,58 84,58 72,82 28,82" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="48,16 78,54 48,54" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="44,26 24,54 44,54" fill="${COLORS[colorC]}" ${s3}/>`] }
+      { name: 'boat_hull', pieces: [`<polygon points="16,58 84,58 72,82 28,82" fill="${COLORS[colorA]}" ${s3}/>`, `<polygon points="48,16 78,58 48,58" fill="${COLORS[colorB]}" ${s3}/>`, `<polygon points="44,26 24,58 44,58" fill="${COLORS[colorC]}" ${s3}/>`] }
     ].map(t => ({ ...t, assembled: t.pieces }));
 
     const tpl = pick(templates);
@@ -2293,9 +2411,9 @@
 
     const correctState = { kind: 'correct' };
     const NO_FLIP_ASSEMBLY = new Set(['diamond_split', 'hourglass_pair', 'bow_tie', 'chevron_arrow', 'windmill_cross']);
-    const distractors = NO_FLIP_ASSEMBLY.has(tpl.name)
+    const distractors = shuffle(NO_FLIP_ASSEMBLY.has(tpl.name)
       ? ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'wrong_shape4']
-      : ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'flip', 'wrong_shape4'];
+      : ['wrong_col', 'flip', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'wrong_shape4']);
     const { optionsSVG, correctIndex } = buildValidatedOptions(
       correctState,
       renderAssembled,
@@ -2308,6 +2426,7 @@
       skillId: 'nv_spatial',
       skillName: 'Spatial Folding & Assembly',
       format: 'spatial',
+      isAssembly: true,
       cells: pieceCells,
       optionsSVG,
       correctIndex,
@@ -2379,9 +2498,10 @@
       }
     );
 
+    const fLbl = f => f === 'empty' ? 'blank/white' : f;
     const callouts = [
-      { arrow: '↻', text: `Trick 1 (Across): Turn the shape 1 quarter-turn ${rotStep > 0 ? 'clockwise' : 'backwards'} each step.` },
-      { arrow: '↓', text: `Trick 2 (Down): Match the shading pattern (${fillCycle[2]}) of the bottom row.` }
+      { arrow: '↻', text: `Check Row 1 & Row 2 (Across): turn 1 quarter-turn ${rotStep > 0 ? 'clockwise' : 'backwards'} each step.` },
+      { arrow: '↓', text: `Trick 2 (Down): Row 1=${fLbl(fillCycle[0])}, Row 2=${fLbl(fillCycle[1])}, Row 3=${fLbl(fillCycle[2])}.` }
     ];
     if (useColorRule) {
       callouts.push({ arrow: '🎨', text: 'Trick 3 (Color): Every row needs all 3 colors—pick the missing color!' });
@@ -2576,10 +2696,12 @@
         <div class="cell missing">${missingSVG()}</div>
       </div>`;
     } else {
-      const sep = `<svg class="stage-arrow" width="20" height="20" viewBox="0 0 20 20"><path d="M3,10 H16 M11,5 L16,10 L11,15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const arrowSep = `<svg class="stage-arrow" width="20" height="20" viewBox="0 0 20 20"><path d="M3,10 H16 M11,5 L16,10 L11,15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const plusSep = `<svg class="stage-arrow" width="20" height="20" viewBox="0 0 20 20"><path d="M10,4 V16 M4,10 H16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      const midSep = q.isAssembly ? plusSep : arrowSep;
       stage.innerHTML = `<div class="spatial-stage">
-        ${q.cells.map((c, idx) => `<div class="cell">${c}</div>${idx < q.cells.length - 1 ? sep : ''}`).join('')}
-        ${sep}
+        ${q.cells.map((c, idx) => `<div class="cell">${c}</div>${idx < q.cells.length - 1 ? midSep : ''}`).join('')}
+        ${arrowSep}
         <div class="cell missing">${missingSVG()}</div>
       </div>`;
     }

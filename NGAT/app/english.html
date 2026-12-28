@@ -368,9 +368,9 @@
   .choice-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
   .choice-btn.selected .choice-letter { background: var(--primary); color: var(--primary-text); }
   .choice-btn.correct { border-color: var(--emerald); background: var(--emerald-bg); }
-  .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
+  .choice-btn.correct .choice-letter { background: var(--emerald); color: var(--primary-text); }
   .choice-btn.wrong { border-color: var(--rose); background: var(--rose-bg); }
-  .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
+  .choice-btn.wrong .choice-letter { background: var(--rose); color: var(--primary-text); }
 
   /* Explanation Box */
   .explain-box {
@@ -810,8 +810,8 @@
       title: 'Science · Living Lanterns of the Deep',
       paragraphs: [
         'Two thousand feet beneath the ocean’s surface, sunlight fades to complete darkness. Yet this midnight zone is far from pitch-black. Nearly three-quarters of deep-sea creatures produce their own cold light. They do this through a chemical reaction called bioluminescence.',
-        'Different animals use this glowing ability in surprising ways. The anglerfish dangles a luminous lure above its jaws to attract curious prey. In contrast, the vampire squid releases a cloud of glowing mucus to startle attackers. Even tiny crustaceans flash bright blue sparks to warn predators that they taste terrible.',
-        'An incandescent lightbulb wastes most of its energy as heat. Unlike a bulb, bioluminescence releases almost no warmth. That makes it one of nature’s most efficient chemical inventions.'
+        'Different animals use this glowing ability in surprising ways. The anglerfish dangles a luminous (glowing) lure above its jaws to attract curious prey. In contrast, the vampire squid releases a cloud of glowing mucus to startle attackers. Even tiny crustaceans, like little sea shrimp, flash bright blue sparks to warn predators that they taste terrible.',
+        'An ordinary glowing lightbulb wastes most of its energy as heat. Unlike a bulb, bioluminescence releases almost no warmth. That makes it one of nature’s most efficient chemical inventions.'
       ]
     },
     garden: {
@@ -841,7 +841,7 @@
       title: 'Engineering · Triangles That Hold Up the Sky',
       paragraphs: [
         'Suppose you build a square out of four drinking straws. Push gently on one corner, and it collapses sideways into a flat diamond. Now build a triangle out of three straws. No matter which corner you press, its shape refuses to bend.',
-        'Structural engineers use this simple rule when designing truss bridges. They link dozens of steel triangles together. Heavy freight trains press down hard on the bridge deck. The triangles spread that weight across every beam instead of stressing one weak spot. That is why a web of triangles holds more weight than a solid slab of metal.'
+        'Structural engineers use this simple rule when designing truss bridges. They link dozens of steel triangles together. Heavy freight trains press down hard on the bridge deck. The triangles spread that weight across every beam instead of stressing one weak spot. That is why a web of triangles holds more weight per pound of steel than a solid slab of metal.'
       ]
     },
     amelia: {
@@ -874,7 +874,7 @@
       title: 'Biography · Teaching Computers to Read English',
       paragraphs: [
         'In the 1940s and 1950s, early computers filled whole air-conditioned rooms. They only understood long strings of ones and zeros called binary numbers. Writing even a simple payroll program took weeks of careful work. One mistyped digit could crash an entire calculation.',
-        'Navy officer and mathematician Grace Hopper had a bold idea. She believed computers should adapt to humans, not the other way around. Skeptics insisted machines could only do arithmetic. Hopper proved them wrong by building the first compiler. It turned English-like commands into machine code automatically.'
+        'Navy officer and mathematician Grace Hopper had a bold idea. She believed computers should adapt to humans, not the other way around. Skeptics (doubters) insisted machines could only do math. Hopper proved them wrong by building an early compiler that eventually let programmers use English-like commands instead of strings of numbers.'
       ]
     },
     orchid: {
@@ -1515,7 +1515,7 @@
           'From calm to angry at the cracked glass'
         ],
         correct: 0,
-        explain: 'He teased her at the start, yet gave her "a quiet nod of admiration" when the orchid bloomed.'
+        explain: 'He teased her at the start, yet gave her "a quiet nod" when the orchid bloomed, showing respect.'
       },
       {
         level: 2, passageKey: 'orchid',
@@ -1540,6 +1540,42 @@
         ],
         correct: 0,
         explain: 'The author argues libraries matter because librarians guide research and families get free community resources.'
+      },
+      {
+        level: 2, passageKey: 'libraries',
+        prompt: 'What is the author’s main purpose in this passage?',
+        choices: [
+          'To persuade readers to value and fund public libraries',
+          'To tell a fictional story about a librarian',
+          'To explain how computer chips store books',
+          'To compare library books with newspaper ads'
+        ],
+        correct: 0,
+        explain: 'Persuasive passages give reasons to support an opinion—here, why towns should keep supporting libraries.'
+      },
+      {
+        level: 2, passageKey: 'bridges',
+        prompt: 'Why do engineers connect triangles instead of squares in truss bridges?',
+        choices: [
+          'Triangles stay rigid and spread heavy weight across beams.',
+          'Squares are too heavy to lift with a crane.',
+          'Triangles use glass that bends in the wind.',
+          'Squares rust faster when trains pass over them.'
+        ],
+        correct: 0,
+        explain: 'Pressing a square collapses it into a flat diamond, whereas a triangle holds its shape and shares the load.'
+      },
+      {
+        level: 2, passageKey: 'amelia',
+        prompt: 'Which sentence shows a FACT rather than an opinion about Amelia Earhart?',
+        choices: [
+          'In 1932, she flew solo across the Atlantic Ocean.',
+          'She was the bravest explorer who ever lived.',
+          'Landing in a cow field is the funniest ending possible.',
+          'Red airplanes look much better than blue ones.'
+        ],
+        correct: 0,
+        explain: 'A fact can be checked and proven true (1932 solo Atlantic flight). Words like "bravest," "funniest," and "better" signal opinions.'
       },
       {
         level: 2, passageKey: 'harbor_poem',
@@ -1836,6 +1872,41 @@
         choices: ['Short and clear', 'Missing key facts', 'Long and rambling', 'Written in rhyme'],
         correct: 0,
         explain: 'Fitting five pages cleanly into four sentences is being concise.'
+      },
+      {
+        level: 2,
+        prompt: 'Homograph: In "Before buying fruit, Maya placed the pears on the grocery SCALE," what does "scale" mean?',
+        choices: ['A machine for weighing things', 'To climb a tall cliff', 'One flat piece on a fish', 'A musical pattern of notes'],
+        correct: 0,
+        explain: '"Scale" has several meanings; grocery clues show it means a weighing tool.'
+      },
+      {
+        level: 2,
+        prompt: 'Homograph: In "The cool DRAFT from the open window blew my paper away," what does "draft" mean?',
+        choices: ['A moving stream of air', 'A first version of a story', 'Choosing players for a team', 'A deep sip of water'],
+        correct: 0,
+        explain: 'An open window blowing paper points to a moving current of air.'
+      },
+      {
+        level: 2,
+        prompt: 'Homograph: In "The hiker tapped the rough BARK of the cedar tree," what does "bark" mean?',
+        choices: ['A tree’s tough outer covering', 'The sharp sound a dog makes', 'To shout an angry order', 'A small sailing ship'],
+        correct: 0,
+        explain: '"Cedar tree" and "rough" tell you it means the tree trunk’s outer layer.'
+      },
+      {
+        level: 2,
+        prompt: 'Homograph: In "The rusty metal SPRING popped right out of the old watch," what does "spring" mean?',
+        choices: ['A coiled wire that bounces back', 'The season after winter', 'A natural stream of fresh water', 'To leap forward suddenly'],
+        correct: 0,
+        explain: '"Metal" and "watch" point to a tiny coiled wire inside a machine.'
+      },
+      {
+        level: 2,
+        prompt: 'Homograph: In "The singer practiced until every high note hit the exact PITCH," what does "pitch" mean?',
+        choices: ['How high or low a sound is', 'To throw a baseball to a batter', 'To set up a camping tent', 'Dark sticky tree sap'],
+        correct: 0,
+        explain: '"Singer" and "high note" show "pitch" refers to musical tone height.'
       }
     ],
 
@@ -1867,7 +1938,7 @@
         prompt: 'Which word is an ADVERB? "The violinist played the song remarkably well."',
         choices: ['remarkably', 'violinist', 'played', 'song'],
         correct: 0,
-        explain: 'An adverb describes a verb, adjective, or another adverb. "Remarkably" tells how well she played.'
+        explain: 'An adverb describes a verb, adjective, or another adverb. Here "remarkably" modifies the adverb "well" (telling how well she played).'
       },
       {
         level: 1,
@@ -2174,15 +2245,15 @@
       },
       {
         level: 1,
-        prompt: 'Which sentence correctly capitalizes a book title?',
+        prompt: 'Which sentence correctly capitalizes and formats a book title?',
         choices: [
-          'We read "Island of the Blue Dolphins."',
-          'We read "island Of The Blue Dolphins."',
-          'We read "Island of the blue dolphins."',
-          'We read "Island Of The Blue dolphins."'
+          'We read <em>Island of the Blue Dolphins</em>.',
+          'We read <em>island Of The Blue Dolphins</em>.',
+          'We read <em>Island of the blue dolphins</em>.',
+          'We read <em>Island Of The Blue dolphins</em>.'
         ],
         correct: 0,
-        explain: 'Capitalize the first, last, and important words. Keep tiny words like "of" and "the" lowercase in the middle.'
+        explain: 'Italicize (or underline) book titles, and capitalize the first, last, and important words—keeping tiny words like "of" and "the" lowercase in the middle.'
       },
       {
         level: 1,
@@ -2393,13 +2464,13 @@
         level: 2,
         prompt: 'Which best combines these choppy sentences? "The comet returns every 76 years. Scientists plan early."',
         choices: [
-          'Because the comet is rare, scientists plan early.',
+          'Because the comet returns every 76 years, scientists plan early.',
           'The comet returns every 76 years, scientists plan.',
           'Returning every 76 years, cameras plan early.',
           'The comet returns every 76 years, or they plan.'
         ],
         correct: 0,
-        explain: 'Using "Because" smoothly links the cause and the effect in one complex sentence.'
+        explain: 'Using "Because" smoothly links the cause (every 76 years) and the effect (planning early) in one complete sentence.'
       },
       {
         level: 2,
@@ -2452,9 +2523,9 @@
       {
         level: 2,
         prompt: 'Choose the best transition: "Solar panels work in sunlight. ___, wind turbines run at night."',
-        choices: ['Meanwhile', 'Therefore', 'Otherwise', 'Instead of'],
+        choices: ['In contrast', 'Therefore', 'Otherwise', 'Instead of'],
         correct: 0,
-        explain: '"Meanwhile" connects two helpful facts happening at different times.'
+        explain: '"In contrast" connects two different situations (daytime sunlight vs. nighttime wind).'
       },
       {
         level: 2,
@@ -2922,7 +2993,7 @@
       },
       {
         level: 2,
-        prompt: 'Analogy: "Gills are to Fish as Stomata are to ___."',
+        prompt: 'Analogy: "Gills are to Fish as tiny air pores (Stomata) are to ___."',
         choices: ['Leaves', 'Birds', 'Rocks', 'Clouds'],
         correct: 0,
         explain: 'Fish breathe through gills; plant leaves trade air through tiny holes called stomata.'
@@ -2936,7 +3007,7 @@
       },
       {
         level: 2,
-        prompt: 'Best verb for "said": "‘Watch out—thin ice!’ ___ the guide."',
+        prompt: 'Best verb for "said": "\\"Watch out—thin ice!\\" ___ the guide."',
         choices: ['shouted', 'murmured', 'mumbled', 'whispered'],
         correct: 0,
         explain: 'An urgent warning calls for a loud, clear verb like "shouted."'
@@ -3476,6 +3547,34 @@
       },
       {
         level: 2,
+        prompt: 'Which word has a SILENT letter "k" and is spelled correctly?',
+        choices: ['knuckle', 'nuckle', 'knukle', 'knuckel'],
+        correct: 0,
+        explain: 'The "kn-" pair hides a silent k (knee, knife, knot, knuckle).'
+      },
+      {
+        level: 2,
+        prompt: 'Which word follows the "i before e, except after c" pattern correctly?',
+        choices: ['receive', 'recieve', 'receve', 'receeve'],
+        correct: 0,
+        explain: 'After the letter c, put e before i: re-C-E-I-ve (like ceiling and deceive)!'
+      },
+      {
+        level: 2,
+        prompt: 'Which irregular plural pair is spelled correctly?',
+        choices: ['geese / mice', 'gooses / mouses', 'geeses / mices', 'giese / mise'],
+        correct: 0,
+        explain: 'Some nouns change vowels instead of adding -s: goose → geese, mouse → mice.'
+      },
+      {
+        level: 2,
+        prompt: 'Which spelling correctly adds "-ing" to "stop" (CVC doubling rule)?',
+        choices: ['stopping', 'stoping', 'stoppeing', 'stoppping'],
+        correct: 0,
+        explain: 'One-syllable short-vowel words ending in a single consonant double the final letter before -ing: stop → stopping.'
+      },
+      {
+        level: 2,
         prompt: 'Choose the right pair: "Take a slow ___ and remember to ___ steadily."',
         choices: ['breath / breathe', 'breathe / breath', 'breath / breath', 'breathe / breathe'],
         correct: 0,
@@ -3555,7 +3654,11 @@
 
     const oldTier = sk.tier;
     const sinceChange = sk.attempts - (sk.lastTierChangeAt || 0);
-    if (sk.recent.length >= 5 && sinceChange >= 4) {
+    const fast = !!(st.gamify && st.gamify.fastTrack);
+    if (fast && sk.tier < 5 && sk.recent.length >= 3 && sinceChange >= 3 && sk.recent.slice(-3).every(x => x.ok === 1)) {
+      sk.tier += 1;
+      sk.lastTierChangeAt = sk.attempts;
+    } else if (sk.recent.length >= 5 && sinceChange >= 4) {
       const w6 = sk.recent.slice(-6);
       const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
       if (acc >= 0.83 && sk.tier < 5) {
@@ -3617,6 +3720,7 @@
       skillName: 'Opinion Paragraph',
       prompt: 'Write 2–4 sentences telling your favorite season (spring, summer, fall, or winter). Give TWO reasons why you like it and use a connector word like "because," "also," or "first."',
       minWords: 18,
+      keywords: ['spring', 'summer', 'fall', 'autumn', 'winter', 'season', 'weather', 'leaves', 'snow', 'warm', 'cool', 'sunny', 'rain'],
       model: 'My favorite season is fall because the weather feels cool and crisp. First, I love jumping into bright piles of crunchy leaves in the yard. Also, we carve funny pumpkins and drink warm apple cider at home.'
     },
     {
@@ -3624,6 +3728,7 @@
       skillName: 'Kindness Story',
       prompt: 'Write 2–4 sentences about a time someone helped you or you helped a friend. Use a time word like "first," "then," or "after" to show what happened.',
       minWords: 18,
+      keywords: ['help', 'helped', 'helping', 'friend', 'classmate', 'kind', 'thank', 'thanked', 'shared', 'dropped', 'picked', 'together', 'smile', 'smiled'],
       model: 'Last week, I dropped my box of crayons across the hallway floor. Then my classmate Leo knelt down and helped me scoop up every single color. After we finished, I smiled and thanked him for being such a kind friend.'
     },
     {
@@ -3631,6 +3736,7 @@
       skillName: 'Vivid Revision',
       prompt: 'Make this plain sentence exciting in 2–3 sentences: "The cat saw a bug and ran." Add color words, sound words, or strong action verbs!',
       minWords: 16,
+      keywords: ['cat', 'kitten', 'bug', 'beetle', 'ant', 'fly', 'spider', 'ran', 'dashed', 'pounced', 'zoomed', 'zipped', 'chased', 'leapt', 'jumped'],
       model: 'My tiny orange cat froze when a shiny green beetle crawled across the sunny porch. Suddenly, she pounced with a playful leap and tapped it with her soft paw. Then the speedy bug zipped under the wooden bench and disappeared!'
     },
     {
@@ -3638,6 +3744,7 @@
       skillName: 'Animal Fact Note',
       prompt: 'Write 2–4 sentences teaching a younger kid about your favorite animal. Tell what it looks like and one cool thing it can do. Use a word like "because," "also," or "when."',
       minWords: 18,
+      keywords: ['animal', 'fur', 'feathers', 'scales', 'fins', 'wings', 'tail', 'swim', 'fly', 'run', 'climb', 'hunt', 'eat', 'live', 'lives', 'claws', 'paws', 'legs', 'dog', 'cat', 'penguin', 'cheetah', 'whale', 'shark', 'dolphin', 'eagle', 'owl', 'tiger', 'lion', 'elephant', 'bear', 'fox', 'wolf', 'frog', 'turtle', 'panda', 'giraffe'],
       model: 'Penguins are amazing birds with smooth black-and-white feathers. Even though they cannot fly in the sky, they swim super fast underwater because their wings work like flippers. When winter winds blow hard, they huddle together to stay warm.'
     },
     {
@@ -3645,6 +3752,7 @@
       skillName: 'Persuasive Writing',
       prompt: 'Write 3–4 sentences persuading your principal to add a 15-minute afternoon reading club. Give TWO clear reasons and use a transition word like "First," "Also," or "Because."',
       minWords: 22,
+      keywords: ['reading', 'read', 'books', 'book', 'club', 'school', 'principal', 'students', 'learn', 'stories', 'minutes', 'afternoon', 'library'],
       model: 'Our school should add a 15-minute afternoon reading club because it helps students relax and learn new words. First, quiet reading every day builds stronger skills across every class. Furthermore, talking about books with friends helps kids discover exciting stories.'
     },
     {
@@ -3652,6 +3760,7 @@
       skillName: 'Sentence Combining',
       prompt: 'Combine these choppy facts into 2–3 smooth sentences using connector words: "Monarch butterflies weigh less than a paper clip. They fly to Mexico. They ride warm air currents. They use a sun compass."',
       minWords: 20,
+      keywords: ['monarch', 'butterflies', 'butterfly', 'paper', 'clip', 'mexico', 'fly', 'glide', 'warm', 'air', 'currents', 'sun', 'compass'],
       model: 'Although monarch butterflies weigh less than a paper clip, they fly thousands of miles south to Mexico. To save energy, they glide on warm air currents while using a built-in sun compass to stay on track.'
     },
     {
@@ -3659,6 +3768,7 @@
       skillName: 'Dialogue Craft',
       prompt: 'Write a short 3-sentence scene between two hikers who spot a strange footprint on a muddy trail. Include ONE line of dialogue with quotation marks and a speaker tag.',
       minWords: 20,
+      keywords: ['hiker', 'hikers', 'trail', 'footprint', 'track', 'tracks', 'mud', 'muddy', 'said', 'asked', 'whispered', 'shouted', 'exclaimed', 'replied', 'spotted', 'woods', 'forest'],
       model: 'Maya knelt beside the muddy bank and traced a wide footprint with her finger. "Look how fresh this track is," she whispered, peering toward the tall pines. "Whatever walked here passed by only a few minutes ago."'
     },
     {
@@ -3666,6 +3776,7 @@
       skillName: 'Compare & Contrast',
       prompt: 'Write 3–4 sentences comparing a paper book and a tablet for reading. Use at least ONE contrast word like "However," "Although," or "While."',
       minWords: 22,
+      keywords: ['book', 'books', 'paper', 'tablet', 'tablets', 'screen', 'battery', 'read', 'reading', 'pages', 'device', 'light'],
       model: 'Both paper books and tablets let readers explore fun worlds, yet each works differently. While a tablet holds hundreds of stories in one slim screen, a paper book never runs out of battery. However, many readers enjoy using both depending on where they are.'
     }
   ];
@@ -3761,6 +3872,11 @@
     return 0.15;
   }
 
+  function itemKey(item) {
+    const first = item && Array.isArray(item.choices) && item.choices.length ? item.choices[0] : '';
+    return `${item.skillId || 'eng'}::${item.prompt}::${first}`;
+  }
+
   function buildSessionQuestions(mode, chosenSkill) {
     const st = loadStore();
     const count = mode === 'exam' ? 25 : 10;
@@ -3769,10 +3885,10 @@
     function pickTieredFromList(pool, n, tier) {
       const wantL1Count = Math.round(n * targetL1Share(tier));
       const wantL2Count = n - wantL1Count;
-      const freshL1 = shuffle(pool.filter(x => x.level === 1 && !seen.has(x.prompt)));
-      const staleL1 = shuffle(pool.filter(x => x.level === 1 && seen.has(x.prompt)));
-      const freshL2 = shuffle(pool.filter(x => x.level === 2 && !seen.has(x.prompt)));
-      const staleL2 = shuffle(pool.filter(x => x.level === 2 && seen.has(x.prompt)));
+      const freshL1 = shuffle(pool.filter(x => x.level === 1 && !seen.has(itemKey(x)) && !seen.has(x.prompt)));
+      const staleL1 = shuffle(pool.filter(x => x.level === 1 && (seen.has(itemKey(x)) || seen.has(x.prompt))));
+      const freshL2 = shuffle(pool.filter(x => x.level === 2 && !seen.has(itemKey(x)) && !seen.has(x.prompt)));
+      const staleL2 = shuffle(pool.filter(x => x.level === 2 && (seen.has(itemKey(x)) || seen.has(x.prompt))));
       const l1Ordered = [...freshL1, ...staleL1];
       const l2Ordered = [...freshL2, ...staleL2];
 
@@ -3782,9 +3898,10 @@
         let taken = 0;
         for (const q of src) {
           if (taken >= k) break;
-          if (used.has(q.prompt)) continue;
-          chosen.push(q);
-          used.add(q.prompt);
+          const kId = itemKey(q);
+          if (used.has(kId)) continue;
+          chosen.push({ ...q, _itemKey: kId });
+          used.add(kId);
           taken++;
         }
       }
@@ -3806,20 +3923,26 @@
       const sk = st.skills[s.id];
       const tier = sk.tier || 1;
       const prio = computePriority(sk);
+      const withMeta = item => {
+        const obj = { ...item, skillId: s.id, skillName: s.name, tier };
+        obj._itemKey = itemKey(obj);
+        return obj;
+      };
       const l1Pool = [
-        ...shuffle(BANK[s.id].filter(x => x.level === 1 && !seen.has(x.prompt))),
-        ...shuffle(BANK[s.id].filter(x => x.level === 1 && seen.has(x.prompt)))
-      ].map(item => ({ ...item, skillId: s.id, skillName: s.name, tier }));
+        ...shuffle(BANK[s.id].filter(x => x.level === 1 && !seen.has(itemKey({ ...x, skillId: s.id })) && !seen.has(x.prompt))),
+        ...shuffle(BANK[s.id].filter(x => x.level === 1 && (seen.has(itemKey({ ...x, skillId: s.id })) || seen.has(x.prompt))))
+      ].map(withMeta);
       const l2Pool = [
-        ...shuffle(BANK[s.id].filter(x => x.level === 2 && !seen.has(x.prompt))),
-        ...shuffle(BANK[s.id].filter(x => x.level === 2 && seen.has(x.prompt)))
-      ].map(item => ({ ...item, skillId: s.id, skillName: s.name, tier }));
+        ...shuffle(BANK[s.id].filter(x => x.level === 2 && !seen.has(itemKey({ ...x, skillId: s.id })) && !seen.has(x.prompt))),
+        ...shuffle(BANK[s.id].filter(x => x.level === 2 && (seen.has(itemKey({ ...x, skillId: s.id })) || seen.has(x.prompt))))
+      ].map(withMeta);
       return { id: s.id, tier, prio, l1Pool, l2Pool, l1Idx: 0, l2Idx: 0, picked: 0 };
     });
 
     const maxPerSkill = mode === 'exam' ? 4 : 2;
     const picked = [];
-    const usedPrompts = new Set();
+    const usedKeys = new Set();
+    let chosenReadingPassage = null;
 
     // Ensure broad coverage first, then pick remaining weighted by priority
     while (picked.length < count) {
@@ -3839,30 +3962,41 @@
 
       function nextUnused(pool, startIdx) {
         let idx = startIdx;
-        while (idx < pool.length && usedPrompts.has(pool[idx].prompt)) idx++;
+        while (idx < pool.length && usedKeys.has(pool[idx]._itemKey)) idx++;
         return idx < pool.length ? idx : -1;
       }
 
       let chosenItem = null;
-      const i1 = nextUnused(ss.l1Pool, ss.l1Idx);
-      const i2 = nextUnused(ss.l2Pool, ss.l2Idx);
+      // Group a second eng_reading question onto the same passage when available
+      if (ss.id === 'eng_reading' && chosenReadingPassage) {
+        const allR = [...ss.l1Pool, ...ss.l2Pool];
+        const sameP = allR.find(it => it.passageKey === chosenReadingPassage && !usedKeys.has(it._itemKey));
+        if (sameP) chosenItem = sameP;
+      }
+      if (!chosenItem) {
+        const i1 = nextUnused(ss.l1Pool, ss.l1Idx);
+        const i2 = nextUnused(ss.l2Pool, ss.l2Idx);
 
-      if (wantL1 && i1 !== -1) {
-        chosenItem = ss.l1Pool[i1];
-        ss.l1Idx = i1 + 1;
-      } else if (!wantL1 && i2 !== -1) {
-        chosenItem = ss.l2Pool[i2];
-        ss.l2Idx = i2 + 1;
-      } else if (i1 !== -1) {
-        chosenItem = ss.l1Pool[i1];
-        ss.l1Idx = i1 + 1;
-      } else if (i2 !== -1) {
-        chosenItem = ss.l2Pool[i2];
-        ss.l2Idx = i2 + 1;
+        if (wantL1 && i1 !== -1) {
+          chosenItem = ss.l1Pool[i1];
+          ss.l1Idx = i1 + 1;
+        } else if (!wantL1 && i2 !== -1) {
+          chosenItem = ss.l2Pool[i2];
+          ss.l2Idx = i2 + 1;
+        } else if (i1 !== -1) {
+          chosenItem = ss.l1Pool[i1];
+          ss.l1Idx = i1 + 1;
+        } else if (i2 !== -1) {
+          chosenItem = ss.l2Pool[i2];
+          ss.l2Idx = i2 + 1;
+        }
       }
 
       if (!chosenItem) { ss.picked = maxPerSkill; continue; }
-      usedPrompts.add(chosenItem.prompt);
+      usedKeys.add(chosenItem._itemKey);
+      if (ss.id === 'eng_reading' && chosenItem.passageKey && !chosenReadingPassage) {
+        chosenReadingPassage = chosenItem.passageKey;
+      }
       picked.push(chosenItem);
       ss.picked += 1;
     }
@@ -3962,32 +4096,45 @@
     btn.textContent = isHidden ? 'Show Reading Tip' : 'Hide Reading Tip';
   });
 
-  function evaluateWriting(text, minWords) {
+  function evaluateWriting(text, minWords, keywords = []) {
     const clean = text.trim();
     const wordTokens = clean.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
     const words = wordTokens.length;
-    const uniqueWords = new Set(wordTokens.map(w => w.toLowerCase()));
-    const realSentences = clean
-      .split(/[.!?]+/)
-      .map(seg => (seg.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length)
-      .filter(len => len >= 3).length;
-    const startsCap = /^[A-Z"“]/.test(clean);
+    const lowerTokens = wordTokens.map(w => w.toLowerCase());
+    const uniqueWords = new Set(lowerTokens);
+    const uniqRatio = words > 0 ? uniqueWords.size / words : 0;
+    // Mask common abbreviations before splitting into sentences
+    const masked = clean.replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr)\./gi, '$1_');
+    const segs = masked.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+    const realSegments = segs.filter(seg => (seg.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length >= 3);
+    const realSentences = realSegments.length;
+    const startsCap = /^[A-Z"“]/.test(clean) && segs.every(s => /^[A-Z"“]/.test(s));
     const endsPunct = /[.!?"”]$/.test(clean);
     const hasTransition = /\b(first|second|next|then|also|after|before|when|during|however|although|because|therefore|furthermore|meanwhile|finally|while|instead|since|for example|over time|yet|so|but)\b/i.test(clean);
+    // Reject gibberish / keyboard-mash: require high share of plausible English words (vowel + common endings/short words)
+    const commonWords = new Set(['a','an','the','and','or','but','if','so','to','of','in','on','at','by','for','with','from','up','out','as','is','are','was','were','be','been','am','do','did','does','has','have','had','can','could','will','would','should','it','its','my','your','his','her','our','their','we','they','he','she','i','me','him','us','them','this','that','these','those','who','what','when','where','why','how','not','no','yes','very','too','just','also','more','most','some','any','all','one','two','like','love','make','made','get','got','go','went','see','saw','ran','run','play','fun','good','big','new','day','time','because','first','then','after','while','however','although','very','really']);
+    const plausibleCount = lowerTokens.filter(w => commonWords.has(w) || (w.length >= 2 && /[aeiouy]/.test(w) && !/(.)\1{2,}/.test(w))).length;
+    const plausibleRatio = words > 0 ? plausibleCount / words : 0;
+    const kwSet = new Set(keywords.map(k => k.toLowerCase()));
+    const kwHits = kwSet.size === 0 ? 2 : [...uniqueWords].filter(w => kwSet.has(w)).length;
+    const onTopic = kwSet.size === 0 || kwHits >= 2;
+    const realEnglishOk = commonWords.size > 0 && lowerTokens.filter(w => commonWords.has(w)).length >= Math.max(3, Math.floor(words * 0.2));
 
     const lenOk = words >= minWords;
-    const uniqueOk = uniqueWords.size >= 12;
-    const sentOk = realSentences >= 2;
+    const uniqueOk = uniqueWords.size >= 12 && uniqRatio >= 0.55;
+    const sentOk = realSentences >= 2 || (words >= Math.max(minWords, 18) && /[,;]/.test(clean) && hasTransition);
     const punctOk = startsCap && endsPunct;
+    const topicOk = onTopic && realEnglishOk && plausibleRatio >= 0.85;
     const checks = [
       { label: `Length (${words} / ${minWords}+ words)`, ok: lenOk },
-      { label: `Varied words (${uniqueWords.size} / 12+ unique)`, ok: uniqueOk },
-      { label: `Real sentences (${realSentences} / 2+ with 3+ words)`, ok: sentOk },
-      { label: 'Capital start & ending punctuation', ok: punctOk },
-      { label: 'Connector / transition word', ok: hasTransition }
+      { label: `Varied words (${uniqueWords.size} unique, ${Math.round(uniqRatio * 100)}%)`, ok: uniqueOk },
+      { label: `Complete sentences (${realSentences} sentence${realSentences === 1 ? '' : 's'})`, ok: sentOk },
+      { label: 'Capitals & ending punctuation', ok: punctOk },
+      { label: 'Connector word (because, first, also…)', ok: hasTransition },
+      { label: `On-topic & real English (${kwSet.size ? `${kwHits}/2+ topic words` : 'ok'})`, ok: topicOk }
     ];
     const score = checks.filter(c => c.ok).length;
-    const passed = uniqueOk && sentOk && score >= 4;
+    const passed = uniqueOk && sentOk && topicOk && score >= 5;
     return { words, uniqueCount: uniqueWords.size, sentences: realSentences, checks, passed, score };
   }
 
@@ -3995,8 +4142,9 @@
     const val = document.getElementById('writingInput').value.trim();
     const wordTokens = val.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
     const uniq = new Set(wordTokens.map(w => w.toLowerCase())).size;
-    const s = val
-      .split(/[.!?]+/)
+    const masked = val.replace(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr)\./gi, '$1_');
+    const s = masked
+      .split(/(?<=[.!?])\s+/)
       .map(seg => (seg.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || []).length)
       .filter(len => len >= 3).length;
     document.getElementById('writingCounter').textContent = `${wordTokens.length} words (${uniq} unique) · ${s} sentence${s === 1 ? '' : 's'}`;
@@ -4005,11 +4153,14 @@
   document.getElementById('btnCheckWriting').addEventListener('click', () => {
     const q = questions[curIdx];
     const text = document.getElementById('writingInput').value;
-    const res = evaluateWriting(text, q.minWords || 18);
+    const res = evaluateWriting(text, q.minWords || 18, q.keywords || []);
     answers[curIdx] = res.passed ? 1 : 0;
     commitElapsedTime();
     playTone(res.passed);
-    recordAttempt('eng_sentences', res.passed, timesMs[curIdx], false);
+    if (!q._writingRecorded) {
+      q._writingRecorded = true;
+      recordAttempt('eng_sentences', res.passed, timesMs[curIdx], false);
+    }
 
     const fbWrap = document.getElementById('writingFeedback');
     fbWrap.classList.remove('hidden');
@@ -4020,7 +4171,7 @@
       <div class="model-box"><strong>Sample Strong Response:</strong><br>${q.model}</div>
     `;
     const fb = document.getElementById('feedbackBanner');
-    fb.textContent = res.passed ? `Nice writing (${res.score}/5 checks)!` : `Keep polishing (${res.score}/5 checks) — try adding varied words and full sentences!`;
+    fb.textContent = res.passed ? `Nice writing (${res.score}/6 checks)!` : `Keep polishing (${res.score}/6 checks) — stay on topic with clear, complete sentences!`;
     fb.className = `feedback-banner ${res.passed ? 'ok' : 'bad'}`;
     document.getElementById('btnNext').textContent = curIdx < questions.length - 1 ? 'Next Prompt →' : 'Finish Writing Lab';
     document.getElementById('btnNext').classList.remove('hidden');
@@ -4266,10 +4417,12 @@
     });
     if (wasDaily) isDailyExam = false;
 
-    // Record seen prompts so daily practice stays fresh
+    // Record seen item keys so daily practice stays fresh (and duplicate prompts don't collide)
     if (!Array.isArray(st.gamify.seenEng)) st.gamify.seenEng = [];
     questions.forEach(q => {
-      if (!q.isWriting && !st.gamify.seenEng.includes(q.prompt)) st.gamify.seenEng.push(q.prompt);
+      if (q.isWriting) return;
+      const k = q._itemKey || itemKey(q);
+      if (!st.gamify.seenEng.includes(k)) st.gamify.seenEng.push(k);
     });
     const totalBankSize = Object.values(BANK).reduce((a, arr) => a + arr.length, 0);
     if (st.gamify.seenEng.length >= totalBankSize - 15) st.gamify.seenEng = [];
