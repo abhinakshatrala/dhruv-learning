@@ -284,6 +284,9 @@
     cursor: crosshair;
     display: block;
   }
+  html[data-theme="midnight"] #scratchCanvas {
+    background: var(--surface-2);
+  }
 
   /* Note Drawer */
   .note-drawer {
@@ -988,6 +991,18 @@
       };
     } else {
       const subtype = rand(1, 4);
+      if (tier >= 4 && subtype === 4 && Math.random() < 0.45) {
+        // Fraction of a set (Grade 4-5 bridge: e.g., 3/4 of 24 = ?)
+        const [n, d] = pick([[1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [3, 8], [5, 8]]);
+        const whole = d * rand(3, 8);
+        const ans = (whole / d) * n;
+        const { choices, correctIdx } = makeNumericChoices(ans, [whole / d, ans + d, Math.max(1, ans - d), whole - ans], fmtNum, { min: 1 });
+        return {
+          grade, prompt: `Find ${n}/${d} of ${whole}.`,
+          choices, correctIdx,
+          explain: `First find 1/${d} of ${whole}: ${whole} ÷ ${d} = ${whole / d}. Then multiply by ${n}: ${whole / d} × ${n} = ${ans}!`
+        };
+      }
       if (subtype === 4) {
         // Comparing unlike denominators
         const pairs = [
@@ -1228,6 +1243,28 @@
         };
       }
       const subtype = rand(1, 3);
+      if (tier === 5 && subtype === 1 && Math.random() < 0.5) {
+        // Working-backwards mystery number (Math Kangaroo style!)
+        const x = rand(6, 18), m = pick([2, 3]), add = rand(4, 15);
+        const res = x * m + add;
+        const { choices, correctIdx } = makeNumericChoices(x, [x + 2, Math.max(1, x - 2), Math.floor(res / m), res - add], fmtNum, { min: 1 });
+        return {
+          grade, prompt: `Mystery Number: I think of a number, multiply it by ${m}, then add ${add}. The result is ${res}. What was my starting number?`,
+          choices, correctIdx,
+          explain: `Work backwards! Undo +${add}: ${res} − ${add} = ${res - add}. Undo ×${m}: ${res - add} ÷ ${m} = ${x}!`
+        };
+      }
+      if (tier === 5 && subtype === 2 && Math.random() < 0.45) {
+        // Handshake / Pairing counting puzzle (combinatorics teaser!)
+        const n = rand(4, 7);
+        const ans = (n * (n - 1)) / 2;
+        const { choices, correctIdx } = makeNumericChoices(ans, [n * (n - 1), n * 2, ans + n, Math.max(1, ans - 2)], fmtNum, { min: 1 });
+        return {
+          grade, prompt: `At a chess club, ${n} players each play EVERY other player once. How many total games are played?`,
+          choices, correctIdx,
+          explain: `Each of the ${n} players faces ${n - 1} others, so ${n} × ${n - 1} = ${n * (n - 1)}. Divide by 2 because each game counts two players: ${n * (n - 1)} ÷ 2 = ${ans} games!`
+        };
+      }
       if (subtype === 1) {
         // Multiplicative comparison (Grade 4)
         const base = rand(8, 16), mult = rand(3, 6);
@@ -1304,6 +1341,25 @@
           visual,
           choices, correctIdx,
           explain: `Subtract the known angle from ${total}°: ${total}° − ${part}° = ${ans}°.`
+        };
+      } else if (tier >= 4 && subtype === 2 && Math.random() < 0.4) {
+        // Parallel vs Perpendicular vs Intersecting lines (CCSS 4.G.A.1)
+        const kind = pick(['Parallel lines', 'Perpendicular lines', 'Intersecting (not perpendicular)']);
+        const lineSvg = kind === 'Parallel lines'
+          ? `<line x1="36" y1="34" x2="204" y2="34" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/><line x1="36" y1="74" x2="204" y2="74" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`
+          : kind === 'Perpendicular lines'
+          ? `<line x1="120" y1="16" x2="120" y2="96" stroke="var(--primary)" stroke-width="3.5"/><line x1="48" y1="56" x2="192" y2="56" stroke="var(--accent)" stroke-width="3.5"/><path d="M120,42 H134 V56" fill="none" stroke="var(--text)" stroke-width="2"/>`
+          : `<line x1="48" y1="22" x2="192" y2="90" stroke="var(--primary)" stroke-width="3.5"/><line x1="48" y1="86" x2="192" y2="26" stroke="var(--accent)" stroke-width="3.5"/>`;
+        const visual = `<svg width="240" height="110" viewBox="0 0 240 110" role="img" aria-label="Line relationship diagram">${lineSvg}</svg>`;
+        const { choices, correctIdx } = makeUniqueChoices(kind, ['Parallel lines', 'Perpendicular lines', 'Intersecting (not perpendicular)', 'Curved lines']);
+        return {
+          grade, prompt: `Which term best describes the pair of lines shown?`,
+          visual, choices, correctIdx,
+          explain: kind === 'Parallel lines'
+            ? 'Parallel lines stay the same distance apart and never cross.'
+            : kind === 'Perpendicular lines'
+            ? 'Perpendicular lines cross to form a square right angle (90°).'
+            : 'These lines cross each other, but not at a 90° right angle.'
         };
       } else if (subtype === 2) {
         // Missing width given perimeter (guarantee l > w and all choices > 0)
@@ -1420,6 +1476,39 @@
           explain: `Count from ${fmtFromMins(startTotal)} to ${fmtFromMins(endTotal)}: that is exactly ${dur} minutes.`
         };
       }
+    } else if (tier >= 3 && Math.random() < 0.35) {
+      // Bar Graph Data Reading (CCSS 3.MD.B.3 / 4.MD)
+      const cats = ['Mon', 'Tue', 'Wed', 'Thu'];
+      const unit = pick([2, 4, 5]);
+      const vals = cats.map(() => rand(2, 7) * unit);
+      const maxV = Math.max(...vals);
+      const bars = vals.map((v, i) => {
+        const h = Math.round((v / (maxV + unit)) * 68);
+        const x = 42 + i * 48;
+        const y = 86 - h;
+        return `<rect x="${x}" y="${y}" width="30" height="${h}" rx="3" fill="${i % 2 ? 'var(--accent)' : 'var(--primary)'}"/>
+          <text x="${x + 15}" y="${y - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${v}</text>
+          <text x="${x + 15}" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">${cats[i]}</text>`;
+      }).join('');
+      const visual = `<svg width="250" height="114" viewBox="0 0 250 114" role="img" aria-label="Bar graph of books read Mon to Thu">
+        <line x1="28" y1="14" x2="28" y2="86" stroke="var(--text)" stroke-width="2"/>
+        <line x1="28" y1="86" x2="232" y2="86" stroke="var(--text)" stroke-width="2"/>
+        ${bars}
+      </svg>`;
+      const askDiff = Math.random() < 0.5;
+      const hiIdx = vals.indexOf(Math.max(...vals));
+      const loIdx = vals.indexOf(Math.min(...vals));
+      const ans = askDiff ? (vals[hiIdx] - vals[loIdx]) : vals.reduce((a, b) => a + b, 0);
+      const prompt = askDiff
+        ? `The graph shows books read each day. How many MORE books were read on the busiest day (${cats[hiIdx]}) than on the slowest day (${cats[loIdx]})?`
+        : `The graph shows books read each day. How many books were read IN TOTAL across all 4 days?`;
+      const { choices, correctIdx } = makeNumericChoices(ans, [ans + unit, Math.max(1, ans - unit), vals[hiIdx], vals[hiIdx] + vals[loIdx]], fmtNum, { min: 1 });
+      return {
+        grade, prompt, visual, choices, correctIdx,
+        explain: askDiff
+          ? `${cats[hiIdx]} has ${vals[hiIdx]} and ${cats[loIdx]} has ${vals[loIdx]}. Subtract: ${vals[hiIdx]} − ${vals[loIdx]} = ${ans} books.`
+          : `Add all 4 bars: ${vals.join(' + ')} = ${ans} books.`
+      };
     } else {
       const convs = [
         { from: 'feet', singular: 'foot', to: 'inches', toSingular: 'inch', factor: 12, val: rand(4, 11) },
@@ -1676,7 +1765,7 @@
     sctx.lineWidth = 2.4;
     sctx.lineCap = 'round';
     sctx.lineJoin = 'round';
-    sctx.strokeStyle = '#18181B';
+    sctx.strokeStyle = document.documentElement.getAttribute('data-theme') === 'midnight' ? '#F1F5F9' : '#18181B';
     if (backup) {
       sctx.drawImage(backup, 0, 0, rect.width, rect.height);
     }

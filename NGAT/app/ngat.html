@@ -705,6 +705,9 @@
         <div class="progress-track">
           <div class="progress-fill" id="rankBar" style="width:0%;"></div>
         </div>
+        <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnHeroChallenge" title="Jump skills below Tier 4 straight to Grade 4–5 Challenge mode">⚡ Challenge Me (Tier 4–5)</button>
+        </div>
       </div>
     </div>
 
@@ -2300,6 +2303,25 @@
       render();
       syncChallengePacingUI();
       showToast(bumped ? `Jumped ${bumped} skills to Tier 4 Stretch + Fast-Track ON!` : 'All skills are already Tier 4+!');
+    });
+  }
+  const btnHeroChal = document.getElementById('btnHeroChallenge');
+  if (btnHeroChal) {
+    btnHeroChal.addEventListener('click', () => {
+      const st = loadState();
+      let bumped = 0;
+      for (const s of SKILL_CATALOG) {
+        if ((st.skills[s.id].tier || 1) < 4) {
+          st.skills[s.id].tier = 4;
+          st.skills[s.id].lastTierChangeAt = st.skills[s.id].attempts || 0;
+          bumped++;
+        }
+      }
+      st.gamify.fastTrack = true;
+      saveState(st);
+      render();
+      syncChallengePacingUI();
+      showToast(bumped ? `Challenge Mode ON! Jumped ${bumped} skills to Tier 4 + Fast-Track ON ⚡` : 'All skills are already Tier 4–5 Stretch!');
     });
   }
   const btnFT = document.getElementById('btnToggleFastTrack');

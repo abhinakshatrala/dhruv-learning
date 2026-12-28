@@ -1389,6 +1389,11 @@
         ];
       }
     }
+    // Tier 4-5 Stretch: 35% True Top-to-Bottom Column Rule (reuses all ambiguity guards via transpose!)
+    if (size === 3 && tier >= 4 && Math.random() < 0.35) {
+      grid = [grid[0], grid[3], grid[6], grid[1], grid[4], grid[7], grid[2], grid[5], grid[8]];
+      steps = ['Look DOWN each column (top → bottom)!', ...steps.slice(1).map(s => s.replace(/\bRow\b/g, 'Column').replace(/\brow\b/g, 'column'))];
+    }
     const { optionsHTML, correctIndex } = makeNumericOptions(answer, 1, 8, exclude);
     return { skillId: 'qt_matrix_addsub', skillName: 'Matrix Addition & Subtraction', type: 'matrix', size, grid, optionsHTML, correctIndex, steps, _fp: `addsub:t${tier}:${grid.join(',')}` };
   }
@@ -1464,6 +1469,11 @@
         `Row 2 confirms the rule: (${rows[1][0]} + ${rows[1][1]}) × ${m} = ${rows[1][2]}.`,
         `Now Row 3: (${rows[2][0]} + ${rows[2][1]}) × ${m} = ${answer}!`
       ];
+    }
+    // Tier 4-5 Stretch: 35% True Top-to-Bottom Column Rule (reuses all ambiguity guards via transpose!)
+    if (size === 3 && tier >= 4 && Math.random() < 0.35) {
+      grid = [grid[0], grid[3], grid[6], grid[1], grid[4], grid[7], grid[2], grid[5], grid[8]];
+      steps = ['Look DOWN each column (top → bottom)!', ...steps.slice(1).map(s => s.replace(/\bRow\b/g, 'Column').replace(/\brow\b/g, 'column'))];
     }
     const { optionsHTML, correctIndex } = makeNumericOptions(answer, 2, 8, exclude);
     return { skillId: 'qt_matrix_mult', skillName: 'Matrix Multiplication & Doubling', type: 'matrix', size, grid, optionsHTML, correctIndex, steps, _fp: `mult:t${tier}:${grid.join(',')}` };
@@ -1930,6 +1940,33 @@
           `${chosen.bN} out of ${chosen.bD} bar pieces matches!`
         ],
         _fp: `frac_eq:${chosen.pN}/${chosen.pD}=${chosen.bN}/${chosen.bD}`
+      };
+    }
+
+    // Tier 4-5 Stretch: 30% "Which Fraction Pie is the GREATEST?" (different denominators!)
+    if (tier >= 4 && Math.random() < 0.3) {
+      const pool = shuffle([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 8], [7, 10], [9, 10]]);
+      const chosen = [];
+      const usedRatio = new Set();
+      for (const [n, d] of pool) {
+        const r = (n / d).toFixed(4);
+        if (!usedRatio.has(r)) { usedRatio.add(r); chosen.push([n, d]); }
+        if (chosen.length === 5) break;
+      }
+      const best = chosen.reduce((mx, cur) => (cur[0] / cur[1] > mx[0] / mx[1] ? cur : mx), chosen[0]);
+      const shuf = shuffle(chosen);
+      return {
+        skillId: 'qt_fractions',
+        skillName: 'Visual Fractions (Compare)',
+        type: 'balance',
+        scales: [`<div style="font-size:1.05rem;font-weight:800;text-align:center;padding:8px;">Which shaded circle shows the <span style="color:#4F46E5;">GREATEST</span> fraction?</div>`],
+        optionsHTML: shuf.map(([n, d]) => drawFractionPieSVG(n, d, col)),
+        correctIndex: shuf.findIndex(([n, d]) => n === best[0] && d === best[1]),
+        steps: [
+          `Compare how full each shaded circle is — ${best[0]}/${best[1]} (${Math.round(best[0] / best[1] * 100)}%) covers the MOST of the circle!`,
+          `Notice the other pies are all smaller than ${best[0]}/${best[1]}.`
+        ],
+        _fp: `frac_cmp:${shuf.map(([n, d]) => `${n}/${d}`).sort().join(',')}`
       };
     }
 

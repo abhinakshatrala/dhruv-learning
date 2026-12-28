@@ -905,6 +905,14 @@
         'Far past the waves, a captain steers.',
         'That guiding light calms all her fears.'
       ]
+    },
+    mars_robots: {
+      level: 2,
+      title: 'Paired Viewpoints · Robots vs. Astronauts on Mars',
+      paragraphs: [
+        'Viewpoint A (Engineers for Rovers): Sending wheeled robots to Mars costs far less than sending people. Rovers do not need air, food, water, or a return rocket home. They can work through freezing dust storms for years while scientists safely guide them from Earth.',
+        'Viewpoint B (Explorers for Astronauts): Human scientists can think fast and solve surprises in seconds. A radio message to Mars takes up to twenty minutes to arrive, so robots move slowly. Astronauts can spot unusual rocks, fix broken drills on the spot, and explore deep caves where wheels get stuck.'
+      ]
     }
   };
 
@@ -1588,6 +1596,70 @@
         ],
         correct: 0,
         explain: 'Each pair of lines rhymes at the end: shore/more (AA), fire/higher (BB), and steers/fears (CC)!'
+      },
+      {
+        level: 2, passageKey: 'mars_robots',
+        prompt: 'Compare both viewpoints: What is one BIG advantage robots have over human astronauts on Mars?',
+        choices: [
+          'They do not need food, air, water, or a ride home.',
+          'They fix broken drills faster than humans.',
+          'They explore deep caves without getting stuck.',
+          'They reply to Earth messages in less than one second.'
+        ],
+        correct: 0,
+        explain: 'Viewpoint A highlights cost and safety: rovers skip air, food, water, and a return ticket.'
+      },
+      {
+        level: 2, passageKey: 'mars_robots',
+        prompt: 'Why does Viewpoint B say humans make faster discoveries than rovers?',
+        choices: [
+          'Radio delays slow rovers down, while astronauts react immediately.',
+          'Rovers cannot roll over flat Martian dirt.',
+          'Astronauts never need any tools or rockets.',
+          'Mars dust storms only affect robots, never people.'
+        ],
+        correct: 0,
+        explain: 'With radio messages taking up to 20 minutes, astronauts on Mars can think and react on the spot.'
+      },
+      {
+        level: 2, passageKey: 'mars_robots',
+        prompt: 'Which conclusion combines BOTH viewpoints fairly?',
+        choices: [
+          'Rovers can scout safely first, and astronauts can solve harder mysteries later.',
+          'Neither robots nor humans will ever reach Mars.',
+          'Both writers agree rockets should only visit the Moon.',
+          'Viewpoint A proves Viewpoint B is completely false.'
+        ],
+        correct: 0,
+        explain: 'Putting both arguments together shows robots and humans each bring unique strengths.'
+      },
+      {
+        level: 1,
+        prompt: 'Text Feature: Where should a reader look to find the meaning of a bolded science word like "moraine"?',
+        choices: ['Glossary', 'Table of Contents', 'Title Page', 'Author Bio'],
+        correct: 0,
+        explain: 'A glossary is a mini-dictionary at the back of a nonfiction book explaining bolded words.'
+      },
+      {
+        level: 2,
+        prompt: 'Text Feature: A photo of a glacier shows the words "Ice boulders scrape grooves into solid rock." What is that line called?',
+        choices: ['Caption', 'Heading', 'Index', 'Footnote'],
+        correct: 0,
+        explain: 'A caption sits right below or beside a photo to explain what the image shows.'
+      },
+      {
+        level: 1,
+        prompt: 'Guide Words: Which word would appear on a dictionary page between "MAPLE" and "MARKET"?',
+        choices: ['marble', 'magic', 'mask', 'mango'],
+        correct: 0,
+        explain: 'Alphabetically: m-a-p-l-e < m-a-r-b-l-e < m-a-r-k-e-t (b comes before k!).'
+      },
+      {
+        level: 2,
+        prompt: 'Guide Words: Which word belongs on the dictionary page between "PLANET" and "PLASTIC"?',
+        choices: ['plant', 'plain', 'plate', 'plume'],
+        correct: 0,
+        explain: 'Alphabetically: p-l-a-n-e-t < p-l-a-n-t < p-l-a-s-t-i-c.'
       },
       {
         level: 2, passageKey: 'harbor_poem',
@@ -4078,12 +4150,18 @@
   function finishPassageRead() {
     if (!passageWordCount || passageReadDone) return;
     passageReadDone = true;
-    const secs = Math.max(5, (Date.now() - passageStartTime) / 1000);
-    const wpm = Math.min(320, Math.round((passageWordCount / secs) * 60));
-    readingWpms.push(wpm);
+    const rawSecs = (Date.now() - passageStartTime) / 1000;
     const badge = document.getElementById('readBadge');
     const btn = document.getElementById('btnReadDone');
-    badge.textContent = wpm >= 60 ? `${passageWordCount} words · ~${wpm} w/min · Great reading!` : `${passageWordCount} words · Nice careful reading!`;
+    // Guard against forgotten "Finished Reading" clicks distorting WPM (> 4 min idle)
+    if (rawSecs <= 240) {
+      const secs = Math.max(5, rawSecs);
+      const wpm = Math.min(320, Math.round((passageWordCount / secs) * 60));
+      readingWpms.push(wpm);
+      badge.textContent = wpm >= 60 ? `${passageWordCount} words · ~${wpm} w/min · Great reading!` : `${passageWordCount} words · Nice careful reading!`;
+    } else {
+      badge.textContent = `${passageWordCount} words · Nice careful reading!`;
+    }
     badge.classList.add('done');
     btn.classList.add('hidden');
   }

@@ -409,7 +409,7 @@
 
   /* Midnight Academy Dark Theme Polish */
   html[data-theme="midnight"] .pic-tile {
-    background: #FFFFFF;
+    background: #EEF2F6;
     border-color: #364970;
     color: #1E293B;
   }
@@ -607,6 +607,7 @@
     </div>
 
     <div class="stage-card">
+      <div id="analogyStage" class="hidden" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px;border-radius:12px;background:var(--surface-2);border:1.5px solid var(--border);"></div>
       <div class="grid-2x3" id="picGrid"></div>
       <div class="concept-box" id="conceptBox">
         <div class="concept-tag" id="conceptTag">Unifying Concept</div>
@@ -1280,7 +1281,8 @@
        <line x1="50" y1="18" x2="50" y2="82" stroke="#92400E" stroke-width="5"/>
        <line x1="18" y1="50" x2="82" y2="50" stroke="#92400E" stroke-width="5"/>`),
     icon('glasses', 'Eyeglasses', 'clothing', ['glass_fragile', 'transparent', 'worn_head'],
-      `<circle cx="30" cy="52" r="16" fill="#E0F2FE" ${S}/><circle cx="70" cy="52" r="16" fill="#E0F2FE" ${S}/>
+      `<path d="M14,50 L20,34 M86,50 L80,34" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+       <circle cx="30" cy="52" r="16" fill="#E0F2FE" ${S}/><circle cx="70" cy="52" r="16" fill="#E0F2FE" ${S}/>
        <line x1="46" y1="52" x2="54" y2="52" ${S}/>`),
     icon('jar', 'Glass Jar', 'kitchen', ['glass_fragile', 'transparent', 'carries_liquid', 'kitchen_item'],
       `<rect x="32" y="16" width="36" height="10" rx="3" fill="#FACC15" ${S2}/>
@@ -1385,8 +1387,8 @@
        <rect x="56" y="64" width="12" height="14" rx="4" fill="#4ADE80" ${S2}/>
        <circle cx="83" cy="50" r="2.4" fill="#1E293B"/>`),
     icon('snake', 'Snake', 'animal', ['reptile'],
-      `<path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#22C55E" stroke-width="14" stroke-linecap="round"/>
-       <path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="1 0"/>
+      `<path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#15803D" stroke-width="17" stroke-linecap="round"/>
+       <path d="M22,74 C22,56 76,60 76,42 C76,26 32,26 32,38" fill="none" stroke="#22C55E" stroke-width="12" stroke-linecap="round"/>
        <circle cx="30" cy="36" r="2.5" fill="#1E293B"/>
        <path d="M18,38 L10,34 M18,38 L10,42" stroke="#EF4444" stroke-width="2.2"/>`),
     icon('crocodile', 'Crocodile', 'animal', ['reptile', 'aquatic', 'swims_floats'],
@@ -1425,9 +1427,10 @@
        <ellipse cx="50" cy="58" rx="15" ry="22" fill="#FFFFFF"/>
        ${eyes(42, 58, 36)}<polygon points="45,42 55,42 50,49" fill="#F97316"/>`),
     icon('duck', 'Duck', 'animal', ['bird', 'aquatic', 'has_wings', 'swims_floats', 'floats_water'],
-      `<ellipse cx="46" cy="64" rx="26" ry="16" fill="#0D9488" ${S}/>
-       <circle cx="64" cy="36" r="13" fill="#15803D" ${S}/>
-       <polygon points="75,34 90,38 75,42" fill="#FACC15" ${S2}/><circle cx="68" cy="34" r="2.5" fill="#1E293B"/>`),
+      `<path d="M12,78 Q26,72 40,78 T68,78 T88,78" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+       <ellipse cx="46" cy="62" rx="26" ry="15" fill="#0D9488" ${S}/>
+       <circle cx="64" cy="34" r="13" fill="#15803D" ${S}/>
+       <polygon points="75,32 90,36 75,40" fill="#FACC15" ${S2}/><circle cx="68" cy="32" r="2.5" fill="#1E293B"/>`),
     icon('parrot', 'Parrot', 'animal', ['bird', 'has_wings', 'flies'],
       `<ellipse cx="46" cy="54" rx="18" ry="26" fill="#EF4444" ${S}/>
        <ellipse cx="38" cy="56" rx="10" ry="18" fill="#3B82F6" ${S2}/>
@@ -1452,11 +1455,13 @@
        <path d="M12,56 L26,44 C42,32 72,34 88,52 C72,66 42,68 26,56 L12,68 Z" fill="#94A3B8" ${S}/>
        <circle cx="74" cy="48" r="3" fill="#1E293B"/>`),
     icon('crab', 'Crab', 'animal', ['aquatic', 'has_shell'],
-      `<ellipse cx="50" cy="58" rx="26" ry="18" fill="#EF4444" ${S}/>
+      `<path d="M26,64 L12,74 M28,70 L16,82 M34,74 L26,86 M74,64 L88,74 M72,70 L84,82 M66,74 L74,86" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+       <ellipse cx="50" cy="58" rx="26" ry="18" fill="#EF4444" ${S}/>
        <path d="M28,46 C18,32 22,20 34,26 M72,46 C82,32 78,20 66,26" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
        ${eyes(40, 60, 44)}`),
     icon('lobster', 'Lobster', 'animal', ['aquatic', 'has_shell'],
-      `<ellipse cx="50" cy="56" rx="14" ry="22" fill="#DC2626" ${S}/>
+      `<path d="M36,48 L18,54 M36,56 L18,62 M38,64 L22,72 M64,48 L82,54 M64,56 L82,62 M62,64 L78,72" stroke="#B91C1C" stroke-width="3.5" stroke-linecap="round"/>
+       <ellipse cx="50" cy="56" rx="14" ry="22" fill="#DC2626" ${S}/>
        <polygon points="38,74 62,74 56,88 44,88" fill="#B91C1C" ${S2}/>
        <path d="M38,40 C20,30 16,18 28,16 M62,40 C80,30 84,18 72,16" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
        ${eyes(45, 55, 36)}`),
@@ -1474,8 +1479,8 @@
       `${legs6(36, 52, 68)}
        <circle cx="50" cy="26" r="10" fill="#991B1B" ${S}/><circle cx="50" cy="48" r="9" fill="#B91C1C" ${S}/><ellipse cx="50" cy="70" rx="12" ry="15" fill="#991B1B" ${S}/>`),
     icon('bee', 'Honeybee', 'bug', ['insect_6legs', 'has_wings', 'flies'],
-      `${legs6(42, 54, 66)}
-       <ellipse cx="28" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/><ellipse cx="72" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/>
+      `<ellipse cx="28" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/><ellipse cx="72" cy="42" rx="16" ry="9" fill="#E0F2FE" ${S2}/>
+       ${legs6(42, 54, 66)}
        <ellipse cx="50" cy="54" rx="15" ry="24" fill="#FACC15" ${S}/>
        <line x1="36" y1="48" x2="64" y2="48" stroke="#1E293B" stroke-width="5"/><line x1="36" y1="60" x2="64" y2="60" stroke="#1E293B" stroke-width="5"/>`),
     icon('ladybug', 'Ladybug', 'bug', ['insect_6legs', 'has_wings', 'flies'],
@@ -1489,9 +1494,9 @@
        ${legs6(42, 52, 62)}
        <rect x="46" y="26" width="8" height="48" rx="4" fill="#1E293B"/>`),
     icon('dragonfly', 'Dragonfly', 'bug', ['insect_6legs', 'has_wings', 'flies'],
-      `${legs6(46, 56, 66)}
-       <ellipse cx="26" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/><ellipse cx="74" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/>
+      `<ellipse cx="26" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/><ellipse cx="74" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/>
        <ellipse cx="28" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/><ellipse cx="72" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/>
+       ${legs6(46, 56, 66)}
        <rect x="46" y="24" width="8" height="62" rx="4" fill="#0D9488" ${S2}/>`),
     icon('beetle', 'Beetle', 'bug', ['insect_6legs', 'has_wings', 'flies'],
       `${legs6(40, 54, 68)}
@@ -1522,7 +1527,9 @@
        <polygon points="45,54 55,54 50,61" fill="#EF4444"/><polygon points="45,68 55,68 50,61" fill="#EF4444"/>`),
 
     icon('snail', 'Snail', 'animal', ['has_shell'],
-      `<path d="M18,74 H76 C84,74 86,62 76,62 H24 Z" fill="#FDE68A" ${S}/>
+      `<path d="M72,62 L78,48 M76,62 L84,52" stroke="#92400E" stroke-width="2.6" stroke-linecap="round"/>
+       <circle cx="78" cy="47" r="2.2" fill="#1E293B"/><circle cx="85" cy="51" r="2.2" fill="#1E293B"/>
+       <path d="M18,74 H76 C84,74 86,62 76,62 H24 Z" fill="#FDE68A" ${S}/>
        <circle cx="46" cy="50" r="20" fill="#D97706" ${S}/>
        <path d="M46,50 C46,42 56,42 56,50 C56,60 38,60 38,48" fill="none" ${S2}/>`),
     icon('clam', 'Clam Shell', 'animal', ['has_shell', 'aquatic'],
@@ -2036,12 +2043,58 @@
     return a;
   }
 
+  // Picture/Word Analogies (A : B :: C : ?) for Tier 3-5 stretch variety!
+  const PICTURE_ANALOGIES = [
+    { a: 'sun', b: 'lightbulb', c: 'raincloud', ans: 'wateringcan', why: 'Sun is nature’s light just like a lightbulb is indoor light; Raincloud pours water like a watering can!' },
+    { a: 'eagle', b: 'airplane', c: 'shark', ans: 'sailboat', why: 'An eagle travels in the sky like an airplane; a shark travels on/in water like a sailboat!' },
+    { a: 'pencil', b: 'notebook', c: 'paintbrush', ans: 'cardboard', why: 'You write with a pencil on a notebook; you paint with a paintbrush on a surface!' },
+    { a: 'sock', b: 'boot', c: 'glove', ans: 'mitten', why: 'Both sock & boot go on feet; both glove & mitten go on hands!' },
+    { a: 'glasses', b: 'crown', c: 'wristwatch', ans: 'ring', why: 'Both glasses & crown are worn on the head; both wristwatch & ring are worn on the hand/wrist!' },
+    { a: 'guitar', b: 'violin', c: 'trumpet', ans: 'tuba', why: 'Guitar & violin are string instruments; trumpet & tuba are wind instruments!' },
+    { a: 'drum', b: 'tambourine', c: 'banjo', ans: 'harp', why: 'Drum & tambourine are percussion (hit/shake); banjo & harp are string instruments!' },
+    { a: 'ant', b: 'bee', c: 'spider', ans: 'scorpion', why: 'Ant & bee are 6-legged insects; spider & scorpion are 8-legged arachnids!' },
+    { a: 'icecube', b: 'popsicle', c: 'candle', ans: 'toaster', why: 'Ice cube & popsicle are cold; candle & toaster give off heat!' },
+    { a: 'scissors', b: 'knife', c: 'nail', ans: 'screw', why: 'Scissors & knife both cut; nail & screw both fasten things together!' },
+    { a: 'ruler', b: 'tapemeasure', c: 'clock', ans: 'stopwatch', why: 'Ruler & tape measure measure length; clock & stopwatch measure time!' },
+    { a: 'broom', b: 'mop', c: 'spoon', ans: 'fork', why: 'Broom & mop are cleaning tools; spoon & fork are eating utensils!' },
+    { a: 'blender', b: 'microwave', c: 'pan', ans: 'pot', why: 'Blender & microwave are electric kitchen appliances; pan & pot are stovetop cookware!' },
+    { a: 'carrot', b: 'potato', c: 'apple', ans: 'orange', why: 'Carrot & potato grow underground; apple & orange are tree fruits with seeds!' },
+    { a: 'moon', b: 'saturn', c: 'tornado', ans: 'rainbow', why: 'Moon & Saturn are in outer space; tornado & rainbow are weather in our sky!' },
+    { a: 'car', b: 'bus', c: 'helicopter', ans: 'balloon', why: 'Car & bus travel on wheels; helicopter & balloon travel in the air!' }
+  ];
+
   // =========================================================================
-  // 4. COMBINATORIAL GENERATOR + STRICT COLLISION GUARD
+  // 4. COMBINATORIAL GENERATOR + STRICT COLLISION GUARD + ANALOGIES (T3-5)
   // =========================================================================
   function generateQuestion(skillId) {
     const st = loadStore();
     const tier = (st.skills[skillId] && st.skills[skillId].tier) || 1;
+
+    // Tier 3-5 Stretch: ~25% Picture/Word Analogies (A : B :: C : ?) to break Odd-One-Out monotony!
+    if (tier >= 3 && Math.random() < 0.25) {
+      const byId = new Map(ITEMS.map(x => [x.id, x]));
+      const an = shuffle(PICTURE_ANALOGIES)[0];
+      const A = byId.get(an.a), B = byId.get(an.b), C = byId.get(an.c), ANS = byId.get(an.ans);
+      if (A && B && C && ANS) {
+        const usedIds = new Set([A.id, B.id, C.id, ANS.id]);
+        const distractorPool = shuffle(ITEMS.filter(it => !usedIds.has(it.id) && it.domain !== ANS.domain && it.tags.every(t => !ANS.tags.includes(t)))).slice(0, 5);
+        if (distractorPool.length === 5) {
+          const tiles = shuffle([{ ...ANS, isOdd: true }, ...distractorPool.map(d => ({ ...d, isOdd: false }))]);
+          return {
+            skillId,
+            skillName: 'Picture Analogy (Stretch)',
+            tier,
+            isAnalogy: true,
+            analogy: { A, B, C, why: an.why },
+            ruleTag: 'analogy',
+            ruleLabel: `${A.name} is to ${B.name} as ${C.name} is to ${ANS.name}`,
+            oddName: ANS.name,
+            tiles,
+            correctIndex: tiles.findIndex(t => t.isOdd)
+          };
+        }
+      }
+    }
 
     // Filter rules for this skillId (respect current tier gate; fallback to all rules for skill)
     let rules = CONCEPT_RULES.filter(r => r.skillId === skillId && r.minTier <= tier);
@@ -2323,6 +2376,27 @@
     const answered = answers[currentIndex] !== null;
     const showFeedback = inReview || (mode !== 'exam' && answered);
 
+    const aStage = $('analogyStage');
+    if (q.isAnalogy && q.analogy) {
+      const mini = it => `<div style="display:flex;flex-direction:column;align-items:center;width:72px;">
+        <div style="width:60px;height:60px;background:#EEF2F6;border:1.5px solid var(--border-strong);border-radius:10px;padding:4px;"><svg viewBox="0 0 100 100" style="width:100%;height:100%;">${it.svg}</svg></div>
+        ${showLabels ? `<span style="font-size:0.68rem;font-weight:700;color:var(--text-soft);margin-top:3px;text-align:center;">${it.name}</span>` : ''}
+      </div>`;
+      aStage.innerHTML = `<div style="width:100%;text-align:center;font-size:0.78rem;font-weight:800;letter-spacing:0.05em;color:var(--primary);margin-bottom:4px;">PICTURE ANALOGY · Pick the matching picture below!</div>
+        ${mini(q.analogy.A)}
+        <span style="font-size:1.3rem;font-weight:900;color:var(--muted);">→</span>
+        ${mini(q.analogy.B)}
+        <span style="font-size:1.2rem;font-weight:900;color:var(--primary);padding:0 6px;">::</span>
+        ${mini(q.analogy.C)}
+        <span style="font-size:1.3rem;font-weight:900;color:var(--muted);">→</span>
+        <div style="width:60px;height:60px;border:2.5px dashed var(--primary);border-radius:10px;background:var(--primary-soft);display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:var(--primary);">?</div>`;
+      aStage.classList.remove('hidden');
+      aStage.style.display = 'flex';
+    } else {
+      aStage.classList.add('hidden');
+      aStage.style.display = 'none';
+    }
+
     const grid = $('picGrid');
     grid.classList.toggle('show-labels', showLabels);
     grid.innerHTML = q.tiles.map((tile, idx) => {
@@ -2349,31 +2423,37 @@
 
     const cBox = $('conceptBox');
     if (showFeedback) {
-      $('conceptTag').textContent = `🔎 The Secret Group (${q.skillName})`;
-      $('conceptRule').textContent = `${q.ruleLabel}!`;
-      const oddTile = q.tiles[q.correctIndex];
-      const DOM_FRIENDLY = {
-        tool: 'a tool', stationery: 'a writing/art item', kitchen: 'a kitchen item',
-        home: 'a household item', vehicle: 'a vehicle', toy: 'a toy', tech: 'a tech gadget',
-        clothing: 'something you wear', food: 'a food', animal: 'an animal', bug: 'a bug/critter',
-        plant: 'a plant', sky: 'something in the sky/space', nature: 'something in nature',
-        music: 'a musical instrument'
-      };
-      const TAG_FRIENDLY = {
-        insect_6legs: 'an insect (6 legs)', arachnid_8legs: 'an arachnid (8 legs)', mammal: 'a mammal',
-        reptile: 'a reptile', bird: 'a bird', aquatic: 'a water creature', cuts: 'used for cutting',
-        measures: 'used for measuring', writes: 'used for writing', fastens: 'a fastener',
-        heats: 'used for heat', cools: 'used for cooling', cleans: 'used for cleaning',
-        carries_liquid: 'a liquid container', has_wheels: 'something with wheels', flies: 'something that flies',
-        swims_floats: 'something that swims/floats', wind_instrument: 'a wind instrument',
-        string_instrument: 'a string instrument', percussion: 'a percussion instrument',
-        weather: 'weather', space_object: 'from outer space', utensil: 'a kitchen utensil',
-        cookware: 'cookware', appliance: 'an appliance'
-      };
-      const oddDesc = oddTile
-        ? ((oddTile.tags || []).map(t => TAG_FRIENDLY[t]).find(Boolean) || DOM_FRIENDLY[oddTile.domain] || 'from a different group')
-        : 'from a different group';
-      $('conceptOdd').textContent = `⭐ Why ${LETTERS[q.correctIndex]} (${q.oddName}) is the odd one out: It is ${oddDesc}, so it does NOT match "${q.ruleLabel.replace(/^All 5 /i, '')}".`;
+      if (q.isAnalogy && q.analogy) {
+        $('conceptTag').textContent = `🔗 Picture Analogy (${q.skillName})`;
+        $('conceptRule').textContent = q.ruleLabel;
+        $('conceptOdd').textContent = `💡 ${q.analogy.why}`;
+      } else {
+        $('conceptTag').textContent = `🔎 The Secret Group (${q.skillName})`;
+        $('conceptRule').textContent = `${q.ruleLabel}!`;
+        const oddTile = q.tiles[q.correctIndex];
+        const DOM_FRIENDLY = {
+          tool: 'a tool', stationery: 'a writing/art item', kitchen: 'a kitchen item',
+          home: 'a household item', vehicle: 'a vehicle', toy: 'a toy', tech: 'a tech gadget',
+          clothing: 'something you wear', food: 'a food', animal: 'an animal', bug: 'a bug/critter',
+          plant: 'a plant', sky: 'something in the sky/space', nature: 'something in nature',
+          music: 'a musical instrument'
+        };
+        const TAG_FRIENDLY = {
+          insect_6legs: 'an insect (6 legs)', arachnid_8legs: 'an arachnid (8 legs)', mammal: 'a mammal',
+          reptile: 'a reptile', bird: 'a bird', aquatic: 'a water creature', cuts: 'used for cutting',
+          measures: 'used for measuring', writes: 'used for writing', fastens: 'a fastener',
+          heats: 'used for heat', cools: 'used for cooling', cleans: 'used for cleaning',
+          carries_liquid: 'a liquid container', has_wheels: 'something with wheels', flies: 'something that flies',
+          swims_floats: 'something that swims/floats', wind_instrument: 'a wind instrument',
+          string_instrument: 'a string instrument', percussion: 'a percussion instrument',
+          weather: 'weather', space_object: 'from outer space', utensil: 'a kitchen utensil',
+          cookware: 'cookware', appliance: 'an appliance'
+        };
+        const oddDesc = oddTile
+          ? ((oddTile.tags || []).map(t => TAG_FRIENDLY[t]).find(Boolean) || DOM_FRIENDLY[oddTile.domain] || 'from a different group')
+          : 'from a different group';
+        $('conceptOdd').textContent = `⭐ Why ${LETTERS[q.correctIndex]} (${q.oddName}) is the odd one out: It is ${oddDesc}, so it does NOT match "${q.ruleLabel.replace(/^All 5 /i, '')}".`;
+      }
       cBox.classList.add('show');
     } else {
       cBox.classList.remove('show');
