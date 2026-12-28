@@ -563,6 +563,145 @@
     touch-action: manipulation;
   }
   .tb-btn:hover { background: rgba(255,255,255,0.24); }
+
+  /* Midnight Academy dark-theme consistency */
+  html[data-theme="midnight"] .btn-outline,
+  html[data-theme="midnight"] select,
+  html[data-theme="midnight"] .sound-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .btn-outline:hover {
+    background: var(--surface-3);
+    border-color: var(--primary-border);
+  }
+  html[data-theme="midnight"] .pill.accent,
+  html[data-theme="midnight"] .mode-pill-tag {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  html[data-theme="midnight"] .num-matrix,
+  html[data-theme="midnight"] .domino-grid-3x3 {
+    background: #364970;
+    border: 1px solid #475569;
+  }
+  html[data-theme="midnight"] .strip-wrap {
+    background: var(--surface-2);
+    border-color: #475569;
+  }
+  html[data-theme="midnight"] .num-cell,
+  html[data-theme="midnight"] .strip-cell,
+  html[data-theme="midnight"] .domino-grid-cell,
+  html[data-theme="midnight"] .scale-box {
+    background: #FFFFFF;
+    color: #18181B;
+  }
+  html[data-theme="midnight"] .num-cell.missing,
+  html[data-theme="midnight"] .strip-cell.missing,
+  html[data-theme="midnight"] .domino-grid-cell.missing,
+  html[data-theme="midnight"] .scale-box.target {
+    background: #FEF9C3;
+    color: #1E3A8A;
+    border-color: #1D4ED8;
+  }
+  html[data-theme="midnight"] .choice-btn {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+  html[data-theme="midnight"] .choice-btn.selected {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+  html[data-theme="midnight"] .choice-btn.correct {
+    background: var(--emerald-bg);
+    border-color: var(--emerald);
+  }
+  html[data-theme="midnight"] .choice-btn.wrong {
+    background: var(--rose-bg);
+    border-color: var(--rose);
+  }
+  html[data-theme="midnight"] .choice-btn svg {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 4px;
+    width: 92%;
+  }
+  html[data-theme="midnight"] .choice-letter {
+    background: var(--surface-3);
+    color: var(--text-soft);
+  }
+  html[data-theme="midnight"] .breakdown-box {
+    background: var(--surface-2);
+    border-color: var(--primary-border);
+    color: var(--text);
+  }
+  html[data-theme="midnight"] .bd-title { color: var(--primary); }
+  html[data-theme="midnight"] .bd-step {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  html[data-theme="midnight"] .nav-dot {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .nav-dot.answered {
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary);
+  }
+  html[data-theme="midnight"] .nav-dot.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+  }
+  html[data-theme="midnight"] .pace-badge {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid var(--amber-border);
+  }
+  html[data-theme="midnight"] .stars-earned-box {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: var(--primary-border);
+  }
+  html[data-theme="midnight"] .upgrade-banner {
+    background: var(--emerald-bg);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+  html[data-theme="midnight"] .gift-unlock-banner {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: var(--amber);
+  }
+  html[data-theme="midnight"] .note-drawer {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .note-drawer input {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .btn-flag {
+    background: var(--surface-2);
+    color: var(--text-soft);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .btn-flag.saved {
+    background: var(--emerald-bg);
+    color: var(--emerald);
+    border-color: var(--emerald);
+  }
   .tb-btn.done { background: var(--yellow); color: var(--navy); }
 
   .hidden { display: none !important; }
@@ -574,7 +713,7 @@
 
 <header>
   <div class="hdr-left">
-    <a class="back-link" href="../index.html">← Hub</a>
+    <a class="back-link" href="../index.html">← Home</a>
     <div class="hdr-title">NGAT–Quantitative</div>
   </div>
   <div class="hdr-right">
@@ -601,7 +740,7 @@
   <!-- SETUP -->
   <section id="screenSetup" class="setup-card">
     <h1>NGAT–Quantitative Engine</h1>
-    <p>Zero-word visual math-logic puzzles: Number Matrices, Multi-Step Visual Balance Scales, Number-Shape Hybrids, and Domino Grids—with a built-in finger/mouse Scratchpad.</p>
+    <p>Zero-word visual math-logic puzzles: Number Matrices, Multi-Step Visual Balance Scales, Number-Shape Hybrids, Domino Grids, and Visual Fractions—with a built-in finger/mouse Scratchpad.</p>
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
         <span class="mode-pill-tag">Builds Exam Unlock</span>
@@ -691,7 +830,7 @@
     </div>
     <div class="summary-actions-primary">
       <button class="btn btn-primary" id="btnPlayAgain">Play Another Session</button>
-      <a class="btn btn-navy" href="../index.html" style="text-decoration:none;">Back to Hub</a>
+      <a class="btn btn-navy" href="../index.html" style="text-decoration:none;">Back to Home</a>
     </div>
     <div class="summary-actions-secondary">
       <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
@@ -733,7 +872,8 @@
     }
     if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
     if (!st.bestPaceByModule) st.bestPaceByModule = {};
-    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [] };
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [], bonusExamTickets: {} };
+    if (!st.gamify.bonusExamTickets) st.gamify.bonusExamTickets = {};
     if (!st.skills) st.skills = {};
     if (!Array.isArray(st.sessions)) st.sessions = [];
     if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
@@ -756,7 +896,7 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  function recordAttempt(skillId, ok, ms) {
+  function recordAttempt(skillId, ok, ms, isTeach = false) {
     const st = loadStore();
     const sk = st.skills[skillId];
     sk.attempts += 1;
@@ -771,11 +911,11 @@
       const w6 = sk.recent.slice(-6);
       const acc = w6.reduce((a, b) => a + b.ok, 0) / w6.length;
       const med = median(w6.map(x => x.ms));
-      const speedCap = sk.tier <= 2 ? 28000 : 35000;
+      const speedCap = sk.tier <= 2 ? 35000 : 35000;
       if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
         sk.tier += 1;
         sk.lastTierChangeAt = sk.attempts;
-      } else if (acc <= 0.45 && sk.tier > 1) {
+      } else if (!isTeach && acc <= 0.45 && sk.tier > 1) {
         sk.tier -= 1;
         sk.lastTierChangeAt = sk.attempts;
       }
@@ -801,11 +941,17 @@
 
   function getExamUnlockStatus(st) {
     const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
-    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam' && !s.daily).length;
     const bonus = (st.gamify && st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
     const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
     const intoNext = smartCount % 10;
     return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  function isDailyExamAlreadyDone() {
+    const st = loadStore();
+    const today = todayStr();
+    return st.sessions.some(s => s.module === MODULE_ID && s.mode === 'exam' && s.daily === true && s.date === today);
   }
 
   function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
@@ -826,9 +972,10 @@
     const validTimes = timesMs.filter(t => t > 0);
     const medMs = Math.round(median(validTimes));
     const avgMs = validTimes.length ? Math.round(validTimes.reduce((a, b) => a + b, 0) / validTimes.length) : 0;
+    const totalMs = validTimes.reduce((a, b) => a + b, 0);
 
     let beatBestPace = false;
-    if (total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+    if (mode !== 'teach' && total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
       const prevBest = st.bestPaceByModule[MODULE_ID];
       if (!prevBest || medMs < prevBest) {
         st.bestPaceByModule[MODULE_ID] = medMs;
@@ -836,23 +983,23 @@
       }
     }
 
-    const starsEarned = correct;
+    const starsEarned = correct + (total >= 5 && correct / total >= 0.8 ? 5 : 0) + (total >= 5 && correct === total ? 5 : 0);
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
 
     st.sessions.push({
-      id: 'qt_' + Date.now(),
+      id: 'qt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       ts: Date.now(),
       date: todayStr(),
       module: MODULE_ID,
       mode,
+      daily: Boolean(isDailyExam && mode === 'exam'),
       total,
       correct,
-      medianMs: medMs,
-      avgMs,
-      durationMs: validTimes.reduce((a, b) => a + b, 0),
+      medianMs: Math.round(medMs),
+      avgMs: Math.round(avgMs),
+      durationMs: Math.round(totalMs),
       bySkill
     });
-    if (st.sessions.length > 400) st.sessions.shift();
     saveStore(st);
 
     const u = getExamUnlockStatus(st);
@@ -862,7 +1009,7 @@
       starsEarned,
       totalStars: st.gamify.stars,
       examUnlock: u,
-      justUnlockedExam: mode === 'smart' && u.smartCount > 0 && u.smartCount % 10 === 0,
+      justUnlockedExam: mode === 'smart' && u.tickets > 0 && u.smartCount > 0 && u.smartCount % 10 === 0,
       parentEmail: st.gamify.parentEmail || ''
     };
   }
@@ -963,18 +1110,19 @@
     return a;
   }
 
-  function makeNumericOptions(correct, minVal = 1, spread = 8) {
+  function makeNumericOptions(correct, minVal = 1, spread = 8, exclude = []) {
+    const blocked = new Set(exclude);
     const set = new Set([correct]);
     const deltas = shuffle([-4, -3, -2, -1, 1, 2, 3, 4, 5, -5, 6, -6, 8, 10, -10]);
     for (const d of deltas) {
       if (set.size >= 5) break;
       const v = correct + d;
-      if (v >= minVal && !set.has(v)) set.add(v);
+      if (v >= minVal && !set.has(v) && !blocked.has(v)) set.add(v);
     }
     let bump = 1;
     while (set.size < 5) {
       const v = correct + bump++;
-      if (v >= minVal) set.add(v);
+      if (v >= minVal && !blocked.has(v)) set.add(v);
     }
     const arr = shuffle([...set]);
     return {
@@ -1058,16 +1206,20 @@
   }
 
   function drawPolygonNumberSVG(sides, innerNum, bottomVal, missingBottom = false) {
-    const cx = 50, cy = 44, r = 30;
+    const cx = 50;
+    const cy = sides === 3 ? 47 : 44;
+    const r = sides === 3 ? 33 : 30;
     const pts = [];
     for (let i = 0; i < sides; i++) {
       const a = (-90 + (360 / sides) * i) * Math.PI / 180;
       pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
     }
     const fillCol = sides === 3 ? '#FEF08A' : sides === 4 ? '#CCFBF1' : sides === 5 ? '#E0E7FF' : '#FDE68A';
+    const textY = sides === 3 ? 56 : 52;
+    const fontSize = sides === 3 ? 19 : 22;
     return `<svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg">
       <polygon points="${pts.join(' ')}" fill="${fillCol}" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-      <text x="50" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#1E293B" font-family="system-ui">${innerNum}</text>
+      <text x="50" y="${textY}" text-anchor="middle" font-size="${fontSize}" font-weight="900" fill="#1E293B" font-family="system-ui">${innerNum}</text>
       <rect x="20" y="82" width="60" height="26" rx="7" fill="${missingBottom ? '#FEFCE8' : '#1E293B'}" stroke="${missingBottom ? '#4F46E5' : '#1E293B'}" stroke-width="2" ${missingBottom ? 'stroke-dasharray="4 2"' : ''}/>
       <text x="50" y="101" text-anchor="middle" font-size="18" font-weight="900" fill="${missingBottom ? '#4F46E5' : '#FFFFFF'}" font-family="system-ui">${missingBottom ? '?' : bottomVal}</text>
     </svg>`;
@@ -1099,23 +1251,37 @@
   }
 
   // =========================================================================
-  // 3. ALL 6 QUANTITATIVE GENERATORS
+  // 3. ALL 7 QUANTITATIVE GENERATORS
   // =========================================================================
 
   // --- 1. Matrix Addition & Subtraction ---
   function genMatrixAddSub(tier) {
-    let grid, size, answer, steps;
+    let grid, size, answer, steps, exclude = [];
     if (tier === 1) {
-      // 2x2 simple +k across and +m down
+      // 3x2 matrix (2 complete clue rows + 1 target row) so +dx is mathematically unique
       size = 2;
-      const base = randInt(2, 9);
-      const dx = randInt(2, 6), dy = randInt(2, 6);
-      grid = [base, base + dx, base + dy, '?'];
-      answer = base + dx + dy;
+      let r0, r1, r2, dx;
+      for (let guard = 0; guard < 50; guard++) {
+        dx = randInt(2, 6);
+        r0 = randInt(2, 9);
+        r1 = randInt(2, 9);
+        r2 = randInt(2, 9);
+        if (r0 === r1 || r1 === r2 || r0 === r2) continue;
+        // Also ensure Row 0 alone does not match an integer multiplication rule
+        if ((r0 + dx) % r0 === 0) continue;
+        break;
+      }
+      grid = [r0, r0 + dx, r1, r1 + dx, r2, '?'];
+      answer = r2 + dx;
+      // Exclude any accidental multiplicative answer from distractors
+      if ((r0 + dx) % r0 === 0) {
+        const m = (r0 + dx) / r0;
+        if (r2 * m !== answer) exclude.push(r2 * m);
+      }
       steps = [
-        `Look across the top row: ${base} + ${dx} = ${base + dx}.`,
-        `Do the exact same thing on the bottom row!`,
-        `${base + dy} + ${dx} = ${answer}!`
+        `Look across Row 1: ${r0} + ${dx} = ${r0 + dx}.`,
+        `Row 2 confirms the rule: ${r1} + ${dx} = ${r1 + dx}!`,
+        `Now do Row 3: ${r2} + ${dx} = ${answer}!`
       ];
     } else if (tier === 2) {
       // 3x3 Col1 + Col2 = Col3
@@ -1132,6 +1298,7 @@
       steps = [
         `Add the first two numbers in each row to get the third!`,
         `Check Row 1: ${rows[0][0]} + ${rows[0][1]} = ${rows[0][2]}.`,
+        `Row 2 confirms the rule: ${rows[1][0]} + ${rows[1][1]} = ${rows[1][2]}.`,
         missCol === 2
           ? `Now Row 3: ${rows[2][0]} + ${rows[2][1]} = ${answer}!`
           : `Work backwards in Row 3: ${rows[2][2]} − ${rows[2][1 - missCol]} = ${answer}!`
@@ -1148,6 +1315,7 @@
       steps = [
         `Subtract the second number from the first in each row!`,
         `Check Row 1: ${rows[0][0]} − ${rows[0][1]} = ${rows[0][2]}.`,
+        `Row 2 confirms the rule: ${rows[1][0]} − ${rows[1][1]} = ${rows[1][2]}.`,
         `Now Row 3: ${rows[2][0]} − ${rows[2][1]} = ${answer}!`
       ];
     } else {
@@ -1164,6 +1332,7 @@
         steps = [
           `Two-step trick: DOUBLE the first number, then add the second!`,
           `Check Row 1: double ${rows[0][0]} is ${2 * rows[0][0]}, plus ${rows[0][1]} = ${rows[0][2]}.`,
+          `Row 2 confirms the rule: double ${rows[1][0]} is ${2 * rows[1][0]}, plus ${rows[1][1]} = ${rows[1][2]}.`,
           `Now Row 3: double ${rows[2][0]} is ${2 * rows[2][0]}, plus ${rows[2][1]} = ${answer}!`
         ];
       } else {
@@ -1177,26 +1346,37 @@
         steps = [
           `Add the first two numbers, then add ${k} extra!`,
           `Check Row 1: ${rows[0][0]} + ${rows[0][1]} + ${k} = ${rows[0][2]}.`,
+          `Row 2 confirms the rule: ${rows[1][0]} + ${rows[1][1]} + ${k} = ${rows[1][2]}.`,
           `Now Row 3: ${rows[2][0]} + ${rows[2][1]} + ${k} = ${answer}!`
         ];
       }
     }
-    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 1);
-    return { skillId: 'qt_matrix_addsub', skillName: 'Matrix Addition & Subtraction', type: 'matrix', size, grid, optionsHTML, correctIndex, steps };
+    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 1, 8, exclude);
+    return { skillId: 'qt_matrix_addsub', skillName: 'Matrix Addition & Subtraction', type: 'matrix', size, grid, optionsHTML, correctIndex, steps, _fp: `addsub:t${tier}:${grid.join(',')}` };
   }
 
   // --- 2. Matrix Multiplication & Doubling ---
   function genMatrixMult(tier) {
-    let grid, size, answer, steps;
+    let grid, size, answer, steps, exclude = [];
     if (tier <= 2) {
+      // 3x2 matrix (2 complete clue rows + 1 target row) so × mult is mathematically unique
       size = 2;
       const mult = tier === 1 ? 2 : pick([2, 3, 4]);
-      const a = randInt(2, 6), c = randInt(3, 8);
-      grid = [a, a * mult, c, '?'];
-      answer = c * mult;
+      let r0, r1, r2;
+      for (let guard = 0; guard < 50; guard++) {
+        r0 = randInt(2, 6);
+        r1 = randInt(2, 7);
+        r2 = randInt(3, 8);
+        if (r0 !== r1 && r1 !== r2 && r0 !== r2) break;
+      }
+      grid = [r0, r0 * mult, r1, r1 * mult, r2, '?'];
+      answer = r2 * mult;
+      const addDiff = r0 * mult - r0;
+      if (r2 + addDiff !== answer) exclude.push(r2 + addDiff);
       steps = [
-        `Going across, multiply by ${mult}: ${a} × ${mult} = ${a * mult}.`,
-        `Do the same on the bottom row: ${c} × ${mult} = ${answer}!`
+        `Going across Row 1, multiply by ${mult}: ${r0} × ${mult} = ${r0 * mult}.`,
+        `Row 2 confirms the rule: ${r1} × ${mult} = ${r1 * mult}!`,
+        `Now do Row 3: ${r2} × ${mult} = ${answer}!`
       ];
     } else if (tier === 3) {
       size = 3;
@@ -1212,12 +1392,13 @@
       steps = [
         `Multiply the first two numbers in each row to get the third!`,
         `Check Row 1: ${rows[0][0]} × ${rows[0][1]} = ${rows[0][2]}.`,
+        `Row 2 confirms the rule: ${rows[1][0]} × ${rows[1][1]} = ${rows[1][2]}.`,
         missCol === 2
           ? `Now Row 3: ${rows[2][0]} × ${rows[2][1]} = ${answer}!`
           : `Work backwards in Row 3: ${rows[2][0]} × ? = ${rows[2][2]} → ${answer}!`
       ];
     } else {
-      // Tier 4-5: (Col1 + Col2) * 2 = Col3
+      // Tier 4-5: (Col1 + Col2) * m = Col3
       size = 3;
       const m = tier === 5 ? pick([2, 3]) : 2;
       const rows = [0, 1, 2].map(() => {
@@ -1229,11 +1410,12 @@
       steps = [
         `Two-step trick: Add the first two numbers, then multiply by ${m}!`,
         `Check Row 1: (${rows[0][0]} + ${rows[0][1]}) × ${m} = ${rows[0][2]}.`,
+        `Row 2 confirms the rule: (${rows[1][0]} + ${rows[1][1]}) × ${m} = ${rows[1][2]}.`,
         `Now Row 3: (${rows[2][0]} + ${rows[2][1]}) × ${m} = ${answer}!`
       ];
     }
-    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 2);
-    return { skillId: 'qt_matrix_mult', skillName: 'Matrix Multiplication & Doubling', type: 'matrix', size, grid, optionsHTML, correctIndex, steps };
+    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 2, 8, exclude);
+    return { skillId: 'qt_matrix_mult', skillName: 'Matrix Multiplication & Doubling', type: 'matrix', size, grid, optionsHTML, correctIndex, steps, _fp: `mult:t${tier}:${grid.join(',')}` };
   }
 
   // --- 3. Constant Sums & Diagonal Symmetry ---
@@ -1257,8 +1439,8 @@
       const other2 = rows[2].filter((_, i) => i !== missCol);
       steps = [
         `Magic total! Every row adds up to ${targetSum}.`,
-        `Row 3 already has ${other2[0]} + ${other2[1]} = ${other2[0] + other2[1]}.`,
-        `We need ${answer} more to reach ${targetSum}!`
+        `Row 1: ${rows[0][0]} + ${rows[0][1]} + ${rows[0][2]} = ${targetSum}. Row 2 confirms the rule: ${rows[1][0]} + ${rows[1][1]} + ${rows[1][2]} = ${targetSum}.`,
+        `Row 3 already has ${other2[0]} + ${other2[1]} = ${other2[0] + other2[1]}, so we need ${answer} more!`
       ];
     } else {
       // 3x3 True Magic Square (scaled/shifted from Lo Shu)
@@ -1271,12 +1453,12 @@
       answer = sq[8];
       steps = [
         `Magic Square! Every row, column, and diagonal adds up to ${magicSum}.`,
-        `Row 3 already has ${sq[6]} + ${sq[7]} = ${sq[6] + sq[7]}.`,
-        `We need ${answer} more to reach ${magicSum}!`
+        `Row 1: ${sq[0]} + ${sq[1]} + ${sq[2]} = ${magicSum}. Row 2 confirms the rule: ${sq[3]} + ${sq[4]} + ${sq[5]} = ${magicSum}.`,
+        `Row 3 already has ${sq[6]} + ${sq[7]} = ${sq[6] + sq[7]}, so we need ${answer} more!`
       ];
     }
     const { optionsHTML, correctIndex } = makeNumericOptions(answer, 1);
-    return { skillId: 'qt_matrix_const', skillName: 'Constant Sums & Symmetry', type: 'matrix', size, grid, optionsHTML, correctIndex, steps };
+    return { skillId: 'qt_matrix_const', skillName: 'Constant Sums & Symmetry', type: 'matrix', size, grid, optionsHTML, correctIndex, steps, _fp: `const:${grid.join(',')}` };
   }
 
   // --- 4. Multi-Step Visual Balance Scales ---
@@ -1312,7 +1494,8 @@
           `Scale 1 shows: 1 ${LABELS[B]} weighs the same as ${bVal} ${LABELS[A]}s.`,
           `On Scale 2, trade the ${LABELS[B]} for ${bVal} ${LABELS[A]}s!`,
           `Add them up: ${bVal} + ${cExtra} = ${ansCount} ${LABELS[A]}s!`
-        ]
+        ],
+        _fp: `bal:t${tier}:${A}${B}${C}:${bVal}:${cExtra}`
       };
     }
 
@@ -1344,7 +1527,8 @@
         `Scale 2: 1 ${LABELS[B]} = ${bMult} × ${unitVal} = ${bVal}.`,
         `Scale 3: 1 ${LABELS[C]} = ${bVal} + ${k * unitVal} = ${cVal}.`,
         `Last scale: ${cVal} + ${askTwo ? bVal : unitVal} = ${answer}!`
-      ]
+      ],
+      _fp: `bal:t${tier}:${unitVal}:${bMult}:${k}:${askTwo}`
     };
   }
 
@@ -1354,18 +1538,27 @@
     const op = tier === 1 ? 'add' : tier <= 3 ? 'mult' : 'mult_plus';
     const k = op === 'mult_plus' ? randInt(1, 5) : 0;
 
-    const frames = [];
-    for (let i = 0; i < 4; i++) {
-      const sides = sidesPool[i];
-      const inner = tier === 1 ? randInt(2, 6) : randInt(2, 7);
-      const val = op === 'add' ? (sides + inner) : op === 'mult' ? (sides * inner) : (sides * inner + k);
-      frames.push({ sides, inner, val });
+    let frames = [];
+    for (let guard = 0; guard < 60; guard++) {
+      frames = [];
+      for (let i = 0; i < 4; i++) {
+        const sides = sidesPool[i];
+        const inner = tier === 1 ? randInt(2, 6) : randInt(2, 7);
+        const val = op === 'add' ? (sides + inner) : op === 'mult' ? (sides * inner) : (sides * inner + k);
+        frames.push({ sides, inner, val });
+      }
+      const d1 = frames[1].val - frames[0].val;
+      const d2 = frames[2].val - frames[1].val;
+      // Avoid accidental equal consecutive differences in the first 3 frames
+      if (d1 !== d2) break;
     }
     const last = frames[3];
     const answer = last.val;
+    const linearNext = frames[2].val + (frames[2].val - frames[1].val);
+    const exclude = linearNext !== answer ? [linearNext] : [];
 
     const stripSVGs = frames.map((f, i) => drawPolygonNumberSVG(f.sides, f.inner, f.val, i === 3));
-    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 2);
+    const { optionsHTML, correctIndex } = makeNumericOptions(answer, 2, 8, exclude);
 
     const ruleText = op === 'add'
       ? 'Count the sides of each shape, then ADD the number inside!'
@@ -1392,20 +1585,21 @@
       stripSVGs,
       optionsHTML,
       correctIndex,
-      steps: [ruleText, exText, ansText]
+      steps: [ruleText, exText, ansText],
+      _fp: `hyb:${op}:${k}:${frames.map(f => f.inner).join(',')}`
     };
   }
 
   // --- 6. Domino Dot Grids ---
   function genDomino(tier) {
-    let items, correctDom, steps, layout;
+    let items, correctDom, steps, layout, fp;
     if (tier <= 2) {
-      // 4-step domino strip: top +d1, bottom +d2
+      // 4-step domino strip: keep pips within standard 0–6 domino range
       layout = 'strip';
       const dTop = pick([1, 2]);
       const dBot = pick([1, -1]);
-      const startTop = dTop === 2 ? 1 : randInt(1, 3);
-      const startBot = dBot === -1 ? randInt(5, 7) : randInt(1, 3);
+      const startTop = dTop === 2 ? 0 : randInt(0, 3);
+      const startBot = dBot === -1 ? randInt(3, 6) : randInt(0, 3);
       items = [];
       for (let i = 0; i < 3; i++) items.push([startTop + i * dTop, startBot + i * dBot]);
       correctDom = [startTop + 3 * dTop, startBot + 3 * dBot];
@@ -1414,20 +1608,23 @@
         `Top dots go ${dTop > 0 ? 'up' : 'down'} by ${Math.abs(dTop)} each step → ${correctDom[0]} dots.`,
         `Bottom dots go ${dBot > 0 ? 'up' : 'down'} by ${Math.abs(dBot)} each step → ${correctDom[1]} dots.`
       ];
+      fp = `dom:strip:${startTop},${startBot},${dTop},${dBot}`;
     } else {
-      // 3x3 domino matrix: Col1 + Col2 = Col3 for top and bottom independently
+      // 3x3 domino matrix: Col1 + Col2 = Col3 using standard 0–6 pips
       layout = 'grid3x3';
       const rows = [0, 1, 2].map(() => {
-        const t1 = randInt(1, 4), t2 = randInt(1, 5);
-        const b1 = randInt(1, 4), b2 = randInt(1, 5);
+        const t1 = randInt(0, 3), t2 = randInt(1, 3);
+        const b1 = randInt(0, 3), b2 = randInt(1, 3);
         return [[t1, b1], [t2, b2], [t1 + t2, b1 + b2]];
       });
       items = [rows[0][0], rows[0][1], rows[0][2], rows[1][0], rows[1][1], rows[1][2], rows[2][0], rows[2][1]];
       correctDom = rows[2][2];
       steps = [
-        `Top halves add across each row: ${rows[2][0][0]} + ${rows[2][1][0]} = ${correctDom[0]} dots.`,
-        `Bottom halves add across each row: ${rows[2][0][1]} + ${rows[2][1][1]} = ${correctDom[1]} dots.`
+        `Add Row 1 across: top ${rows[0][0][0]}+${rows[0][1][0]}=${rows[0][2][0]}, bottom ${rows[0][0][1]}+${rows[0][1][1]}=${rows[0][2][1]}.`,
+        `Row 2 confirms the rule: top ${rows[1][0][0]}+${rows[1][1][0]}=${rows[1][2][0]}, bottom ${rows[1][0][1]}+${rows[1][1][1]}=${rows[1][2][1]}.`,
+        `Now Row 3: top ${rows[2][0][0]}+${rows[2][1][0]}=${correctDom[0]} dots, bottom ${rows[2][0][1]}+${rows[2][1][1]}=${correctDom[1]} dots.`
       ];
+      fp = `dom:grid:${items.map(d => d[0] + '' + d[1]).join(',')}`;
     }
 
     const sig = d => `${d[0]}:${d[1]}`;
@@ -1437,8 +1634,8 @@
     while (opts.length < 5 && guard < 100) {
       guard++;
       const cand = [
-        Math.max(1, Math.min(9, correctDom[0] + pick([-2, -1, 0, 1, 2]))),
-        Math.max(1, Math.min(9, correctDom[1] + pick([-2, -1, 0, 1, 2])))
+        Math.max(0, Math.min(6, correctDom[0] + pick([-2, -1, 0, 1, 2]))),
+        Math.max(0, Math.min(6, correctDom[1] + pick([-2, -1, 0, 1, 2])))
       ];
       if (!seen.has(sig(cand))) {
         seen.add(sig(cand));
@@ -1456,7 +1653,8 @@
       dominoSVGs: items.map(d => drawDominoSVG(d[0], d[1])),
       optionsHTML: shuffled.map(d => drawDominoSVG(d[0], d[1])),
       correctIndex,
-      steps
+      steps,
+      _fp: fp
     };
   }
 
@@ -1464,6 +1662,7 @@
   function drawFractionPieSVG(num, den, fillCol = '#0D9488') {
     let slices = '';
     const cx = 50, cy = 50, r = 38;
+    const sw = den > 8 ? '1.6' : '2.4';
     for (let i = 0; i < den; i++) {
       const a1 = (-90 + (360 / den) * i) * Math.PI / 180;
       const a2 = (-90 + (360 / den) * (i + 1)) * Math.PI / 180;
@@ -1471,35 +1670,50 @@
       const x2 = (cx + r * Math.cos(a2)).toFixed(1), y2 = (cy + r * Math.sin(a2)).toFixed(1);
       const large = (360 / den) > 180 ? 1 : 0;
       const fill = i < num ? fillCol : '#FFFFFF';
-      slices += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} Z" fill="${fill}" stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round"/>`;
+      slices += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} Z" fill="${fill}" stroke="#1E293B" stroke-width="${sw}" stroke-linejoin="round"/>`;
     }
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${slices}</svg>`;
   }
 
   function drawFractionBarSVG(num, den, fillCol = '#4F46E5') {
     const w = 84 / den;
+    const sw = den > 8 ? '1.5' : '2.2';
     let rects = '';
     for (let i = 0; i < den; i++) {
       const fill = i < num ? fillCol : '#FFFFFF';
-      rects += `<rect x="${(8 + i * w).toFixed(1)}" y="30" width="${w.toFixed(1)}" height="40" fill="${fill}" stroke="#1E293B" stroke-width="2.2"/>`;
+      rects += `<rect x="${(8 + i * w).toFixed(1)}" y="30" width="${w.toFixed(1)}" height="40" fill="${fill}" stroke="#1E293B" stroke-width="${sw}"/>`;
     }
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
   }
+
+  const FRACTION_EQ_PAIRS = [
+    { pN: 1, pD: 2, bN: 2, bD: 4, name: 'half (1/2 = 2/4)' },
+    { pN: 1, pD: 2, bN: 3, bD: 6, name: 'half (1/2 = 3/6)' },
+    { pN: 1, pD: 2, bN: 4, bD: 8, name: 'half (1/2 = 4/8)' },
+    { pN: 1, pD: 2, bN: 5, bD: 10, name: 'half (1/2 = 5/10)' },
+    { pN: 1, pD: 2, bN: 6, bD: 12, name: 'half (1/2 = 6/12)' },
+    { pN: 1, pD: 3, bN: 2, bD: 6, name: 'one-third (1/3 = 2/6)' },
+    { pN: 1, pD: 3, bN: 3, bD: 9, name: 'one-third (1/3 = 3/9)' },
+    { pN: 1, pD: 3, bN: 4, bD: 12, name: 'one-third (1/3 = 4/12)' },
+    { pN: 2, pD: 3, bN: 4, bD: 6, name: 'two-thirds (2/3 = 4/6)' },
+    { pN: 2, pD: 3, bN: 6, bD: 9, name: 'two-thirds (2/3 = 6/9)' },
+    { pN: 2, pD: 3, bN: 8, bD: 12, name: 'two-thirds (2/3 = 8/12)' },
+    { pN: 1, pD: 4, bN: 2, bD: 8, name: 'one-quarter (1/4 = 2/8)' },
+    { pN: 1, pD: 4, bN: 3, bD: 12, name: 'one-quarter (1/4 = 3/12)' },
+    { pN: 3, pD: 4, bN: 6, bD: 8, name: 'three-quarters (3/4 = 6/8)' },
+    { pN: 3, pD: 4, bN: 9, bD: 12, name: 'three-quarters (3/4 = 9/12)' },
+    { pN: 1, pD: 5, bN: 2, bD: 10, name: 'one-fifth (1/5 = 2/10)' },
+    { pN: 2, pD: 5, bN: 4, bD: 10, name: 'two-fifths (2/5 = 4/10)' },
+    { pN: 3, pD: 5, bN: 6, bD: 10, name: 'three-fifths (3/5 = 6/10)' },
+    { pN: 4, pD: 5, bN: 8, bD: 10, name: 'four-fifths (4/5 = 8/10)' },
+    { pN: 1, pD: 6, bN: 2, bD: 12, name: 'one-sixth (1/6 = 2/12)' }
+  ];
 
   function genFractions(tier) {
     const col = pick(['#0D9488', '#4F46E5', '#F59E0B']);
     if (tier <= 2) {
       // Equivalent Shaded Fraction: Shaded Pie = ? (match equivalent Shaded Bar!)
-      const pairs = [
-        { pN: 1, pD: 2, bN: 2, bD: 4, name: 'half (1/2 = 2/4)' },
-        { pN: 1, pD: 2, bN: 3, bD: 6, name: 'half (1/2 = 3/6)' },
-        { pN: 1, pD: 2, bN: 4, bD: 8, name: 'half (1/2 = 4/8)' },
-        { pN: 1, pD: 3, bN: 2, bD: 6, name: 'one-third (1/3 = 2/6)' },
-        { pN: 2, pD: 3, bN: 4, bD: 6, name: 'two-thirds (2/3 = 4/6)' },
-        { pN: 1, pD: 4, bN: 2, bD: 8, name: 'one-quarter (1/4 = 2/8)' },
-        { pN: 3, pD: 4, bN: 6, bD: 8, name: 'three-quarters (3/4 = 6/8)' }
-      ];
-      const chosen = pick(pairs);
+      const chosen = pick(FRACTION_EQ_PAIRS);
       const targetRatio = chosen.pN / chosen.pD;
       const optDefs = [{ n: chosen.bN, d: chosen.bD, ok: true }];
       const usedRatio = new Set([targetRatio.toFixed(4)]);
@@ -1510,7 +1724,7 @@
         if (!usedRatio.has(r)) { usedRatio.add(r); optDefs.push({ n, d: chosen.bD, ok: false }); }
       }
       // Fill remaining with different denominator non-equivalent bars if needed
-      const extraPool = [[1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [1, 8], [3, 8], [5, 8], [7, 8]];
+      const extraPool = [[1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6], [1, 8], [3, 8], [5, 8], [7, 8], [3, 10], [7, 10]];
       for (const [n, d] of shuffle(extraPool)) {
         if (optDefs.length >= 5) break;
         const r = (n / d).toFixed(4);
@@ -1529,7 +1743,8 @@
           `Look at how much of the circle is shaded: ${chosen.pN} out of ${chosen.pD} slices.`,
           `Find the bar with the EXACT same shaded amount: ${chosen.name}!`,
           `${chosen.bN} out of ${chosen.bD} bar pieces matches!`
-        ]
+        ],
+        _fp: `frac_eq:${chosen.pN}/${chosen.pD}=${chosen.bN}/${chosen.bD}`
       };
     }
 
@@ -1556,7 +1771,8 @@
         `Count the shaded slices in each circle (both are split into ${den} equal slices).`,
         `First circle has ${a} slice${a > 1 ? 's' : ''}; second circle has ${b} slice${b > 1 ? 's' : ''}.`,
         `Add them together: ${a} + ${b} = ${sum} out of ${den} shaded slices!`
-      ]
+      ],
+      _fp: `frac_add:${den}:${a}+${b}`
     };
   }
 
@@ -1587,19 +1803,27 @@
   let isDrawing = false;
   let penColor = '#1E293B';
 
+  let prevCssW = 0;
+  let prevCssH = 0;
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     const prev = document.createElement('canvas');
     prev.width = canvas.width;
     prev.height = canvas.height;
     if (canvas.width > 0 && canvas.height > 0) prev.getContext('2d').drawImage(canvas, 0, 0);
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.2;
-    if (prev.width > 0) ctx.drawImage(prev, 0, 0, window.innerWidth, window.innerHeight);
+    if (prev.width > 0 && prevCssW > 0 && prevCssH > 0) {
+      ctx.drawImage(prev, 0, 0, prevCssW, prevCssH);
+    }
+    prevCssW = w;
+    prevCssH = h;
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
@@ -1666,7 +1890,10 @@
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
-  const isDailyExam = params.get('daily') === '1';
+  let isDailyExam = params.get('daily') === '1';
+  if (isDailyExam && isDailyExamAlreadyDone()) {
+    isDailyExam = false;
+  }
   if (['smart', 'teach', 'exam'].includes(urlMode)) {
     mode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
@@ -1724,7 +1951,15 @@
       skillPlan = shuffle(skillPlan);
     }
 
-    questions = skillPlan.map(sid => generateQuestion(sid));
+    const usedFps = new Set();
+    questions = skillPlan.map(sid => {
+      let q = generateQuestion(sid);
+      for (let tries = 0; tries < 25 && q._fp && usedFps.has(q._fp); tries++) {
+        q = generateQuestion(sid);
+      }
+      if (q._fp) usedFps.add(q._fp);
+      return q;
+    });
     answers = Array(count).fill(null);
     timesMs = Array(count).fill(0);
     currentIndex = 0;
@@ -1970,7 +2205,7 @@
       renderQuestion();
     } else {
       timesMs[currentIndex] = elapsed;
-      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed);
+      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed, mode === 'teach');
       if (res.upgraded) sessionUpgrades.push(`${q.skillName}: Tier ${res.oldTier} → Tier ${res.tier}!`);
       if (idx === q.correctIndex) playChime('ok');
       renderQuestion();
@@ -1992,17 +2227,20 @@
 
   function finishSession() {
     clearInterval(examTimerId);
+    $('hdrTimer').classList.add('hidden');
     setScratchpad(false);
     clearScratchpad();
     if (!sessionSaved) {
       if (mode === 'exam') {
         recordExamTime();
         for (let i = 0; i < questions.length; i++) {
-          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 15000);
+          if (answers[i] === null) continue;
+          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 15000, false);
           if (r.upgraded) sessionUpgrades.push(`${questions[i].skillName}: Tier ${r.oldTier} → Tier ${r.tier}!`);
         }
       }
       const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades);
+      if (isDailyExam && mode === 'exam') isDailyExam = false;
       lastSummaryRes = res;
       sessionSaved = true;
 
@@ -2070,10 +2308,17 @@
     if (!inReview && mode === 'exam') recordExamTime();
     if (currentIndex < questions.length - 1) { currentIndex++; clearScratchpad(); renderQuestion(); }
   });
-  $('btnFinishExam').addEventListener('click', finishSession);
+  $('btnFinishExam').addEventListener('click', () => {
+    if (mode === 'exam' && !inReview) {
+      const unanswered = answers.filter(a => a === null).length;
+      if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Submit exam anyway?`)) return;
+    }
+    finishSession();
+  });
   $('btnReview').addEventListener('click', () => {
     inReview = true;
     currentIndex = 0;
+    $('hdrMode').textContent = 'Review';
     $('screenSummary').classList.add('hidden');
     $('screenPlay').classList.remove('hidden');
     renderQuestion();
@@ -2083,12 +2328,17 @@
     $('screenSummary').classList.remove('hidden');
   });
   $('btnPlayAgain').addEventListener('click', () => {
+    $('hdrMode').textContent = 'Setup';
     $('screenSummary').classList.add('hidden');
     $('screenSetup').classList.remove('hidden');
     syncSetupUI();
   });
 
-  window.__NGAT_QT_TEST__ = { generateQuestion, QT_SKILLS };
+  if (urlMode !== 'exam' || isDailyExam || getExamUnlockStatus(loadStore()).tickets > 0) {
+    if (urlMode === 'smart' || urlSkill || isDailyExam) startSession();
+  }
+
+  window.__NGAT_QT_TEST__ = { generateQuestion, QT_SKILLS, FRACTION_EQ_PAIRS };
 })();
 </script>
 </body>

@@ -251,6 +251,7 @@
   }
   .feedback-banner.ok { display: inline-block; background: var(--emerald-bg); color: var(--emerald); }
   .feedback-banner.bad { display: inline-block; background: var(--rose-bg); color: var(--rose); }
+  .feedback-banner.skip { display: inline-block; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 
   /* Scratchpad */
   .scratch-panel {
@@ -325,8 +326,11 @@
     cursor: pointer;
     color: var(--text);
   }
+  .nav-dot.current { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+  .nav-dot.answered { background: var(--surface-3); border-color: var(--border-strong); color: var(--text); }
   .nav-dot.rev-ok { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
   .nav-dot.rev-bad { background: var(--rose-bg); border-color: var(--rose); color: var(--rose); }
+  .nav-dot.rev-skip { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
 
   /* Summary */
   .summary-card { padding: 28px; text-align: center; }
@@ -363,6 +367,11 @@
     font-size: 0.94rem;
     font-weight: 700;
   }
+  html[data-theme="midnight"] .exam-champ-banner {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.14) 0%, rgba(52, 211, 153, 0.14) 100%);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #FDE68A;
+  }
   #confettiCanvas {
     position: fixed;
     inset: 0;
@@ -382,7 +391,7 @@
 
 <header>
   <div class="hdr-left">
-    <a class="back-link" href="../index.html">← Hub</a>
+    <a class="back-link" href="../index.html">← Home</a>
     <div class="hdr-title">Mathematics</div>
   </div>
   <div class="hdr-right">
@@ -398,7 +407,7 @@
   <!-- SETUP SCREEN -->
   <section id="setupScreen" class="setup-card">
     <h1>Mathematics Practice</h1>
-    <p>Adaptive practice across 8 core math domains with step-by-step explanations and a built-in scratchpad.</p>
+    <p>Adaptive practice across 8 math domains — starting with Grade 3 core concepts (Tiers 1–2), bridging in Tier 3, and stretching into Grade 4 (Tiers 4–5) with step-by-step explanations and a built-in scratchpad.</p>
 
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
@@ -427,7 +436,7 @@
 
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <button class="btn btn-primary" id="btnStart">Start Practice</button>
-      <a class="btn btn-outline" href="../index.html">Back to Hub</a>
+      <a class="btn btn-outline" href="../index.html">Back to Home</a>
     </div>
   </section>
 
@@ -496,7 +505,8 @@
     <div class="summary-actions-primary">
       <button class="btn btn-primary" id="btnAgain">Practice Again</button>
       <button class="btn btn-outline" id="btnReview">Review Answers</button>
-      <a class="btn btn-outline" href="../index.html">Back to Hub</a>
+      <button class="btn btn-outline" id="btnBackSetup">Back to Setup</button>
+      <a class="btn btn-outline" href="../index.html">Back to Home</a>
     </div>
   </section>
 </main>
@@ -530,38 +540,190 @@
     return a;
   };
   const fmtNum = n => Number(n).toLocaleString('en-US');
+  const gcd = (a, b) => {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { [a, b] = [b, a % b]; }
+    return a || 1;
+  };
+  function fmtFraction(num, den, allowMixed = true) {
+    if (num === 0) return '0';
+    const g = gcd(num, den);
+    const n = num / g;
+    const d = den / g;
+    if (d === 1) return String(n);
+    if (allowMixed && n > d) {
+      const whole = Math.floor(n / d);
+      const rem = n % d;
+      return rem === 0 ? String(whole) : `${whole} ${rem}/${d}`;
+    }
+    return `${n}/${d}`;
+  }
 
-  // Always generate full 4th-grade level problems (infinite procedural bank)
-  function pickGrade() {
+  // Curriculum ramp: Grade 3 core (Tiers 1–2) → bridge (Tier 3) → Grade 4 stretch (Tiers 4–5)
+  function pickGrade(tier) {
+    if (tier <= 2) return 3;
+    if (tier === 3) return Math.random() < 0.5 ? 3 : 4;
     return 4;
   }
 
-  function makeNumericChoices(correctVal, candidates, formatter = String) {
-    const set = new Set([String(correctVal)]);
+  function makeUniqueChoices(correctStr, candidates, fallbackFn) {
+    const key = String(correctStr);
+    const set = new Set([key]);
+    const list = [key];
+    for (const c of shuffle(candidates)) {
+      if (list.length >= 4) break;
+      if (c === null || c === undefined) continue;
+      const s = String(c);
+      if (!s || s.includes('NaN') || s.includes('undefined')) continue;
+      if (!set.has(s)) {
+        set.add(s);
+        list.push(s);
+      }
+    }
+    let step = 1, guard = 0;
+    while (list.length < 4 && guard < 100) {
+      guard++;
+      const alt = fallbackFn ? fallbackFn(step) : `${key} (${step})`;
+      const s = String(alt);
+      if (alt !== null && alt !== undefined && s && !s.includes('NaN') && !s.includes('undefined') && !set.has(s)) {
+        set.add(s);
+        list.push(s);
+      }
+      step++;
+    }
+    const shuffled = shuffle(list);
+    return {
+      choices: shuffled,
+      correctIdx: shuffled.indexOf(key)
+    };
+  }
+
+  function makeUniqueFractionChoices(correctNum, correctDen, correctStr, candidates, fallbackFn) {
+    const correctVal = correctNum / correctDen;
+    const seenStr = new Set([correctStr]);
+    const seenVal = [correctVal];
+    const list = [correctStr];
+    const tryAdd = (num, den, str) => {
+      if (list.length >= 4) return false;
+      if (!str || str.includes('NaN') || str.includes('undefined') || den <= 0 || num <= 0) return false;
+      const val = num / den;
+      if (seenStr.has(str)) return false;
+      if (seenVal.some(v => Math.abs(v - val) < 1e-9)) return false;
+      seenStr.add(str);
+      seenVal.push(val);
+      list.push(str);
+      return true;
+    };
+    for (const c of shuffle(candidates)) {
+      if (c) tryAdd(c.num, c.den, c.str);
+    }
+    let k = 1, guard = 0;
+    while (list.length < 4 && guard < 100) {
+      guard++;
+      const fb = fallbackFn(k++);
+      if (fb) tryAdd(fb.num, fb.den, fb.str);
+    }
+    const shuffled = shuffle(list);
+    return {
+      choices: shuffled,
+      correctIdx: shuffled.indexOf(correctStr)
+    };
+  }
+
+  function makeNumericChoices(correctVal, candidates, formatter = String, opts = {}) {
+    const min = opts.min !== undefined ? opts.min : -Infinity;
+    const stepBase = opts.step || 1;
+    const correctStr = formatter(correctVal);
+    const set = new Set([correctStr]);
     const list = [correctVal];
     for (const c of shuffle(candidates)) {
       if (list.length >= 4) break;
-      const key = String(c);
-      if (!set.has(key) && c !== null && c !== undefined && !Number.isNaN(c)) {
-        set.add(key);
+      if (c === null || c === undefined || Number.isNaN(c) || c < min) continue;
+      const f = formatter(c);
+      if (!set.has(f)) {
+        set.add(f);
         list.push(c);
       }
     }
-    let bump = 1;
-    while (list.length < 4) {
-      const alt = Number(correctVal) + bump;
-      if (!set.has(String(alt))) { set.add(String(alt)); list.push(alt); }
+    let bump = 1, guard = 0;
+    while (list.length < 4 && guard < 200) {
+      guard++;
+      const alt = Number(correctVal) + bump * stepBase;
+      if (alt >= min) {
+        const f = formatter(alt);
+        if (!set.has(f)) { set.add(f); list.push(alt); }
+      }
       bump = bump > 0 ? -bump : -bump + 1;
     }
     const shuffled = shuffle(list);
     return {
       choices: shuffled.map(formatter),
-      correctIdx: shuffled.findIndex(x => String(x) === String(correctVal))
+      correctIdx: shuffled.findIndex(x => formatter(x) === correctStr)
     };
   }
 
+  function makeAngleSvg(deg, showLabel = true) {
+    const cx = 120, cy = 88, r = 72, ar = 26;
+    const rad = (deg * Math.PI) / 180;
+    const x2 = cx + r * Math.cos(rad);
+    const y2 = cy - r * Math.sin(rad);
+    const ax2 = cx + ar * Math.cos(rad);
+    const ay2 = cy - ar * Math.sin(rad);
+    const midRad = rad / 2;
+    const lx = cx + (ar + 22) * Math.cos(midRad);
+    const ly = cy - (ar + 22) * Math.sin(midRad) + 4;
+    const arrow = (x, y, angDeg) => {
+      const a = (angDeg * Math.PI) / 180;
+      const bx1 = x - 8 * Math.cos(a - 0.4), by1 = y + 8 * Math.sin(a - 0.4);
+      const bx2 = x - 8 * Math.cos(a + 0.4), by2 = y + 8 * Math.sin(a + 0.4);
+      return `<polygon points="${x.toFixed(1)},${y.toFixed(1)} ${bx1.toFixed(1)},${by1.toFixed(1)} ${bx2.toFixed(1)},${by2.toFixed(1)}" fill="var(--primary)"/>`;
+    };
+    const marker = deg === 90
+      ? `<path d="M ${cx + 18} ${cy} L ${cx + 18} ${cy - 18} L ${cx} ${cy - 18}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`
+      : `<path d="M ${cx + ar} ${cy} A ${ar} ${ar} 0 0 0 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+    const label = showLabel
+      ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${deg}°</text>`
+      : '';
+    return `<svg width="240" height="114" viewBox="0 0 240 114" role="img" aria-label="${deg} degree angle">
+      <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+      ${arrow(cx + r + 3, cy, 0)}
+      <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+      ${arrow(x2 + 3 * Math.cos(rad), y2 - 3 * Math.sin(rad), deg)}
+      ${marker}
+      <circle cx="${cx}" cy="${cy}" r="3.8" fill="var(--text)"/>
+      ${label}
+    </svg>`;
+  }
+
+  function makeAdjacentAngleSvg(total, part) {
+    const cx = 120, cy = 88, r = 74, ar = 28;
+    const radP = (part * Math.PI) / 180;
+    const radT = (total * Math.PI) / 180;
+    const px = cx + r * Math.cos(radP), py = cy - r * Math.sin(radP);
+    const tx = cx + r * Math.cos(radT), ty = cy - r * Math.sin(radT);
+    const apx = cx + ar * Math.cos(radP), apy = cy - ar * Math.sin(radP);
+    const atx = cx + ar * Math.cos(radT), aty = cy - ar * Math.sin(radT);
+    const mid1 = radP / 2, mid2 = (radP + radT) / 2;
+    const l1x = cx + (ar + 24) * Math.cos(mid1), l1y = cy - (ar + 24) * Math.sin(mid1) + 4;
+    const l2x = cx + (ar + 24) * Math.cos(mid2), l2y = cy - (ar + 24) * Math.sin(mid2) + 4;
+    const totalMarker = total === 90
+      ? `<path d="M ${cx + 16} ${cy} L ${cx + 16} ${cy - 16} L ${cx} ${cy - 16}" fill="none" stroke="var(--muted)" stroke-width="1.6"/>`
+      : '';
+    return `<svg width="240" height="114" viewBox="0 0 240 114" role="img" aria-label="Adjacent angles totaling ${total} degrees">
+      <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${cy}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 3"/>
+      ${totalMarker}
+      <path d="M ${cx + ar} ${cy} A ${ar} ${ar} 0 0 0 ${apx.toFixed(1)} ${apy.toFixed(1)}" fill="none" stroke="var(--primary)" stroke-width="2"/>
+      <path d="M ${apx.toFixed(1)} ${apy.toFixed(1)} A ${ar} ${ar} 0 0 0 ${atx.toFixed(1)} ${aty.toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="${cx}" cy="${cy}" r="3.6" fill="var(--text)"/>
+      <text x="${l1x.toFixed(1)}" y="${l1y.toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">${part}°</text>
+      <text x="${l2x.toFixed(1)}" y="${l2y.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">?</text>
+    </svg>`;
+  }
+
   // =========================================================================
-  // QUESTION GENERATORS (8 Domains · 30% Grade 3 / 70% Grade 4)
+  // QUESTION GENERATORS (8 Domains · Grade 3 Core → Grade 4 Stretch)
   // =========================================================================
 
   function genPlaceValue(tier) {
@@ -571,20 +733,23 @@
         const n = rand(120, 985);
         const place = Math.random() < 0.5 ? 10 : 100;
         const ans = Math.round(n / place) * place;
+        const checkDigit = place === 10 ? (n % 10) : Math.floor((n % 100) / 10);
+        const checkName = place === 10 ? 'ones' : 'tens';
+        const dir = checkDigit >= 5 ? '5 or more, so round up' : 'less than 5, so round down';
         const { choices, correctIdx } = makeNumericChoices(ans, [
           ans + place, ans - place, Math.floor(n / place) * place, Math.ceil(n / place) * place,
           Math.round(n / (place === 10 ? 100 : 10)) * (place === 10 ? 100 : 10)
-        ], fmtNum);
+        ], fmtNum, { min: 0, step: place });
         return {
           grade, prompt: `Round ${fmtNum(n)} to the nearest ${place}.`,
           choices, correctIdx,
-          explain: `Look at the digit to the right of the ${place}s place in ${fmtNum(n)}. Since we round to the nearest ${place}, ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
+          explain: `Look at the ${checkName} digit (${checkDigit}) right after the ${place}s place. Since ${checkDigit} is ${dir}, ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
         };
       } else {
         const th = rand(1, 9), h = rand(0, 9), t = rand(1, 9), o = rand(1, 9);
         const n = th * 1000 + h * 100 + t * 10 + o;
         const ans = h * 100;
-        const { choices, correctIdx } = makeNumericChoices(ans, [h, h * 10, h * 1000, t * 100], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [h, h * 10, h * 1000, t * 100, (h || 1) * 10], fmtNum, { min: 0, step: 100 });
         return {
           grade, prompt: `What is the value of the digit ${h} in the number ${fmtNum(n)}?`,
           choices, correctIdx,
@@ -595,16 +760,19 @@
       const subtype = rand(1, 3);
       if (subtype === 1) {
         // Rounding to nearest 1,000 or 10,000
-        const place = tier >= 3 ? 10000 : 1000;
+        const place = tier >= 4 ? 10000 : 1000;
         const n = place === 1000 ? rand(12400, 98600) : rand(124000, 886000);
         const ans = Math.round(n / place) * place;
+        const checkDigit = place === 1000 ? Math.floor((n % 1000) / 100) : Math.floor((n % 10000) / 1000);
+        const checkName = place === 1000 ? 'hundreds' : 'thousands';
+        const dir = checkDigit >= 5 ? '5 or more, so round up' : 'less than 5, so round down';
         const { choices, correctIdx } = makeNumericChoices(ans, [
           ans + place, ans - place, Math.floor(n / place) * place, Math.ceil(n / place) * place
-        ], fmtNum);
+        ], fmtNum, { min: 0, step: place });
         return {
           grade, prompt: `Round ${fmtNum(n)} to the nearest ${fmtNum(place)}.`,
           choices, correctIdx,
-          explain: `Check the digit right after the ${fmtNum(place)}s place. If it is 5 or more, round up; otherwise round down. ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
+          explain: `Check the ${checkName} digit (${checkDigit}) right after the ${fmtNum(place)}s place. Since ${checkDigit} is ${dir}, ${fmtNum(n)} rounds to ${fmtNum(ans)}.`
         };
       } else if (subtype === 2) {
         // 10 times as much relationship (classic Grade 4 CCSS 4.NBT.A.1)
@@ -612,7 +780,7 @@
         const mult = pick([10, 100]);
         const small = d * (mult === 10 ? 100 : 10);
         const big = small * mult;
-        const { choices, correctIdx } = makeNumericChoices(mult, [mult * 10, mult / 10, 2, 5], x => `${x} times as great`);
+        const { choices, correctIdx } = makeNumericChoices(mult, [mult * 10, mult === 10 ? 1000 : 10, 20, 5], x => `${x} times as great`, { min: 2, step: 10 });
         return {
           grade, prompt: `How does the value of the digit ${d} in ${fmtNum(big)} compare to the value of the digit ${d} in ${fmtNum(small)}?`,
           choices, correctIdx,
@@ -628,9 +796,13 @@
         parts.push(fmtNum(th * 1000));
         if (h) parts.push(fmtNum(h * 100));
         parts.push(String(o));
+        const noZero = Number(String(ans).replace('0', '')) || ans + 100;
+        const shiftRight = ht * 10000 + tt * 1000 + th * 100 + h * 10 + o;
+        const swapH = ht * 100000 + tt * 10000 + th * 1000 + o * 100 + h;
+        const swapT = ht * 100000 + th * 10000 + tt * 1000 + h * 100 + o;
         const { choices, correctIdx } = makeNumericChoices(ans, [
-          ans + 10, ans - 10 + 100, ht * 100000 + th * 10000 + tt * 1000 + h * 100 + o, ans + 90
-        ], fmtNum);
+          noZero, shiftRight, swapH, swapT, ans + 100, ans + 1000, ans - 100
+        ], fmtNum, { min: 1, step: 100 });
         return {
           grade, prompt: `Write this number in standard form: ${parts.join(' + ')}`,
           choices, correctIdx,
@@ -647,26 +819,26 @@
       const a = rand(235, 789), b = rand(148, 567);
       if (isAdd) {
         const ans = a + b;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans - 10, ans + 10, ans - 100, ans + 100, ans - 1], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans - 10, ans + 10, ans - 100, ans + 100, ans - 1], fmtNum, { min: 1 });
         return { grade, prompt: `Compute: ${fmtNum(a)} + ${fmtNum(b)} = ?`, choices, correctIdx, explain: `Add ones, tens, and hundreds with regrouping: ${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.` };
       } else {
         const hi = Math.max(a, b) + 120, lo = Math.min(a, b);
         const ans = hi - lo;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + 100, ans - 100, ans + 2], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + 100, ans - 100, ans + 2], fmtNum, { min: 1 });
         return { grade, prompt: `Compute: ${fmtNum(hi)} − ${fmtNum(lo)} = ?`, choices, correctIdx, explain: `Subtract place by place, borrowing when needed: ${fmtNum(hi)} − ${fmtNum(lo)} = ${fmtNum(ans)}.` };
       }
     } else {
       if (isAdd) {
         const a = rand(12450, 68940), b = rand(4375, 29875);
         const ans = a + b;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans - 10, ans + 10], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans - 10, ans + 10], fmtNum, { min: 1 });
         return { grade, prompt: `Find the sum: ${fmtNum(a)} + ${fmtNum(b)} = ?`, choices, correctIdx, explain: `Align place values and regroup from right to left: ${fmtNum(a)} + ${fmtNum(b)} = ${fmtNum(ans)}.` };
       } else {
         // Subtract across zeros for Grade 4 rigor
         const hi = rand(4, 9) * 10000 + rand(0, 2) * 100 + rand(0, 9);
         const lo = rand(12345, hi - 2500);
         const ans = hi - lo;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans + 10, ans - 10], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + 1000, ans + 10, ans - 10], fmtNum, { min: 1 });
         return { grade, prompt: `Find the difference: ${fmtNum(hi)} − ${fmtNum(lo)} = ?`, choices, correctIdx, explain: `Carefully regroup across zeros: ${fmtNum(hi)} − ${fmtNum(lo)} = ${fmtNum(ans)}. Check by adding ${fmtNum(ans)} + ${fmtNum(lo)} = ${fmtNum(hi)}.` };
       }
     }
@@ -678,11 +850,11 @@
       if (Math.random() < 0.55) {
         const a = rand(6, 12), b = rand(4, 12);
         const ans = a * b;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + a, ans - a, ans + b, ans - b, a + b], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + a, ans - a, ans + b, ans - b, a + b], fmtNum, { min: 1 });
         return { grade, prompt: `What is ${a} × ${b}?`, choices, correctIdx, explain: `${a} groups of ${b} equals ${ans}.` };
       } else {
         const b = rand(4, 9), q = rand(5, 12), a = b * q;
-        const { choices, correctIdx } = makeNumericChoices(q, [q + 1, q - 1, q + 2, b], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(q, [q + 1, q - 1, q + 2, b], fmtNum, { min: 1 });
         return { grade, prompt: `What is ${a} ÷ ${b}?`, choices, correctIdx, explain: `Since ${b} × ${q} = ${a}, we know ${a} ÷ ${b} = ${q}.` };
       }
     } else {
@@ -691,17 +863,22 @@
         // 2-digit x 2-digit
         const a = rand(14, 48), b = rand(12, 34);
         const ans = a * b;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + a, ans - b, (a + 1) * b], fmtNum);
+        const tens = Math.floor(b / 10) * 10;
+        const ones = b % 10;
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, ans + a, ans - b, (a + 1) * b], fmtNum, { min: 1 });
+        const explain = ones === 0
+          ? `Multiply ${a} by ${b / 10} to get ${fmtNum(a * (b / 10))}, then multiply by 10: ${fmtNum(ans)}.`
+          : `Break ${b} into ${tens} + ${ones}: (${a} × ${tens}) + (${a} × ${ones}) = ${fmtNum(a * tens)} + ${fmtNum(a * ones)} = ${fmtNum(ans)}.`;
         return {
           grade, prompt: `Multiply: ${a} × ${b} = ?`,
           choices, correctIdx,
-          explain: `Break ${b} into ${Math.floor(b/10)*10} + ${b%10}: (${a} × ${Math.floor(b/10)*10}) + (${a} × ${b%10}) = ${fmtNum(a * Math.floor(b/10)*10)} + ${fmtNum(a * (b%10))} = ${fmtNum(ans)}.`
+          explain
         };
       } else if (subtype === 5) {
         // 4-digit x 1-digit
         const a = rand(1240, 4895), b = rand(3, 9);
         const ans = a * b;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + b, ans - 10, a * (b - 1)], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 100, ans - 100, ans + b, ans - 10, a * (b - 1)], fmtNum, { min: 1 });
         return {
           grade, prompt: `Multiply: ${fmtNum(a)} × ${b} = ?`,
           choices, correctIdx,
@@ -712,10 +889,13 @@
         const d = rand(4, 9), q = rand(13, 35), r = rand(1, d - 1);
         const n = d * q + r;
         const ans = `${q} R ${r}`;
-        const opts = shuffle([ans, `${q} R ${r === 1 ? 2 : r - 1}`, `${q - 1} R ${r}`, `${q + 1} R ${r}`]);
+        const altR = r === 1 ? 2 : r - 1;
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          `${q} R ${altR}`, `${q - 1} R ${r}`, `${q + 1} R ${r}`, `${q} R ${Math.min(d - 1, r + 1)}`
+        ], k => `${q + k} R ${r}`);
         return {
           grade, prompt: `Divide: ${n} ÷ ${d} = ?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
+          choices, correctIdx,
           explain: `${d} × ${q} = ${d * q}, and ${n} − ${d * q} = ${r} left over. So ${n} ÷ ${d} = ${q} R ${r}.`
         };
       } else if (subtype === 3) {
@@ -751,18 +931,22 @@
       const den = pick([4, 6, 8]);
       const num = rand(1, den - 1);
       const bars = Array.from({ length: den }, (_, i) =>
-        `<rect x="${12 + i * (216 / den)}" y="14" width="${(216 / den) - 2}" height="36" rx="4" fill="${i < num ? '#3730A3' : '#FFFFFF'}" stroke="#18181B" stroke-width="1.8"/>`
+        `<rect x="${12 + i * (216 / den)}" y="14" width="${(216 / den) - 2}" height="36" rx="4" fill="${i < num ? 'var(--primary)' : 'var(--surface)'}" stroke="var(--text)" stroke-width="1.8"/>`
       ).join('');
-      const visual = `<svg width="240" height="64" viewBox="0 0 240 64">${bars}</svg>`;
+      const visual = `<svg width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Fraction bar with ${num} of ${den} parts shaded">${bars}</svg>`;
       const ans = `${num}/${den}`;
-      const cands = [`${den - num}/${den}`, `${num}/${den + 1}`, `${Math.min(den, num + 1)}/${den}`, `${Math.max(1, num - 1)}/${den}`];
-      const uniq = [ans];
-      for (const c of shuffle(cands)) if (!uniq.includes(c) && uniq.length < 4) uniq.push(c);
-      const opts = shuffle(uniq);
+      const { choices, correctIdx } = makeUniqueFractionChoices(num, den, ans, [
+        { num: den - num, den, str: `${den - num}/${den}` },
+        { num, den: den + 1, str: `${num}/${den + 1}` },
+        { num: Math.min(den, num + 1), den, str: `${Math.min(den, num + 1)}/${den}` },
+        { num: Math.max(1, num - 1), den, str: `${Math.max(1, num - 1)}/${den}` },
+        { num: num + 1, den: den + 1, str: `${num + 1}/${den + 1}` },
+        { num: den, den: num, str: `${den}/${num}` }
+      ], k => ({ num: num + k, den: den + 2, str: `${num + k}/${den + 2}` }));
       return {
         grade, prompt: `What fraction of the bar is shaded?`, visual,
-        choices: opts, correctIdx: opts.indexOf(ans),
-        explain: `The bar is split into ${den} equal parts and ${num} parts are shaded, which is ${num}/${den}.`
+        choices, correctIdx,
+        explain: `The bar is split into ${den} equal parts and ${num} ${num === 1 ? 'part is' : 'parts are'} shaded, which is ${num}/${den}.`
       };
     } else {
       const subtype = rand(1, 4);
@@ -777,10 +961,10 @@
           ['2/5', '4/10', '2/5 = 4/10', 'Multiply 2/5 by 2/2 to get 4/10 — they are equivalent.']
         ];
         const [f1, f2, ans, why] = pick(pairs);
-        const opts = shuffle([`${f1} > ${f2}`, `${f1} < ${f2}`, `${f1} = ${f2}`, `Cannot be compared`]);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [`${f1} > ${f2}`, `${f1} < ${f2}`, `${f1} = ${f2}`, `Cannot be compared`]);
         return {
           grade, prompt: `Which comparison between ${f1} and ${f2} is TRUE?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
+          choices, correctIdx,
           explain: why
         };
       }
@@ -789,31 +973,41 @@
         const [n, d] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5]]);
         const k = rand(2, 4);
         const ans = `${n * k}/${d * k}`;
-        const cands = [`${n * k + 1}/${d * k}`, `${n * k}/${d * k + 1}`, `${n + k}/${d + k}`, `${Math.max(1, n * k - 1)}/${d * k}`];
-        const uniq = [ans];
-        for (const c of shuffle(cands)) if (!uniq.includes(c) && uniq.length < 4) uniq.push(c);
-        const opts = shuffle(uniq);
+        const { choices, correctIdx } = makeUniqueFractionChoices(n * k, d * k, ans, [
+          { num: n * k + 1, den: d * k, str: `${n * k + 1}/${d * k}` },
+          { num: n * k, den: d * k + 1, str: `${n * k}/${d * k + 1}` },
+          { num: n + k, den: d + k, str: `${n + k}/${d + k}` },
+          { num: Math.max(1, n * k - 1), den: d * k, str: `${Math.max(1, n * k - 1)}/${d * k}` }
+        ], s => ({ num: n * k + s + 1, den: d * k + 1, str: `${n * k + s + 1}/${d * k + 1}` }));
         return {
           grade, prompt: `Which fraction is equivalent to ${n}/${d}?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
+          choices, correctIdx,
           explain: `Multiply both numerator and denominator by ${k}: (${n} × ${k}) / (${d} × ${k}) = ${ans}.`
         };
       } else if (subtype === 2) {
-        // Add fractions with like denominators -> simplify or mixed number
+        // Add fractions with like denominators -> simplify / mixed number
         const d = pick([6, 8, 10, 12]);
         const a = rand(2, d - 2), b = rand(2, d - 1);
         const sum = a + b;
-        const ans = sum > d ? `1 ${sum - d}/${d}` : sum === d ? '1' : `${sum}/${d}`;
-        const opts = shuffle([
-          ans,
-          `${sum}/${d * 2}`,
-          sum > d ? `1 ${Math.max(1, sum - d - 1)}/${d}` : `${Math.max(1, sum - 1)}/${d}`,
-          sum > d ? `2 ${sum - d}/${d}` : `${sum + 1}/${d}`
-        ]);
+        const g = gcd(sum, d);
+        const ans = fmtFraction(sum, d, true);
+        const { choices, correctIdx } = makeUniqueFractionChoices(sum, d, ans, [
+          { num: sum, den: d * 2, str: `${sum}/${d * 2}` },
+          { num: Math.max(1, sum - 1), den: d, str: fmtFraction(Math.max(1, sum - 1), d, true) },
+          { num: sum + 1, den: d, str: fmtFraction(sum + 1, d, true) },
+          { num: sum + d, den: d, str: fmtFraction(sum + d, d, true) },
+          { num: Math.max(1, sum - 2), den: d, str: fmtFraction(Math.max(1, sum - 2), d, true) }
+        ], s => ({ num: sum + s + 1, den: d, str: fmtFraction(sum + s + 1, d, true) }));
+        const raw = `${sum}/${d}`;
+        const simpNote = ans === raw
+          ? ''
+          : (g > 1 && sum !== d
+            ? ` = ${sum / g}/${d / g}${sum > d ? ` = ${ans}` : ''}`
+            : ` = ${ans}`);
         return {
-          grade, prompt: `Add the fractions: ${a}/${d} + ${b}/${d} = ?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
-          explain: `Keep the same denominator (${d}) and add the numerators: ${a} + ${b} = ${sum}, giving ${sum}/${d}${sum > d ? ` = 1 ${sum - d}/${d}` : sum === d ? ' = 1' : ''}.`
+          grade, prompt: `Add the fractions (simplify if possible): ${a}/${d} + ${b}/${d} = ?`,
+          choices, correctIdx,
+          explain: `Keep the same denominator (${d}) and add the numerators: ${a} + ${b} = ${sum}, giving ${raw}${simpNote}${g > 1 && sum !== d ? ` (divide top and bottom by ${g})` : ''}.`
         };
       } else {
         // Multiply fraction by whole number (Grade 4 CCSS 4.NF.B.4)
@@ -821,12 +1015,22 @@
         const d = pick([5, 6, 8, 10]);
         const n = rand(1, 3);
         const top = w * n;
-        const ans = `${top}/${d}`;
-        const opts = shuffle([ans, `${top}/${d * w}`, `${w + n}/${d}`, `${top + 1}/${d}`]);
+        const g = gcd(top, d);
+        const ans = fmtFraction(top, d, true);
+        const { choices, correctIdx } = makeUniqueFractionChoices(top, d, ans, [
+          { num: top, den: d * w, str: `${top}/${d * w}` },
+          { num: w + n, den: d, str: fmtFraction(w + n, d, true) },
+          { num: top + 1, den: d, str: fmtFraction(top + 1, d, true) },
+          { num: Math.max(1, top - 1), den: d, str: fmtFraction(Math.max(1, top - 1), d, true) },
+          { num: w, den: d, str: fmtFraction(w, d, true) },
+          { num: w + n, den: d + w, str: `${w + n}/${d + w}` }
+        ], s => ({ num: top + s + 1, den: d, str: fmtFraction(top + s + 1, d, true) }));
+        const raw = `${top}/${d}`;
+        const simpNote = ans === raw ? '' : ` = ${ans}${g > 1 && top !== d ? ` (simplified by dividing by ${g})` : ''}`;
         return {
-          grade, prompt: `Multiply: ${w} × ${n}/${d} = ?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
-          explain: `Multiply the whole number by the numerator and keep the denominator: (${w} × ${n}) / ${d} = ${ans}.`
+          grade, prompt: `Multiply (simplify if possible): ${w} × ${n}/${d} = ?`,
+          choices, correctIdx,
+          explain: `Multiply the whole number by the numerator and keep the denominator: (${w} × ${n}) / ${d} = ${raw}${simpNote}.`
         };
       }
     }
@@ -841,10 +1045,12 @@
       const totalCents = (dollars * 100 + cents) + (addD * 100 + addC);
       const fmtMoney = c => `$${(c / 100).toFixed(2)}`;
       const ans = fmtMoney(totalCents);
-      const opts = shuffle([ans, fmtMoney(totalCents + 25), fmtMoney(totalCents - 25), fmtMoney(totalCents + 100)]);
+      const { choices, correctIdx } = makeUniqueChoices(ans, [
+        fmtMoney(totalCents + 25), fmtMoney(totalCents - 25), fmtMoney(totalCents + 100), fmtMoney(totalCents + 50)
+      ], k => fmtMoney(totalCents + k * 75));
       return {
         grade, prompt: `Maya buys a book for ${fmtMoney(dollars * 100 + cents)} and a bookmark for ${fmtMoney(addD * 100 + addC)}. How much does she spend in total?`,
-        choices: opts, correctIdx: opts.indexOf(ans),
+        choices, correctIdx,
         explain: `Add the dollars and cents carefully: ${fmtMoney(dollars * 100 + cents)} + ${fmtMoney(addD * 100 + addC)} = ${ans}.`
       };
     } else {
@@ -854,10 +1060,16 @@
         const t = rand(2, 7), h = rand(11, 29);
         const total = t * 10 + h;
         const ans = (total / 100).toFixed(2);
-        const opts = shuffle([ans, `0.${t + h}`, ((t + h) / 100).toFixed(2), ((total + 10) / 100).toFixed(2)]);
+        const wrongConcat = `0.${t}${h}`;
+        const wrongAddNum = ((t + h) / 100).toFixed(2);
+        const wrongPlusTenth = ((total + 10) / 100).toFixed(2);
+        const wrongMinusTenth = ((total - 10) / 100).toFixed(2);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          wrongConcat, wrongAddNum, wrongPlusTenth, wrongMinusTenth
+        ], k => ((total + k * 5) / 100).toFixed(2));
         return {
           grade, prompt: `Write ${t}/10 + ${h}/100 as a decimal.`,
-          choices: opts, correctIdx: opts.indexOf(ans),
+          choices, correctIdx,
           explain: `Rewrite ${t}/10 as ${t * 10}/100. Then ${t * 10}/100 + ${h}/100 = ${total}/100 = ${ans}.`
         };
       } else if (subtype === 2) {
@@ -867,10 +1079,10 @@
         const close1 = `0.${a - 1}9`;
         const close2 = `0.0${a}`;
         const close3 = `0.${a - 1}5`;
-        const opts = shuffle([big, close1, close2, close3]);
+        const { choices, correctIdx } = makeUniqueChoices(big, [close1, close2, close3], k => `0.0${Math.max(1, a - k)}`);
         return {
           grade, prompt: `Which decimal is the GREATEST?`,
-          choices: opts, correctIdx: opts.indexOf(big),
+          choices, correctIdx,
           explain: `Compare place by place starting at tenths: ${big} = 0.${a}0, which is greater than ${close1}, ${close3}, and ${close2}.`
         };
       } else {
@@ -878,10 +1090,12 @@
         const num = rand(3, 9);
         const isHund = Math.random() < 0.6;
         const ans = isHund ? `0.0${num}` : `0.${num}`;
-        const opts = shuffle([ans, isHund ? `0.${num}` : `0.0${num}`, `${num}.0`, `0.${num}${num}`]);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          isHund ? `0.${num}` : `0.0${num}`, `${num}.0`, `0.${num}${num}`
+        ], k => `0.00${num + k}`);
         return {
           grade, prompt: `Which decimal is equal to ${num}/${isHund ? 100 : 10}?`,
-          choices: opts, correctIdx: opts.indexOf(ans),
+          choices, correctIdx,
           explain: `${num}/${isHund ? 100 : 10} means ${num} ${isHund ? 'hundredths (two places after the decimal point)' : 'tenths (one place after the decimal point)'}, which is ${ans}.`
         };
       }
@@ -893,7 +1107,7 @@
     if (grade === 3) {
       const boxes = rand(4, 8), perBox = rand(6, 9), extra = rand(5, 14);
       const ans = boxes * perBox + extra;
-      const { choices, correctIdx } = makeNumericChoices(ans, [ans - extra, boxes * perBox - extra, ans + perBox, boxes + perBox + extra], fmtNum);
+      const { choices, correctIdx } = makeNumericChoices(ans, [ans - extra, boxes * perBox - extra, ans + perBox, boxes + perBox + extra], fmtNum, { min: 1 });
       return {
         grade, prompt: `A teacher has ${boxes} boxes of colored pencils with ${perBox} pencils in each box, plus ${extra} loose pencils on her desk. How many pencils does she have altogether?`,
         choices, correctIdx,
@@ -906,7 +1120,7 @@
         const base = rand(8, 16), mult = rand(3, 6);
         const other = base * mult;
         const ans = base + other;
-        const { choices, correctIdx } = makeNumericChoices(ans, [other, base + mult, other - base, ans + base], fmtNum);
+        const { choices, correctIdx } = makeNumericChoices(ans, [other, base + mult, other - base, ans + base], fmtNum, { min: 1 });
         return {
           grade, prompt: `Liam read ${base} pages on Monday. On Tuesday, he read ${mult} times as many pages as on Monday. How many pages did he read in total across both days?`,
           choices, correctIdx,
@@ -918,7 +1132,7 @@
         const q = rand(5, 9), rem = rand(1, cap - 1);
         const kids = cap * q + rem;
         const ans = q + 1;
-        const { choices, correctIdx } = makeNumericChoices(ans, [q, q + 2, rem, q - 1], x => `${x} vans`);
+        const { choices, correctIdx } = makeNumericChoices(ans, [q, q + 2, rem, q - 1], x => `${x} vans`, { min: 1 });
         return {
           grade, prompt: `${kids} students are going on a science field trip. Each van holds ${cap} students. What is the fewest number of vans needed so EVERY student has a seat?`,
           choices, correctIdx,
@@ -929,7 +1143,7 @@
         const items = rand(3, 5), price = rand(12, 19), paid = 100;
         const cost = items * price;
         const ans = paid - cost;
-        const { choices, correctIdx } = makeNumericChoices(ans, [cost, ans + 10, ans - 10, paid - price], x => `$${x}`);
+        const { choices, correctIdx } = makeNumericChoices(ans, [cost, ans + 10, ans - 10, paid - price, ans + 5, ans - 5], x => `$${x}`, { min: 1, step: 5 });
         return {
           grade, prompt: `A soccer coach buys ${items} new soccer balls at $${price} each and pays with a $100 bill. How much change should the coach receive?`,
           choices, correctIdx,
@@ -945,12 +1159,12 @@
       const w = rand(5, 12), h = rand(3, 9);
       const askArea = Math.random() < 0.5;
       const ans = askArea ? w * h : 2 * (w + h);
-      const visual = `<svg width="240" height="110" viewBox="0 0 240 110">
-        <rect x="45" y="20" width="150" height="66" rx="4" fill="#EEF2FF" stroke="#3730A3" stroke-width="2.5"/>
-        <text x="120" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#18181B">${w} cm</text>
-        <text x="208" y="57" text-anchor="start" font-size="13" font-weight="700" fill="#18181B">${h} cm</text>
+      const visual = `<svg width="240" height="110" viewBox="0 0 240 110" role="img" aria-label="Rectangle ${w} cm by ${h} cm">
+        <rect x="45" y="20" width="150" height="66" rx="4" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="120" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${w} cm</text>
+        <text x="205" y="57" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">${h} cm</text>
       </svg>`;
-      const { choices, correctIdx } = makeNumericChoices(ans, [w * h, 2 * (w + h), w + h, ans + 4, ans - 2], x => askArea ? `${x} sq cm` : `${x} cm`);
+      const { choices, correctIdx } = makeNumericChoices(ans, [w * h, 2 * (w + h), w + h, ans + 4, ans - 2], x => askArea ? `${x} sq cm` : `${x} cm`, { min: 1 });
       return {
         grade, prompt: `Find the ${askArea ? 'AREA' : 'PERIMETER'} of the rectangle shown.`, visual,
         choices, correctIdx,
@@ -965,30 +1179,52 @@
         const total = Math.random() < 0.5 ? 180 : 90;
         const part = total === 180 ? rand(35, 145) : rand(20, 70);
         const ans = total - part;
-        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, 180 - ans, Math.abs(90 - part) + 15], x => `${x}°`);
+        const visual = makeAdjacentAngleSvg(total, part);
+        const { choices, correctIdx } = makeNumericChoices(ans, [ans + 10, ans - 10, 180 - ans, Math.abs(90 - part) + 15], x => `${x}°`, { min: 1 });
         return {
           grade, prompt: `Two adjacent angles form a ${total === 180 ? 'straight angle (180°)' : 'right angle (90°)'}. One angle measures ${part}°. What is the measure of the other angle?`,
+          visual,
           choices, correctIdx,
-          explain: `Subtract the known angle from ${total}°: ${total}° − ${part}° = ${ans}°. `
+          explain: `Subtract the known angle from ${total}°: ${total}° − ${part}° = ${ans}°.`
         };
       } else if (subtype === 2) {
-        // Missing width given perimeter
-        const l = rand(9, 16), w = rand(4, 10);
+        // Missing width given perimeter (guarantee l > w and all choices > 0)
+        const l = rand(9, 16), w = rand(4, Math.min(10, l - 1));
         const perim = 2 * (l + w);
-        const { choices, correctIdx } = makeNumericChoices(w, [w + 2, perim - l, l - w, w * 2], x => `${x} ft`);
+        const visual = `<svg width="240" height="114" viewBox="0 0 240 114" role="img" aria-label="Rectangle with perimeter ${perim} ft and length ${l} ft">
+          <rect x="42" y="24" width="152" height="68" rx="4" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="118" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${l} ft</text>
+          <text x="204" y="62" text-anchor="start" font-size="13" font-weight="700" fill="var(--accent)">? ft</text>
+          <text x="118" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">P = ${perim} ft</text>
+        </svg>`;
+        const { choices, correctIdx } = makeNumericChoices(w, [w + 2, perim - l, Math.floor((perim - l) / 2), l - w, w * 2], x => `${x} ft`, { min: 1 });
         return {
           grade, prompt: `A rectangular garden has a perimeter of ${perim} feet and a length of ${l} feet. What is its width?`,
+          visual,
           choices, correctIdx,
-          explain: `Two lengths use 2 × ${l} = ${2 * l} ft. That leaves ${perim} − ${2 * l} = ${2 * w} ft for the two widths, so one width is ${2 * w} ÷ 2 = ${w} ft.`
+          explain: `Opposite sides of a rectangle are equal. Two lengths use 2 × ${l} = ${2 * l} ft. Subtract from the perimeter: ${perim} − ${2 * l} = ${2 * w} ft left for the two widths. Divide by 2: ${2 * w} ÷ 2 = ${w} ft.`
         };
       } else {
-        // Lines of symmetry / angle classification
-        const deg = rand(95, 165);
-        const opts = shuffle(['Obtuse angle', 'Acute angle', 'Right angle', 'Straight angle']);
+        // Angle classification across all 4 types with SVG diagram
+        const kind = pick(['Acute angle', 'Right angle', 'Obtuse angle', 'Straight angle']);
+        const deg = kind === 'Acute angle' ? rand(20, 75)
+          : kind === 'Right angle' ? 90
+          : kind === 'Obtuse angle' ? rand(105, 160)
+          : 180;
+        const visual = makeAngleSvg(deg, true);
+        const explain = kind === 'Acute angle'
+          ? `An angle less than 90° is an acute angle. (${deg}° < 90°.)`
+          : kind === 'Right angle'
+          ? `An angle that measures exactly 90° (a square corner) is a right angle.`
+          : kind === 'Obtuse angle'
+          ? `An angle greater than 90° and less than 180° is an obtuse angle. (${deg}° is between 90° and 180°.)`
+          : `An angle that measures exactly 180° forms a straight line, so it is a straight angle.`;
+        const { choices, correctIdx } = makeUniqueChoices(kind, ['Acute angle', 'Right angle', 'Obtuse angle', 'Straight angle']);
         return {
           grade, prompt: `An angle measures ${deg}°. How should this angle be classified?`,
-          choices: opts, correctIdx: opts.indexOf('Obtuse angle'),
-          explain: `An angle greater than 90° and less than 180° is an obtuse angle. (${deg}° is between 90° and 180°.)`
+          visual,
+          choices, correctIdx,
+          explain
         };
       }
     }
@@ -997,46 +1233,59 @@
   function genMeasurement(tier) {
     const grade = pickGrade(tier);
     if (grade === 3) {
-      const startH = rand(1, 5), startM = pick([10, 15, 20, 25]);
-      const dur = pick([35, 45, 50, 55]);
+      const fmtFromMins = total => {
+        const norm = ((total % 720) + 720) % 720;
+        const h24 = Math.floor(norm / 60);
+        const h = h24 === 0 ? 12 : h24;
+        const m = norm % 60;
+        return `${h}:${String(m).padStart(2, '0')} PM`;
+      };
+      const startH = rand(1, 5), startM = pick([10, 15, 20, 25, 30, 40]);
+      const dur = pick([35, 45, 50, 55, 65, 75]);
+      const startTotal = startH * 60 + startM;
+      const endTotal = startTotal + dur;
       const totM = startM + dur;
-      const endH = startH + Math.floor(totM / 60);
-      const endM = totM % 60;
-      const fmtT = (h, m) => `${h}:${String(m).padStart(2, '0')} PM`;
-      const ans = fmtT(endH, endM);
-      const opts = shuffle([
-        ans,
-        fmtT(endH, (endM + 10) % 60),
-        fmtT(startH, (startM + dur - 15) % 60),
-        fmtT(endH + 1, endM)
-      ]);
+      const hrs = Math.floor(totM / 60);
+      const remM = totM % 60;
+      const ans = fmtFromMins(endTotal);
+      const { choices, correctIdx } = makeUniqueChoices(ans, [
+        fmtFromMins(endTotal + 10),
+        fmtFromMins(endTotal - 10),
+        fmtFromMins(endTotal - 15),
+        fmtFromMins(endTotal + 60),
+        fmtFromMins(endTotal + 15)
+      ], k => fmtFromMins(endTotal + k * 20));
+      const carryText = hrs === 0
+        ? `${totM} minutes`
+        : `${totM} minutes = ${hrs} hour${hrs === 1 ? '' : 's'}${remM > 0 ? ` and ${remM} minute${remM === 1 ? '' : 's'}` : ''}`;
       return {
-        grade, prompt: `Piano practice starts at ${fmtT(startH, startM)} and lasts ${dur} minutes. What time does practice end?`,
-        choices: opts, correctIdx: opts.indexOf(ans),
-        explain: `Add ${dur} minutes to ${fmtT(startH, startM)}: ${startM} + ${dur} = ${totM} minutes = 1 hour and ${endM} minutes, so it ends at ${ans}.`
+        grade, prompt: `Piano practice starts at ${fmtFromMins(startTotal)} and lasts ${dur} minutes. What time does practice end?`,
+        choices, correctIdx,
+        explain: `Add ${dur} minutes to ${fmtFromMins(startTotal)}: ${startM} + ${dur} = ${carryText}, so it ends at ${ans}.`
       };
     } else {
       const convs = [
-        { from: 'feet', to: 'inches', factor: 12, val: rand(4, 11) },
-        { from: 'kilometers', to: 'meters', factor: 1000, val: rand(3, 9) },
-        { from: 'hours', to: 'minutes', factor: 60, val: rand(3, 7) },
-        { from: 'pounds', to: 'ounces', factor: 16, val: rand(3, 6) },
-        { from: 'liters', to: 'milliliters', factor: 1000, val: rand(4, 8) },
-        { from: 'yards', to: 'feet', factor: 3, val: rand(7, 15) }
+        { from: 'feet', singular: 'foot', to: 'inches', toSingular: 'inch', factor: 12, val: rand(4, 11) },
+        { from: 'kilometers', singular: 'kilometer', to: 'meters', toSingular: 'meter', factor: 1000, val: rand(3, 9) },
+        { from: 'hours', singular: 'hour', to: 'minutes', toSingular: 'minute', factor: 60, val: rand(3, 7) },
+        { from: 'pounds', singular: 'pound', to: 'ounces', toSingular: 'ounce', factor: 16, val: rand(3, 6) },
+        { from: 'liters', singular: 'liter', to: 'milliliters', toSingular: 'milliliter', factor: 1000, val: rand(4, 8) },
+        { from: 'yards', singular: 'yard', to: 'feet', toSingular: 'foot', factor: 3, val: rand(7, 15) }
       ];
       const c = pick(convs);
       const extra = c.factor >= 60 ? pick([0, 15, 30, 500].filter(x => x < c.factor)) : rand(0, c.factor - 1);
+      const extraUnit = extra === 1 ? c.toSingular : c.to;
       const ans = c.val * c.factor + extra;
       const { choices, correctIdx } = makeNumericChoices(ans, [
         c.val * c.factor, ans + c.factor, Math.max(1, ans - c.factor), c.val * 10 + extra
-      ], x => `${fmtNum(x)} ${c.to}`);
+      ], x => `${fmtNum(x)} ${c.to}`, { min: 1 });
       const qStr = extra > 0
-        ? `Convert ${c.val} ${c.from} and ${extra} ${c.to} into ${c.to}.`
+        ? `Convert ${c.val} ${c.from} and ${extra} ${extraUnit} into ${c.to}.`
         : `How many ${c.to} are in ${c.val} ${c.from}?`;
       return {
         grade, prompt: qStr,
         choices, correctIdx,
-        explain: `Since 1 ${c.from.replace(/s$/, '')} = ${fmtNum(c.factor)} ${c.to}, multiply ${c.val} × ${fmtNum(c.factor)} = ${fmtNum(c.val * c.factor)}${extra > 0 ? `, then add ${extra} = ${fmtNum(ans)} ${c.to}` : ` ${c.to}`}.`
+        explain: `Since 1 ${c.singular} = ${fmtNum(c.factor)} ${c.to}, multiply ${c.val} × ${fmtNum(c.factor)} = ${fmtNum(c.val * c.factor)}${extra > 0 ? `, then add ${extra} = ${fmtNum(ans)} ${c.to}` : ` ${c.to}`}.`
       };
     }
   }
@@ -1100,7 +1349,8 @@
     return 1.0 + (1 - acc) * 3.0 + Math.min(1.5, days / 3);
   }
 
-  function recordAttempt(skillId, ok, ms) {
+  function recordAttempt(skillId, ok, ms, opts = {}) {
+    const allowDowngrade = opts.allowDowngrade !== false;
     const st = loadStore();
     const sk = st.skills[skillId];
     sk.attempts += 1;
@@ -1117,7 +1367,7 @@
       if (acc >= 0.83 && sk.tier < 5) {
         sk.tier += 1;
         sk.lastTierChangeAt = sk.attempts;
-      } else if (acc <= 0.45 && sk.tier > 1) {
+      } else if (allowDowngrade && acc <= 0.45 && sk.tier > 1) {
         sk.tier -= 1;
         sk.lastTierChangeAt = sk.attempts;
       }
@@ -1141,11 +1391,16 @@
 
   function getExamUnlockStatus(st) {
     const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
-    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam' && !s.daily).length;
     const bonus = (st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
     const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
     const intoNext = smartCount % 10;
     return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  function hasDailyExamToday(st) {
+    const today = todayStr();
+    return st.sessions.some(s => s.module === MODULE_ID && s.mode === 'exam' && s.daily === true && s.date === today);
   }
 
   // Simple WebAudio chime
@@ -1170,6 +1425,8 @@
   // =========================================================================
   let selectedMode = 'smart';
   let sessionMode = 'smart';
+  let isDailyExam = false;
+  let sessionSaved = false;
   let questions = [];
   let answers = [];
   let timesMs = [];
@@ -1179,6 +1436,13 @@
   let reviewMode = false;
   let timerInterval = null;
   let examSecondsLeft = 0;
+
+  function accumulateQuestionTime() {
+    if (!reviewMode && qStartTime > 0 && curIdx >= 0 && curIdx < timesMs.length) {
+      timesMs[curIdx] += Math.max(0, Date.now() - qStartTime);
+      qStartTime = Date.now();
+    }
+  }
 
   // Populate skill select
   const skillSelect = document.getElementById('skillSelect');
@@ -1219,39 +1483,95 @@
     refreshSetupUI();
   });
 
-  // Scratchpad
+  // Scratchpad (DPR-scaled, pointer capture, stroke preservation on resize)
   const scratchPanel = document.getElementById('scratchPanel');
   const scratchCanvas = document.getElementById('scratchCanvas');
   const sctx = scratchCanvas.getContext('2d');
   let drawing = false;
-  function resizeCanvas() {
+  let activePointerId = null;
+  let scratchDirty = false;
+  let scratchCssW = 0;
+  let scratchCssH = 0;
+
+  function resizeCanvas(preserve = true) {
     const rect = scratchCanvas.getBoundingClientRect();
-    if (rect.width > 0) {
-      scratchCanvas.width = rect.width;
-      scratchCanvas.height = rect.height;
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const newW = Math.round(rect.width * dpr);
+    const newH = Math.round(rect.height * dpr);
+    if (scratchCanvas.width === newW && scratchCanvas.height === newH) return;
+
+    let backup = null;
+    if (preserve && scratchDirty && scratchCanvas.width > 0 && scratchCanvas.height > 0) {
+      backup = document.createElement('canvas');
+      backup.width = scratchCanvas.width;
+      backup.height = scratchCanvas.height;
+      backup.getContext('2d').drawImage(scratchCanvas, 0, 0);
     }
+
+    scratchCanvas.width = newW;
+    scratchCanvas.height = newH;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sctx.lineWidth = 2.4;
+    sctx.lineCap = 'round';
+    sctx.lineJoin = 'round';
+    sctx.strokeStyle = '#18181B';
+    if (backup) {
+      sctx.drawImage(backup, 0, 0, rect.width, rect.height);
+    }
+    scratchCssW = rect.width;
+    scratchCssH = rect.height;
   }
+
+  function clearScratch() {
+    sctx.save();
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    sctx.restore();
+    scratchDirty = false;
+  }
+
   function getPos(e) {
     const r = scratchCanvas.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return { x: t.clientX - r.left, y: t.clientY - r.top };
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
-  scratchCanvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); sctx.beginPath(); sctx.moveTo(p.x, p.y); });
-  scratchCanvas.addEventListener('pointermove', e => {
-    if (!drawing) return;
+
+  scratchCanvas.addEventListener('pointerdown', e => {
+    if (activePointerId !== null) return;
+    activePointerId = e.pointerId;
+    try { scratchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+    drawing = true;
     const p = getPos(e);
-    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.strokeStyle = '#18181B';
-    sctx.lineTo(p.x, p.y); sctx.stroke();
+    sctx.beginPath();
+    sctx.moveTo(p.x, p.y);
   });
-  window.addEventListener('pointerup', () => { drawing = false; });
+  scratchCanvas.addEventListener('pointermove', e => {
+    if (!drawing || e.pointerId !== activePointerId) return;
+    const p = getPos(e);
+    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.strokeStyle = '#18181B';
+    sctx.lineTo(p.x, p.y);
+    sctx.stroke();
+    scratchDirty = true;
+  });
+  function endScratchStroke(e) {
+    if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+    if (activePointerId !== null) {
+      try { scratchCanvas.releasePointerCapture(activePointerId); } catch (_) {}
+    }
+    drawing = false;
+    activePointerId = null;
+  }
+  scratchCanvas.addEventListener('pointerup', endScratchStroke);
+  scratchCanvas.addEventListener('pointercancel', endScratchStroke);
+  window.addEventListener('resize', () => {
+    if (scratchPanel.classList.contains('open')) resizeCanvas(true);
+  });
   document.getElementById('btnScratch').addEventListener('click', () => {
     scratchPanel.classList.toggle('open');
     document.getElementById('btnScratch').classList.toggle('active', scratchPanel.classList.contains('open'));
-    if (scratchPanel.classList.contains('open')) resizeCanvas();
+    if (scratchPanel.classList.contains('open')) resizeCanvas(true);
   });
-  document.getElementById('btnClearScratch').addEventListener('click', () => {
-    sctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
-  });
+  document.getElementById('btnClearScratch').addEventListener('click', clearScratch);
 
   function buildSessionQuestions(mode, chosenSkill) {
     const st = loadStore();
@@ -1297,6 +1617,7 @@
       }
     }
     sessionMode = mode;
+    sessionSaved = false;
     reviewMode = false;
     questions = buildSessionQuestions(mode, skillSelect.value);
     answers = new Array(questions.length).fill(null);
@@ -1336,14 +1657,17 @@
   function renderQuestion() {
     const q = questions[curIdx];
     qStartTime = Date.now();
-    if (scratchPanel.classList.contains('open')) sctx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+    if (scratchPanel.classList.contains('open')) clearScratch();
 
+    document.getElementById('hdrMode').textContent = reviewMode
+      ? 'Review'
+      : sessionMode === 'smart' ? 'Smart Drill' : sessionMode === 'teach' ? 'Teach Mode' : 'Timed Exam';
     document.getElementById('hdrProgress').textContent = `${curIdx + 1} / ${questions.length}`;
     document.getElementById('paceLabel').textContent = `Question ${curIdx + 1} of ${questions.length}`;
     document.getElementById('progFill').style.width = `${((curIdx + 1) / questions.length) * 100}%`;
 
     document.getElementById('qSkillTag').textContent = q.skillName;
-    document.getElementById('qGradeTag').textContent = `Tier ${q.tier}`;
+    document.getElementById('qGradeTag').textContent = `Tier ${q.tier} · Grade ${q.grade}`;
     document.getElementById('qPrompt').textContent = q.prompt;
 
     const vis = document.getElementById('qVisual');
@@ -1377,13 +1701,21 @@
     if (showResult) {
       exp.innerHTML = `<strong>Solution:</strong> ${q.explain}`;
       exp.classList.add('show');
-      const isOk = answers[curIdx] === q.correctIdx;
-      fb.textContent = isOk ? 'Correct' : `Incorrect — Answer is ${String.fromCharCode(65 + q.correctIdx)}`;
-      fb.className = `feedback-banner ${isOk ? 'ok' : 'bad'}`;
+      const letter = String.fromCharCode(65 + q.correctIdx);
+      if (answers[curIdx] === null) {
+        fb.textContent = `Skipped — Answer is ${letter}`;
+        fb.className = 'feedback-banner skip';
+      } else {
+        const isOk = answers[curIdx] === q.correctIdx;
+        fb.textContent = isOk ? 'Correct' : `Incorrect — Answer is ${letter}`;
+        fb.className = `feedback-banner ${isOk ? 'ok' : 'bad'}`;
+      }
     } else {
       exp.classList.remove('show');
       fb.className = 'feedback-banner';
     }
+
+    document.getElementById('btnFlag').textContent = q._savedNote ? 'Note Saved' : 'Add Note';
 
     // Buttons
     const btnPrev = document.getElementById('btnPrev');
@@ -1411,11 +1743,13 @@
       nav.innerHTML = questions.map((_, i) => {
         let c = 'nav-dot';
         if (i === curIdx) c += ' current';
-        else if (reviewMode) c += answers[i] === questions[i].correctIdx ? ' rev-ok' : ' rev-bad';
-        else if (answers[i] !== null) c += ' answered';
+        else if (reviewMode) {
+          c += answers[i] === null ? ' rev-skip' : (answers[i] === questions[i].correctIdx ? ' rev-ok' : ' rev-bad');
+        } else if (answers[i] !== null) c += ' answered';
         return `<button class="${c}" data-jump="${i}">${i + 1}</button>`;
       }).join('');
       nav.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+        accumulateQuestionTime();
         curIdx = Number(b.dataset.jump);
         renderQuestion();
       }));
@@ -1428,26 +1762,30 @@
 
   function handleAnswer(idx) {
     if (reviewMode) return;
-    const elapsed = Date.now() - qStartTime;
+    accumulateQuestionTime();
     answers[curIdx] = idx;
-    timesMs[curIdx] += elapsed;
 
     if (sessionMode !== 'exam') {
       const q = questions[curIdx];
       const ok = idx === q.correctIdx;
       playTone(ok);
-      const res = recordAttempt(q.skillId, ok, timesMs[curIdx]);
+      const res = recordAttempt(q.skillId, ok, timesMs[curIdx], { allowDowngrade: sessionMode !== 'teach' });
       if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
     }
     renderQuestion();
   }
 
   function finishSession() {
+    if (sessionSaved) return;
+    sessionSaved = true;
     clearInterval(timerInterval);
+    accumulateQuestionTime();
+
     if (sessionMode === 'exam') {
       questions.forEach((q, i) => {
+        if (answers[i] === null) return;
         const ok = answers[i] === q.correctIdx;
-        const res = recordAttempt(q.skillId, ok, timesMs[i] || 15000);
+        const res = recordAttempt(q.skillId, ok, timesMs[i] || 15000, { allowDowngrade: true });
         if (res.upgraded) upgrades.push({ name: q.skillName, from: res.oldTier, to: res.tier });
       });
     }
@@ -1456,32 +1794,54 @@
     updateStreak(st);
     const total = questions.length;
     const correct = questions.reduce((sum, q, i) => sum + (answers[i] === q.correctIdx ? 1 : 0), 0);
-    const medMs = median(timesMs.filter(t => t > 0)) || 12000;
-    const starsEarned = correct * 3 + (correct === total ? 15 : 5);
+    const bySkill = {};
+    questions.forEach((q, i) => {
+      if (answers[i] === null) return;
+      if (!bySkill[q.skillId]) bySkill[q.skillId] = { a: 0, c: 0, ms: [] };
+      bySkill[q.skillId].a += 1;
+      if (answers[i] === q.correctIdx) bySkill[q.skillId].c += 1;
+      if (timesMs[i] > 0) bySkill[q.skillId].ms.push(Math.round(timesMs[i]));
+    });
+    const recordedTimes = timesMs.filter((t, i) => answers[i] !== null && t > 0);
+    const totalMs = timesMs.reduce((sum, t) => sum + (t > 0 ? t : 0), 0);
+    const avgMs = recordedTimes.length ? recordedTimes.reduce((a, b) => a + b, 0) / recordedTimes.length : 0;
+    const medMs = recordedTimes.length ? median(recordedTimes) : 0;
+    const starsEarned = correct + (total >= 5 && correct / total >= 0.8 ? 5 : 0) + (total >= 5 && correct === total ? 5 : 0);
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
-    if (!st.bestPaceByModule[MODULE_ID] || medMs < st.bestPaceByModule[MODULE_ID]) {
-      st.bestPaceByModule[MODULE_ID] = Math.round(medMs);
+    if (sessionMode !== 'teach' && total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+      if (!st.bestPaceByModule[MODULE_ID] || medMs < st.bestPaceByModule[MODULE_ID]) {
+        st.bestPaceByModule[MODULE_ID] = Math.round(medMs);
+      }
     }
+    const wasDaily = Boolean(isDailyExam && sessionMode === 'exam');
     st.sessions.push({
+      id: 'math_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      ts: Date.now(),
       date: todayStr(),
       module: MODULE_ID,
       mode: sessionMode,
-      correct,
+      daily: wasDaily,
       total,
-      medianMs: Math.round(medMs)
+      correct,
+      medianMs: Math.round(medMs),
+      avgMs: Math.round(avgMs),
+      durationMs: Math.round(totalMs),
+      bySkill
     });
     saveStore(st);
-
-    const g3Count = questions.filter(q => q.grade === 3).length;
-    const g4Count = questions.filter(q => q.grade === 4).length;
+    if (wasDaily) isDailyExam = false;
+    refreshSetupUI();
 
     const pct = Math.round((correct / total) * 100);
     document.getElementById('practiceScreen').classList.add('hidden');
     document.getElementById('summaryScreen').classList.remove('hidden');
+    document.getElementById('hdrMode').textContent = 'Summary';
+    document.getElementById('hdrProgress').classList.add('hidden');
+    document.getElementById('hdrTimer').classList.add('hidden');
     document.getElementById('sumScore').textContent = `${correct} / ${total}`;
     document.getElementById('sumStars').textContent = `+${starsEarned} Stars Earned`;
     document.getElementById('sumAcc').textContent = `${pct}%`;
-    document.getElementById('sumPace').textContent = `${(medMs / 1000).toFixed(1)}s`;
+    document.getElementById('sumPace').textContent = medMs > 0 ? `${(medMs / 1000).toFixed(1)}s` : '—';
     document.getElementById('sumGradeSplit').textContent = `${total}`;
     const champEl = document.getElementById('examChampBanner');
     if (sessionMode === 'exam' && pct >= 95) {
@@ -1550,27 +1910,38 @@
     });
     if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
     saveStore(st);
+    q._savedNote = true;
     document.getElementById('noteInput').value = '';
     document.getElementById('noteDrawer').classList.add('hidden');
     document.getElementById('btnFlag').textContent = 'Note Saved';
-    setTimeout(() => { document.getElementById('btnFlag').textContent = 'Add Note'; }, 1600);
   });
 
   document.getElementById('btnStart').addEventListener('click', () => startSession(selectedMode));
-  document.getElementById('btnPrev').addEventListener('click', () => { if (curIdx > 0) { curIdx--; renderQuestion(); } });
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    if (curIdx > 0) {
+      accumulateQuestionTime();
+      curIdx--;
+      renderQuestion();
+    }
+  });
   document.getElementById('btnNext').addEventListener('click', () => {
     if (reviewMode) {
       if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
       else {
         document.getElementById('practiceScreen').classList.add('hidden');
         document.getElementById('summaryScreen').classList.remove('hidden');
+        document.getElementById('hdrMode').textContent = 'Summary';
+        document.getElementById('hdrProgress').classList.add('hidden');
+        document.getElementById('hdrTimer').classList.add('hidden');
       }
       return;
     }
+    accumulateQuestionTime();
     if (curIdx < questions.length - 1) { curIdx++; renderQuestion(); }
     else finishSession();
   });
   document.getElementById('btnSubmitExam').addEventListener('click', () => {
+    accumulateQuestionTime();
     const unanswered = answers.filter(a => a === null).length;
     if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question(s). Submit exam anyway?`)) return;
     finishSession();
@@ -1580,18 +1951,35 @@
     reviewMode = true; curIdx = 0;
     document.getElementById('summaryScreen').classList.add('hidden');
     document.getElementById('practiceScreen').classList.remove('hidden');
+    document.getElementById('hdrProgress').classList.remove('hidden');
+    document.getElementById('hdrTimer').classList.add('hidden');
     renderQuestion();
+  });
+  document.getElementById('btnBackSetup').addEventListener('click', () => {
+    clearInterval(timerInterval);
+    reviewMode = false;
+    document.getElementById('summaryScreen').classList.add('hidden');
+    document.getElementById('practiceScreen').classList.add('hidden');
+    document.getElementById('setupScreen').classList.remove('hidden');
+    document.getElementById('hdrMode').textContent = 'Setup';
+    document.getElementById('hdrProgress').classList.add('hidden');
+    document.getElementById('hdrTimer').classList.add('hidden');
+    refreshSetupUI();
   });
 
   // URL params (?mode=smart|teach|exam&skill=...)
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
-  const isDailyExam = params.get('daily') === '1';
+  const dailyTakenToday = hasDailyExamToday(loadStore());
+  isDailyExam = params.get('daily') === '1' && !dailyTakenToday;
   refreshSetupUI();
   if (isDailyExam) {
     document.getElementById('examTag').textContent = 'Daily Exam Ready';
     document.getElementById('examDesc').textContent = '25-question timed Math exam (20 minutes). Aim for 95%+!';
+  } else if (params.get('daily') === '1' && dailyTakenToday) {
+    document.getElementById('examTag').textContent = 'Daily Complete';
+    document.getElementById('examDesc').textContent = 'You already completed today’s Daily Exam. Earn tickets via Smart Drills for more exams!';
   }
   if (urlSkill && SKILLS.some(s => s.id === urlSkill)) skillSelect.value = urlSkill;
   if (urlMode && ['smart', 'teach', 'exam'].includes(urlMode)) {

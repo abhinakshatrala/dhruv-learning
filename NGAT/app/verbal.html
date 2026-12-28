@@ -148,10 +148,10 @@
     min-height: 46px;
     transition: all 0.15s;
   }
-  .btn-primary { background: var(--navy); color: #fff; }
-  .btn-primary:hover { background: #0F172A; }
-  .btn-amber { background: #EAB308; color: #1E293B; }
-  .btn-amber:hover { background: #CA8A04; color: #fff; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-amber { background: var(--primary); color: #fff; }
+  .btn-amber:hover { background: var(--primary-hover); }
   .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
   .btn-outline:hover { border-color: var(--navy); background: var(--surface-2); }
 
@@ -248,14 +248,16 @@
   .pic-caption {
     display: none;
     margin-top: 4px;
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--navy-soft);
+    color: #334155;
     text-align: center;
     line-height: 1.15;
   }
-  .pic-tile.revealed .pic-caption { display: block; }
-  .pic-tile.revealed svg { width: 72%; height: 72%; }
+  .pic-tile.revealed .pic-caption,
+  .grid-2x3.show-labels .pic-caption { display: block; }
+  .pic-tile.revealed svg,
+  .grid-2x3.show-labels .pic-tile svg { width: 70%; height: 70%; }
 
   /* Concept Rule Callout (only shown in Teach / Review) */
   .concept-box {
@@ -405,6 +407,134 @@
   }
   .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
 
+  /* Midnight Academy Dark Theme Polish */
+  html[data-theme="midnight"] .pic-tile {
+    background: #FFFFFF;
+    border-color: #364970;
+    color: #1E293B;
+  }
+  html[data-theme="midnight"] .pic-tile .pic-caption {
+    color: #334155;
+  }
+  html[data-theme="midnight"] .pic-tile .pic-badge {
+    background: #E2E8F0;
+    color: #1E293B;
+  }
+  html[data-theme="midnight"] .pic-tile.selected {
+    background: #FFFBEB;
+    border-color: #FBBF24;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
+  }
+  html[data-theme="midnight"] .pic-tile.correct {
+    background: #ECFDF5;
+    border-color: #34D399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+  }
+  html[data-theme="midnight"] .pic-tile.correct .pic-badge {
+    background: #059669;
+    color: #FFFFFF;
+  }
+  html[data-theme="midnight"] .pic-tile.wrong {
+    background: #FFF1F2;
+    border-color: #FB7185;
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.28);
+  }
+  html[data-theme="midnight"] .pic-tile.wrong .pic-badge {
+    background: #E11D48;
+    color: #FFFFFF;
+  }
+  html[data-theme="midnight"] .btn-outline {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .btn-outline:hover {
+    background: var(--surface-3);
+    border-color: var(--primary);
+  }
+  html[data-theme="midnight"] select {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .note-drawer {
+    background: var(--surface-2);
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+  html[data-theme="midnight"] .note-drawer input {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .concept-box {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.38);
+  }
+  html[data-theme="midnight"] .concept-tag {
+    color: #FBBF24;
+  }
+  html[data-theme="midnight"] .concept-rule {
+    color: #F1F5F9;
+  }
+  html[data-theme="midnight"] .concept-odd {
+    color: #CBD5E1;
+  }
+  html[data-theme="midnight"] .gift-unlock-banner {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #FDE68A;
+  }
+  html[data-theme="midnight"] .btn-flag.saved {
+    background: rgba(52, 211, 153, 0.16);
+    color: #34D399;
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+  html[data-theme="midnight"] .nav-dot {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .nav-dot.answered {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #7DD3FC;
+  }
+  html[data-theme="midnight"] .nav-dot.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+  }
+  html[data-theme="midnight"] .nav-dot.rev-ok {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: rgba(52, 211, 153, 0.5);
+    color: #34D399;
+  }
+  html[data-theme="midnight"] .nav-dot.rev-bad {
+    background: rgba(251, 113, 133, 0.18);
+    border-color: rgba(251, 113, 133, 0.5);
+    color: #FB7185;
+  }
+  html[data-theme="midnight"] .feedback-banner.ok {
+    background: rgba(52, 211, 153, 0.16);
+    color: #34D399;
+  }
+  html[data-theme="midnight"] .feedback-banner.bad {
+    background: rgba(251, 113, 133, 0.16);
+    color: #FB7185;
+  }
+  html[data-theme="midnight"] .mode-opt.selected {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+  html[data-theme="midnight"] .mode-opt h3 {
+    color: var(--text);
+  }
+  html[data-theme="midnight"] .sound-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
   .hidden { display: none !important; }
 </style>
 <link rel="stylesheet" href="styles.css">
@@ -414,10 +544,11 @@
 
 <header>
   <div class="hdr-left">
-    <a class="back-link" href="../index.html">← Hub</a>
+    <a class="back-link" href="../index.html">← Home</a>
     <div class="hdr-title">NGAT–Verbal</div>
   </div>
   <div class="hdr-right">
+    <button class="sound-btn" id="btnLabels" title="Show or hide picture text labels" aria-pressed="true">🏷 Labels On</button>
     <button class="sound-btn" id="btnSound" title="Toggle celebration sound">🔊</button>
     <span class="pill" id="hdrMode">Setup</span>
     <span class="pill accent hidden" id="hdrTier">Tier 1</span>
@@ -522,7 +653,7 @@
     </div>
     <div class="summary-actions-primary">
       <button class="btn btn-amber" id="btnPlayAgain">Play Another Session</button>
-      <a class="btn btn-primary" href="../index.html" style="text-decoration:none;">Back to Hub</a>
+      <a class="btn btn-primary" href="../index.html" style="text-decoration:none;">Back to Home</a>
     </div>
     <div class="summary-actions-secondary">
       <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
@@ -569,7 +700,8 @@
     }
     if (!st.streak) st.streak = { current: 0, best: 0, lastDate: null };
     if (!st.bestPaceByModule) st.bestPaceByModule = {};
-    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [] };
+    if (!st.gamify) st.gamify = { stars: 0, avatar: 'fox', hat: 'none', soundOn: true, claimedQuests: {}, parentEmail: '', gifts: [], bonusExamTickets: {} };
+    if (!st.gamify.bonusExamTickets) st.gamify.bonusExamTickets = {};
     if (!st.skills) st.skills = {};
     if (!Array.isArray(st.sessions)) st.sessions = [];
     if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
@@ -592,7 +724,7 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  function recordAttempt(skillId, ok, ms) {
+  function recordAttempt(skillId, ok, ms, isTeach = false) {
     const st = loadStore();
     const sk = st.skills[skillId];
     sk.attempts += 1;
@@ -611,7 +743,7 @@
       if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
         sk.tier += 1;
         sk.lastTierChangeAt = sk.attempts;
-      } else if (acc <= 0.45 && sk.tier > 1) {
+      } else if (!isTeach && acc <= 0.45 && sk.tier > 1) {
         sk.tier -= 1;
         sk.lastTierChangeAt = sk.attempts;
       }
@@ -637,11 +769,17 @@
 
   function getExamUnlockStatus(st) {
     const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
-    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam' && !s.daily).length;
     const bonus = (st.gamify && st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
     const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
     const intoNext = smartCount % 10;
     return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
+  }
+
+  function isDailyExamAlreadyDone() {
+    const st = loadStore();
+    const today = todayStr();
+    return st.sessions.some(s => s.module === MODULE_ID && s.mode === 'exam' && s.daily === true && s.date === today);
   }
 
   function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
@@ -662,9 +800,10 @@
     const validTimes = timesMs.filter(t => t > 0);
     const medMs = Math.round(median(validTimes));
     const avgMs = validTimes.length ? Math.round(validTimes.reduce((a, b) => a + b, 0) / validTimes.length) : 0;
+    const totalMs = validTimes.reduce((a, b) => a + b, 0);
 
     let beatBestPace = false;
-    if (total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+    if (mode !== 'teach' && total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
       const prevBest = st.bestPaceByModule[MODULE_ID];
       if (!prevBest || medMs < prevBest) {
         st.bestPaceByModule[MODULE_ID] = medMs;
@@ -672,23 +811,23 @@
       }
     }
 
-    const starsEarned = correct;
+    const starsEarned = correct + (total >= 5 && correct / total >= 0.8 ? 5 : 0) + (total >= 5 && correct === total ? 5 : 0);
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
 
     st.sessions.push({
-      id: 'vb_' + Date.now(),
+      id: 'vb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       ts: Date.now(),
       date: todayStr(),
       module: MODULE_ID,
       mode,
+      daily: Boolean(isDailyExam && mode === 'exam'),
       total,
       correct,
-      medianMs: medMs,
-      avgMs,
-      durationMs: validTimes.reduce((a, b) => a + b, 0),
+      medianMs: Math.round(medMs),
+      avgMs: Math.round(avgMs),
+      durationMs: Math.round(totalMs),
       bySkill
     });
-    if (st.sessions.length > 400) st.sessions.shift();
     saveStore(st);
 
     const u = getExamUnlockStatus(st);
@@ -698,7 +837,7 @@
       starsEarned,
       totalStars: st.gamify.stars,
       examUnlock: u,
-      justUnlockedExam: mode === 'smart' && u.smartCount > 0 && u.smartCount % 10 === 0,
+      justUnlockedExam: mode === 'smart' && u.tickets > 0 && u.smartCount > 0 && u.smartCount % 10 === 0,
       parentEmail: st.gamify.parentEmail || ''
     };
   }
@@ -827,13 +966,13 @@
     icon('pizzacutter', 'Pizza Cutter', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'kitchen_item', 'utensil'],
       `<circle cx="66" cy="34" r="20" fill="#CBD5E1" ${S}/><circle cx="66" cy="34" r="6" fill="#64748B" ${S2}/>
        <path d="M52,48 L22,78 C18,82 12,76 16,72 L46,42 Z" fill="#EF4444" ${S}/>`),
-    icon('boxcutter', 'Utility Cutter', 'tool', ['cuts', 'has_blades', 'has_handle'],
+    icon('boxcutter', 'Craft Knife', 'tool', ['cuts', 'has_blades', 'has_handle'],
       `<polygon points="62,28 84,18 76,42" fill="#E2E8F0" ${S}/>
        <path d="M18,74 L58,32 L72,46 L32,84 C26,88 14,80 18,74 Z" fill="#FACC15" ${S}/>
        <rect x="40" y="50" width="14" height="6" rx="2" transform="rotate(-45 47 53)" fill="#1E293B"/>`),
 
     // ==================== 2. MEASURING TOOLS (6) ====================
-    icon('ruler', 'Ruler', 'tool', ['measures', 'wood', 'floats_water'],
+    icon('ruler', 'Ruler', 'tool', ['measures', 'wood'],
       `<rect x="12" y="36" width="76" height="28" rx="3" fill="#FDE047" ${S}/>
        <path d="M22,36 V48 M30,36 V44 M38,36 V48 M46,36 V44 M54,36 V48 M62,36 V44 M70,36 V48 M78,36 V44" ${S2}/>`),
     icon('thermometer', 'Thermometer', 'tool', ['measures', 'glass_fragile', 'transparent'],
@@ -862,16 +1001,16 @@
        <line x1="88" y1="68" x2="88" y2="82" ${S}/>`),
 
     // ==================== 3. WRITING / DRAWING (6) ====================
-    icon('pencil', 'Pencil', 'stationery', ['writes', 'wood', 'floats_water'],
+    icon('pencil', 'Pencil', 'stationery', ['writes', 'wood'],
       `<polygon points="20,76 26,58 42,74" fill="#FDE68A" ${S2}/>
        <polygon points="20,76 23,68 29,74" fill="#1E293B"/>
        <path d="M26,58 L64,20 L80,36 L42,74 Z" fill="#FACC15" ${S}/>
        <path d="M64,20 L72,12 L88,28 L80,36 Z" fill="#F472B6" ${S}/>`),
-    icon('pen', 'Fountain Pen', 'stationery', ['writes', 'metal'],
+    icon('pen', 'Ink Pen', 'stationery', ['writes', 'metal'],
       `<polygon points="18,82 28,60 40,72" fill="#CBD5E1" ${S2}/>
        <path d="M28,60 L66,22 C72,16 82,26 76,32 L38,70 Z" fill="#2563EB" ${S}/>
        <line x1="58" y1="22" x2="72" y2="12" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>`),
-    icon('crayon', 'Crayon', 'stationery', ['writes', 'melts_heat', 'paper'],
+    icon('crayon', 'Crayon', 'stationery', ['writes', 'melts_heat'],
       `<polygon points="18,80 28,58 42,72" fill="#EF4444" ${S}/>
        <path d="M28,58 L66,20 L80,34 L42,72 Z" fill="#F87171" ${S}/>
        <line x1="36" y1="50" x2="50" y2="64" stroke="#1E293B" stroke-width="4"/>
@@ -1054,7 +1193,7 @@
     icon('canoe', 'Canoe', 'vehicle', ['swims_floats', 'floats_water', 'wood'],
       `<path d="M10,56 C26,76 74,76 90,56 C74,64 26,64 10,56 Z" fill="#D97706" ${S}/>
        <line x1="36" y1="30" x2="66" y2="74" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>`),
-    icon('rubberduck', 'Rubber Duck', 'toy', ['swims_floats', 'floats_water'],
+    icon('rubberduck', 'Toy Duck', 'toy', ['swims_floats', 'floats_water'],
       `<ellipse cx="50" cy="64" rx="26" ry="18" fill="#FACC15" ${S}/>
        <circle cx="62" cy="36" r="14" fill="#FACC15" ${S}/>
        <polygon points="74,34 88,38 74,42" fill="#F97316" ${S2}/>
@@ -1171,6 +1310,29 @@
     icon('paperplane', 'Paper Airplane', 'stationery', ['paper', 'flies'],
       `<polygon points="14,50 86,20 62,80 46,56" fill="#FFFFFF" ${S}/>
        <line x1="86" y1="20" x2="46" y2="56" ${S2}/>`),
+    icon('paper_bag', 'Paper Bag', 'home', ['paper', 'has_handle'],
+      `<rect x="26" y="34" width="48" height="52" rx="4" fill="#D6B180" ${S}/>
+       <path d="M36,34 C36,18 64,18 64,34" fill="none" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
+       <line x1="26" y1="48" x2="74" y2="48" stroke="#A67C52" stroke-width="2"/>`),
+    icon('kite', 'Kite', 'toy', ['has_strings', 'flies'],
+      `<polygon points="50,12 80,44 50,76 20,44" fill="#EF4444" ${S}/>
+       <polygon points="50,12 80,44 50,44" fill="#FACC15" ${S2}/>
+       <polygon points="50,76 20,44 50,44" fill="#3B82F6" ${S2}/>
+       <path d="M50,76 C58,84 42,90 52,96" fill="none" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>`),
+    icon('yoyo', 'Yo-Yo', 'toy', ['has_strings'],
+      `<path d="M50,12 V42" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+       <circle cx="50" cy="60" r="24" fill="#0D9488" ${S}/>
+       <circle cx="50" cy="60" r="14" fill="#FACC15" ${S2}/>
+       <circle cx="50" cy="60" r="5" fill="#1E293B"/>`),
+    icon('bow_arrow', 'Bow & Arrow', 'toy', ['has_strings', 'wood'],
+      `<path d="M32,16 C70,28 70,72 32,84" fill="none" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
+       <line x1="32" y1="16" x2="32" y2="84" stroke="#64748B" stroke-width="2.5"/>
+       <line x1="16" y1="50" x2="80" y2="50" stroke="#1E293B" stroke-width="3.5"/>
+       <polygon points="88,50 74,42 74,58" fill="#64748B" ${S2}/>`),
+    icon('tennis_racket', 'Tennis Racket', 'toy', ['has_strings', 'has_handle'],
+      `<ellipse cx="56" cy="38" rx="22" ry="26" transform="rotate(28 56 38)" fill="#E0F2FE" stroke="#0D9488" stroke-width="5"/>
+       <path d="M44,24 L68,52 M56,18 L44,58 M38,38 L74,38" stroke="#64748B" stroke-width="1.8"/>
+       <line x1="40" y1="60" x2="22" y2="86" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>`),
 
     // ==================== 8. ANIMALS: MAMMALS, REPTILES, BIRDS, AQUATIC (24) ====================
     icon('dog', 'Dog', 'animal', ['mammal'],
@@ -1232,6 +1394,17 @@
       `<path d="M24,68 C16,68 16,52 26,52 C34,52 34,62 28,62" fill="none" stroke="#14B8A6" stroke-width="6" stroke-linecap="round"/>
        <path d="M28,62 C36,36 62,32 78,44 L76,62 H34 Z" fill="#14B8A6" ${S}/>
        <circle cx="70" cy="48" r="5" fill="#FACC15" ${S2}/><circle cx="70" cy="48" r="2" fill="#1E293B"/>`),
+    icon('tortoise', 'Tortoise', 'animal', ['reptile', 'has_shell'],
+      `<path d="M20,64 C20,30 70,30 70,64 Z" fill="#A16207" ${S}/>
+       <path d="M32,44 L44,36 L56,44 L52,58 L36,58 Z" fill="#D97706" ${S2}/>
+       <circle cx="79" cy="54" r="9" fill="#65A30D" ${S}/><circle cx="82" cy="52" r="2.2" fill="#1E293B"/>
+       <rect x="26" y="64" width="11" height="15" rx="3" fill="#65A30D" ${S2}/>
+       <rect x="54" y="64" width="11" height="15" rx="3" fill="#65A30D" ${S2}/>`),
+    icon('gecko', 'Gecko', 'animal', ['reptile'],
+      `<path d="M20,76 C32,68 42,58 50,48 C58,38 66,30 76,26" fill="none" stroke="#F97316" stroke-width="11" stroke-linecap="round"/>
+       <circle cx="78" cy="24" r="9" fill="#F97316" ${S2}/>
+       <circle cx="76" cy="21" r="2.5" fill="#1E293B"/><circle cx="82" cy="25" r="2.5" fill="#1E293B"/>
+       <path d="M48,48 L36,36 M60,40 L74,48 M38,60 L24,54 M46,56 L58,68" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round"/>`),
 
     icon('owl', 'Owl', 'animal', ['bird', 'nocturnal', 'has_wings', 'flies'],
       `<ellipse cx="50" cy="54" rx="26" ry="30" fill="#92400E" ${S}/>
@@ -1275,6 +1448,14 @@
       `<ellipse cx="50" cy="58" rx="26" ry="18" fill="#EF4444" ${S}/>
        <path d="M28,46 C18,32 22,20 34,26 M72,46 C82,32 78,20 66,26" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
        ${eyes(40, 60, 44)}`),
+    icon('lobster', 'Lobster', 'animal', ['aquatic', 'has_shell'],
+      `<ellipse cx="50" cy="56" rx="14" ry="22" fill="#DC2626" ${S}/>
+       <polygon points="38,74 62,74 56,88 44,88" fill="#B91C1C" ${S2}/>
+       <path d="M38,40 C20,30 16,18 28,16 M62,40 C80,30 84,18 72,16" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
+       ${eyes(45, 55, 36)}`),
+    icon('scallop', 'Seashell', 'animal', ['aquatic', 'has_shell'],
+      `<path d="M50,82 L16,44 C26,18 74,18 84,44 Z" fill="#FBCFE8" ${S}/>
+       <path d="M50,80 L30,30 M50,80 L50,24 M50,80 L70,30" stroke="#BE185D" stroke-width="2.2"/>`),
     icon('raccoon', 'Raccoon', 'animal', ['mammal', 'nocturnal'],
       `<circle cx="50" cy="54" r="26" fill="#94A3B8" ${S}/>
        <rect x="28" y="42" width="44" height="14" rx="7" fill="#1E293B"/>
@@ -1296,14 +1477,16 @@
        <circle cx="50" cy="56" r="22" fill="#EF4444" ${S}/><line x1="50" y1="34" x2="50" y2="78" ${S}/>
        <circle cx="40" cy="50" r="3.5" fill="#1E293B"/><circle cx="60" cy="50" r="3.5" fill="#1E293B"/><circle cx="42" cy="64" r="3.5" fill="#1E293B"/><circle cx="58" cy="64" r="3.5" fill="#1E293B"/>`),
     icon('butterfly', 'Butterfly', 'bug', ['insect_6legs', 'has_wings', 'flies'],
-      `<ellipse cx="28" cy="38" rx="18" ry="16" fill="#F97316" ${S}/><ellipse cx="72" cy="38" rx="18" ry="16" fill="#F97316" ${S}/>
+      `${legs6(42, 52, 62)}
+       <ellipse cx="28" cy="38" rx="18" ry="16" fill="#F97316" ${S}/><ellipse cx="72" cy="38" rx="18" ry="16" fill="#F97316" ${S}/>
        <ellipse cx="32" cy="64" rx="14" ry="13" fill="#FACC15" ${S}/><ellipse cx="68" cy="64" rx="14" ry="13" fill="#FACC15" ${S}/>
        <rect x="46" y="26" width="8" height="48" rx="4" fill="#1E293B"/>`),
     icon('dragonfly', 'Dragonfly', 'bug', ['insect_6legs', 'has_wings', 'flies'],
-      `<ellipse cx="26" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/><ellipse cx="74" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/>
+      `${legs6(46, 56, 66)}
+       <ellipse cx="26" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/><ellipse cx="74" cy="38" rx="20" ry="7" fill="#BAE6FD" ${S2}/>
        <ellipse cx="28" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/><ellipse cx="72" cy="50" rx="18" ry="6" fill="#BAE6FD" ${S2}/>
        <rect x="46" y="24" width="8" height="62" rx="4" fill="#0D9488" ${S2}/>`),
-    icon('beetle', 'Beetle', 'bug', ['insect_6legs', 'has_shell'],
+    icon('beetle', 'Beetle', 'bug', ['insect_6legs'],
       `${legs6(40, 54, 68)}
        <ellipse cx="50" cy="54" rx="18" ry="26" fill="#1D4ED8" ${S}/><line x1="50" y1="36" x2="50" y2="80" ${S2}/>
        <path d="M42,28 L34,14 M58,28 L66,14" ${S}/>`),
@@ -1323,8 +1506,12 @@
       `${legs8(50)}<circle cx="50" cy="36" r="11" fill="#78350F" ${S2}/><ellipse cx="50" cy="60" rx="16" ry="18" fill="#451A03" ${S}/>`),
     icon('tick', 'Tick', 'bug', ['arachnid_8legs'],
       `${legs8(52)}<ellipse cx="50" cy="56" rx="18" ry="20" fill="#7F1D1D" ${S}/><circle cx="50" cy="32" r="6" fill="#1E293B"/>`),
-    icon('harvestman', 'Harvestman', 'bug', ['arachnid_8legs'],
+    icon('harvestman', 'Daddy Longlegs', 'bug', ['arachnid_8legs'],
       `${legs8(48)}<circle cx="50" cy="48" r="11" fill="#A16207" ${S}/>`),
+    icon('black_widow', 'Black Widow', 'bug', ['arachnid_8legs', 'nocturnal'],
+      `${legs8(52)}<circle cx="50" cy="36" r="9" fill="#0F172A"/>
+       <ellipse cx="50" cy="60" rx="15" ry="17" fill="#0F172A" ${S2}/>
+       <polygon points="45,54 55,54 50,61" fill="#EF4444"/><polygon points="45,68 55,68 50,61" fill="#EF4444"/>`),
 
     icon('snail', 'Snail', 'animal', ['has_shell'],
       `<path d="M18,74 H76 C84,74 86,62 76,62 H24 Z" fill="#FDE68A" ${S}/>
@@ -1335,34 +1522,34 @@
        <path d="M50,78 L30,38 M50,78 L50,34 M50,78 L70,38" ${S2}/>`),
 
     // ==================== 10. PLANTS, ROOTS & FRUITS (19) ====================
-    icon('carrot', 'Carrot', 'plant', ['root_veg', 'grows_underground'],
+    icon('carrot', 'Carrot', 'plant', ['root_veg'],
       `<path d="M50,26 L38,12 M50,26 L50,10 M50,26 L62,12" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
        <polygon points="34,26 66,26 50,86" fill="#F97316" ${S}/>`),
-    icon('radish', 'Radish', 'plant', ['root_veg', 'grows_underground'],
+    icon('radish', 'Radish', 'plant', ['root_veg'],
       `<path d="M50,34 L36,16 M50,34 L50,14 M50,34 L64,16" stroke="#16A34A" stroke-width="5" stroke-linecap="round"/>
        <path d="M28,50 C28,32 72,32 72,50 C72,68 50,86 50,86 C50,86 28,68 28,50 Z" fill="#E11D48" ${S}/>`),
-    icon('beet', 'Beet', 'plant', ['root_veg', 'grows_underground'],
+    icon('beet', 'Beet', 'plant', ['root_veg'],
       `<path d="M50,32 L36,14 M50,32 L64,14" stroke="#15803D" stroke-width="5" stroke-linecap="round"/>
        <circle cx="50" cy="54" r="22" fill="#881337" ${S}/><line x1="50" y1="76" x2="50" y2="88" stroke="#881337" stroke-width="4"/>`),
-    icon('potato', 'Potato', 'plant', ['root_veg', 'grows_underground'],
+    icon('potato', 'Potato', 'plant', ['root_veg'],
       `<ellipse cx="50" cy="52" rx="30" ry="22" transform="rotate(-14 50 52)" fill="#D97706" ${S}/>
        <circle cx="38" cy="46" r="2.2" fill="#78350F"/><circle cx="60" cy="54" r="2.2" fill="#78350F"/><circle cx="48" cy="60" r="2.2" fill="#78350F"/>`),
-    icon('onion', 'Onion', 'plant', ['root_veg', 'grows_underground'],
+    icon('onion', 'Onion', 'plant', ['root_veg'],
       `<path d="M50,22 C66,34 74,48 72,64 C70,78 30,78 28,64 C26,48 34,34 50,22 Z" fill="#FDE68A" ${S}/>
        <path d="M50,22 V12 M44,78 L40,86 M50,78 V88 M56,78 L60,86" ${S2}/>`),
-    icon('turnip', 'Turnip', 'plant', ['root_veg', 'grows_underground'],
+    icon('turnip', 'Turnip', 'plant', ['root_veg'],
       `<path d="M50,30 L38,14 M50,30 L50,12 M50,30 L62,14" stroke="#22C55E" stroke-width="5" stroke-linecap="round"/>
        <path d="M26,50 C26,32 74,32 74,50 C74,66 50,84 50,84 C50,84 26,66 26,50 Z" fill="#F8FAFC" ${S}/>
        <path d="M28,44 C34,32 66,32 72,44 Z" fill="#A855F7"/>`),
 
-    icon('apple', 'Apple', 'plant', ['fruit_seeds', 'floats_water'],
+    icon('apple', 'Apple', 'plant', ['fruit_seeds'],
       `<path d="M50,26 C32,20 18,36 22,58 C26,78 42,84 50,78 C58,84 74,78 78,58 C82,36 68,20 50,26 Z" fill="#EF4444" ${S}/>
        <line x1="50" y1="26" x2="54" y2="14" ${S}/><ellipse cx="64" cy="18" rx="9" ry="5" fill="#22C55E" ${S2}/>`),
     icon('watermelon', 'Watermelon', 'plant', ['fruit_seeds'],
       `<path d="M14,44 A36,36 0 0,0 86,44 Z" fill="#16A34A" ${S}/>
        <path d="M22,44 A28,28 0 0,0 78,44 Z" fill="#F43F5E"/>
        <circle cx="38" cy="54" r="2.6" fill="#1E293B"/><circle cx="50" cy="60" r="2.6" fill="#1E293B"/><circle cx="62" cy="54" r="2.6" fill="#1E293B"/>`),
-    icon('orange', 'Orange', 'plant', ['fruit_seeds', 'floats_water'],
+    icon('orange', 'Orange', 'plant', ['fruit_seeds'],
       `<circle cx="50" cy="54" r="28" fill="#F97316" ${S}/>
        <ellipse cx="60" cy="22" rx="10" ry="5" fill="#22C55E" ${S2}/>`),
     icon('strawberry', 'Strawberry', 'plant', ['fruit_seeds'],
@@ -1372,7 +1559,7 @@
     icon('pear', 'Pear', 'plant', ['fruit_seeds'],
       `<path d="M50,22 C60,22 62,38 70,54 C76,68 68,84 50,84 C32,84 24,68 30,54 C38,38 40,22 50,22 Z" fill="#A3E635" ${S}/>
        <line x1="50" y1="22" x2="54" y2="12" ${S}/>`),
-    icon('lemon', 'Lemon', 'plant', ['fruit_seeds', 'floats_water'],
+    icon('lemon', 'Lemon', 'plant', ['fruit_seeds'],
       `<path d="M16,52 C24,26 76,26 84,52 C76,78 24,78 16,52 Z" fill="#FACC15" ${S}/>`),
     icon('cherry', 'Cherries', 'plant', ['fruit_seeds'],
       `<path d="M36,64 C38,40 50,24 54,18 M64,64 C62,40 56,24 54,18" fill="none" stroke="#15803D" stroke-width="3.5"/>
@@ -1394,7 +1581,13 @@
       `<rect x="44" y="68" width="12" height="18" fill="#92400E" ${S2}/>
        <polygon points="50,14 22,52 78,52" fill="#15803D" ${S}/>
        <polygon points="50,32 18,72 82,72" fill="#16A34A" ${S}/>`),
-    icon('acorn', 'Acorn', 'plant', ['has_shell', 'floats_water'],
+    icon('spinach', 'Spinach', 'plant', ['leafy_plant'],
+      `<path d="M50,18 C72,26 76,58 50,72 C24,58 28,26 50,18 Z" fill="#15803D" ${S}/>
+       <path d="M50,28 V86 M50,48 L36,38 M50,56 L64,44" stroke="#86EFAC" stroke-width="2.6" stroke-linecap="round"/>`),
+    icon('fern', 'Fern', 'plant', ['leafy_plant'],
+      `<path d="M50,86 V18" stroke="#15803D" stroke-width="4" stroke-linecap="round"/>
+       <path d="M50,28 L34,20 M50,28 L66,20 M50,42 L26,34 M50,42 L74,34 M50,56 L22,50 M50,56 L78,50 M50,70 L28,66 M50,70 L72,66" stroke="#22C55E" stroke-width="6" stroke-linecap="round"/>`),
+    icon('acorn', 'Acorn', 'plant', ['floats_water'],
       `<path d="M30,44 H70 V56 C70,74 50,86 50,86 C50,86 30,74 30,56 Z" fill="#D97706" ${S}/>
        <path d="M24,44 C24,24 76,24 76,44 Z" fill="#78350F" ${S}/>
        <line x1="50" y1="24" x2="50" y2="14" ${S}/>`),
@@ -1434,9 +1627,17 @@
     icon('ladle', 'Soup Ladle', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'carries_liquid', 'has_handle'],
       `<path d="M24,62 A18,18 0 0,0 60,62 Z" fill="#94A3B8" ${S}/>
        <path d="M58,62 L76,18" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`),
+    icon('baking_pan', 'Baking Pan', 'kitchen', ['kitchen_item', 'cookware', 'metal'],
+      `<rect x="16" y="34" width="68" height="36" rx="6" fill="#94A3B8" ${S}/>
+       <rect x="24" y="42" width="52" height="20" rx="3" fill="#CBD5E1" ${S2}/>
+       <rect x="10" y="46" width="8" height="12" rx="2" fill="#475569" ${S2}/><rect x="82" y="46" width="8" height="12" rx="2" fill="#475569" ${S2}/>`),
+    icon('wok', 'Wok Pan', 'kitchen', ['kitchen_item', 'cookware', 'has_handle', 'metal'],
+      `<path d="M16,44 C16,74 74,74 74,44 Z" fill="#334155" ${S}/>
+       <line x1="72" y1="44" x2="90" y2="30" stroke="#92400E" stroke-width="7" stroke-linecap="round"/>
+       <line x1="16" y1="44" x2="10" y2="40" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`),
 
     // ==================== 12. WEATHER & SPACE (14) ====================
-    icon('sun', 'Sun', 'sky', ['weather', 'space_object', 'sky_object', 'emits_light', 'heats'],
+    icon('sun', 'Sun', 'sky', ['space_object', 'sky_object', 'emits_light', 'heats'],
       `<circle cx="50" cy="50" r="20" fill="#FACC15" ${S}/>
        <path d="M50,14 V24 M50,76 V86 M14,50 H24 M76,50 H86 M24,24 L31,31 M69,69 L76,76 M76,24 L69,31 M31,69 L24,76" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>`),
     icon('raincloud', 'Rain Cloud', 'sky', ['weather', 'sky_object'],
@@ -1449,13 +1650,23 @@
     icon('snowflake', 'Snowflake', 'sky', ['weather', 'cools', 'melts_heat'],
       `<path d="M50,14 V86 M18,32 L82,68 M82,32 L18,68" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
        <circle cx="50" cy="50" r="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>`),
-    icon('rainbow', 'Rainbow', 'sky', ['weather', 'sky_object'],
+    icon('rainbow', 'Rainbow', 'sky', ['sky_object'],
       `<path d="M14,72 A36,36 0 0,1 86,72" fill="none" stroke="#EF4444" stroke-width="7"/>
        <path d="M22,72 A28,28 0 0,1 78,72" fill="none" stroke="#FACC15" stroke-width="7"/>
        <path d="M30,72 A20,20 0 0,1 70,72" fill="none" stroke="#22C55E" stroke-width="7"/>
        <path d="M38,72 A12,12 0 0,1 62,72" fill="none" stroke="#3B82F6" stroke-width="7"/>`),
     icon('wind', 'Wind Gust', 'sky', ['weather'],
       `<path d="M14,36 H66 C76,36 76,22 66,22 M14,52 H78 C88,52 88,66 78,66 M14,68 H52 C60,68 60,80 52,80" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>`),
+    icon('hail_cloud', 'Hail Storm', 'sky', ['weather', 'sky_object', 'cools'],
+      `<path d="M24,52 C14,52 14,34 26,34 C30,20 54,18 60,30 C74,28 82,40 76,52 Z" fill="#64748B" ${S}/>
+       <circle cx="32" cy="64" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+       <circle cx="50" cy="74" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+       <circle cx="68" cy="64" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>`),
+    icon('fog_cloud', 'Fog', 'sky', ['weather', 'sky_object'],
+      `<path d="M24,46 C16,46 16,30 28,30 C32,18 56,18 62,28 C76,26 84,36 76,46 Z" fill="#CBD5E1" ${S}/>
+       <line x1="18" y1="58" x2="82" y2="58" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+       <line x1="24" y1="70" x2="76" y2="70" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+       <line x1="32" y1="82" x2="68" y2="82" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>`),
 
     icon('moon', 'Crescent Moon', 'sky', ['space_object', 'sky_object'],
       `<path d="M62,18 C38,20 26,44 36,66 C44,82 66,84 78,74 C58,76 46,62 46,46 C46,32 52,24 62,18 Z" fill="#FACC15" ${S}/>`),
@@ -1479,99 +1690,125 @@
       `<polygon points="28,24 62,18 82,42 74,74 36,80 18,56" fill="#94A3B8" ${S}/>
        <circle cx="44" cy="42" r="7" fill="#64748B"/><circle cx="62" cy="58" r="5" fill="#64748B"/>`),
 
-    // ==================== 13. MUSICAL INSTRUMENTS (16) ====================
-    icon('trumpet', 'Trumpet', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+    // ==================== 13. MUSICAL INSTRUMENTS (20) ====================
+    icon('trumpet', 'Trumpet', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<line x1="16" y1="54" x2="66" y2="54" stroke="#EAB308" stroke-width="7"/>
        <polygon points="64,46 88,30 88,78 64,62" fill="#FACC15" ${S}/>
        <line x1="38" y1="38" x2="38" y2="54" ${S}/><line x1="46" y1="38" x2="46" y2="54" ${S}/><line x1="54" y1="38" x2="54" y2="54" ${S}/>`),
-    icon('flute', 'Flute', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+    icon('flute', 'Flute', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<rect x="12" y="44" width="76" height="12" rx="6" fill="#CBD5E1" ${S}/>
        <circle cx="32" cy="50" r="3" fill="#1E293B"/><circle cx="44" cy="50" r="3" fill="#1E293B"/><circle cx="56" cy="50" r="3" fill="#1E293B"/><circle cx="68" cy="50" r="3" fill="#1E293B"/>`),
-    icon('saxophone', 'Saxophone', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+    icon('saxophone', 'Saxophone', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<path d="M36,18 L52,22 L46,72 C46,84 68,84 72,68 L76,48" fill="none" stroke="#FACC15" stroke-width="11" stroke-linecap="round"/>
        <ellipse cx="76" cy="46" rx="12" ry="6" fill="#EAB308" ${S2}/>`),
-    icon('clarinet', 'Clarinet', 'music', ['wind_instrument', 'musical', 'makes_sound', 'wood'],
+    icon('clarinet', 'Clarinet', 'music', ['wind_instrument', 'makes_sound', 'wood'],
       `<polygon points="44,16 56,16 62,84 38,84" fill="#1E293B" ${S}/>
        <circle cx="50" cy="34" r="3" fill="#CBD5E1"/><circle cx="50" cy="46" r="3" fill="#CBD5E1"/><circle cx="50" cy="58" r="3" fill="#CBD5E1"/>`),
-    icon('frenchhorn', 'French Horn', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+    icon('frenchhorn', 'French Horn', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<circle cx="48" cy="50" r="24" fill="none" stroke="#FACC15" stroke-width="9"/>
        <circle cx="48" cy="50" r="12" fill="none" stroke="#EAB308" stroke-width="5"/>
        <polygon points="66,58 88,50 88,78 66,68" fill="#FACC15" ${S2}/>`),
-    icon('harmonica', 'Harmonica', 'music', ['wind_instrument', 'musical', 'makes_sound', 'metal'],
+    icon('harmonica', 'Harmonica', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<rect x="14" y="36" width="72" height="28" rx="6" fill="#CBD5E1" ${S}/>
        <rect x="22" y="44" width="56" height="12" fill="#1E293B"/>
        <path d="M30,44 V56 M40,44 V56 M50,44 V56 M60,44 V56 M70,44 V56" stroke="#FACC15" stroke-width="2"/>`),
 
-    icon('guitar', 'Guitar', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+    icon('guitar', 'Guitar', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
       `<rect x="45" y="14" width="10" height="36" fill="#92400E" ${S2}/>
        <circle cx="50" cy="56" r="16" fill="#D97706" ${S}/><circle cx="50" cy="72" r="20" fill="#D97706" ${S}/>
        <circle cx="50" cy="60" r="6" fill="#1E293B"/>
        <line x1="48" y1="16" x2="48" y2="74" stroke="#FEF08A" stroke-width="1.5"/><line x1="52" y1="16" x2="52" y2="74" stroke="#FEF08A" stroke-width="1.5"/>`),
-    icon('violin', 'Violin', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+    icon('violin', 'Violin', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
       `<rect x="46" y="14" width="8" height="32" fill="#78350F" ${S2}/>
        <ellipse cx="50" cy="52" rx="14" ry="12" fill="#B45309" ${S}/><ellipse cx="50" cy="70" rx="18" ry="16" fill="#B45309" ${S}/>
        <line x1="50" y1="16" x2="50" y2="76" stroke="#FEF08A" stroke-width="2"/>`),
-    icon('harp', 'Harp', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+    icon('harp', 'Harp', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
       `<path d="M26,84 V20 C46,16 68,26 76,42 L40,84 Z" fill="none" stroke="#D97706" stroke-width="7" stroke-linejoin="round"/>
        <line x1="38" y1="24" x2="38" y2="80" stroke="#FACC15" stroke-width="2"/><line x1="48" y1="26" x2="48" y2="74" stroke="#FACC15" stroke-width="2"/><line x1="58" y1="30" x2="58" y2="64" stroke="#FACC15" stroke-width="2"/>`),
-    icon('banjo', 'Banjo', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+    icon('banjo', 'Banjo', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
       `<rect x="46" y="12" width="8" height="40" fill="#92400E" ${S2}/>
        <circle cx="50" cy="66" r="22" fill="#FEF3C7" stroke="#B45309" stroke-width="5"/>
        <line x1="48" y1="14" x2="48" y2="76" stroke="#1E293B" stroke-width="1.5"/><line x1="52" y1="14" x2="52" y2="76" stroke="#1E293B" stroke-width="1.5"/>`),
-    icon('ukulele', 'Ukulele', 'music', ['string_instrument', 'musical', 'makes_sound', 'has_strings', 'wood'],
+    icon('ukulele', 'Ukulele', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
       `<rect x="46" y="18" width="8" height="32" fill="#B45309" ${S2}/>
        <ellipse cx="50" cy="66" rx="18" ry="20" fill="#F59E0B" ${S}/>
        <circle cx="50" cy="62" r="5" fill="#1E293B"/>`),
+    icon('cello', 'Cello', 'music', ['string_instrument', 'makes_sound', 'has_strings', 'wood'],
+      `<rect x="46" y="12" width="8" height="28" fill="#451A03" ${S2}/>
+       <ellipse cx="50" cy="48" rx="16" ry="14" fill="#92400E" ${S}/><ellipse cx="50" cy="68" rx="22" ry="17" fill="#92400E" ${S}/>
+       <line x1="50" y1="84" x2="50" y2="94" stroke="#64748B" stroke-width="4"/>
+       <line x1="48" y1="14" x2="48" y2="76" stroke="#FEF08A" stroke-width="1.8"/><line x1="52" y1="14" x2="52" y2="76" stroke="#FEF08A" stroke-width="1.8"/>`),
+    icon('electric_guitar', 'Electric Guitar', 'music', ['string_instrument', 'makes_sound', 'has_strings'],
+      `<rect x="46" y="12" width="8" height="38" fill="#1E293B" ${S2}/>
+       <polygon points="34,50 66,46 76,66 64,86 36,84 26,64" fill="#EF4444" ${S}/>
+       <rect x="42" y="60" width="16" height="8" rx="2" fill="#FFFFFF" ${S2}/>
+       <line x1="48" y1="14" x2="48" y2="76" stroke="#E2E8F0" stroke-width="1.5"/><line x1="52" y1="14" x2="52" y2="76" stroke="#E2E8F0" stroke-width="1.5"/>`),
 
-    icon('drum', 'Snare Drum', 'music', ['percussion', 'musical', 'makes_sound'],
+    icon('drum', 'Snare Drum', 'music', ['percussion', 'makes_sound'],
       `<rect x="20" y="34" width="60" height="40" rx="6" fill="#EF4444" ${S}/>
        <ellipse cx="50" cy="34" rx="30" ry="10" fill="#FEF3C7" ${S}/>
        <line x1="26" y1="16" x2="46" y2="34" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>
        <line x1="74" y1="16" x2="54" y2="34" stroke="#92400E" stroke-width="4" stroke-linecap="round"/>`),
-    icon('maracas', 'Maracas', 'music', ['percussion', 'musical', 'makes_sound', 'has_handle'],
+    icon('maracas', 'Maracas', 'music', ['percussion', 'makes_sound', 'has_handle'],
       `<line x1="34" y1="48" x2="22" y2="82" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
        <circle cx="38" cy="38" r="16" fill="#FACC15" ${S}/>
        <line x1="66" y1="48" x2="78" y2="82" stroke="#92400E" stroke-width="6" stroke-linecap="round"/>
        <circle cx="62" cy="38" r="16" fill="#0D9488" ${S}/>`),
-    icon('tambourine', 'Tambourine', 'music', ['percussion', 'musical', 'makes_sound'],
+    icon('tambourine', 'Tambourine', 'music', ['percussion', 'makes_sound'],
       `<circle cx="50" cy="50" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="8"/>
        <circle cx="50" cy="20" r="5" fill="#FACC15" ${S2}/><circle cx="80" cy="50" r="5" fill="#FACC15" ${S2}/><circle cx="50" cy="80" r="5" fill="#FACC15" ${S2}/><circle cx="20" cy="50" r="5" fill="#FACC15" ${S2}/>`),
-    icon('xylophone', 'Xylophone', 'music', ['percussion', 'musical', 'makes_sound'],
+    icon('xylophone', 'Xylophone', 'music', ['percussion', 'makes_sound'],
       `<rect x="16" y="26" width="12" height="52" rx="3" fill="#EF4444" ${S2}/>
        <rect x="32" y="30" width="12" height="44" rx="3" fill="#F97316" ${S2}/>
        <rect x="48" y="34" width="12" height="36" rx="3" fill="#FACC15" ${S2}/>
        <rect x="64" y="38" width="12" height="28" rx="3" fill="#22C55E" ${S2}/>
        <rect x="80" y="42" width="10" height="20" rx="3" fill="#3B82F6" ${S2}/>`),
-    icon('triangle_inst', 'Musical Triangle', 'music', ['percussion', 'musical', 'makes_sound', 'metal'],
+    icon('triangle_inst', 'Musical Triangle', 'music', ['percussion', 'makes_sound', 'metal'],
       `<polyline points="50,18 20,76 80,76 58,34" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
        <line x1="66" y1="22" x2="86" y2="54" stroke="#475569" stroke-width="4" stroke-linecap="round"/>`),
+    icon('bongo', 'Bongo Drums', 'music', ['percussion', 'makes_sound'],
+      `<rect x="16" y="32" width="28" height="44" rx="6" fill="#D97706" ${S}/>
+       <rect x="52" y="38" width="32" height="38" rx="6" fill="#B45309" ${S}/>
+       <ellipse cx="30" cy="32" rx="14" ry="6" fill="#FEF3C7" ${S2}/>
+       <ellipse cx="68" cy="38" rx="16" ry="6" fill="#FEF3C7" ${S2}/>
+       <rect x="44" y="50" width="8" height="10" fill="#78350F" ${S2}/>`),
+    icon('cymbals', 'Cymbals', 'music', ['percussion', 'makes_sound', 'metal'],
+      `<ellipse cx="34" cy="54" rx="22" ry="28" transform="rotate(-12 34 54)" fill="#FACC15" ${S}/>
+       <ellipse cx="66" cy="48" rx="22" ry="28" transform="rotate(12 66 48)" fill="#EAB308" ${S}/>
+       <circle cx="34" cy="54" r="5" fill="#92400E"/><circle cx="66" cy="48" r="5" fill="#92400E"/>`),
 
-    // ==================== 14. CLOTHING & ACCESSORIES (16) ====================
-    icon('sneaker', 'Sneaker', 'clothing', ['worn_feet', 'clothing_item', 'fabric'],
+    // ==================== 14. CLOTHING & ACCESSORIES (20) ====================
+    icon('sneaker', 'Sneaker', 'clothing', ['worn_feet', 'fabric'],
       `<path d="M16,62 V42 L34,42 L48,54 H78 C86,54 88,68 82,74 H16 Z" fill="#3B82F6" ${S}/>
        <rect x="16" y="68" width="68" height="8" rx="3" fill="#FFFFFF" ${S2}/>`),
-    icon('boot', 'Rain Boot', 'clothing', ['worn_feet', 'clothing_item'],
+    icon('boot', 'Rain Boot', 'clothing', ['worn_feet'],
       `<path d="M30,18 H56 V56 H76 C84,56 84,78 76,78 H30 Z" fill="#FACC15" ${S}/>
        <rect x="30" y="72" width="52" height="8" rx="3" fill="#1E293B"/>`),
-    icon('sock', 'Sock', 'clothing', ['worn_feet', 'clothing_item', 'fabric'],
+    icon('sock', 'Sock', 'clothing', ['worn_feet', 'fabric'],
       `<path d="M34,18 H58 V54 L76,66 C82,72 74,84 64,80 L34,64 Z" fill="#0D9488" ${S}/>
        <line x1="34" y1="28" x2="58" y2="28" stroke="#FACC15" stroke-width="5"/>`),
-    icon('sandal', 'Sandal', 'clothing', ['worn_feet', 'clothing_item'],
+    icon('sandal', 'Sandal', 'clothing', ['worn_feet'],
       `<ellipse cx="50" cy="64" rx="36" ry="12" fill="#D97706" ${S}/>
        <path d="M30,60 C38,38 62,38 70,60" fill="none" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>`),
-    icon('iceskate', 'Ice Skate', 'clothing', ['worn_feet', 'clothing_item', 'has_blades'],
+    icon('iceskate', 'Ice Skate', 'clothing', ['worn_feet', 'has_blades'],
       `<path d="M26,22 H50 V52 H74 C80,52 80,68 72,68 H26 Z" fill="#FFFFFF" ${S}/>
        <line x1="20" y1="80" x2="84" y2="80" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
        <line x1="36" y1="68" x2="36" y2="80" ${S2}/><line x1="64" y1="68" x2="64" y2="80" ${S2}/>`),
+    icon('slipper', 'Slipper', 'clothing', ['worn_feet', 'fabric'],
+      `<ellipse cx="50" cy="62" rx="34" ry="16" fill="#F472B6" ${S}/>
+       <path d="M22,62 C22,38 62,38 62,62 Z" fill="#FBCFE8" ${S}/>`),
+    icon('flipflop', 'Flip-Flop', 'clothing', ['worn_feet'],
+      `<ellipse cx="50" cy="50" rx="22" ry="36" fill="#38BDF8" ${S}/>
+       <path d="M34,54 L50,30 L66,54" fill="none" stroke="#FACC15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
 
-    icon('mitten', 'Mitten', 'clothing', ['worn_hands', 'clothing_item', 'fabric'],
+    icon('mitten', 'Mitten', 'clothing', ['worn_hands', 'fabric'],
       `<path d="M32,76 V40 C32,20 68,20 68,40 V76 Z" fill="#EF4444" ${S}/>
        <path d="M68,48 L82,42 C88,44 86,58 76,60 L68,62" fill="#EF4444" ${S}/>
        <rect x="28" y="70" width="44" height="12" rx="4" fill="#FFFFFF" ${S2}/>`),
-    icon('glove', 'Winter Glove', 'clothing', ['worn_hands', 'clothing_item', 'fabric'],
+    icon('glove', 'Winter Glove', 'clothing', ['worn_hands', 'fabric'],
       `<path d="M30,78 V44 H38 V24 H44 V42 H48 V20 H54 V42 H58 V24 H64 V44 H70 V78 Z" fill="#3B82F6" ${S}/>
        <rect x="28" y="72" width="44" height="10" rx="3" fill="#1D4ED8" ${S2}/>`),
-    icon('boxingglove', 'Boxing Glove', 'clothing', ['worn_hands', 'clothing_item'],
+    icon('boxingglove', 'Boxing Glove', 'clothing', ['worn_hands'],
       `<circle cx="52" cy="44" r="24" fill="#DC2626" ${S}/>
        <rect x="34" y="64" width="36" height="18" rx="4" fill="#FFFFFF" ${S}/>`),
     icon('ring', 'Ring', 'clothing', ['worn_hands', 'metal'],
@@ -1581,26 +1818,33 @@
       `<rect x="40" y="12" width="20" height="76" rx="4" fill="#334155" ${S2}/>
        <circle cx="50" cy="50" r="18" fill="#FFFFFF" ${S}/>
        <line x1="50" y1="50" x2="50" y2="38" ${S2}/><line x1="50" y1="50" x2="58" y2="54" ${S2}/>`),
+    icon('bracelet', 'Bracelet', 'clothing', ['worn_hands', 'metal'],
+      `<ellipse cx="50" cy="50" rx="30" ry="26" fill="none" stroke="#FACC15" stroke-width="9"/>
+       <circle cx="24" cy="42" r="5" fill="#0D9488" ${S2}/><circle cx="50" cy="24" r="5" fill="#EF4444" ${S2}/><circle cx="76" cy="42" r="5" fill="#3B82F6" ${S2}/>`),
+    icon('oven_mitt', 'Oven Mitt', 'clothing', ['worn_hands', 'fabric', 'kitchen_item'],
+      `<path d="M28,80 V38 C28,18 66,18 66,38 V80 Z" fill="#0D9488" ${S}/>
+       <path d="M66,52 L80,44 C86,46 84,60 74,62 L66,64" fill="#0D9488" ${S}/>
+       <path d="M36,34 L58,56 M36,52 L58,74 M58,34 L36,56" stroke="#CCFBF1" stroke-width="2"/>`),
 
-    icon('cap', 'Baseball Cap', 'clothing', ['worn_head', 'clothing_item', 'fabric'],
+    icon('cap', 'Baseball Cap', 'clothing', ['worn_head', 'fabric'],
       `<path d="M22,60 C22,32 70,32 70,60 Z" fill="#2563EB" ${S}/>
        <path d="M54,60 H88 C88,68 72,68 54,66 Z" fill="#1D4ED8" ${S}/>`),
     icon('crown', 'Crown', 'clothing', ['worn_head', 'metal'],
       `<polygon points="18,74 18,32 36,52 50,26 64,52 82,32 82,74" fill="#FACC15" ${S}/>
        <circle cx="50" cy="60" r="5" fill="#EF4444"/><circle cx="32" cy="62" r="4" fill="#3B82F6"/><circle cx="68" cy="62" r="4" fill="#22C55E"/>`),
-    icon('beanie', 'Winter Beanie', 'clothing', ['worn_head', 'clothing_item', 'fabric'],
+    icon('beanie', 'Winter Beanie', 'clothing', ['worn_head', 'fabric'],
       `<circle cx="50" cy="22" r="8" fill="#EF4444" ${S2}/>
        <path d="M22,66 C22,32 78,32 78,66 Z" fill="#0D9488" ${S}/>
        <rect x="18" y="62" width="64" height="14" rx="6" fill="#FACC15" ${S}/>`),
-    icon('sunhat', 'Sun Hat', 'clothing', ['worn_head', 'clothing_item'],
+    icon('sunhat', 'Sun Hat', 'clothing', ['worn_head'],
       `<ellipse cx="50" cy="64" rx="40" ry="12" fill="#FDE047" ${S}/>
        <path d="M28,60 C28,32 72,32 72,60 Z" fill="#FACC15" ${S}/>
        <rect x="28" y="54" width="44" height="7" fill="#EF4444"/>`),
-    icon('helmet', 'Bike Helmet', 'clothing', ['worn_head', 'clothing_item'],
+    icon('helmet', 'Bike Helmet', 'clothing', ['worn_head'],
       `<path d="M18,62 C18,28 82,28 82,62 Z" fill="#F97316" ${S}/>
        <path d="M36,38 H64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
        <path d="M32,62 L44,80 L58,62" fill="none" ${S2}/>`),
-    icon('tshirt', 'T-Shirt', 'clothing', ['clothing_item', 'fabric'],
+    icon('tshirt', 'T-Shirt', 'clothing', ['fabric'],
       `<polygon points="32,20 68,20 86,36 74,48 66,42 66,82 34,82 34,42 26,48 14,36" fill="#14B8A6" ${S}/>`)
   ];
 
@@ -1713,17 +1957,31 @@
       const targetPool = ITEMS.filter(it => it.tags.includes(rule.tag));
       if (targetPool.length < 5) continue;
 
+      // Ignore redundant super-category tags when testing specific sub-rules
+      // so same-domain contrast distractors (e.g., guitar vs wind instruments,
+      // blender/fridge vs cookware) are allowed at Tier 3-5.
+      const ignoreSuperTags = new Set();
+      if (rule.skillId === 'vb_music') {
+        ignoreSuperTags.add('makes_sound');
+      }
+      if (rule.tag === 'cookware' || rule.tag === 'utensil' || rule.tag === 'appliance') {
+        ignoreSuperTags.add('kitchen_item');
+      }
+
       for (let attempt = 0; attempt < 25; attempt++) {
         const group5 = shuffle(targetPool).slice(0, 5);
         const group5Ids = new Set(group5.map(x => x.id));
 
-        // Intersection of all tags shared by ALL 5 target items
-        const sharedByAll5 = group5[0].tags.filter(t => group5.every(it => it.tags.includes(t)));
+        // Intersection of all tags shared by ALL 5 target items (excluding super-category tags)
+        const sharedByAll5 = group5[0].tags.filter(t => !ignoreSuperTags.has(t) && group5.every(it => it.tags.includes(t)));
 
         // Count tag frequencies across group5 to detect any 4-of-5 near-collision
         const tagCounts = {};
         for (const it of group5) {
-          for (const t of it.tags) tagCounts[t] = (tagCounts[t] || 0) + 1;
+          for (const t of it.tags) {
+            if (ignoreSuperTags.has(t)) continue;
+            tagCounts[t] = (tagCounts[t] || 0) + 1;
+          }
         }
 
         // Strict Collision Guard for candidate distractor D:
@@ -1737,6 +1995,7 @@
             if (d.tags.includes(stTag)) return false;
           }
           for (const dt of d.tags) {
+            if (ignoreSuperTags.has(dt)) continue;
             if ((tagCounts[dt] || 0) >= 4) return false;
           }
           return true;
@@ -1800,7 +2059,10 @@
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
-  const isDailyExam = params.get('daily') === '1';
+  let isDailyExam = params.get('daily') === '1';
+  if (isDailyExam && isDailyExamAlreadyDone()) {
+    isDailyExam = false;
+  }
   if (['smart', 'teach', 'exam'].includes(urlMode)) {
     mode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
@@ -1934,6 +2196,7 @@
     $('hdrTier').textContent = `Tier ${q.tier}`;
 
     const st = loadStore();
+    const showLabels = st.gamify.verbalShowLabels !== false;
     const bestMs = st.bestPaceByModule[MODULE_ID];
     $('paceIndicator').textContent = (mode !== 'exam' && !inReview && bestMs) ? `Best pace: ${(bestMs / 1000).toFixed(1)}s/Q` : '';
 
@@ -1941,6 +2204,7 @@
     const showFeedback = inReview || (mode !== 'exam' && answered);
 
     const grid = $('picGrid');
+    grid.classList.toggle('show-labels', showLabels);
     grid.innerHTML = q.tiles.map((tile, idx) => {
       let cls = 'pic-tile';
       if (showFeedback) {
@@ -1951,7 +2215,8 @@
         cls += ' selected';
       }
       const disabled = (inReview || (mode !== 'exam' && answered)) ? 'disabled' : '';
-      return `<button class="${cls}" data-choice="${idx}" ${disabled} aria-label="Option ${LETTERS[idx]}">
+      const ariaLbl = (showLabels || showFeedback) ? `Option ${LETTERS[idx]}: ${tile.name}` : `Option ${LETTERS[idx]}`;
+      return `<button class="${cls}" data-choice="${idx}" ${disabled} aria-label="${ariaLbl}">
         <span class="pic-badge">${LETTERS[idx]}</span>
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${tile.svg}</svg>
         <span class="pic-caption">${tile.name}</span>
@@ -2036,6 +2301,31 @@
   let sessionUpgrades = [];
   let lastSummaryRes = null;
 
+  function syncLabelsBtn() {
+    const st = loadStore();
+    const on = st.gamify.verbalShowLabels !== false;
+    $('btnLabels').textContent = on ? '🏷 Labels On' : '🏷 Labels Off';
+    $('btnLabels').setAttribute('aria-pressed', String(on));
+    $('picGrid').classList.toggle('show-labels', on);
+  }
+  syncLabelsBtn();
+  $('btnLabels').addEventListener('click', () => {
+    const st = loadStore();
+    const next = st.gamify.verbalShowLabels === false;
+    st.gamify.verbalShowLabels = next;
+    saveStore(st);
+    syncLabelsBtn();
+    if (questions.length) {
+      const q = questions[currentIndex];
+      const showFeedback = inReview || (mode !== 'exam' && answers[currentIndex] !== null);
+      $('picGrid').querySelectorAll('.pic-tile').forEach((btn, idx) => {
+        const tile = q.tiles[idx];
+        if (!tile) return;
+        btn.setAttribute('aria-label', (next || showFeedback) ? `Option ${LETTERS[idx]}: ${tile.name}` : `Option ${LETTERS[idx]}`);
+      });
+    }
+  });
+
   function syncSoundBtn() {
     const st = loadStore();
     $('btnSound').textContent = (st.gamify.soundOn !== false) ? '🔊' : '🔇';
@@ -2059,7 +2349,7 @@
       renderQuestion();
     } else {
       timesMs[currentIndex] = elapsed;
-      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed);
+      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed, mode === 'teach');
       if (res.upgraded) sessionUpgrades.push(`${q.skillName}: Tier ${res.oldTier} → Tier ${res.tier}!`);
       if (idx === q.correctIndex) playChime('ok');
       renderQuestion();
@@ -2081,15 +2371,18 @@
 
   function finishSession() {
     clearInterval(examTimerId);
+    $('hdrTimer').classList.add('hidden');
     if (!sessionSaved) {
       if (mode === 'exam') {
         recordExamTime();
         for (let i = 0; i < questions.length; i++) {
-          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 12000);
+          if (answers[i] === null) continue;
+          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 12000, false);
           if (r.upgraded) sessionUpgrades.push(`${questions[i].skillName}: Tier ${r.oldTier} → Tier ${r.tier}!`);
         }
       }
       const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades);
+      if (isDailyExam && mode === 'exam') isDailyExam = false;
       lastSummaryRes = res;
       sessionSaved = true;
 
@@ -2156,10 +2449,17 @@
     if (!inReview && mode === 'exam') recordExamTime();
     if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
   });
-  $('btnFinishExam').addEventListener('click', finishSession);
+  $('btnFinishExam').addEventListener('click', () => {
+    if (mode === 'exam' && !inReview) {
+      const unanswered = answers.filter(a => a === null).length;
+      if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Submit exam anyway?`)) return;
+    }
+    finishSession();
+  });
   $('btnReview').addEventListener('click', () => {
     inReview = true;
     currentIndex = 0;
+    $('hdrMode').textContent = 'Review';
     $('screenSummary').classList.add('hidden');
     $('screenPlay').classList.remove('hidden');
     renderQuestion();
@@ -2169,10 +2469,15 @@
     $('screenSummary').classList.remove('hidden');
   });
   $('btnPlayAgain').addEventListener('click', () => {
+    $('hdrMode').textContent = 'Setup';
     $('screenSummary').classList.add('hidden');
     $('screenSetup').classList.remove('hidden');
     syncSetupUI();
   });
+
+  if (urlMode !== 'exam' || isDailyExam || getExamUnlockStatus(loadStore()).tickets > 0) {
+    if (urlMode === 'smart' || urlSkill || isDailyExam) startSession();
+  }
 
   window.__NGAT_VB_TEST__ = { generateQuestion, VB_SKILLS, ITEMS, CONCEPT_RULES };
 })();

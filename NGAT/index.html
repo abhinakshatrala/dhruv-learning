@@ -152,6 +152,9 @@
     color: #CA8A04;
     font-weight: 800;
   }
+  html[data-theme="midnight"] .day-star {
+    color: #FDE047;
+  }
   .day-detail-bar {
     margin-top: 12px;
     padding: 10px 14px;
@@ -537,7 +540,7 @@
   <section>
     <div class="stats-head">
       <h3>Past 30 Days</h3>
-      <span class="stats-note">Dotted line = 95% goal · ★ = 95%+ Exam</span>
+      <span class="stats-note">Dotted line = 95% goal · ★ = 95%+ Exam · up to last 30 sessions</span>
     </div>
     <div id="examCelebrationWrap"></div>
     <div class="subject-grid" id="subjectGrid"></div>
@@ -586,12 +589,53 @@
     return out;
   }
 
+  function parseLocalDate(dateStr) {
+    if (typeof dateStr !== 'string') return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (!match) return null;
+    const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function dayIndexForDate(dateStr) {
+    const dt = parseLocalDate(dateStr);
+    if (!dt) return 0;
+    const utcDay = Math.floor(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000);
+    return ((utcDay % DAILY_MODULES.length) + DAILY_MODULES.length) % DAILY_MODULES.length;
+  }
+
+  function safeNum(val) {
+    const n = Number(val);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function escHtml(v) {
+    return String(v ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function isMidnight() {
+    return document.documentElement.getAttribute('data-theme') === 'midnight';
+  }
+
+  function chartColorFor(mod) {
+    if (isMidnight()) {
+      return (mod.id === 'english' || mod.id === 'math') ? '#34D399' : '#38BDF8';
+    }
+    return mod.color;
+  }
+
   function isWithinLast30Days(dateStr) {
-    if (!dateStr) return false;
-    const d = new Date(dateStr + 'T00:00:00');
-    if (isNaN(d.getTime())) return false;
-    const diffDays = (new Date() - d) / 86400000;
-    return diffDays >= -1 && diffDays <= 30;
+    const d = parseLocalDate(dateStr);
+    if (!d) return false;
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const dateUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const diffDays = Math.round((todayUtc - dateUtc) / 86400000);
+    return diffDays >= 0 && diffDays <= 30;
   }
 
   function loadState() {
@@ -613,25 +657,27 @@
 
     const y95 = yFor(95), y50 = yFor(50), y0 = yFor(0);
     const grid = `
-      <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>
-      <line x1="${padL}" y1="${y50.toFixed(1)}" x2="${W - padR}" y2="${y50.toFixed(1)}" stroke="#E5E7EB" stroke-width="1"/>
-      <text x="${padL - 5}" y="${(y0 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#71717A">0%</text>
-      <text x="${padL - 5}" y="${(y50 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#71717A">50%</text>
-      <line x1="${padL}" y1="${y95.toFixed(1)}" x2="${W - padR}" y2="${y95.toFixed(1)}" stroke="#2F855A" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <text x="${padL - 5}" y="${(y95 + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="#2F855A">95%</text>
+      <line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+      <line x1="${padL}" y1="${y50.toFixed(1)}" x2="${W - padR}" y2="${y50.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
+      <text x="${padL - 5}" y="${(y0 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)">0%</text>
+      <text x="${padL - 5}" y="${(y50 + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="var(--muted)">50%</text>
+      <line x1="${padL}" y1="${y95.toFixed(1)}" x2="${W - padR}" y2="${y95.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="${padL - 5}" y="${(y95 + 3).toFixed(1)}" text-anchor="end" font-size="9" font-weight="700" fill="var(--accent)">95%</text>
     `;
 
     if (!subSess.length) {
       return `<svg viewBox="0 0 ${W} ${H}">${grid}
-        <text x="${(padL + plotW / 2).toFixed(1)}" y="${(padT + plotH / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#9CA3AF">No sessions yet</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${(padT + plotH / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--muted)">No sessions yet</text>
       </svg>`;
     }
 
-    const pts = subSess.slice(-20).map((s, i, arr) => {
-      const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+    const pts = subSess.slice(-30).map((s, i, arr) => {
+      const tot = safeNum(s.total);
+      const cor = safeNum(s.correct);
+      const pct = tot ? Math.round((cor / tot) * 100) : 0;
       const x = arr.length === 1 ? padL + plotW / 2 : padL + (i / (arr.length - 1)) * plotW;
       const y = yFor(pct);
-      return { x, y, pct, s };
+      return { x, y, pct, cor, tot, s };
     });
 
     const linePath = pts.length > 1
@@ -640,8 +686,8 @@
 
     const markers = pts.map(p => {
       const isExam = p.s.mode === 'exam';
-      const isStarExam = isExam && p.pct >= 95;
-      const tip = `${p.s.date || ''} · ${isExam ? 'Exam' : 'Practice'}: ${p.s.correct}/${p.s.total} (${p.pct}%)`;
+      const isStarExam = isExam && p.tot > 0 && p.pct >= 95;
+      const tip = escHtml(`${p.s.date || ''} · ${isExam ? 'Exam' : 'Practice'}: ${p.cor}/${p.tot} (${p.pct}%)`);
       if (isStarExam) {
         return `<g>
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
@@ -650,16 +696,16 @@
         </g>`;
       }
       if (isExam) {
-        return `<rect x="${(p.x - 4).toFixed(1)}" y="${(p.y - 4).toFixed(1)}" width="8" height="8" rx="1.5" transform="rotate(45 ${p.x.toFixed(1)} ${p.y.toFixed(1)})" fill="#FFFFFF" stroke="${lineColor}" stroke-width="2.2"><title>${tip}</title></rect>`;
+        return `<rect x="${(p.x - 4).toFixed(1)}" y="${(p.y - 4).toFixed(1)}" width="8" height="8" rx="1.5" transform="rotate(45 ${p.x.toFixed(1)} ${p.y.toFixed(1)})" fill="var(--surface)" stroke="${lineColor}" stroke-width="2.2"><title>${tip}</title></rect>`;
       }
-      return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#FFFFFF" stroke="${lineColor}" stroke-width="2.2"><title>${tip}</title></circle>`;
+      return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="var(--surface)" stroke="${lineColor}" stroke-width="2.2"><title>${tip}</title></circle>`;
     }).join('');
 
-    const firstDate = pts[0].s.date ? pts[0].s.date.slice(5) : '';
-    const lastDate = pts.length > 1 && pts[pts.length - 1].s.date ? pts[pts.length - 1].s.date.slice(5) : '';
+    const firstDate = pts[0].s.date ? escHtml(String(pts[0].s.date).slice(5)) : '';
+    const lastDate = pts.length > 1 && pts[pts.length - 1].s.date ? escHtml(String(pts[pts.length - 1].s.date).slice(5)) : '';
     const xLabels = `
-      <text x="${padL}" y="${H - 4}" text-anchor="start" font-size="8.5" fill="#9CA3AF">${firstDate}</text>
-      ${lastDate ? `<text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="8.5" fill="#9CA3AF">${lastDate}</text>` : ''}
+      <text x="${padL}" y="${H - 4}" text-anchor="start" font-size="8.5" fill="var(--muted)">${firstDate}</text>
+      ${lastDate ? `<text x="${W - padR}" y="${H - 4}" text-anchor="end" font-size="8.5" fill="var(--muted)">${lastDate}</text>` : ''}
     `;
 
     return `<svg viewBox="0 0 ${W} ${H}">${grid}${linePath}${markers}${xLabels}</svg>`;
@@ -669,31 +715,39 @@
 
   function render() {
     const st = loadState();
-    const sessions = Array.isArray(st.sessions) ? st.sessions : [];
+    const sessions = (Array.isArray(st.sessions) ? st.sessions : []).filter(s => s && typeof s === 'object');
     const today = todayStr();
     const days7 = getLast7Days();
 
     document.getElementById('hdrDate').textContent = formatFriendlyDate();
-    const streak = (st.streak && st.streak.current) || 0;
+    const streak = safeNum(st.streak && st.streak.current);
     document.getElementById('streakTxt').textContent = `${streak}-day streak`;
+
+    function pctOf(s) {
+      const tot = safeNum(s.total);
+      const cor = safeNum(s.correct);
+      return tot ? Math.round((cor / tot) * 100) : 0;
+    }
 
     // Helper: per-day summary
     function summarizeDay(dateStr) {
       const ds = sessions.filter(s => s.date === dateStr);
-      const drillsDone = DAILY_MODULES.filter(m => ds.some(s => s.module === m.id && s.mode !== 'exam')).length;
-      const exams = ds.filter(s => s.mode === 'exam');
-      const doneTasks = drillsDone + (exams.length > 0 ? 1 : 0);
-      const totQ = ds.reduce((a, s) => a + (s.total || 0), 0);
-      const totC = ds.reduce((a, s) => a + (s.correct || 0), 0);
+      const drillsDone = DAILY_MODULES.filter(m => ds.some(s => s.module === m.id && s.mode === 'smart')).length;
+      const dayExamMod = DAILY_MODULES[dayIndexForDate(dateStr)];
+      const dayExams = ds.filter(s => s.mode === 'exam' && s.module === dayExamMod.id);
+      const allExams = ds.filter(s => s.mode === 'exam');
+      const doneTasks = drillsDone + (dayExams.length > 0 ? 1 : 0);
+      const totQ = ds.reduce((a, s) => a + safeNum(s.total), 0);
+      const totC = ds.reduce((a, s) => a + safeNum(s.correct), 0);
       const avgPct = totQ ? Math.round((totC / totQ) * 100) : null;
-      const hasStarExam = exams.some(s => s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95);
-      return { ds, drillsDone, exams, doneTasks, avgPct, hasStarExam };
+      const hasStarExam = allExams.some(s => safeNum(s.total) > 0 && pctOf(s) >= 95);
+      return { ds, drillsDone, exams: dayExams, doneTasks, avgPct, hasStarExam };
     }
 
     // 1. Render Last 7 Days Strip
     const weekSessions = sessions.filter(s => days7.some(d => d.dateStr === s.date));
-    const wQ = weekSessions.reduce((a, s) => a + (s.total || 0), 0);
-    const wC = weekSessions.reduce((a, s) => a + (s.correct || 0), 0);
+    const wQ = weekSessions.reduce((a, s) => a + safeNum(s.total), 0);
+    const wC = weekSessions.reduce((a, s) => a + safeNum(s.correct), 0);
     document.getElementById('weekMeta').textContent = `${weekSessions.length} session${weekSessions.length === 1 ? '' : 's'} · ${wQ ? Math.round((wC / wQ) * 100) + '% avg' : '— avg'}`;
 
     document.getElementById('weekDays').innerHTML = days7.map(d => {
@@ -721,31 +775,36 @@
     const selSum = summarizeDay(selDayObj.dateStr);
     const detailBar = document.getElementById('dayDetailBar');
     if (!selSum.ds.length) {
-      detailBar.innerHTML = `<span><strong>${selDayObj.friendly}:</strong> No sessions recorded yet.</span><span>0 / 6 tasks</span>`;
+      detailBar.innerHTML = `<span><strong>${escHtml(selDayObj.friendly)}:</strong> No sessions recorded yet.</span><span>0 / 6 tasks</span>`;
     } else {
-      const modNames = [...new Set(selSum.ds.map(s => {
+      const counts = new Map();
+      selSum.ds.forEach(s => {
         const m = DAILY_MODULES.find(x => x.id === s.module);
-        return (m ? m.short : s.module) + (s.mode === 'exam' ? ' Exam' : '');
-      }))].join(', ');
+        const baseName = m ? m.short : String(s.module || 'Unknown');
+        const label = s.mode === 'exam' ? `${baseName} Exam` : (s.mode === 'teach' ? `${baseName} Teach` : baseName);
+        counts.set(label, (counts.get(label) || 0) + 1);
+      });
+      const modNames = [...counts.entries()]
+        .map(([label, n]) => escHtml(n > 1 ? `${label} (${n}×)` : label))
+        .join(', ');
       detailBar.innerHTML = `
-        <span><strong>${selDayObj.friendly}:</strong> ${modNames}</span>
-        <span><strong>${selSum.doneTasks} / 6 tasks</strong> · ${selSum.avgPct}% avg${selSum.hasStarExam ? ' · ★ 95%+ Exam!' : ''}</span>
+        <span><strong>${escHtml(selDayObj.friendly)}:</strong> ${modNames}</span>
+        <span><strong>${selSum.doneTasks} / 6 tasks</strong> · ${selSum.avgPct !== null ? selSum.avgPct + '% avg' : '— avg'}${selSum.hasStarExam ? ' · ★ 95%+ Exam!' : ''}</span>
       `;
     }
 
     // 2A. Today's 6-Row Plan
     const todaySessions = sessions.filter(s => s.date === today);
-    const bestPct = arr => Math.max(...arr.map(s => Math.round((s.correct / Math.max(1, s.total)) * 100)));
-    const dayIndex = Math.floor(new Date(today + 'T00:00:00').getTime() / 86400000) % DAILY_MODULES.length;
-    const examMod = DAILY_MODULES[dayIndex];
+    const bestPct = arr => arr.length ? Math.max(...arr.map(pctOf)) : 0;
+    const examMod = DAILY_MODULES[dayIndexForDate(today)];
     const examHref = examMod.href.replace('mode=smart', 'mode=exam&daily=1');
-    const todayExams = todaySessions.filter(s => s.mode === 'exam');
+    const todayExams = todaySessions.filter(s => s.mode === 'exam' && s.module === examMod.id);
     const examDone = todayExams.length > 0;
     const examBest = examDone ? bestPct(todayExams) : null;
 
     const tasks = [
       ...DAILY_MODULES.map(m => {
-        const modToday = todaySessions.filter(s => s.module === m.id && s.mode !== 'exam');
+        const modToday = todaySessions.filter(s => s.module === m.id && s.mode === 'smart');
         return {
           title: m.name,
           sub: modToday.length ? `Done today · ${bestPct(modToday)}%` : m.desc,
@@ -788,20 +847,20 @@
 
     // 2B. Weekly Habit Chain Matrix (6 rows x 7 days)
     const habitRows = [
-      ...DAILY_MODULES.map(m => ({ label: m.short, check: ds => ds.filter(s => s.module === m.id && s.mode !== 'exam') })),
-      { label: 'Daily Exam', isExam: true, check: ds => ds.filter(s => s.mode === 'exam') }
+      ...DAILY_MODULES.map(m => ({ label: m.short, check: ds => ds.filter(s => s.module === m.id && s.mode === 'smart') })),
+      { label: 'Daily Exam', isExam: true, check: (ds, dateStr) => ds.filter(s => s.mode === 'exam' && s.module === DAILY_MODULES[dayIndexForDate(dateStr)].id) }
     ];
     let weeklyChecks = 0;
     const thead = `<thead><tr><th>Subject</th>${days7.map(d => `<th>${d.isToday ? '★' : d.shortDow}</th>`).join('')}</tr></thead>`;
     const tbody = `<tbody>${habitRows.map(r => {
       const cells = days7.map(d => {
         const ds = sessions.filter(s => s.date === d.dateStr);
-        const matches = r.check(ds);
-        if (!matches.length) return `<td><span class="h-cell" title="${d.friendly}: Not done">·</span></td>`;
+        const matches = r.check(ds, d.dateStr);
+        if (!matches.length) return `<td><span class="h-cell" title="${escHtml(d.friendly)}: Not done">·</span></td>`;
         weeklyChecks++;
         const best = bestPct(matches);
         const isStar = r.isExam && best >= 95;
-        return `<td><span class="h-cell ${isStar ? 'star' : 'done'}" title="${d.friendly} · ${r.label}: ${best}%">${isStar ? '★' : '✓'}</span></td>`;
+        return `<td><span class="h-cell ${isStar ? 'star' : 'done'}" title="${escHtml(d.friendly)} · ${escHtml(r.label)}: ${best}%">${isStar ? '★' : '✓'}</span></td>`;
       }).join('');
       return `<tr><td>${r.label}</td>${cells}</tr>`;
     }).join('')}</tbody>`;
@@ -810,7 +869,7 @@
 
     // 3. Past 30 Days Subject Line Plots
     const last30 = sessions.filter(s => isWithinLast30Days(s.date));
-    const starExams = last30.filter(s => s.mode === 'exam' && s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95);
+    const starExams = last30.filter(s => s.mode === 'exam' && safeNum(s.total) > 0 && pctOf(s) >= 95);
     const celWrap = document.getElementById('examCelebrationWrap');
     if (starExams.length > 0) {
       celWrap.innerHTML = `
@@ -830,10 +889,13 @@
 
     document.getElementById('subjectGrid').innerHTML = DAILY_MODULES.map(m => {
       const subSess = last30.filter(s => s.module === m.id);
-      const totQ = subSess.reduce((a, s) => a + (s.total || 0), 0);
-      const totC = subSess.reduce((a, s) => a + (s.correct || 0), 0);
+      const totQ = subSess.reduce((a, s) => a + safeNum(s.total), 0);
+      const totC = subSess.reduce((a, s) => a + safeNum(s.correct), 0);
       const pct = totQ ? Math.round((totC / totQ) * 100) : null;
-      const hasStar = subSess.some(s => s.mode === 'exam' && s.total > 0 && Math.round((s.correct / s.total) * 100) >= 95);
+      const hasStar = subSess.some(s => s.mode === 'exam' && safeNum(s.total) > 0 && pctOf(s) >= 95);
+      const countLabel = subSess.length > 30
+        ? `Showing last 30 of ${subSess.length} sessions`
+        : `${subSess.length} session${subSess.length === 1 ? '' : 's'}`;
 
       return `
         <article class="subj-card ${hasStar ? 'celebrated' : ''}">
@@ -842,10 +904,10 @@
             <div class="subj-acc">${pct !== null ? pct + '%' : '—'}</div>
           </div>
           <div class="subj-chart-wrap">
-            ${buildLineSVG(subSess, m.color)}
+            ${buildLineSVG(subSess, chartColorFor(m))}
           </div>
           <div class="subj-foot">
-            <span>${subSess.length} session${subSess.length === 1 ? '' : 's'}</span>
+            <span>${countLabel}</span>
             <span>Last 30 days</span>
           </div>
         </article>
@@ -853,6 +915,10 @@
     }).join('');
   }
 
+  new MutationObserver(() => render()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
   window.addEventListener('focus', render);
   render();
 })();

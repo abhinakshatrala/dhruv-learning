@@ -7,6 +7,7 @@ Uses only Python 3 standard library (no pip installs required).
 import http.server
 import json
 import os
+import re
 import smtplib
 import socketserver
 import subprocess
@@ -14,9 +15,33 @@ import sys
 import webbrowser
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 PORT = int(os.environ.get("STUDIO_PORT", "8765"))
 ROOT_DIR = Path(__file__).resolve().parent.parent
+MAX_REQUEST_BODY = 256 * 1024  # 256 KB
+ALLOWED_ORIGINS = {
+    f"http://127.0.0.1:{PORT}",
+    f"http://localhost:{PORT}",
+}
+EMAIL_RE = re.compile(
+    r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$"
+)
+
+
+def is_valid_email(addr: str) -> bool:
+    if not addr or len(addr) > 254 or "\r" in addr or "\n" in addr:
+        return False
+    return bool(EMAIL_RE.match(addr))
+
+
+def has_dotfile_segment(raw_path: str) -> bool:
+    """Return True if any decoded path segment starts with '.' (hidden/dotfile)."""
+    parsed = urlsplit(raw_path).path
+    decoded = unquote(parsed).replace("\\", "/")
+    return any(seg.startswith(".") for seg in decoded.split("/") if seg)
 
 
 def send_via_apple_mail(to_addr: str, subject: str, body: str) -> tuple[bool, str]:
@@ -89,34 +114,78 @@ class StudioHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def list_directory(self, path):
+        self._send_json(403, {"ok": False, "error": "Directory listing disabled."})
+        return None
+
+    def do_HEAD(self):
+        if has_dotfile_segment(self.path):
+            self.send_response(403)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            return
+        super().do_HEAD()
+
     def do_GET(self):
-        if self.path == "/api/health":
+        req_path = urlsplit(self.path).path
+        if req_path == "/api/health":
             self._send_json(200, {
                 "ok": True,
                 "platform": sys.platform,
                 "mailMode": "smtp" if (os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASS")) else "apple-mail"
             })
             return
+        if has_dotfile_segment(self.path):
+            self._send_json(403, {"ok": False, "error": "Forbidden."})
+            return
         super().do_GET()
 
     def do_POST(self):
-        if self.path != "/api/send-report":
+        req_path = urlsplit(self.path).path
+        if req_path != "/api/send-report":
             self._send_json(404, {"ok": False, "error": "Not found"})
+            return
+
+        # CSRF protection: check Origin (if present) and require application/json
+        origin = (self.headers.get("Origin") or "").strip().lower()
+        if origin and origin not in ALLOWED_ORIGINS:
+            self._send_json(403, {"ok": False, "error": "Forbidden cross-origin request."})
+            return
+
+        content_type = (self.headers.get("Content-Type") or "").strip().lower()
+        if not content_type.startswith("application/json"):
+            self._send_json(415, {"ok": False, "error": "Content-Type must be application/json."})
             return
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            self._send_json(400, {"ok": False, "error": "Invalid Content-Length header."})
+            return
+
+        if length < 0:
+            self._send_json(400, {"ok": False, "error": "Invalid Content-Length header."})
+            return
+        if length > MAX_REQUEST_BODY:
+            self._send_json(413, {"ok": False, "error": "Request body too large (max 256 KB)."})
+            return
+
+        try:
             raw = self.rfile.read(length).decode("utf-8")
             payload = json.loads(raw)
         except Exception:
             self._send_json(400, {"ok": False, "error": "Invalid JSON body"})
             return
 
-        to_addr = (payload.get("to") or "").strip()
-        subject = (payload.get("subject") or "Dhruv's Personal Learning Plan — Progress Report").strip()
-        body = (payload.get("body") or "").strip()
+        if not isinstance(payload, dict):
+            self._send_json(400, {"ok": False, "error": "JSON payload must be an object."})
+            return
 
-        if not to_addr or "@" not in to_addr:
+        to_addr = str(payload.get("to") or "").strip()
+        subject = str(payload.get("subject") or "Dhruv's Personal Learning Plan — Progress Report").replace("\r", " ").replace("\n", " ").strip()
+        body = str(payload.get("body") or "").strip()
+
+        if not is_valid_email(to_addr):
             self._send_json(400, {"ok": False, "error": "Please enter a valid recipient email address."})
             return
         if not body:

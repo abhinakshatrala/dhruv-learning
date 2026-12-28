@@ -159,8 +159,62 @@ html[data-theme="midnight"] .brand-logo,
 html[data-theme="midnight"] .btn-primary,
 html[data-theme="midnight"] .btn-teal,
 html[data-theme="midnight"] .btn-navy,
-html[data-theme="midnight"] .btn-amber {
+html[data-theme="midnight"] .btn-amber,
+html[data-theme="midnight"] .btn-emerald {
   color: var(--primary-text);
+}
+
+html[data-theme="midnight"] .btn-emerald:hover {
+  background: #10B981;
+  color: var(--primary-text);
+}
+
+html[data-theme="midnight"] .btn-unlocked-exam:hover {
+  background: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+html[data-theme="midnight"] .btn-danger {
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+html[data-theme="midnight"] .btn-danger:hover {
+  background: rgba(251, 113, 133, 0.24);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+html[data-theme="midnight"] .tab-note-badge {
+  background: #FBBF24;
+  color: #0B1120;
+}
+
+html[data-theme="midnight"] .todo-row.done .todo-check {
+  color: #0B1120;
+}
+
+html[data-theme="midnight"] body.module-page .scratch-toggle-btn.active {
+  color: var(--primary-text);
+}
+
+html[data-theme="midnight"] body.module-page .nav-dot.current {
+  color: var(--primary-text);
+}
+
+html[data-theme="midnight"] .h-cell.star {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #FDE047;
+}
+
+html[data-theme="midnight"] .celebrate-icon {
+  background: rgba(251, 191, 36, 0.2);
+  color: #FDE047;
+}
+
+html[data-theme="midnight"] .exam-star-pill {
+  background: rgba(251, 191, 36, 0.18);
+  color: #FDE047;
+  border-color: rgba(251, 191, 36, 0.45);
 }
 
 html[data-theme="midnight"] .celebrate-banner {
@@ -177,29 +231,45 @@ html[data-theme="midnight"] input {
   color: var(--text);
   border-color: var(--border-strong);
 }
+html[data-theme="midnight"] select option {
+  background: var(--surface);
+  color: var(--text);
+}
 
 /* Compact Theme Select in Header */
 .theme-select {
   appearance: none;
   -webkit-appearance: none;
-  background: var(--surface-2);
+  background-color: var(--surface-2);
   color: var(--text-soft);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 6px 26px 6px 10px;
+  padding: 6px 28px 6px 10px;
   font-size: 0.78rem;
   font-weight: 600;
   font-family: var(--font-sans);
   cursor: pointer;
   min-height: 36px;
+  line-height: 1.2;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-  background-position: calc(100% - 13px) 15px, calc(100% - 8px) 15px;
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
 .theme-select:hover {
   border-color: var(--border-strong);
   color: var(--text);
+  background-color: var(--surface);
+}
+.theme-select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+html[data-theme="midnight"] .theme-select {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 /* Parent Tab Theme Picker Grid */

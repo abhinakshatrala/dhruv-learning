@@ -129,7 +129,7 @@
     font-size: 0.9rem;
     font-weight: 600;
     color: var(--navy);
-    background: #fff;
+    background: var(--surface);
   }
 
   .btn {
@@ -151,7 +151,7 @@
   .btn-primary:hover { background: #0F766E; }
   .btn-navy { background: var(--navy); color: #fff; }
   .btn-navy:hover { background: #0F172A; }
-  .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+  .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border); }
   .btn-outline:hover { border-color: var(--navy); background: var(--surface-2); }
 
   /* Progress bar */
@@ -219,6 +219,7 @@
     align-items: center;
     width: min(380px, 100%);
     background: var(--surface-2);
+    color: var(--navy-soft);
     padding: 14px;
     border-radius: 14px;
     border: 2px solid var(--navy);
@@ -241,14 +242,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
     background: var(--surface-2);
+    color: var(--navy-soft);
     padding: 16px;
     border-radius: 14px;
     border: 2px solid var(--navy);
-    width: min(560px, 100%);
+    width: min(640px, 100%);
+    overflow-x: auto;
   }
+  .spatial-stage svg.stage-arrow { flex-shrink: 0; }
 
   .cell {
     background: #FFFFFF;
@@ -262,7 +266,11 @@
   }
   .matrix-3x3 .cell { border: none; }
   .serial-strip .cell { width: 102px; min-width: 78px; flex: 1; }
-  .spatial-stage .cell { width: 118px; min-width: 92px; }
+  .spatial-stage .cell { width: 112px; min-width: 80px; flex: 0 1 112px; }
+  @media (max-width: 520px) {
+    .spatial-stage { flex-wrap: wrap; }
+    .spatial-stage .cell { width: 92px; min-width: 78px; }
+  }
   .cell.missing {
     background: #FEFCE8;
     border: 2.5px dashed #0D9488;
@@ -373,10 +381,20 @@
     display: grid;
     place-items: center;
     pointer-events: none;
+    z-index: 2;
+  }
+  .choice-svg-wrap {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    padding: 4px;
   }
   .choice-btn.correct .choice-letter { background: var(--emerald); color: #fff; }
   .choice-btn.wrong .choice-letter { background: var(--rose); color: #fff; }
-  .choice-btn svg { width: 88%; height: 88%; display: block; }
+  .choice-btn svg { width: 92%; height: 92%; display: block; }
 
   .action-bar {
     display: flex;
@@ -411,7 +429,7 @@
     height: 34px;
     border-radius: 8px;
     border: 1.5px solid var(--border);
-    background: #fff;
+    background: var(--surface);
     font-size: 0.78rem;
     font-weight: 700;
     cursor: pointer;
@@ -553,6 +571,135 @@
     background: #CCFBF1; color: #0F766E; text-transform: uppercase; letter-spacing: 0.04em;
   }
   .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
+  .note-feedback {
+    width: 100%;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  /* Midnight Academy Dark Theme Overrides */
+  html[data-theme="midnight"] .back-link:hover { background: var(--surface-3); color: var(--text); }
+  html[data-theme="midnight"] .pill.accent {
+    background: rgba(251, 191, 36, 0.14);
+    color: #FDE68A;
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  html[data-theme="midnight"] .mode-pill-tag {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7DD3FC;
+  }
+  html[data-theme="midnight"] .matrix-3x3 { background: #334155; }
+  html[data-theme="midnight"] .matrix-2x2,
+  html[data-theme="midnight"] .serial-strip,
+  html[data-theme="midnight"] .spatial-stage {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-soft);
+  }
+  html[data-theme="midnight"] .rule-overlay {
+    background: rgba(56, 189, 248, 0.10);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  html[data-theme="midnight"] .rule-tag { color: var(--primary); }
+  html[data-theme="midnight"] .rule-callout {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  html[data-theme="midnight"] .rule-arrow {
+    background: var(--primary);
+    color: #0B1120;
+  }
+  html[data-theme="midnight"] .choice-btn {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .choice-btn:hover:not(:disabled) { border-color: var(--primary); }
+  html[data-theme="midnight"] .choice-btn.selected {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--primary);
+  }
+  html[data-theme="midnight"] .choice-btn.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--emerald);
+  }
+  html[data-theme="midnight"] .choice-btn.wrong {
+    background: rgba(251, 113, 133, 0.18);
+    border-color: var(--rose);
+  }
+  html[data-theme="midnight"] .choice-letter {
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  html[data-theme="midnight"] .nav-dot {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .nav-dot.answered {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: #38BDF8;
+    color: var(--text);
+  }
+  html[data-theme="midnight"] .nav-dot.current {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #0B1120;
+  }
+  html[data-theme="midnight"] .nav-dot.rev-ok {
+    background: var(--emerald-bg);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+  html[data-theme="midnight"] .nav-dot.rev-bad {
+    background: var(--rose-bg);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  html[data-theme="midnight"] .stars-earned-box {
+    background: rgba(251, 191, 36, 0.18);
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #FDE68A;
+  }
+  html[data-theme="midnight"] .pace-badge {
+    background: rgba(251, 191, 36, 0.2);
+    color: #FDE68A;
+  }
+  html[data-theme="midnight"] .upgrade-banner {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #A7F3D0;
+  }
+  html[data-theme="midnight"] .gift-unlock-banner {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #FDE68A;
+  }
+  html[data-theme="midnight"] .note-drawer {
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.4);
+  }
+  html[data-theme="midnight"] .btn-flag {
+    background: rgba(251, 191, 36, 0.14);
+    color: #FDE68A;
+    border-color: rgba(251, 191, 36, 0.4);
+  }
+  html[data-theme="midnight"] .btn-flag.saved {
+    background: rgba(52, 211, 153, 0.16);
+    color: #6EE7B7;
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+  html[data-theme="midnight"] .btn-outline {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  html[data-theme="midnight"] .btn-outline:hover {
+    background: var(--surface-3);
+    border-color: var(--primary);
+  }
 
   .hidden { display: none !important; }
 </style>
@@ -563,11 +710,11 @@
 
 <header>
   <div class="hdr-left">
-    <a class="back-link" href="../index.html">← Hub</a>
+    <a class="back-link" href="../index.html">← Home</a>
     <div class="hdr-title">NGAT–Nonverbal</div>
   </div>
   <div class="hdr-right">
-    <button class="sound-btn" id="btnSound" title="Toggle celebration sound">🔊</button>
+    <button class="sound-btn" id="btnSound" title="Toggle celebration sound" aria-pressed="true">🔊</button>
     <span class="pill" id="hdrMode">Setup</span>
     <span class="pill accent hidden" id="hdrTier">Tier 1</span>
     <span class="pill timer hidden" id="hdrTimer">30:00</span>
@@ -649,6 +796,7 @@
       <input type="text" id="noteInput" placeholder="Write a note about this question (e.g., 'two options looked the same')...">
       <button class="btn btn-primary" id="btnSaveNote" style="min-height:38px; padding:7px 14px; font-size:0.84rem;">Save Note</button>
       <button class="btn btn-outline" id="btnCancelNote" style="min-height:38px; padding:7px 12px; font-size:0.84rem;">Close</button>
+      <div class="note-feedback hidden" id="noteFeedback"></div>
     </div>
 
     <div class="exam-nav hidden" id="examNav"></div>
@@ -670,7 +818,7 @@
     </div>
     <div class="summary-actions-primary">
       <button class="btn btn-primary" id="btnPlayAgain">Play Another Session</button>
-      <a class="btn btn-navy" href="../index.html" style="text-decoration:none;">Back to Hub</a>
+      <a class="btn btn-navy" href="../index.html" style="text-decoration:none;">Back to Home</a>
     </div>
     <div class="summary-actions-secondary">
       <button class="btn btn-outline" id="btnReview" style="min-height:40px; padding:8px 14px; font-size:0.84rem;">🔍 Review Questions</button>
@@ -719,7 +867,7 @@
     if (!Array.isArray(st.flaggedNotes)) st.flaggedNotes = [];
     for (const s of NV_SKILLS) {
       if (!st.skills[s.id]) {
-        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], bestMedianMs: null, lastSeen: null, lastTierChangeAt: 0 };
+        st.skills[s.id] = { module: MODULE_ID, tier: 1, attempts: 0, correct: 0, recent: [], lastSeen: null, lastTierChangeAt: 0 };
       }
     }
     return st;
@@ -736,8 +884,8 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  function recordAttempt(skillId, ok, ms) {
-    const st = loadStore();
+  function recordAttempt(skillId, ok, ms, existingStore = null, allowDowngrade = true) {
+    const st = existingStore || loadStore();
     const sk = st.skills[skillId];
     sk.attempts += 1;
     if (ok) sk.correct += 1;
@@ -756,12 +904,12 @@
       if (acc >= 0.83 && med <= speedCap && sk.tier < 5) {
         sk.tier += 1;
         sk.lastTierChangeAt = sk.attempts;
-      } else if (acc <= 0.45 && sk.tier > 1) {
+      } else if (allowDowngrade && acc <= 0.45 && sk.tier > 1) {
         sk.tier -= 1;
         sk.lastTierChangeAt = sk.attempts;
       }
     }
-    saveStore(st);
+    if (!existingStore) saveStore(st);
     return { tier: sk.tier, upgraded: sk.tier > oldTier, oldTier };
   }
 
@@ -780,17 +928,22 @@
     st.streak.lastDate = today;
   }
 
+  function hasDailyExamToday(st) {
+    const today = todayStr();
+    return st.sessions.some(s => s.module === MODULE_ID && s.mode === 'exam' && s.daily && s.date === today);
+  }
+
   function getExamUnlockStatus(st) {
     const smartCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'smart').length;
-    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam').length;
+    const examCount = st.sessions.filter(s => s.module === MODULE_ID && s.mode === 'exam' && !s.daily).length;
     const bonus = (st.gamify && st.gamify.bonusExamTickets && st.gamify.bonusExamTickets[MODULE_ID]) || 0;
     const tickets = Math.max(0, Math.floor(smartCount / 10) + bonus - examCount);
     const intoNext = smartCount % 10;
     return { smartCount, examCount, tickets, intoNext, needed: 10 - intoNext };
   }
 
-  function saveSessionSummary(mode, questions, answers, timesMs, upgrades) {
-    const st = loadStore();
+  function saveSessionSummary(mode, questions, answers, timesMs, upgrades, existingStore = null) {
+    const st = existingStore || loadStore();
     updateStreak(st);
     const total = questions.length;
     let correct = 0;
@@ -807,9 +960,10 @@
     const validTimes = timesMs.filter(t => t > 0);
     const medMs = Math.round(median(validTimes));
     const avgMs = validTimes.length ? Math.round(validTimes.reduce((a, b) => a + b, 0) / validTimes.length) : 0;
+    const totalMs = validTimes.reduce((a, b) => a + b, 0);
 
     let beatBestPace = false;
-    if (total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
+    if (mode !== 'teach' && total >= 5 && (correct / total) >= 0.8 && medMs > 0) {
       const prevBest = st.bestPaceByModule[MODULE_ID];
       if (!prevBest || medMs < prevBest) {
         st.bestPaceByModule[MODULE_ID] = medMs;
@@ -817,24 +971,23 @@
       }
     }
 
-    // Clean star scoring: 1 Star per correct answer (no bonus star multipliers)
-    const starsEarned = correct;
+    const starsEarned = correct + (total >= 5 && correct / total >= 0.8 ? 5 : 0) + (total >= 5 && correct === total ? 5 : 0);
     st.gamify.stars = (st.gamify.stars || 0) + starsEarned;
 
     st.sessions.push({
-      id: 'nv_' + Date.now(),
+      id: 'nv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
       ts: Date.now(),
       date: todayStr(),
       module: MODULE_ID,
       mode,
+      daily: Boolean(isDailyExam && mode === 'exam'),
       total,
       correct,
-      medianMs: medMs,
-      avgMs,
-      durationMs: validTimes.reduce((a, b) => a + b, 0),
+      medianMs: Math.round(medMs),
+      avgMs: Math.round(avgMs),
+      durationMs: Math.round(totalMs),
       bySkill
     });
-    if (st.sessions.length > 400) st.sessions.shift();
     saveStore(st);
 
     const u = getExamUnlockStatus(st);
@@ -844,18 +997,21 @@
       starsEarned,
       totalStars: st.gamify.stars,
       examUnlock: u,
-      justUnlockedExam: mode === 'smart' && u.smartCount > 0 && u.smartCount % 10 === 0,
+      justUnlockedExam: mode === 'smart' && u.tickets > 0 && u.smartCount > 0 && u.smartCount % 10 === 0,
       parentEmail: st.gamify.parentEmail || ''
     };
   }
 
+  let _audioCtx = null;
   function playChime(kind) {
     try {
       const st = loadStore();
       if (st.gamify && st.gamify.soundOn === false) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      const ctx = new AC();
+      if (!_audioCtx) _audioCtx = new AC();
+      if (_audioCtx.state === 'suspended') _audioCtx.resume().catch(() => {});
+      const ctx = _audioCtx;
       const notes = kind === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
@@ -872,9 +1028,11 @@
     } catch (e) {}
   }
 
+  let _confettiRaf = null;
   function fireConfetti() {
     const c = document.getElementById('confettiCanvas');
     if (!c) return;
+    if (_confettiRaf) { cancelAnimationFrame(_confettiRaf); _confettiRaf = null; }
     const ctx = c.getContext('2d');
     c.width = window.innerWidth; c.height = window.innerHeight;
     const cols = ['#0D9488', '#FACC15', '#4F46E5', '#F97316', '#10B981', '#EC4899'];
@@ -894,10 +1052,10 @@
         ctx.fillStyle = p.col; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
         ctx.restore();
       }
-      if (frames < 120) requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, c.width, c.height);
+      if (frames < 120) _confettiRaf = requestAnimationFrame(tick);
+      else { ctx.clearRect(0, 0, c.width, c.height); _confettiRaf = null; }
     }
-    requestAnimationFrame(tick);
+    _confettiRaf = requestAnimationFrame(tick);
   }
 
   function pickSmartSkills(count) {
@@ -943,8 +1101,9 @@
   const COLOR_KEYS = ['navy', 'yellow', 'teal', 'white'];
   const FILL_KEYS = ['solid', 'striped', 'dotted', 'empty'];
 
+  const _sessTok = Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 5);
   let _uid = 1;
-  function uid(prefix) { return `${prefix}_${_uid++}`; }
+  function uid(prefix) { return `${prefix}_${_sessTok}_${_uid++}`; }
 
   function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -962,22 +1121,23 @@
     if (fillMode === 'solid') return { defs: '', fillAttr: hex };
     if (fillMode === 'empty') return { defs: '', fillAttr: '#FFFFFF' };
     if (fillMode === 'striped') {
-      const strokeCol = colorKey === 'white' ? COLORS.navy : hex;
-      const bg = colorKey === 'yellow' ? '#FEFCE8' : '#FFFFFF';
+      const strokeCol = colorKey === 'white' ? COLORS.navy : colorKey === 'yellow' ? '#A16207' : hex;
+      const bg = colorKey === 'yellow' ? '#FEF9C3' : '#FFFFFF';
       return {
         defs: `<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                  <rect width="8" height="8" fill="${bg}"/>
-                 <line x1="0" y1="0" x2="0" y2="8" stroke="${strokeCol}" stroke-width="3.6"/>
+                 <line x1="0" y1="0" x2="0" y2="8" stroke="${strokeCol}" stroke-width="3.8"/>
                </pattern>`,
         fillAttr: `url(#${id})`
       };
     }
     // dotted
-    const dotCol = colorKey === 'white' ? COLORS.navy : hex;
+    const dotCol = colorKey === 'white' ? COLORS.navy : colorKey === 'yellow' ? '#A16207' : hex;
+    const dotBg = colorKey === 'yellow' ? '#FEF9C3' : '#FFFFFF';
     return {
       defs: `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse">
-               <rect width="9" height="9" fill="#FFFFFF"/>
-               <circle cx="4.5" cy="4.5" r="2.1" fill="${dotCol}"/>
+               <rect width="9" height="9" fill="${dotBg}"/>
+               <circle cx="4.5" cy="4.5" r="2.4" fill="${dotCol}"/>
              </pattern>`,
       fillAttr: `url(#${id})`
     };
@@ -1017,7 +1177,8 @@
   function drawDirectionalGlyph(type, fillAttr, accentHex, rotDeg = 0, flipX = false, flipY = false, frameType = 'none') {
     const sx = flipX ? -1 : 1;
     const sy = flipY ? -1 : 1;
-    const tf = `translate(50 50) scale(${sx} ${sy}) rotate(${rotDeg}) translate(-50 -50)`;
+    const sc = (rotDeg % 90 !== 0) ? 0.84 : 1;
+    const tf = `translate(50 50) scale(${sx * sc} ${sy * sc}) rotate(${rotDeg}) translate(-50 -50)`;
     const st = COLORS.navy;
     let body = '';
     if (type === 'arrow') {
@@ -1161,7 +1322,7 @@
   // 3. STRICT DISTRACTOR VALIDATOR
   // =========================================================================
   function normalizeSVG(svg) {
-    return svg.replace(/id="[a-z]+_\d+"/g, 'id="p_X"').replace(/url\(#[a-z]+_\d+\)/g, 'url(#p_X)');
+    return svg.replace(/id="[a-z]+_[a-z0-9_]+"/g, 'id="p_X"').replace(/url\(#[a-z]+_[a-z0-9_]+\)/g, 'url(#p_X)');
   }
 
   function transformMatrixSig(rotDeg, flipX, flipY) {
@@ -1181,8 +1342,7 @@
 
     let attempts = 0;
     while (chosen.length < 5 && attempts < 280) {
-      attempts++;
-      const cand = candidateGeneratorFn(attempts);
+      const cand = candidateGeneratorFn(attempts++);
       if (!cand) continue;
       const sig = sigFn(cand);
       if (seen.has(sig)) continue;
@@ -1231,12 +1391,19 @@
       : deg === 135 ? '3 tiny corner turns (135°)'
       : `${deg}°`;
 
+    const POINTER_GLYPHS = new Set(['arrow', 'flag', 'clock_hand', 'chevron_dot']);
+    const hasPointer = POINTER_GLYPHS.has(glyph);
     let cells = [], correctState, callouts = [];
     if (format === 'serial') {
       const len = tier >= 3 ? 5 : 4;
       for (let i = 0; i < len - 1; i++) cells.push(render({ color, rot: norm(baseRot + i * stepCol) }));
       correctState = { color, rot: norm(baseRot + (len - 1) * stepCol) };
-      callouts = [{ arrow: '↻', text: `Watch the pointer! It turns ${rotWord(stepCol)} each step.` }];
+      callouts = [{
+        arrow: '↻',
+        text: hasPointer
+          ? `Watch the pointer! It turns ${rotWord(stepCol)} each step.`
+          : `Follow the colored corner or slice! It turns ${rotWord(stepCol)} each step.`
+      }];
     } else if (format === 'analogy2x2') {
       const rotC = norm(baseRot + pick([90, 180, 270]));
       const c2 = pick(COLOR_KEYS.filter(c => c !== 'white' && c !== color));
@@ -1311,19 +1478,8 @@
         : 'Double mirror trick! Flip it BOTH sideways and upside-down.';
       callouts = [{ arrow: '⇄', text: desc }];
     } else {
-      // 3x3: alternating horizontal flip across cols, vertical flip down rows
+      // 3x3: alternating horizontal flip per row offset (checkerboard), optional vertical flip on middle row
       const flipRows = tier >= 3;
-      for (let r = 0; r < 3; r++) {
-        for (let c = 0; c < 3; c++) {
-          if (r === 2 && c === 2) continue;
-          const fx = c % 2 === 1;
-          const fy = flipRows ? (r % 2 === 1) : false;
-          cells.push(render({ color, fx, fy, rot: 0 }));
-        }
-      }
-      correctState = { color, fx: false, fy: false, rot: 0 };
-      // Wait: if c=0,1,2 -> fx = false, true, false; to make it non-trivial, let's alternate per row offset!
-      cells = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
           if (r === 2 && c === 2) continue;
@@ -1333,7 +1489,7 @@
         }
       }
       correctState = { color, fx: ((2 + 2) % 2) === 1, fy: flipRows ? (2 === 1) : false, rot: 0 };
-      callouts = [{ arrow: '⇄', text: 'Mirror trick! Each step across flips the shape sideways (left ↔ right).' }];
+      callouts = [{ arrow: '⇄', text: 'Mirror trick! Each step across flips sideways (left ↔ right)—and each new row shifts over like a checkerboard!' }];
       if (flipRows) callouts.push({ arrow: '⇅', text: 'The middle row is flipped upside-down; top and bottom rows face the same way.' });
     }
 
@@ -1440,28 +1596,51 @@
       return idxs.reduce((m, b) => m | (1 << b), 0);
     }
 
-    const rows = [];
-    for (let r = 0; r < 3; r++) {
-      let a, b, c;
-      if (op === 'add') {
-        a = randomMask(2, 4);
-        b = randomMask(2, 4);
-        c = a | b;
-        if (c === a || c === b) { b = randomMask(2, 4); c = a | b; }
-      } else if (op === 'sub') {
-        b = randomMask(1, 3);
-        const extra = randomMask(2, 4);
-        a = b | extra;
-        c = a & (~b);
-        if (c === 0) { c = 1; a = b | 1; }
-      } else {
-        a = randomMask(2, 5);
-        b = randomMask(2, 5);
-        c = a ^ b;
-        if (c === 0) { b ^= 1; c = a ^ b; }
+    const fullMask = (1 << bits) - 1;
+    function makeArithRow(opType, requireOverlap) {
+      for (let tries = 0; tries < 60; tries++) {
+        if (opType === 'add') {
+          const a = randomMask(2, Math.min(4, bits - 2));
+          const b = randomMask(2, Math.min(4, bits - 2));
+          const c = a | b;
+          if (c !== a && c !== b && (!requireOverlap || (a & b) !== 0)) return [a, b, c];
+        } else if (opType === 'sub') {
+          const b = randomMask(1, Math.min(3, bits - 2));
+          const free = fullMask & (~b);
+          const freeIdxs = [];
+          for (let i = 0; i < bits; i++) if ((free >> i) & 1) freeIdxs.push(i);
+          if (freeIdxs.length < 1) continue;
+          const extraCount = randInt(Math.min(2, freeIdxs.length), Math.min(4, freeIdxs.length));
+          const extra = shuffle(freeIdxs).slice(0, extraCount).reduce((m, bit) => m | (1 << bit), 0);
+          const a = b | extra;
+          const c = a & (~b);
+          if (c > 0 && b > 0 && c !== a) return [a, b, c];
+        } else {
+          const a = randomMask(2, Math.min(5, bits - 1));
+          const b = randomMask(2, Math.min(5, bits - 1));
+          const c = a ^ b;
+          if (c > 0 && (!requireOverlap || (a & b) !== 0)) return [a, b, c];
+        }
       }
-      rows.push([a, b, c]);
+      // Deterministic safe fallbacks
+      if (opType === 'add') {
+        const a = 0b000111, b = 0b001100;
+        return [a, b, a | b];
+      }
+      if (opType === 'sub') {
+        const b = 0b000011, extra = 0b001100;
+        const a = b | extra;
+        return [a, b, a & (~b)];
+      }
+      const a = 0b000111, b = 0b001100;
+      return [a, b, a ^ b];
     }
+
+    const rows = [
+      makeArithRow(op, op === 'add' || op === 'xor'),
+      makeArithRow(op, false),
+      makeArithRow(op, false)
+    ];
 
     const cells = [
       render(rows[0][0]), render(rows[0][1]), render(rows[0][2]),
@@ -1477,9 +1656,9 @@
       sig,
       cand => cand === correctState,
       (attempt) => {
-        if (attempt === 1) return rows[2][0] | rows[2][1];
-        if (attempt === 2) return rows[2][0] ^ rows[2][1];
-        if (attempt === 3) return rows[2][0] & rows[2][1];
+        if (attempt === 0) return rows[2][0] | rows[2][1];
+        if (attempt === 1) return rows[2][0] ^ rows[2][1];
+        if (attempt === 2) return rows[2][0] & rows[2][1];
         // Flip 1 or 2 bits of correct answer
         let m = correctState ^ (1 << randInt(0, bits - 1));
         if (attempt > 10) m ^= (1 << randInt(0, bits - 1));
@@ -1520,28 +1699,32 @@
 
     let cells = [], correctState, callouts = [];
     if (format === 'matrix3x3') {
-      // Latin square of fills (and shapes down rows or Latin square in higher tiers)
+      // Orthogonal Latin squares when shiftShape is enabled so shape & fill shift independently
       const shiftShape = tier >= 3;
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 3; c++) {
           if (r === 2 && c === 2) continue;
           const shape = shiftShape ? shapes[(r + c) % 3] : shapes[r];
-          const fill = fills[(r + c) % 3];
+          const fill = shiftShape ? fills[(r + 2 * c) % 3] : fills[(r + c) % 3];
           cells.push(render({ shape, fill, color }));
         }
       }
-      correctState = { shape: shiftShape ? shapes[(2 + 2) % 3] : shapes[2], fill: fills[(2 + 2) % 3], color };
-      callouts = [{ arrow: '→', text: 'One of each! Every row needs all 3 fills (solid, striped, dotted/empty)—spot the missing one!' }];
-      if (shiftShape) callouts.push({ arrow: '↘', text: 'Every row also uses all 3 shapes once!' });
+      correctState = {
+        shape: shiftShape ? shapes[(2 + 2) % 3] : shapes[2],
+        fill: shiftShape ? fills[(2 + 4) % 3] : fills[(2 + 2) % 3],
+        color
+      };
+      callouts = [{ arrow: '→', text: `One of each! Every row needs all 3 fills (${fills.join(', ')})—spot the missing one!` }];
+      if (shiftShape) callouts.push({ arrow: '↘', text: 'Every row also uses all 3 shapes once—shifted on its own pattern!' });
     } else {
-      const seqFills = shuffle(FILL_KEYS);
+      const seqFills = shuffle(FILL_KEYS).slice(0, 3);
       const sh = shapes[0];
       const len = 5;
       for (let i = 0; i < len - 1; i++) {
         cells.push(render({ shape: sh, fill: seqFills[i % 3], color }));
       }
       correctState = { shape: sh, fill: seqFills[(len - 1) % 3], color };
-      callouts = [{ arrow: '→', text: 'The shading repeats in a 1-2-3 pattern—see which fill comes next!' }];
+      callouts = [{ arrow: '→', text: `The shading repeats in a 1-2-3 pattern (${seqFills.join(' → ')})—see which fill comes next!` }];
     }
 
     const expectedSig = sig(correctState);
@@ -1624,13 +1807,17 @@
       correctState,
       render,
       sig,
-      cand => sig(cand) === expectedSig,
-      () => ({
-        outSh: pick(shPool.slice(0, 4)),
-        inSh: pick(shPool.slice(0, 4)),
-        outCol: pick(colPool.slice(0, 3)),
-        inCol: pick(colPool.slice(0, 3))
-      })
+      cand => sig(cand) === expectedSig || cand.outCol === cand.inCol,
+      () => {
+        const outCol = pick(colPool.slice(0, 3));
+        const inCol = pick(colPool.slice(0, 3).filter(c => c !== outCol));
+        return {
+          outSh: pick(shPool.slice(0, 4)),
+          inSh: pick(shPool.slice(0, 4)),
+          outCol,
+          inCol
+        };
+      }
     );
 
     return { skillId: 'nv_swap', skillName: 'Inner / Outer Swapping', format, cells, optionsSVG, correctIndex, callouts };
@@ -1737,7 +1924,6 @@
         ];
       }
     } else if (mode === 'scale' || mode === 'bars') {
-      const label = mode === 'scale' ? 'size' : 'stacked bar';
       if (format === 'serial') {
         const up = Math.random() < 0.65;
         const seq = up ? [1, 2, 3, 4] : [5, 4, 3, 2];
@@ -1992,7 +2178,7 @@
         steps.push(svgWrap(`
           <rect x="10" y="10" width="40" height="80" fill="#E2E8F0" stroke="${COLORS.navy}" stroke-width="2" stroke-dasharray="4 3"/>
           <rect x="50" y="10" width="40" height="80" fill="#FEFCE8" stroke="${COLORS.navy}" stroke-width="2.8"/>
-          <path d="M24,50 Q50,30 70,48" fill="none" stroke="#0D9488" stroke-width="3.2" marker-end="url(#arr)"/>
+          <path d="M24,50 Q50,30 70,48" fill="none" stroke="#0D9488" stroke-width="3.2"/>
           <polygon points="73,50 64,43 65,53" fill="#0D9488"/>
         `));
       } else {
@@ -2106,7 +2292,8 @@
     };
 
     const correctState = { kind: 'correct' };
-    const distractors = tpl.name === 'diamond_split'
+    const NO_FLIP_ASSEMBLY = new Set(['diamond_split', 'hourglass_pair', 'bow_tie', 'chevron_arrow', 'windmill_cross']);
+    const distractors = NO_FLIP_ASSEMBLY.has(tpl.name)
       ? ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'wrong_shape4']
       : ['wrong_col', 'wrong_shape1', 'wrong_shape2', 'wrong_shape3', 'flip', 'wrong_shape4'];
     const { optionsSVG, correctIndex } = buildValidatedOptions(
@@ -2124,16 +2311,22 @@
       cells: pieceCells,
       optionsSVG,
       correctIndex,
-      callouts: [{ arrow: '🧩', text: 'Slide the puzzle pieces together like LEGO bricks—keep their exact shapes and colors!' }]
+      callouts: [{
+        arrow: '🧩',
+        text: tier >= 3
+          ? 'Turn and slide the puzzle pieces together like LEGO bricks—keep their exact shapes and colors!'
+          : 'Slide the puzzle pieces together like LEGO bricks—keep their exact shapes and colors!'
+      }]
     };
   }
 
-  // --- Rule 8: Multi-Rule Synthesis (Combines 2 independent rules) ---
+  // --- Rule 8: Multi-Rule Synthesis (2 rules at Tiers 1-2, 3 rules at Tiers 3-5) ---
   function genMulti(tier) {
-    // 3x3 matrix: Rule A across columns (rotation 90°), Rule B down rows (shading/color cycling)
     const glyph = pickFreshGlyph();
     const colCycle = shuffle(['navy', 'teal', 'yellow']);
-    const fillCycle = tier >= 4 ? ['solid', 'striped', 'dotted'] : ['solid', 'striped', 'empty'];
+    const fillCycle = ['solid', 'striped', 'dotted'];
+    const useColorRule = tier >= 3;
+    const singleColor = colCycle[0];
     const rotStep = pick([90, -90]);
     const baseRot = pick([0, 90, 180, 270]);
     const norm = a => ((a % 360) + 360) % 360;
@@ -2144,7 +2337,7 @@
       const accent = st.color === 'yellow' ? COLORS.navy : COLORS.yellow;
       return svgWrap(drawDirectionalGlyph(glyph, fillAttr, accent, norm(st.rot)), defs);
     };
-    const sig = st => `${st.rot}|${st.fill}|${st.color}`;
+    const sig = st => `${norm(st.rot)}|${st.fill}|${st.color}`;
 
     const cells = [];
     for (let r = 0; r < 3; r++) {
@@ -2153,14 +2346,14 @@
         cells.push(render({
           rot: norm(baseRot + c * rotStep),
           fill: fillCycle[r],
-          color: colCycle[(r + c) % 3]
+          color: useColorRule ? colCycle[(r + c) % 3] : singleColor
         }));
       }
     }
     const correctState = {
       rot: norm(baseRot + 2 * rotStep),
       fill: fillCycle[2],
-      color: colCycle[(2 + 2) % 3]
+      color: useColorRule ? colCycle[(2 + 2) % 3] : singleColor
     };
     const expectedSig = sig(correctState);
 
@@ -2170,14 +2363,29 @@
       sig,
       cand => sig(cand) === expectedSig,
       (attempt) => {
+        if (!useColorRule) {
+          const m = attempt % 4;
+          if (m === 0) return { rot: norm(correctState.rot + 90), fill: correctState.fill, color: singleColor };
+          if (m === 1) return { rot: correctState.rot, fill: pick(fillCycle.filter(f => f !== correctState.fill)), color: singleColor };
+          if (m === 2) return { rot: norm(correctState.rot + 180), fill: correctState.fill, color: singleColor };
+          return { rot: norm(correctState.rot + pick([90, 180, 270])), fill: pick(fillCycle), color: singleColor };
+        }
         // Deliberately violate 1 or both rules so distractors are realistic & strict
-        const mode = attempt % 4;
-        if (mode === 0) return { rot: norm(correctState.rot + 90), fill: correctState.fill, color: correctState.color };
-        if (mode === 1) return { rot: correctState.rot, fill: pick(fillCycle.filter(f => f !== correctState.fill)), color: correctState.color };
-        if (mode === 2) return { rot: correctState.rot, fill: correctState.fill, color: pick(colCycle.filter(c => c !== correctState.color)) };
+        const m = attempt % 4;
+        if (m === 0) return { rot: norm(correctState.rot + 90), fill: correctState.fill, color: correctState.color };
+        if (m === 1) return { rot: correctState.rot, fill: pick(fillCycle.filter(f => f !== correctState.fill)), color: correctState.color };
+        if (m === 2) return { rot: correctState.rot, fill: correctState.fill, color: pick(colCycle.filter(c => c !== correctState.color)) };
         return { rot: norm(correctState.rot + pick([90, 180, 270])), fill: pick(fillCycle), color: pick(colCycle) };
       }
     );
+
+    const callouts = [
+      { arrow: '↻', text: `Trick 1 (Across): Turn the shape 1 quarter-turn ${rotStep > 0 ? 'clockwise' : 'backwards'} each step.` },
+      { arrow: '↓', text: `Trick 2 (Down): Match the shading pattern (${fillCycle[2]}) of the bottom row.` }
+    ];
+    if (useColorRule) {
+      callouts.push({ arrow: '🎨', text: 'Trick 3 (Color): Every row needs all 3 colors—pick the missing color!' });
+    }
 
     return {
       skillId: 'nv_multi',
@@ -2186,11 +2394,7 @@
       cells,
       optionsSVG,
       correctIndex,
-      callouts: [
-        { arrow: '↻', text: `Trick 1 (Across): Turn the shape 1 quarter-turn ${rotStep > 0 ? 'clockwise' : 'backwards'} each step.` },
-        { arrow: '↓', text: 'Trick 2 (Down): Match the shading pattern of the bottom row.' },
-        { arrow: '🎨', text: 'Trick 3 (Color): Every row needs all 3 colors—pick the missing color!' }
-      ]
+      callouts
     };
   }
 
@@ -2228,15 +2432,20 @@
   let examSecondsLeft = 1800;
   let inReview = false;
   let sessionSaved = false;
+  let sessionUpgrades = [];
+  let lastSummaryRes = null;
 
   const $ = id => document.getElementById(id);
 
-  // Check URL query param (?mode=smart|teach|exam&skill=...)
+  // Check URL query param (?mode=smart|teach|exam&skill=...&daily=1)
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');
   const urlSkill = params.get('skill');
-  const isDailyExam = params.get('daily') === '1';
-  if (['smart', 'teach', 'exam'].includes(urlMode)) {
+  let isDailyExam = params.get('daily') === '1' && !hasDailyExamToday(loadStore());
+  if (isDailyExam) {
+    mode = 'exam';
+    document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === 'exam'));
+  } else if (['smart', 'teach', 'exam'].includes(urlMode)) {
     mode = urlMode;
     document.querySelectorAll('.mode-opt').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
   }
@@ -2263,6 +2472,13 @@
     $('teachSkillRow').classList.toggle('hidden', mode !== 'teach');
   }
   syncSetupUI();
+
+  window.addEventListener('beforeunload', (e) => {
+    if (mode === 'exam' && !sessionSaved && !$('screenPlay').classList.contains('hidden')) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
 
   document.querySelectorAll('.mode-opt').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2345,7 +2561,7 @@
         <div class="cell missing">${missingSVG()}</div>
       </div>`;
     } else if (q.format === 'analogy2x2') {
-      const arrow = `<svg width="28" height="28" viewBox="0 0 28 28"><path d="M4,14 H22 M16,8 L23,14 L16,20" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const arrow = `<svg width="28" height="28" viewBox="0 0 28 28"><path d="M4,14 H22 M16,8 L23,14 L16,20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       stage.innerHTML = `<div class="matrix-2x2">
         <div class="cell">${q.cells[0]}</div>
         <div style="display:grid;place-items:center;">${arrow}</div>
@@ -2360,7 +2576,7 @@
         <div class="cell missing">${missingSVG()}</div>
       </div>`;
     } else {
-      const sep = `<svg width="20" height="20" viewBox="0 0 20 20"><path d="M3,10 H16 M11,5 L16,10 L11,15" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const sep = `<svg class="stage-arrow" width="20" height="20" viewBox="0 0 20 20"><path d="M3,10 H16 M11,5 L16,10 L11,15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       stage.innerHTML = `<div class="spatial-stage">
         ${q.cells.map((c, idx) => `<div class="cell">${c}</div>${idx < q.cells.length - 1 ? sep : ''}`).join('')}
         ${sep}
@@ -2443,9 +2659,9 @@
         cls += ' selected';
       }
       const disabled = (inReview || (mode !== 'exam' && answered)) ? 'disabled' : '';
-      return `<button class="${cls}" data-choice="${idx}" ${disabled}>
+      return `<button class="${cls}" data-choice="${idx}" aria-label="Option ${LETTERS[idx]}" ${disabled}>
         <span class="choice-letter">${LETTERS[idx]}</span>
-        ${svg}
+        <div class="choice-svg-wrap">${svg}</div>
       </button>`;
     }).join('');
 
@@ -2462,7 +2678,7 @@
         fb.classList.add('ok');
       } else {
         fb.textContent = answers[currentIndex] === null
-          ? `💡 Skipped — The answer is ${LETTERS[q.correctIndex]}`
+          ? `💡 Skipped — Answer is ${LETTERS[q.correctIndex]}`
           : `💡 Good try! The answer is ${LETTERS[q.correctIndex]} — check the trick!`;
         fb.classList.add('bad');
       }
@@ -2478,6 +2694,7 @@
 
     // Reset note drawer per question
     $('noteDrawer').classList.add('hidden');
+    $('noteFeedback').classList.add('hidden');
     $('noteInput').value = q._savedNote || '';
     $('btnFlagNote').textContent = q._savedNote ? '🚩 Note Saved ✓' : '🚩 Add Note';
     $('btnFlagNote').classList.toggle('saved', !!q._savedNote);
@@ -2485,19 +2702,53 @@
     renderExamNav();
   }
 
+  function prefixSVGPatternIds(html, noteTok) {
+    if (!html) return html;
+    return html
+      .replace(/id="((?:pat|mp)_[^"]+)"/g, `id="${noteTok}_$1"`)
+      .replace(/url\(#((?:pat|mp)_[^)]+)\)/g, `url(#${noteTok}_$1)`);
+  }
+
   $('btnFlagNote').addEventListener('click', () => {
     $('noteDrawer').classList.toggle('hidden');
+    $('noteFeedback').classList.add('hidden');
     if (!$('noteDrawer').classList.contains('hidden')) $('noteInput').focus();
   });
-  $('btnCancelNote').addEventListener('click', () => $('noteDrawer').classList.add('hidden'));
+  $('btnCancelNote').addEventListener('click', () => {
+    $('noteDrawer').classList.add('hidden');
+    $('noteFeedback').classList.add('hidden');
+  });
   $('btnSaveNote').addEventListener('click', () => {
     const q = questions[currentIndex];
     const txt = $('noteInput').value.trim();
-    if (!txt) return;
+    const nfb = $('noteFeedback');
+    if (!txt) {
+      nfb.textContent = 'Please write a short note before saving.';
+      nfb.classList.remove('hidden');
+      $('noteInput').focus();
+      return;
+    }
+    nfb.classList.add('hidden');
     q._savedNote = txt;
     const st = loadStore();
+    const noteTok = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    if (q._savedNoteId) {
+      const existing = st.flaggedNotes.find(n => n.id === q._savedNoteId);
+      if (existing) {
+        existing.note = txt;
+        existing.ts = Date.now();
+        existing.date = todayStr();
+        saveStore(st);
+        $('noteDrawer').classList.add('hidden');
+        $('btnFlagNote').textContent = '🚩 Note Saved ✓';
+        $('btnFlagNote').classList.add('saved');
+        return;
+      }
+    }
+    const noteId = 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+    q._savedNoteId = noteId;
     st.flaggedNotes.push({
-      id: 'note_' + Date.now(),
+      id: noteId,
       ts: Date.now(),
       date: todayStr(),
       module: MODULE_ID,
@@ -2506,8 +2757,8 @@
       tier: q.tier,
       correctLetter: LETTERS[q.correctIndex],
       note: txt,
-      stageHTML: $('puzzleStage').innerHTML,
-      choicesHTML: q.optionsSVG
+      stageHTML: prefixSVGPatternIds($('puzzleStage').innerHTML, noteTok),
+      choicesHTML: q.optionsSVG.map((svg, idx) => prefixSVGPatternIds(svg, `${noteTok}_c${idx}`))
     });
     if (st.flaggedNotes.length > 100) st.flaggedNotes.shift();
     saveStore(st);
@@ -2516,13 +2767,11 @@
     $('btnFlagNote').classList.add('saved');
   });
 
-  let sessionUpgrades = [];
-  let lastSummaryRes = null;
-
   function syncSoundBtn() {
     const st = loadStore();
     const on = st.gamify.soundOn !== false;
     $('btnSound').textContent = on ? '🔊' : '🔇';
+    $('btnSound').setAttribute('aria-pressed', String(on));
   }
   syncSoundBtn();
   $('btnSound').addEventListener('click', () => {
@@ -2543,7 +2792,7 @@
       renderQuestion();
     } else {
       timesMs[currentIndex] = elapsed;
-      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed);
+      const res = recordAttempt(q.skillId, idx === q.correctIndex, elapsed, null, mode !== 'teach');
       if (res.upgraded) sessionUpgrades.push(`${q.skillName}: Tier ${res.oldTier} → Tier ${res.tier}!`);
       if (idx === q.correctIndex) playChime('ok');
       renderQuestion();
@@ -2566,14 +2815,17 @@
   function finishSession() {
     clearInterval(examTimerId);
     if (!sessionSaved) {
+      const st = loadStore();
       if (mode === 'exam') {
         recordExamTime();
         for (let i = 0; i < questions.length; i++) {
-          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 15000);
+          if (answers[i] === null) continue;
+          const r = recordAttempt(questions[i].skillId, answers[i] === questions[i].correctIndex, timesMs[i] || 15000, st, true);
           if (r.upgraded) sessionUpgrades.push(`${questions[i].skillName}: Tier ${r.oldTier} → Tier ${r.tier}!`);
         }
       }
-      const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades);
+      const res = saveSessionSummary(mode, questions, answers, timesMs, sessionUpgrades, st);
+      if (isDailyExam && mode === 'exam') isDailyExam = false;
       lastSummaryRes = res;
       sessionSaved = true;
 
@@ -2612,6 +2864,8 @@
       playChime('win');
       if (res.correct / Math.max(1, res.total) >= 0.7) fireConfetti();
     }
+    $('hdrTimer').classList.add('hidden');
+    $('hdrMode').textContent = 'Summary';
     $('screenPlay').classList.add('hidden');
     $('screenSummary').classList.remove('hidden');
   }
@@ -2642,23 +2896,44 @@
     if (!inReview && mode === 'exam') recordExamTime();
     if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
   });
-  $('btnFinishExam').addEventListener('click', finishSession);
+  $('btnFinishExam').addEventListener('click', () => {
+    if (mode === 'exam') {
+      const unanswered = answers.filter(a => a === null).length;
+      if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question${unanswered === 1 ? '' : 's'}. Submit anyway?`)) {
+        return;
+      }
+    }
+    finishSession();
+  });
   $('btnReview').addEventListener('click', () => {
     inReview = true;
     currentIndex = 0;
+    $('hdrMode').textContent = 'Review';
+    $('hdrTimer').classList.add('hidden');
     $('screenSummary').classList.add('hidden');
     $('screenPlay').classList.remove('hidden');
     renderQuestion();
   });
   $('btnBackSummary').addEventListener('click', () => {
+    $('hdrMode').textContent = 'Summary';
     $('screenPlay').classList.add('hidden');
     $('screenSummary').classList.remove('hidden');
   });
   $('btnPlayAgain').addEventListener('click', () => {
+    $('hdrMode').textContent = 'Setup';
+    $('hdrTier').classList.add('hidden');
+    $('hdrTimer').classList.add('hidden');
     $('screenSummary').classList.add('hidden');
     $('screenSetup').classList.remove('hidden');
     syncSetupUI();
   });
+
+  // Auto-start when launched via ?mode=smart, ?skill=..., or ?daily=1
+  if (params.get('mode') === 'smart' || (urlSkill && NV_SKILLS.some(s => s.id === urlSkill)) || isDailyExam) {
+    if (mode !== 'exam' || isDailyExam || getExamUnlockStatus(loadStore()).tickets > 0) {
+      startSession();
+    }
+  }
 
   // Expose generator hook for automated testing if needed
   window.__NGAT_NV_TEST__ = { generateQuestion, NV_SKILLS };
