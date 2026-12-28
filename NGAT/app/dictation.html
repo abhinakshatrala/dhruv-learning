@@ -207,6 +207,7 @@
   </div>
   <div class="hdr-right">
     <span class="pill accent" id="hdrPassage">Passage 1 / 12</span>
+    <span class="pill" id="hdrVoiceBadge">Voice: Kokoro / Speech</span>
     <span class="pill" id="hdrAiBadge">AI Coach: Local</span>
   </div>
 </header>
@@ -283,50 +284,62 @@
 
   const PASSAGES = [
     {
+      id: 'p01',
       title: 'The Autumn Monarchs',
       text: 'Every autumn, millions of monarch butterflies fly south to the mountain forests of Mexico. Although a single butterfly weighs less than a paper clip, it rides warm air currents called thermals for miles. Scientists discovered that monarchs use a sun compass inside their antennae to stay on course.'
     },
     {
+      id: 'p02',
       title: 'The Midnight Lighthouse',
       text: 'Before modern satellites existed, ship captains relied on tall coastal lighthouses to avoid jagged reefs. Each lighthouse flashed its own unique pattern of light across the dark water. Because of those steady beams, sailors could always tell which stretch of coast they were passing.'
     },
     {
+      id: 'p03',
       title: 'A Rainy Trail Discovery',
       text: 'Maya knelt beside the muddy stream and traced a wide footprint with her finger. "Look how fresh this track is," she whispered to her brother. Overhead, a red-tailed hawk circled silently above the tall pine trees.'
     },
     {
+      id: 'p04',
       title: 'Living Lanterns',
       text: 'Two thousand feet beneath the ocean surface, sunlight fades into complete darkness. Yet nearly three-quarters of deep-sea animals produce their own cold light through bioluminescence. Unlike an ordinary lightbulb, this natural glow wastes almost no energy as heat.'
     },
     {
+      id: 'p05',
       title: 'Triangles in Bridges',
       text: 'If you press gently on the corner of a square frame, it easily tilts sideways. A triangle, however, refuses to bend no matter where you push. Engineers link dozens of steel triangles together so bridges can carry heavy freight trains safely.'
     },
     {
+      id: 'p06',
       title: 'The Patient Gardener',
       text: 'For eight months, Clara misted the green leaves of her orchid every morning before school. When a late frost cracked the greenhouse glass, she taped heavy plastic over the gap. By the morning of the county fair, five bright white blossoms had opened along the stem.'
     },
     {
+      id: 'p07',
       title: 'The Ancient Earthquake Detector',
       text: 'Nearly two thousand years ago, a Chinese astronomer built the first earthquake detector out of bronze. Eight sculpted dragons encircled the vessel, each holding a small metal ball in its jaws. When a distant tremor shook the ground, one dragon dropped its ball to point toward the quake.'
     },
     {
+      id: 'p08',
       title: 'Rivers of Slow Ice',
       text: 'Under the heavy weight of packed snow, a mountain glacier slowly creeps downhill like thick honey. Boulders frozen underneath the ice scrape deep grooves into solid rock. Over thousands of years, these moving ice rivers carve wide, sweeping valleys.'
     },
     {
+      id: 'p09',
       title: 'The Spelling Bee Finals',
       text: 'During the final round of the spelling bee, the auditorium grew completely quiet. Jonah took a slow breath and pictured the word "necessary" in his mind. When the judges smiled and nodded, his classmates burst into applause.'
     },
     {
+      id: 'p10',
       title: 'A Useful Habit',
       text: 'Practicing a new skill for ten minutes each afternoon builds stronger memory than cramming at the last minute. Short, steady sessions help your brain connect ideas without getting tired. Over time, small daily habits lead to lasting confidence.'
     },
     {
+      id: 'p11',
       title: 'The Rooftop Garden',
       text: 'Converting a flat concrete roof into a vegetable garden helps a school in two important ways. Layers of soil and leafy plants keep the classrooms cooler during hot afternoons. Meanwhile, students can measure rainfall and harvest fresh tomatoes for lunch.'
     },
     {
+      id: 'p12',
       title: 'Packing for Camp',
       text: 'Before leaving for the weekend campout, Devon checked his backpack twice. He packed a brass compass, a folded trail map, and two extra water bottles. "We will reach the ridge before sunset," he told his sister with a grin.'
     }
@@ -386,36 +399,67 @@
     badge.textContent = cfg.apiKey ? `AI Coach: ${cfg.provider === 'gemini' ? 'Gemini' : 'OpenRouter'}` : 'AI Coach: Built-in';
   }
 
-  function speakText(text) {
+  let activeAudio = null;
+
+  function stopAudio() {
+    if (activeAudio) {
+      try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+      activeAudio = null;
+    }
+    window.speechSynthesis && window.speechSynthesis.cancel();
+  }
+
+  function speakFallback(text) {
     if (!('speechSynthesis' in window)) {
       alert('Speech synthesis is not supported in this browser.');
       return;
     }
-    window.speechSynthesis.cancel();
+    document.getElementById('hdrVoiceBadge').textContent = 'Voice: macOS Speech';
     const utter = new SpeechSynthesisUtterance(text);
     utter.rate = parseFloat(document.getElementById('speedSelect').value) || 0.85;
     utter.lang = 'en-US';
     window.speechSynthesis.speak(utter);
   }
 
+  function playKokoroOrSpeech(audioFile, fallbackText) {
+    stopAudio();
+    const rate = parseFloat(document.getElementById('speedSelect').value) || 0.85;
+    const audio = new Audio(`audio/${audioFile}`);
+    audio.playbackRate = rate;
+    activeAudio = audio;
+    audio.addEventListener('playing', () => {
+      document.getElementById('hdrVoiceBadge').textContent = 'Voice: Kokoro HD';
+    }, { once: true });
+    audio.addEventListener('error', () => {
+      if (activeAudio === audio) activeAudio = null;
+      speakFallback(fallbackText);
+    }, { once: true });
+    audio.play().catch(() => {
+      if (activeAudio === audio) activeAudio = null;
+      speakFallback(fallbackText);
+    });
+  }
+
   document.getElementById('btnPlayAll').addEventListener('click', () => {
-    speakText(PASSAGES[curIndex].text);
+    const p = PASSAGES[curIndex];
+    playKokoroOrSpeech(`${p.id}_full.wav`, p.text);
     document.getElementById('sentIndicator').textContent = `Full paragraph (${sentences.length} sentences)`;
   });
   document.getElementById('btnPlaySentence').addEventListener('click', () => {
     if (sentIdx >= sentences.length) sentIdx = 0;
-    speakText(sentences[sentIdx]);
+    const p = PASSAGES[curIndex];
+    const num = sentIdx + 1;
+    playKokoroOrSpeech(`${p.id}_s${num}.wav`, sentences[sentIdx]);
     sentIdx++;
     document.getElementById('sentIndicator').textContent = `Sentence ${sentIdx} / ${sentences.length}`;
   });
   document.getElementById('btnRepeatSentence').addEventListener('click', () => {
     const target = Math.max(0, sentIdx - 1);
-    speakText(sentences[target]);
+    const p = PASSAGES[curIndex];
+    playKokoroOrSpeech(`${p.id}_s${target + 1}.wav`, sentences[target]);
     document.getElementById('sentIndicator').textContent = `Sentence ${target + 1} / ${sentences.length}`;
   });
-  document.getElementById('btnStopAudio').addEventListener('click', () => {
-    window.speechSynthesis && window.speechSynthesis.cancel();
-  });
+  document.getElementById('btnStopAudio').addEventListener('click', stopAudio);
 
   document.getElementById('typingArea').addEventListener('input', () => {
     if (!typingStartedAt) typingStartedAt = Date.now();
