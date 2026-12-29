@@ -405,7 +405,7 @@
     padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
     background: #FEF3C7; color: #92400E; text-transform: uppercase; letter-spacing: 0.04em;
   }
-  .btn-flag.saved { background: #ECFDF5; color: #059669; border-color: #6EE7B7; }
+  .btn-flag.saved { background: #ECFDF5; color: var(--emerald); border-color: #6EE7B7; }
 
   /* Midnight Academy Dark Theme Polish */
   html[data-theme="midnight"] .pic-tile {
@@ -561,7 +561,7 @@
   <!-- SETUP -->
   <section id="screenSetup" class="setup-card">
     <h1>NGAT–Verbal Concept Engine</h1>
-    <p>Visual 2×3 Odd-One-Out picture grids (with optional labels) powered by <strong id="iconCountLbl">220+</strong> custom vector SVG illustrations tagged across 12 conceptual axes with a strict Collision Guard.</p>
+    <p>Visual 2×3 Odd-One-Out picture grids (with optional labels) powered by <strong id="iconCountLbl">240+</strong> custom vector SVG illustrations tagged across 12 conceptual axes with a strict Collision Guard.</p>
     <div class="mode-grid">
       <button class="mode-opt selected" data-mode="smart">
         <span class="mode-pill-tag">Builds Exam Unlock</span>
@@ -680,7 +680,7 @@
     { id: 'vb_material', name: 'Materials & Composition' },
     { id: 'vb_physics', name: 'Physical Properties' },
     { id: 'vb_animals', name: 'Animal Classification' },
-    { id: 'vb_bugs', name: 'Insects vs. Arachnids' },
+    { id: 'vb_bugs', name: 'Insects, Arachnids & Shells' },
     { id: 'vb_plants', name: 'Plants, Fruits & Roots' },
     { id: 'vb_kitchen', name: 'Kitchen & Household' },
     { id: 'vb_weather_space', name: 'Weather & Space' },
@@ -930,7 +930,7 @@
   }
 
   // =========================================================================
-  // 2. 156+ CUSTOM VECTOR SVG ICON LIBRARY (Zero text inside illustrations!)
+  // 2. 243 CUSTOM VECTOR SVG ICON LIBRARY (Zero text inside illustrations!)
   // =========================================================================
   const S = 'stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
   const S2 = 'stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -964,7 +964,7 @@
     icon('handsaw', 'Hand Saw', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'magnetic'],
       `<path d="M26,46 L86,28 L86,44 L78,42 L74,50 L66,46 L62,54 L54,50 L50,58 L42,54 L38,62 L26,58 Z" fill="#CBD5E1" ${S}/>
        <path d="M14,44 H32 V72 H14 Z" fill="#D97706" ${S}/><rect x="19" y="51" width="8" height="13" rx="2" fill="#FFFFFF" ${S2}/>`),
-    icon('axe', 'Axe', 'tool', ['cuts', 'has_handle', 'has_blades', 'magnetic'],
+    icon('axe', 'Axe', 'tool', ['cuts', 'metal', 'has_handle', 'has_blades', 'magnetic'],
       `<rect x="44" y="18" width="11" height="68" rx="4" fill="#B45309" ${S}/>
        <path d="M44,24 H76 C84,32 84,48 76,56 H44 Z" fill="#94A3B8" ${S}/>
        <path d="M72,24 C80,32 80,48 72,56" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>`),
@@ -1426,7 +1426,7 @@
       `<ellipse cx="50" cy="54" rx="24" ry="32" fill="#1E293B" ${S}/>
        <ellipse cx="50" cy="58" rx="15" ry="22" fill="#FFFFFF"/>
        ${eyes(42, 58, 36)}<polygon points="45,42 55,42 50,49" fill="#F97316"/>`),
-    icon('duck', 'Duck', 'animal', ['bird', 'aquatic', 'has_wings', 'swims_floats', 'floats_water'],
+    icon('duck', 'Duck', 'animal', ['bird', 'aquatic', 'has_wings', 'flies', 'swims_floats', 'floats_water'],
       `<path d="M12,78 Q26,72 40,78 T68,78 T88,78" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
        <ellipse cx="46" cy="62" rx="26" ry="15" fill="#0D9488" ${S}/>
        <circle cx="64" cy="34" r="13" fill="#15803D" ${S}/>
@@ -1455,12 +1455,12 @@
        <path d="M12,56 L26,44 C42,32 72,34 88,52 C72,66 42,68 26,56 L12,68 Z" fill="#94A3B8" ${S}/>
        <circle cx="74" cy="48" r="3" fill="#1E293B"/>`),
     icon('crab', 'Crab', 'animal', ['aquatic', 'has_shell'],
-      `<path d="M26,64 L12,74 M28,70 L16,82 M34,74 L26,86 M74,64 L88,74 M72,70 L84,82 M66,74 L74,86" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+      `<path d="M26,56 L10,60 M26,61 L10,70 M28,66 L14,79 M34,71 L24,86 M74,56 L90,60 M74,61 L90,70 M72,66 L86,79 M66,71 L76,86" stroke="#DC2626" stroke-width="3.6" stroke-linecap="round"/>
        <ellipse cx="50" cy="58" rx="26" ry="18" fill="#EF4444" ${S}/>
        <path d="M28,46 C18,32 22,20 34,26 M72,46 C82,32 78,20 66,26" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
        ${eyes(40, 60, 44)}`),
     icon('lobster', 'Lobster', 'animal', ['aquatic', 'has_shell'],
-      `<path d="M36,48 L18,54 M36,56 L18,62 M38,64 L22,72 M64,48 L82,54 M64,56 L82,62 M62,64 L78,72" stroke="#B91C1C" stroke-width="3.5" stroke-linecap="round"/>
+      `<path d="M36,46 L16,49 M36,53 L16,58 M36,60 L18,68 M38,67 L22,78 M64,46 L84,49 M64,53 L84,58 M64,60 L82,68 M62,67 L78,78" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round"/>
        <ellipse cx="50" cy="56" rx="14" ry="22" fill="#DC2626" ${S}/>
        <polygon points="38,74 62,74 56,88 44,88" fill="#B91C1C" ${S2}/>
        <path d="M38,40 C20,30 16,18 28,16 M62,40 C80,30 84,18 72,16" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round"/>
@@ -1635,11 +1635,11 @@
       `<rect x="14" y="26" width="72" height="48" rx="6" fill="#E2E8F0" ${S}/>
        <rect x="22" y="34" width="42" height="32" rx="3" fill="#334155" ${S2}/>
        <circle cx="74" cy="42" r="3" fill="#1E293B"/><circle cx="74" cy="52" r="3" fill="#1E293B"/><circle cx="74" cy="62" r="3" fill="#EF4444"/>`),
-    icon('spatula', 'Spatula', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'has_handle'],
+    icon('spatula', 'Spatula', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'has_handle', 'metal'],
       `<rect x="32" y="16" width="36" height="32" rx="4" fill="#94A3B8" ${S}/>
        <line x1="42" y1="24" x2="42" y2="40" ${S2}/><line x1="58" y1="24" x2="58" y2="40" ${S2}/>
        <rect x="46" y="48" width="8" height="38" rx="4" fill="#1E293B"/>`),
-    icon('ladle', 'Soup Ladle', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'has_handle'],
+    icon('ladle', 'Soup Ladle', 'kitchen', ['kitchen_item', 'utensil', 'cookware', 'has_handle', 'metal'],
       `<path d="M24,62 A18,18 0 0,0 60,62 Z" fill="#94A3B8" ${S}/>
        <path d="M58,62 L76,18" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`),
     icon('baking_pan', 'Baking Pan', 'kitchen', ['kitchen_item', 'cookware', 'has_handle', 'metal'],
@@ -1663,15 +1663,17 @@
     icon('tornado', 'Tornado', 'sky', ['weather'],
       `<path d="M18,22 H82 M24,34 H76 M32,46 H68 M38,58 H62 M44,70 H56 M48,82 H52" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>`),
     icon('snowflake', 'Snowflake', 'sky', ['weather', 'cools', 'melts_heat'],
-      `<path d="M50,14 V86 M18,32 L82,68 M82,32 L18,68" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
-       <circle cx="50" cy="50" r="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>`),
+      `<path d="M50,14 V86 M18,32 L82,68 M82,32 L18,68" stroke="#0284C7" stroke-width="7.5" stroke-linecap="round"/>
+       <path d="M50,14 V86 M18,32 L82,68 M82,32 L18,68" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+       <circle cx="50" cy="50" r="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.6"/>`),
     icon('rainbow', 'Rainbow', 'sky', ['sky_object'],
-      `<path d="M14,72 A36,36 0 0,1 86,72" fill="none" stroke="#EF4444" stroke-width="7"/>
-       <path d="M22,72 A28,28 0 0,1 78,72" fill="none" stroke="#FACC15" stroke-width="7"/>
-       <path d="M30,72 A20,20 0 0,1 70,72" fill="none" stroke="#22C55E" stroke-width="7"/>
-       <path d="M38,72 A12,12 0 0,1 62,72" fill="none" stroke="#3B82F6" stroke-width="7"/>`),
+      `<path d="M14,72 A36,36 0 0,1 86,72" fill="none" stroke="#DC2626" stroke-width="7"/>
+       <path d="M22,72 A28,28 0 0,1 78,72" fill="none" stroke="#D97706" stroke-width="7"/>
+       <path d="M30,72 A20,20 0 0,1 70,72" fill="none" stroke="#16A34A" stroke-width="7"/>
+       <path d="M38,72 A12,12 0 0,1 62,72" fill="none" stroke="#2563EB" stroke-width="7"/>`),
     icon('wind', 'Wind Gust', 'sky', ['weather'],
-      `<path d="M14,36 H66 C76,36 76,22 66,22 M14,52 H78 C88,52 88,66 78,66 M14,68 H52 C60,68 60,80 52,80" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>`),
+      `<path d="M14,36 H66 C76,36 76,22 66,22 M14,52 H78 C88,52 88,66 78,66 M14,68 H52 C60,68 60,80 52,80" fill="none" stroke="#0369A1" stroke-width="6.5" stroke-linecap="round"/>
+       <path d="M14,36 H66 C76,36 76,22 66,22 M14,52 H78 C88,52 88,66 78,66 M14,68 H52 C60,68 60,80 52,80" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>`),
     icon('hail_cloud', 'Hail Storm', 'sky', ['weather', 'sky_object', 'cools'],
       `<path d="M24,52 C14,52 14,34 26,34 C30,20 54,18 60,30 C74,28 82,40 76,52 Z" fill="#64748B" ${S}/>
        <circle cx="32" cy="64" r="5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
@@ -1687,7 +1689,8 @@
       `<path d="M62,18 C38,20 26,44 36,66 C44,82 66,84 78,74 C58,76 46,62 46,46 C46,32 52,24 62,18 Z" fill="#FACC15" ${S}/>`),
     icon('saturn', 'Saturn', 'sky', ['space_object'],
       `<circle cx="50" cy="50" r="22" fill="#F59E0B" ${S}/>
-       <ellipse cx="50" cy="50" rx="42" ry="12" transform="rotate(-22 50 50)" fill="none" stroke="#FDE047" stroke-width="6"/>`),
+       <ellipse cx="50" cy="50" rx="42" ry="12" transform="rotate(-22 50 50)" fill="none" stroke="#1E293B" stroke-width="9.5"/>
+       <ellipse cx="50" cy="50" rx="42" ry="12" transform="rotate(-22 50 50)" fill="none" stroke="#FDE047" stroke-width="5"/>`),
     icon('earth', 'Planet Earth', 'sky', ['space_object'],
       `<circle cx="50" cy="50" r="32" fill="#38BDF8" ${S}/>
        <path d="M34,30 C44,28 50,38 42,46 C34,50 28,40 34,30 Z M58,48 C68,46 74,60 64,68 C54,70 52,56 58,48 Z" fill="#22C55E"/>`),
@@ -1714,14 +1717,17 @@
       `<rect x="12" y="44" width="76" height="12" rx="6" fill="#CBD5E1" ${S}/>
        <circle cx="32" cy="50" r="3" fill="#1E293B"/><circle cx="44" cy="50" r="3" fill="#1E293B"/><circle cx="56" cy="50" r="3" fill="#1E293B"/><circle cx="68" cy="50" r="3" fill="#1E293B"/>`),
     icon('saxophone', 'Saxophone', 'music', ['wind_instrument', 'makes_sound', 'metal'],
-      `<path d="M36,18 L52,22 L46,72 C46,84 68,84 72,68 L76,48" fill="none" stroke="#FACC15" stroke-width="11" stroke-linecap="round"/>
+      `<path d="M36,18 L52,22 L46,72 C46,84 68,84 72,68 L76,48" fill="none" stroke="#1E293B" stroke-width="15" stroke-linecap="round"/>
+       <path d="M36,18 L52,22 L46,72 C46,84 68,84 72,68 L76,48" fill="none" stroke="#FACC15" stroke-width="10" stroke-linecap="round"/>
        <ellipse cx="76" cy="46" rx="12" ry="6" fill="#EAB308" ${S2}/>`),
     icon('clarinet', 'Clarinet', 'music', ['wind_instrument', 'makes_sound', 'wood'],
       `<polygon points="44,16 56,16 62,84 38,84" fill="#1E293B" ${S}/>
        <circle cx="50" cy="34" r="3" fill="#CBD5E1"/><circle cx="50" cy="46" r="3" fill="#CBD5E1"/><circle cx="50" cy="58" r="3" fill="#CBD5E1"/>`),
     icon('frenchhorn', 'French Horn', 'music', ['wind_instrument', 'makes_sound', 'metal'],
-      `<circle cx="48" cy="50" r="24" fill="none" stroke="#FACC15" stroke-width="9"/>
-       <circle cx="48" cy="50" r="12" fill="none" stroke="#EAB308" stroke-width="5"/>
+      `<circle cx="48" cy="50" r="24" fill="none" stroke="#1E293B" stroke-width="13"/>
+       <circle cx="48" cy="50" r="24" fill="none" stroke="#FACC15" stroke-width="8"/>
+       <circle cx="48" cy="50" r="12" fill="none" stroke="#1E293B" stroke-width="8.5"/>
+       <circle cx="48" cy="50" r="12" fill="none" stroke="#EAB308" stroke-width="4.5"/>
        <polygon points="66,58 88,50 88,78 66,68" fill="#FACC15" ${S2}/>`),
     icon('harmonica', 'Harmonica', 'music', ['wind_instrument', 'makes_sound', 'metal'],
       `<rect x="14" y="36" width="72" height="28" rx="6" fill="#CBD5E1" ${S}/>
@@ -1827,14 +1833,16 @@
       `<circle cx="52" cy="44" r="24" fill="#DC2626" ${S}/>
        <rect x="34" y="64" width="36" height="18" rx="4" fill="#FFFFFF" ${S}/>`),
     icon('ring', 'Ring', 'clothing', ['worn_hands', 'metal'],
-      `<circle cx="50" cy="58" r="22" fill="none" stroke="#FACC15" stroke-width="8"/>
+      `<circle cx="50" cy="58" r="22" fill="none" stroke="#1E293B" stroke-width="11.5"/>
+       <circle cx="50" cy="58" r="22" fill="none" stroke="#FACC15" stroke-width="7"/>
        <polygon points="50,18 62,32 50,42 38,32" fill="#38BDF8" ${S2}/>`),
     icon('wristwatch', 'Wristwatch', 'clothing', ['worn_hands', 'measures', 'has_gears'],
       `<rect x="40" y="12" width="20" height="76" rx="4" fill="#334155" ${S2}/>
        <circle cx="50" cy="50" r="18" fill="#FFFFFF" ${S}/>
        <line x1="50" y1="50" x2="50" y2="38" ${S2}/><line x1="50" y1="50" x2="58" y2="54" ${S2}/>`),
     icon('bracelet', 'Bracelet', 'clothing', ['worn_hands', 'metal'],
-      `<ellipse cx="50" cy="50" rx="30" ry="26" fill="none" stroke="#FACC15" stroke-width="9"/>
+      `<ellipse cx="50" cy="50" rx="30" ry="26" fill="none" stroke="#1E293B" stroke-width="12.5"/>
+       <ellipse cx="50" cy="50" rx="30" ry="26" fill="none" stroke="#FACC15" stroke-width="8"/>
        <circle cx="24" cy="42" r="5" fill="#0D9488" ${S2}/><circle cx="50" cy="24" r="5" fill="#EF4444" ${S2}/><circle cx="76" cy="42" r="5" fill="#3B82F6" ${S2}/>`),
     icon('oven_mitt', 'Oven Mitt', 'clothing', ['worn_hands', 'fabric', 'kitchen_item'],
       `<path d="M28,80 V38 C28,18 66,18 66,38 V80 Z" fill="#0D9488" ${S}/>
@@ -1905,7 +1913,7 @@
        <polygon points="44,44 68,16 62,50" fill="#FBCFE8" ${S}/>
        <polygon points="32,56 14,28 46,42" fill="#FBCFE8" ${S}/>
        <polygon points="62,52 84,38 72,58" fill="#F472B6" ${S}/>`),
-    icon('flamingo', 'Flamingo', 'animal', ['bird', 'has_wings', 'aquatic'],
+    icon('flamingo', 'Flamingo', 'animal', ['bird', 'has_wings', 'flies', 'aquatic'],
       `<line x1="46" y1="54" x2="46" y2="86" stroke="#DB2777" stroke-width="3.5"/>
        <line x1="56" y1="54" x2="56" y2="86" stroke="#DB2777" stroke-width="3.5"/>
        <ellipse cx="50" cy="48" rx="18" ry="12" fill="#F472B6" ${S}/>
@@ -1934,8 +1942,9 @@
       `<rect x="16" y="46" width="68" height="8" rx="4" fill="#CBD5E1" ${S}/>
        <circle cx="32" cy="50" r="2.2" fill="#1E293B"/><circle cx="44" cy="50" r="2.2" fill="#1E293B"/><circle cx="56" cy="50" r="2.2" fill="#1E293B"/><circle cx="68" cy="50" r="2.2" fill="#1E293B"/>`),
     icon('tuba', 'Tuba', 'music', ['wind_instrument', 'makes_sound', 'metal'],
-      `<ellipse cx="50" cy="24" rx="22" ry="9" fill="#FACC15" ${S}/>
-       <path d="M36,28 C28,50 28,78 52,78 C72,78 72,56 60,46 L60,28" fill="none" stroke="#EAB308" stroke-width="11" stroke-linecap="round"/>
+      `<path d="M36,28 C28,50 28,78 52,78 C72,78 72,56 60,46 L60,28" fill="none" stroke="#1E293B" stroke-width="15" stroke-linecap="round"/>
+       <path d="M36,28 C28,50 28,78 52,78 C72,78 72,56 60,46 L60,28" fill="none" stroke="#EAB308" stroke-width="10" stroke-linecap="round"/>
+       <ellipse cx="50" cy="24" rx="22" ry="9" fill="#FACC15" ${S}/>
        <circle cx="52" cy="56" r="4" fill="#1E293B"/>`),
     icon('piano', 'Piano Keys', 'music', ['percussion', 'makes_sound', 'wood'],
       `<rect x="14" y="24" width="72" height="52" rx="4" fill="#FFFFFF" ${S}/>
@@ -1961,7 +1970,7 @@
     { skillId: 'vb_function', tag: 'cuts', label: 'All 5 are tools used for cutting', minTier: 1 },
     { skillId: 'vb_function', tag: 'measures', label: 'All 5 are tools used for measuring', minTier: 1 },
     { skillId: 'vb_function', tag: 'writes', label: 'All 5 are used for writing or drawing', minTier: 1 },
-    { skillId: 'vb_function', tag: 'fastens', label: 'All 5 are used to fasten or hold things together', minTier: 2 },
+    { skillId: 'vb_function', tag: 'fastens', label: 'All 5 are used to fasten or hold things together', minTier: 3 },
     { skillId: 'vb_function', tag: 'heats', label: 'All 5 produce or apply heat', minTier: 2 },
     { skillId: 'vb_function', tag: 'cools', label: 'All 5 are cold or used for cooling', minTier: 1 },
     { skillId: 'vb_function', tag: 'cleans', label: 'All 5 are used for cleaning', minTier: 1 },
@@ -1971,40 +1980,40 @@
     { skillId: 'vb_locomotion', tag: 'has_wheels', label: 'All 5 move using wheels', minTier: 1 },
     { skillId: 'vb_locomotion', tag: 'has_wings', label: 'All 5 have wings', minTier: 1 },
     { skillId: 'vb_locomotion', tag: 'flies', label: 'All 5 can fly through the air', minTier: 2 },
-    { skillId: 'vb_locomotion', tag: 'swims_floats', label: 'All 5 swim or travel on water', minTier: 2 },
+    { skillId: 'vb_locomotion', tag: 'swims_floats', label: 'All 5 swim or travel on water', minTier: 3 },
 
     // 3. vb_parts
-    { skillId: 'vb_parts', tag: 'has_handle', label: 'All 5 have a handle to hold them', minTier: 2 },
+    { skillId: 'vb_parts', tag: 'has_handle', label: 'All 5 have a handle to hold them', minTier: 1 },
     { skillId: 'vb_parts', tag: 'has_buttons', label: 'All 5 have buttons you press', minTier: 2 },
-    { skillId: 'vb_parts', tag: 'has_gears', label: 'All 5 are gear-powered or use mechanical cogs', minTier: 3 },
+    { skillId: 'vb_parts', tag: 'has_gears', label: 'All 5 are gear-powered or use mechanical cogs', minTier: 4 },
     { skillId: 'vb_parts', tag: 'has_blades', label: 'All 5 have sharp or spinning blades', minTier: 3 },
     { skillId: 'vb_parts', tag: 'has_strings', label: 'All 5 have strings', minTier: 1 },
 
     // 4. vb_material
     { skillId: 'vb_material', tag: 'metal', label: 'All 5 are made mainly of metal', minTier: 2 },
-    { skillId: 'vb_material', tag: 'wood', label: 'All 5 are made mainly of wood', minTier: 2 },
+    { skillId: 'vb_material', tag: 'wood', label: 'All 5 are made mainly of wood', minTier: 1 },
     { skillId: 'vb_material', tag: 'glass_fragile', label: 'All 5 are made of fragile glass', minTier: 3 },
-    { skillId: 'vb_material', tag: 'transparent', label: 'All 5 are transparent (you can see through them)', minTier: 3 },
-    { skillId: 'vb_material', tag: 'fabric', label: 'All 5 are made of soft cloth or fabric', minTier: 2 },
-    { skillId: 'vb_material', tag: 'paper', label: 'All 5 are made of paper', minTier: 2 },
+    { skillId: 'vb_material', tag: 'transparent', label: 'All 5 are transparent (you can see through them)', minTier: 4 },
+    { skillId: 'vb_material', tag: 'fabric', label: 'All 5 are made of soft cloth or fabric', minTier: 1 },
+    { skillId: 'vb_material', tag: 'paper', label: 'All 5 are made of paper', minTier: 1 },
 
     // 5. vb_physics
     { skillId: 'vb_physics', tag: 'floats_water', label: 'All 5 float on water', minTier: 3 },
-    { skillId: 'vb_physics', tag: 'melts_heat', label: 'All 5 melt when heated', minTier: 2 },
-    { skillId: 'vb_physics', tag: 'emits_light', label: 'All 5 give off light', minTier: 2 },
+    { skillId: 'vb_physics', tag: 'melts_heat', label: 'All 5 melt when heated', minTier: 1 },
+    { skillId: 'vb_physics', tag: 'emits_light', label: 'All 5 give off light', minTier: 1 },
     { skillId: 'vb_physics', tag: 'magnetic', label: 'All 5 stick to a magnet (magnetic)', minTier: 4 },
     { skillId: 'vb_physics', tag: 'makes_sound', label: 'All 5 are made to play sounds or music', minTier: 2 },
 
     // 6. vb_animals
     { skillId: 'vb_animals', tag: 'mammal', label: 'All 5 are mammals (warm-blooded animals)', minTier: 2 },
-    { skillId: 'vb_animals', tag: 'reptile', label: 'All 5 are reptiles (scaly cold-blooded animals)', minTier: 2 },
+    { skillId: 'vb_animals', tag: 'reptile', label: 'All 5 are reptiles (scaly cold-blooded animals)', minTier: 3 },
     { skillId: 'vb_animals', tag: 'bird', label: 'All 5 are birds', minTier: 1 },
     { skillId: 'vb_animals', tag: 'aquatic', label: 'All 5 live or swim in water', minTier: 1 },
     { skillId: 'vb_animals', tag: 'nocturnal', label: 'All 5 are night animals that stay awake in the dark', minTier: 4 },
 
     // 7. vb_bugs
     { skillId: 'vb_bugs', tag: 'insect_6legs', label: 'All 5 are insects with 6 legs', minTier: 1 },
-    { skillId: 'vb_bugs', tag: 'arachnid_8legs', label: 'All 5 are spiders or arachnids with 8 legs', minTier: 2 },
+    { skillId: 'vb_bugs', tag: 'arachnid_8legs', label: 'All 5 are spiders or arachnids with 8 legs', minTier: 1 },
     { skillId: 'vb_bugs', tag: 'has_shell', label: 'All 5 have a hard protective shell', minTier: 3 },
 
     // 8. vb_plants
@@ -2013,24 +2022,24 @@
     { skillId: 'vb_plants', tag: 'leafy_plant', label: 'All 5 are green plants, leaves, or greens', minTier: 2 },
 
     // 9. vb_kitchen
-    { skillId: 'vb_kitchen', tag: 'kitchen_item', label: 'All 5 belong in a kitchen', minTier: 1 },
+    { skillId: 'vb_kitchen', tag: 'kitchen_item', label: 'All 5 are kitchen tools, cookware, or appliances', minTier: 1 },
     { skillId: 'vb_kitchen', tag: 'cookware', label: 'All 5 are used directly for cooking food', minTier: 2 },
-    { skillId: 'vb_kitchen', tag: 'utensil', label: 'All 5 are hand-held kitchen utensils', minTier: 2 },
-    { skillId: 'vb_kitchen', tag: 'appliance', label: 'All 5 are household appliances', minTier: 2 },
+    { skillId: 'vb_kitchen', tag: 'utensil', label: 'All 5 are hand-held kitchen utensils', minTier: 1 },
+    { skillId: 'vb_kitchen', tag: 'appliance', label: 'All 5 are household appliances', minTier: 3 },
 
     // 10. vb_weather_space
     { skillId: 'vb_weather_space', tag: 'weather', label: 'All 5 are types of weather', minTier: 1 },
     { skillId: 'vb_weather_space', tag: 'space_object', label: 'All 5 are found in outer space', minTier: 1 },
-    { skillId: 'vb_weather_space', tag: 'sky_object', label: 'All 5 are seen up in the sky', minTier: 2 },
+    { skillId: 'vb_weather_space', tag: 'sky_object', label: 'All 5 are seen up in the sky', minTier: 3 },
 
     // 11. vb_music
     { skillId: 'vb_music', tag: 'wind_instrument', label: 'All 5 are instruments you blow air into', minTier: 2 },
     { skillId: 'vb_music', tag: 'string_instrument', label: 'All 5 are instruments with strings', minTier: 1 },
-    { skillId: 'vb_music', tag: 'percussion', label: 'All 5 are instruments you hit, tap, or shake', minTier: 2 },
+    { skillId: 'vb_music', tag: 'percussion', label: 'All 5 are instruments you hit, tap, or shake', minTier: 1 },
 
     // 12. vb_clothing
     { skillId: 'vb_clothing', tag: 'worn_feet', label: 'All 5 are worn on your feet', minTier: 1 },
-    { skillId: 'vb_clothing', tag: 'worn_hands', label: 'All 5 are worn on your hands or wrist', minTier: 1 },
+    { skillId: 'vb_clothing', tag: 'worn_hands', label: 'All 5 are worn on your hands or wrist', minTier: 2 },
     { skillId: 'vb_clothing', tag: 'worn_head', label: 'All 5 are worn on your head', minTier: 1 }
   ];
 
@@ -2045,22 +2054,36 @@
 
   // Picture/Word Analogies (A : B :: C : ?) for Tier 3-5 stretch variety!
   const PICTURE_ANALOGIES = [
-    { a: 'sun', b: 'lightbulb', c: 'raincloud', ans: 'wateringcan', why: 'Sun is nature’s light just like a lightbulb is indoor light; Raincloud pours water like a watering can!' },
-    { a: 'eagle', b: 'airplane', c: 'shark', ans: 'sailboat', why: 'An eagle travels in the sky like an airplane; a shark travels on/in water like a sailboat!' },
-    { a: 'pencil', b: 'notebook', c: 'paintbrush', ans: 'cardboard', why: 'You write with a pencil on a notebook; you paint with a paintbrush on a surface!' },
-    { a: 'sock', b: 'boot', c: 'glove', ans: 'mitten', why: 'Both sock & boot go on feet; both glove & mitten go on hands!' },
-    { a: 'glasses', b: 'crown', c: 'wristwatch', ans: 'ring', why: 'Both glasses & crown are worn on the head; both wristwatch & ring are worn on the hand/wrist!' },
-    { a: 'guitar', b: 'violin', c: 'trumpet', ans: 'tuba', why: 'Guitar & violin are string instruments; trumpet & tuba are wind instruments!' },
-    { a: 'drum', b: 'tambourine', c: 'banjo', ans: 'harp', why: 'Drum & tambourine are percussion (hit/shake); banjo & harp are string instruments!' },
-    { a: 'ant', b: 'bee', c: 'spider', ans: 'scorpion', why: 'Ant & bee are 6-legged insects; spider & scorpion are 8-legged arachnids!' },
-    { a: 'icecube', b: 'popsicle', c: 'candle', ans: 'toaster', why: 'Ice cube & popsicle are cold; candle & toaster give off heat!' },
-    { a: 'scissors', b: 'knife', c: 'nail', ans: 'screw', why: 'Scissors & knife both cut; nail & screw both fasten things together!' },
-    { a: 'ruler', b: 'tapemeasure', c: 'clock', ans: 'stopwatch', why: 'Ruler & tape measure measure length; clock & stopwatch measure time!' },
-    { a: 'broom', b: 'mop', c: 'spoon', ans: 'fork', why: 'Broom & mop are cleaning tools; spoon & fork are eating utensils!' },
-    { a: 'blender', b: 'microwave', c: 'pan', ans: 'pot', why: 'Blender & microwave are electric kitchen appliances; pan & pot are stovetop cookware!' },
-    { a: 'carrot', b: 'potato', c: 'apple', ans: 'orange', why: 'Carrot & potato grow underground; apple & orange are tree fruits with seeds!' },
-    { a: 'moon', b: 'saturn', c: 'tornado', ans: 'rainbow', why: 'Moon & Saturn are in outer space; tornado & rainbow are weather in our sky!' },
-    { a: 'car', b: 'bus', c: 'helicopter', ans: 'balloon', why: 'Car & bus travel on wheels; helicopter & balloon travel in the air!' }
+    // Function / nature-vs-indoor / tool-partner analogies
+    { a: 'sun', b: 'lightbulb', c: 'raincloud', ans: 'wateringcan', excludeTags: ['emits_light', 'carries_liquid', 'weather'], why: 'The sun gives light outdoors like a lightbulb indoors; a rain cloud pours water outdoors like a watering can indoors!' },
+    { a: 'airplane', b: 'helicopter', c: 'sailboat', ans: 'canoe', excludeTags: ['swims_floats', 'floats_water', 'flies'], why: 'Airplane & helicopter are both aircraft that travel in the sky; sailboat & canoe are both boats that travel on water!' },
+    { a: 'pencil', b: 'notebook', c: 'key', ans: 'padlock', excludeTags: ['writes', 'fastens', 'paper'], why: 'You use a pencil with a notebook to write; you use a key with a padlock to lock or unlock!' },
+    { a: 'broom', b: 'dustpan', c: 'scissors', ans: 'paper_bag', excludeTags: ['cleans', 'cuts', 'paper'], why: 'A broom sweeps up dirt into a dustpan; scissors are used to cut paper!' },
+    { a: 'sun', b: 'campfire', c: 'icecube', ans: 'snowflake', excludeTags: ['heats', 'cools', 'emits_light'], why: 'Sun & campfire both give off heat and light; ice cube & snowflake are both cold and melt when heated!' },
+    { a: 'oven', b: 'microwave', c: 'fridge', ans: 'fan', excludeTags: ['heats', 'cools'], why: 'Oven & microwave are appliances that heat things up; refrigerator & fan are appliances that cool things down!' },
+    { a: 'bat', b: 'owl', c: 'fox', ans: 'raccoon', excludeTags: ['nocturnal', 'flies'], why: 'Bat & owl are night creatures that fly; fox & raccoon are night mammals that stay on land!' },
+    // Category / structural / body-location / instrument-family analogies
+    { a: 'sock', b: 'boot', c: 'glove', ans: 'mitten', excludeTags: ['worn_hands'], why: 'Both sock & boot go on feet; both glove & mitten go on hands!' },
+    { a: 'glasses', b: 'crown', c: 'wristwatch', ans: 'ring', excludeTags: ['worn_hands'], why: 'Both glasses & crown are worn on the head; both wristwatch & ring are worn on the hand/wrist!' },
+    { a: 'cap', b: 'sunhat', c: 'sneaker', ans: 'sandal', excludeTags: ['worn_feet'], why: 'Both cap & sun hat protect your head; both sneaker & sandal are worn on your feet!' },
+    { a: 'guitar', b: 'violin', c: 'trumpet', ans: 'tuba', excludeTags: ['wind_instrument'], why: 'Guitar & violin are string instruments; trumpet & tuba are wind instruments!' },
+    { a: 'guitar', b: 'banjo', c: 'flute', ans: 'clarinet', excludeTags: ['wind_instrument'], why: 'Guitar & banjo are played by plucking strings; flute & clarinet are played by blowing air!' },
+    { a: 'drum', b: 'tambourine', c: 'banjo', ans: 'harp', excludeTags: ['string_instrument'], why: 'Drum & tambourine are percussion (hit/shake); banjo & harp are string instruments!' },
+    { a: 'ant', b: 'bee', c: 'spider', ans: 'scorpion', excludeTags: ['arachnid_8legs'], why: 'Ant & bee are 6-legged insects; spider & scorpion are 8-legged arachnids!' },
+    { a: 'bee', b: 'butterfly', c: 'spider', ans: 'tarantula', excludeTags: ['arachnid_8legs'], why: 'Bee & butterfly are flying 6-legged insects; spider & tarantula are 8-legged arachnids!' },
+    { a: 'icecube', b: 'popsicle', c: 'candle', ans: 'toaster', excludeTags: ['heats'], why: 'Ice cube & popsicle are cold; candle & toaster give off heat!' },
+    { a: 'scissors', b: 'knife', c: 'nail', ans: 'screw', excludeTags: ['fastens'], why: 'Scissors & knife both cut; nail & screw both fasten things together!' },
+    { a: 'ruler', b: 'tapemeasure', c: 'clock', ans: 'stopwatch', excludeTags: ['measures'], why: 'Ruler & tape measure measure length; clock & stopwatch measure time!' },
+    { a: 'thermometer', b: 'stopwatch', c: 'ruler', ans: 'scale', excludeTags: ['measures'], why: 'Thermometer & stopwatch are measuring tools; ruler & balance scale are measuring tools too!' },
+    { a: 'broom', b: 'mop', c: 'spoon', ans: 'fork', excludeTags: ['utensil'], why: 'Broom & mop are cleaning tools; spoon & fork are eating utensils!' },
+    { a: 'blender', b: 'microwave', c: 'pan', ans: 'pot', excludeTags: ['cookware'], why: 'Blender & microwave are electric kitchen appliances; pan & pot are stovetop cookware!' },
+    { a: 'toaster', b: 'oven', c: 'pan', ans: 'wok', excludeTags: ['cookware'], why: 'Toaster & oven bake/toast with enclosed heat; pan & wok cook food on a stovetop!' },
+    { a: 'carrot', b: 'potato', c: 'apple', ans: 'orange', excludeTags: ['fruit_seeds'], why: 'Carrot & potato grow underground; apple & orange are tree fruits with seeds!' },
+    { a: 'carrot', b: 'radish', c: 'strawberry', ans: 'watermelon', excludeTags: ['fruit_seeds'], why: 'Carrot & radish are root vegetables; strawberry & watermelon are fruits with seeds!' },
+    { a: 'moon', b: 'saturn', c: 'raincloud', ans: 'snowflake', excludeTags: ['weather'], why: 'Moon & Saturn are in outer space; rain cloud & snowflake are both types of weather!' },
+    { a: 'car', b: 'bus', c: 'helicopter', ans: 'balloon', excludeTags: ['flies'], why: 'Car & bus travel on wheels; helicopter & hot air balloon travel through the air!' },
+    { a: 'turtle', b: 'tortoise', c: 'crab', ans: 'lobster', excludeTags: ['has_shell', 'aquatic'], why: 'Turtle & tortoise are reptiles with hard shells; crab & lobster are sea animals with hard shells!' },
+    { a: 'book', b: 'newspaper', c: 'mug', ans: 'pitcher', excludeTags: ['carries_liquid'], why: 'Book & newspaper are made of paper for reading; mug & pitcher hold liquids for pouring/drinking!' }
   ];
 
   // =========================================================================
@@ -2077,7 +2100,19 @@
       const A = byId.get(an.a), B = byId.get(an.b), C = byId.get(an.c), ANS = byId.get(an.ans);
       if (A && B && C && ANS) {
         const usedIds = new Set([A.id, B.id, C.id, ANS.id]);
-        const distractorPool = shuffle(ITEMS.filter(it => !usedIds.has(it.id) && it.domain !== ANS.domain && it.tags.every(t => !ANS.tags.includes(t)))).slice(0, 5);
+        const blockedTags = new Set([
+          ...(an.excludeTags || []),
+          ...C.tags.filter(t => ANS.tags.includes(t))
+        ]);
+        const isAllowedAnalogyDist = it => !usedIds.has(it.id) && it.tags.every(t => !blockedTags.has(t));
+        // Mix plausible same-domain distractors (up to 2-3) with cross-domain distractors at Tier 3-5!
+        const sameDomPool = shuffle(ITEMS.filter(it => isAllowedAnalogyDist(it) && it.domain === ANS.domain && it.tags.every(t => !ANS.tags.includes(t))));
+        const diffDomPool = shuffle(ITEMS.filter(it => isAllowedAnalogyDist(it) && it.domain !== ANS.domain && it.tags.every(t => !ANS.tags.includes(t))));
+        const wantSame = tier >= 4 ? Math.min(3, sameDomPool.length) : Math.min(2, sameDomPool.length);
+        const distractorPool = [
+          ...sameDomPool.slice(0, wantSame),
+          ...diffDomPool.slice(0, 5 - wantSame)
+        ];
         if (distractorPool.length === 5) {
           const tiles = shuffle([{ ...ANS, isOdd: true }, ...distractorPool.map(d => ({ ...d, isOdd: false }))]);
           return {
@@ -2086,7 +2121,7 @@
             tier,
             isAnalogy: true,
             analogy: { A, B, C, why: an.why },
-            ruleTag: 'analogy',
+            ruleTag: `analogy:${an.a}_${an.b}_${an.c}`,
             ruleLabel: `${A.name} is to ${B.name} as ${C.name} is to ${ANS.name}`,
             oddName: ANS.name,
             tiles,
@@ -2096,9 +2131,13 @@
       }
     }
 
-    // Filter rules for this skillId (respect current tier gate; fallback to all rules for skill)
+    // Filter rules for this skillId (respect current tier gate; never leak higher-tier rules)
     let rules = CONCEPT_RULES.filter(r => r.skillId === skillId && r.minTier <= tier);
-    if (!rules.length) rules = CONCEPT_RULES.filter(r => r.skillId === skillId);
+    if (!rules.length) {
+      const skillRules = CONCEPT_RULES.filter(r => r.skillId === skillId);
+      const minT = Math.min(...skillRules.map(r => r.minTier));
+      rules = skillRules.filter(r => r.minTier === minT);
+    }
     rules = shuffle(rules);
 
     for (const rule of rules) {
@@ -2130,19 +2169,34 @@
           }
         }
 
-        // Strict Collision Guard for candidate distractor D:
-        // 1) D does NOT have rule.tag
-        // 2) D does NOT have ANY tag in sharedByAll5
-        // 3) For every tag u in D.tags, group5 does NOT have >= 4 items with tag u
-        // 4) Unless ALL 5 share D.domain, group5 does NOT have >= 4 items in D.domain (prevents 5-animals-vs-airplane!)
-        // Strict real-world distractor filters so debatable items never appear as "not floating" or "not magnetic"
-        const NO_FLOAT_DISTRACTORS = new Set(['apple','orange','lemon','pear','cherries','strawberry','pine','broom','mop','butter','popsicle','icecream','lettuce','broccoli','onion','bow_arrow','paperbag','tennis_racket','cardboard','origami','acorn','sponge']);
-        const NO_MAG_DISTRACTORS = new Set(['fridge','oven','microwave','spatula','tapemeasure','ladle','iceskate','boxcutter','key','padlock','spoon','fork','knife','shears','cleaver','stapler','piccolo','tuba']);
+        // Strict real-world distractor allowlist/exclusions so debatable items never confuse kids
+        const SINK_DISTRACTORS = new Set(['scissors','knife','handsaw','axe','pizzacutter','nail','screw','paperclip','safetypin','padlock','zipper','wrench','gear','bicycle_gear','key','magnet','scale','pan','pot','baking_pan','wok','kettle','spoon','fork','whisk','ladle','spatula','ring','bracelet','crown','shears','cleaver','stapler','trumpet','flute','saxophone','frenchhorn','harmonica','triangle_inst','cymbals','piccolo','tuba','meteor']);
+        const NO_MAG_DISTRACTORS = new Set(['fridge','oven','microwave','iron','fan','vacuum','clock','flashlight','thermometer','iceskate','lightbulb','tapemeasure','boxcutter','stopwatch','wristwatch','scale','calculator','radio','remote','gamepad','blender','lantern','lamp','key','padlock','zipper','stapler','pizzacutter','shears','cleaver','piccolo','tuba','ladle','spatula']);
+        const NO_METAL_DISTRACTORS = new Set(['oven','microwave','fridge','iron','fan','vacuum','clock','flashlight','thermometer','iceskate','lightbulb','calculator','radio','remote','gamepad','drum','tapemeasure','boxcutter','stopwatch','wristwatch','electric_guitar','blender','lantern','lamp']);
+        const NO_WEATHER_DISTRACTORS = new Set(['sun','rainbow','comet']);
+        const NO_SKY_DISTRACTORS = new Set(['tornado','wind','meteor','saturn','earth','kite','paperplane','bat','owl','eagle','parrot','robin','toucan','bee','ladybug','butterfly','dragonfly','beetle','firefly','duck','flamingo']);
+        const NO_KITCHEN_EXTRA = new Set(['sponge','soap','broom','mop','duster','dustpan','paper_bag','candle','clock','bucket','wateringcan']);
+        const NO_NOCTURNAL_DISTRACTORS = new Set(['cat']);
+        const NO_SWIM_DISTRACTORS = new Set(['crab','lobster','flamingo']);
+        const NO_SOUND_DISTRACTORS = new Set(['dog','cat','owl','duck','parrot','robin','eagle','toucan','flamingo','bee','train','car','bus','airplane','helicopter','tractor','bicycle','fan','vacuum','blender','microwave','toaster','stopwatch','clock','wristwatch','kettle','lightning','wind','tornado','hail_cloud','raincloud','radio']);
+        const NO_TRANSPARENT_DISTRACTORS = new Set(['soap','rainbow','snowflake','wind','fog_cloud','blender','tape_roll']);
+        const NO_MELT_DISTRACTORS = new Set(['hail_cloud','raincloud']);
+        const NO_ACORN_RULES = new Set(['fruit_seeds','root_veg','leafy_plant','has_shell','wood']);
         const validDistractors = ITEMS.filter(d => {
           if (group5Ids.has(d.id)) return false;
           if (d.tags.includes(rule.tag)) return false;
-          if (rule.tag === 'floats_water' && NO_FLOAT_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'floats_water' && !SINK_DISTRACTORS.has(d.id)) return false;
           if (rule.tag === 'magnetic' && NO_MAG_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'metal' && NO_METAL_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'weather' && NO_WEATHER_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'sky_object' && NO_SKY_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'kitchen_item' && (d.domain === 'food' || d.domain === 'plant' || NO_KITCHEN_EXTRA.has(d.id))) return false;
+          if (rule.tag === 'nocturnal' && NO_NOCTURNAL_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'swims_floats' && NO_SWIM_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'makes_sound' && NO_SOUND_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'transparent' && NO_TRANSPARENT_DISTRACTORS.has(d.id)) return false;
+          if (rule.tag === 'melts_heat' && NO_MELT_DISTRACTORS.has(d.id)) return false;
+          if (d.id === 'acorn' && NO_ACORN_RULES.has(rule.tag)) return false;
           for (const stTag of sharedByAll5) {
             if (d.tags.includes(stTag)) return false;
           }
@@ -2274,17 +2328,20 @@
       skillPlan = shuffle(skillPlan);
     }
 
-    // Deduplicate 5-picture sets & diversify rules across a session
+    // Deduplicate 5-picture sets, rules & odd-one-out answers across a session
     const seenSets = new Set();
     const seenRules = new Set();
+    const seenOdds = new Set();
     questions = skillPlan.map(sid => {
       let q = generateQuestion(sid);
-      for (let tries = 0; tries < 25; tries++) {
+      for (let tries = 0; tries < 30; tries++) {
         const setSig = q.tiles.filter(t => !t.isOdd).map(t => t.id).sort().join(',');
         const ruleSig = `${sid}:${q.ruleTag}`;
-        if (!seenSets.has(setSig) && (tries > 12 || !seenRules.has(ruleSig))) {
+        const oddId = q.tiles[q.correctIndex].id;
+        if (!seenSets.has(setSig) && (tries > 18 || (!seenRules.has(ruleSig) && !seenOdds.has(oddId))) && (tries <= 18 || tries > 22 || !seenRules.has(ruleSig))) {
           seenSets.add(setSig);
           seenRules.add(ruleSig);
+          seenOdds.add(oddId);
           break;
         }
         q = generateQuestion(sid);
@@ -2292,6 +2349,7 @@
       const finalSet = q.tiles.filter(t => !t.isOdd).map(t => t.id).sort().join(',');
       seenSets.add(finalSet);
       seenRules.add(`${sid}:${q.ruleTag}`);
+      seenOdds.add(q.tiles[q.correctIndex].id);
       return q;
     });
     answers = Array(count).fill(null);
@@ -2449,10 +2507,72 @@
           weather: 'weather', space_object: 'from outer space', utensil: 'a kitchen utensil',
           cookware: 'cookware', appliance: 'an appliance'
         };
+        const TAG_NEG_DESC = {
+          cuts: 'is not a cutting tool',
+          measures: 'is not used for measuring',
+          writes: 'is not used for writing or drawing',
+          fastens: 'is not used to fasten things together',
+          heats: 'does not produce or apply heat',
+          cools: 'is not cold or used for cooling',
+          cleans: 'is not used for cleaning',
+          carries_liquid: 'is not a container for liquids',
+          has_wheels: 'does not move on wheels',
+          has_wings: 'does not have wings',
+          flies: 'does not fly through the air',
+          swims_floats: 'does not swim or travel on water',
+          has_handle: 'does not have a handle to hold',
+          has_buttons: 'does not have buttons you press',
+          has_gears: 'is not gear-powered',
+          has_blades: 'does not have sharp or spinning blades',
+          has_strings: 'does not have strings',
+          metal: 'is not made mainly of metal',
+          wood: 'is not made mainly of wood',
+          glass_fragile: 'is not made of fragile glass',
+          transparent: 'is not transparent (you cannot see through it)',
+          fabric: 'is not made of cloth or fabric',
+          paper: 'is not made of paper',
+          floats_water: 'sinks in water instead of floating',
+          melts_heat: 'does not melt when gently heated',
+          emits_light: 'does not give off light',
+          magnetic: 'is not pulled by a magnet',
+          makes_sound: 'is not an instrument made to play music',
+          mammal: 'is not a warm-blooded mammal',
+          reptile: 'is not a scaly cold-blooded reptile',
+          bird: 'is not a bird',
+          aquatic: 'does not live or swim in water',
+          nocturnal: 'is mainly active in the daytime, not at night',
+          insect_6legs: 'is not a 6-legged insect',
+          arachnid_8legs: 'is not an 8-legged arachnid',
+          has_shell: 'does not have a hard protective shell',
+          root_veg: 'is not a veggie or bulb that grows underground',
+          fruit_seeds: 'is not a fruit with seeds',
+          leafy_plant: 'is not a green leaf or leafy plant',
+          kitchen_item: 'is not a kitchen tool, cookware item, or appliance',
+          cookware: 'is not used directly for cooking food',
+          utensil: 'is not a hand-held kitchen utensil',
+          appliance: 'is not a household appliance',
+          weather: 'is not a type of weather',
+          space_object: 'is not found in outer space',
+          sky_object: 'is not something normally seen in the sky',
+          wind_instrument: 'is not played by blowing air into it',
+          string_instrument: 'is not a string instrument',
+          percussion: 'is not played by hitting, tapping, or shaking',
+          worn_feet: 'is not worn on your feet',
+          worn_hands: 'is not worn on your hands or wrist',
+          worn_head: 'is not worn on your head'
+        };
         const oddDesc = oddTile
-          ? ((oddTile.tags || []).map(t => TAG_FRIENDLY[t]).find(Boolean) || DOM_FRIENDLY[oddTile.domain] || 'from a different group')
+          ? (oddTile.id === 'acorn'
+              ? 'a nut/seed from an oak tree'
+              : ((oddTile.tags || []).map(t => TAG_FRIENDLY[t]).find(Boolean) || DOM_FRIENDLY[oddTile.domain] || 'from a different group'))
           : 'from a different group';
-        $('conceptOdd').textContent = `⭐ Why ${LETTERS[q.correctIndex]} (${q.oddName}) is the odd one out: It is ${oddDesc}, so it does NOT match "${q.ruleLabel.replace(/^All 5 /i, '')}".`;
+        const negWhy = TAG_NEG_DESC[q.ruleTag] || `does not fit the group rule`;
+        const extraNote = (q.ruleTag === 'arachnid_8legs' && oddTile && oddTile.id === 'scorpion')
+          ? ''
+          : (q.tiles.some(t => t.id === 'scorpion') && (q.ruleTag === 'insect_6legs' || q.ruleTag === 'arachnid_8legs')
+              ? ' (Tip: a scorpion’s front pincers are claws, not legs — it still has 8 legs!)'
+              : '');
+        $('conceptOdd').textContent = `⭐ Why ${LETTERS[q.correctIndex]} (${q.oddName}) is the odd one out: It is ${oddDesc} and ${negWhy}.${extraNote}`;
       }
       cBox.classList.add('show');
     } else {

@@ -24,7 +24,7 @@
   --primary-soft: #EEF2FF;
   --primary-border: #C7D2FE;
 
-  --accent: #2F855A;
+  --accent: #276749;
   --accent-soft: #F0FDF4;
   --accent-border: #BBF7D0;
 
@@ -65,14 +65,14 @@ html[data-theme="editorial"] {
   --border-strong: #D3CBBF;
   --text: #1C1917;
   --text-soft: #44403C;
-  --muted: #78716C;
+  --muted: #635D58;
   --navy: #1C1917;
   --navy-soft: #44403C;
   --primary: #1B5E4B;
   --primary-hover: #14493A;
   --primary-soft: #ECF5F2;
   --primary-border: #B7DFD3;
-  --accent: #C26D2D;
+  --accent: #9A4E1C;
   --accent-soft: #FDF3EB;
   --accent-border: #F4CBA8;
   --teal: #1B5E4B;
@@ -94,14 +94,14 @@ html[data-theme="cobalt"] {
   --border-strong: #CBD5E1;
   --text: #0F172A;
   --text-soft: #334155;
-  --muted: #64748B;
+  --muted: #526074;
   --navy: #0F172A;
   --navy-soft: #334155;
   --primary: #1D4ED8;
   --primary-hover: #1E40AF;
   --primary-soft: #EFF6FF;
   --primary-border: #BFDBFE;
-  --accent: #059669;
+  --accent: #047857;
   --accent-soft: #ECFDF5;
   --accent-border: #A7F3D0;
   --teal: #1D4ED8;
@@ -487,7 +487,8 @@ header.app-header {
 }
 
 .btn-emerald:hover {
-  background: #276749;
+  background: var(--accent);
+  filter: brightness(0.9);
 }
 
 .btn-outline {

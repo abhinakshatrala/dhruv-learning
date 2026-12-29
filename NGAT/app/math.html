@@ -199,7 +199,7 @@
   }
   .choice-btn.selected .choice-letter {
     background: var(--primary);
-    color: #fff;
+    color: var(--primary-text);
   }
   .choice-btn.correct {
     border-color: var(--emerald);
@@ -207,7 +207,7 @@
   }
   .choice-btn.correct .choice-letter {
     background: var(--emerald);
-    color: #fff;
+    color: var(--primary-text);
   }
   .choice-btn.wrong {
     border-color: var(--rose);
@@ -215,7 +215,7 @@
   }
   .choice-btn.wrong .choice-letter {
     background: var(--rose);
-    color: #fff;
+    color: var(--primary-text);
   }
 
   /* Explanation Box */
@@ -673,9 +673,15 @@
     const ax2 = cx + ar * Math.cos(rad);
     const ay2 = cy - ar * Math.sin(rad);
     const midRad = rad / 2;
-    const labelDist = deg < 35 ? ar + 40 : ar + 22;
-    const lx = cx + labelDist * Math.cos(midRad);
-    const ly = cy - labelDist * Math.sin(midRad) + 4;
+    let lx, ly;
+    if (deg < 28) {
+      lx = cx + 52 * Math.cos(rad) - 2;
+      ly = cy - 52 * Math.sin(rad) - 10;
+    } else {
+      const labelDist = deg < 35 ? ar + 40 : ar + 22;
+      lx = cx + labelDist * Math.cos(midRad);
+      ly = cy - labelDist * Math.sin(midRad) + 4;
+    }
     const arrow = (x, y, angDeg) => {
       const a = (angDeg * Math.PI) / 180;
       const bx1 = x - 8 * Math.cos(a - 0.4), by1 = y + 8 * Math.sin(a - 0.4);
@@ -745,7 +751,7 @@
         const { choices, correctIdx } = makeNumericChoices(ans, [
           ans + place, ans - place, Math.floor(n / place) * place, Math.ceil(n / place) * place,
           Math.round(n / (place === 10 ? 100 : 10)) * (place === 10 ? 100 : 10)
-        ], fmtNum, { min: 0, step: place });
+        ], fmtNum, { min: Math.max(10, place), step: place });
         return {
           grade, prompt: `Round ${fmtNum(n)} to the nearest ${place}.`,
           choices, correctIdx,
@@ -969,26 +975,75 @@
   function genFractions(tier) {
     const grade = pickGrade(tier);
     if (grade === 3) {
-      const den = pick([2, 3, 4, 5, 6, 8]);
-      const num = rand(1, den - 1);
-      const bars = Array.from({ length: den }, (_, i) =>
-        `<rect x="${12 + i * (216 / den)}" y="14" width="${(216 / den) - 2}" height="36" rx="4" fill="${i < num ? 'var(--primary)' : 'var(--surface-3)'}" stroke="var(--text)" stroke-width="1.8"/>`
-      ).join('');
-      const visual = `<svg width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Fraction bar with ${num} of ${den} parts shaded">${bars}</svg>`;
-      const ans = `${num}/${den}`;
-      const { choices, correctIdx } = makeUniqueFractionChoices(num, den, ans, [
-        { num: den - num, den, str: `${den - num}/${den}` },
-        { num, den: den + 1, str: `${num}/${den + 1}` },
-        { num: Math.min(den, num + 1), den, str: `${Math.min(den, num + 1)}/${den}` },
-        { num: Math.max(1, num - 1), den, str: `${Math.max(1, num - 1)}/${den}` },
-        { num: num + 1, den: den + 1, str: `${num + 1}/${den + 1}` },
-        { num: den, den: num, str: `${den}/${num}` }
-      ], k => ({ num: num + k, den: den + 2, str: `${num + k}/${den + 2}` }));
-      return {
-        grade, prompt: `What fraction of the bar is shaded?`, visual,
-        choices, correctIdx,
-        explain: `The bar is split into ${den} equal parts and ${num} ${num === 1 ? 'part is' : 'parts are'} shaded, which is ${num}/${den}.`
-      };
+      const g3Type = rand(1, 3);
+      if (g3Type === 1) {
+        const den = pick([2, 3, 4, 5, 6, 8]);
+        const num = rand(1, den - 1);
+        const w = 216 / den;
+        const bars = Array.from({ length: den }, (_, i) =>
+          `<rect x="${(12 + i * w).toFixed(1)}" y="14" width="${(w - 2).toFixed(1)}" height="36" rx="4" fill="${i < num ? 'var(--primary)' : 'var(--surface-3)'}" stroke="var(--text)" stroke-width="1.8"/>`
+        ).join('');
+        const visual = `<svg width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Fraction bar with ${num} of ${den} parts shaded">${bars}</svg>`;
+        const ans = `${num}/${den}`;
+        const { choices, correctIdx } = makeUniqueFractionChoices(num, den, ans, [
+          { num: den - num, den, str: `${den - num}/${den}` },
+          { num, den: den + 1, str: `${num}/${den + 1}` },
+          { num: Math.min(den, num + 1), den, str: `${Math.min(den, num + 1)}/${den}` },
+          { num: Math.max(1, num - 1), den, str: `${Math.max(1, num - 1)}/${den}` },
+          { num: num + 1, den: den + 1, str: `${num + 1}/${den + 1}` },
+          { num: den, den: num, str: `${den}/${num}` }
+        ], k => ({ num: num + k, den: den + 2, str: `${num + k}/${den + 2}` }));
+        return {
+          grade, prompt: `What fraction of the bar is shaded?`, visual,
+          choices, correctIdx,
+          explain: `The bar is split into ${den} equal parts and ${num} ${num === 1 ? 'part is' : 'parts are'} shaded, which is ${num}/${den}.`
+        };
+      } else if (g3Type === 2) {
+        // Grade 3 visual equivalent fraction (dual fraction bars)
+        const [n, d, k] = pick([[1, 2, 2], [1, 2, 3], [1, 2, 4], [1, 3, 2], [2, 3, 2], [1, 4, 2], [3, 4, 2], [2, 5, 2]]);
+        const n2 = n * k, d2 = d * k;
+        const w1 = 216 / d, w2 = 216 / d2;
+        const bar1 = Array.from({ length: d }, (_, i) =>
+          `<rect x="${(12 + i * w1).toFixed(1)}" y="10" width="${(w1 - 2).toFixed(1)}" height="28" rx="3" fill="${i < n ? 'var(--primary)' : 'var(--surface-3)'}" stroke="var(--text)" stroke-width="1.6"/>`
+        ).join('');
+        const bar2 = Array.from({ length: d2 }, (_, i) =>
+          `<rect x="${(12 + i * w2).toFixed(1)}" y="48" width="${(w2 - 2).toFixed(1)}" height="28" rx="3" fill="${i < n2 ? 'var(--accent)' : 'var(--surface-3)'}" stroke="var(--text)" stroke-width="1.6"/>`
+        ).join('');
+        const visual = `<svg width="240" height="86" viewBox="0 0 240 86" role="img" aria-label="Equivalent fraction bars comparing ${n}/${d} and ${n2}/${d2}">${bar1}${bar2}</svg>`;
+        const ans = `${n2}/${d2}`;
+        const { choices, correctIdx } = makeUniqueFractionChoices(n2, d2, ans, [
+          { num: Math.min(d2, n2 + 1), den: d2, str: `${Math.min(d2, n2 + 1)}/${d2}` },
+          { num: Math.max(1, n2 - 1), den: d2, str: `${Math.max(1, n2 - 1)}/${d2}` },
+          { num: n + 1, den: d2, str: `${n + 1}/${d2}` },
+          { num: n2, den: d2 + 1, str: `${n2}/${d2 + 1}` }
+        ], s => ({ num: n2 + s, den: d2 + 2, str: `${n2 + s}/${d2 + 2}` }));
+        return {
+          grade, prompt: `The top bar shows ${n}/${d}. The bottom bar shows the SAME shaded amount split into ${d2} equal parts. Which fraction is equivalent to ${n}/${d}?`,
+          visual, choices, correctIdx,
+          explain: `Both bars have the same shaded length! Count the bottom bar: ${n2} of ${d2} equal parts are shaded, so ${n}/${d} = ${n2}/${d2}.`
+        };
+      } else {
+        // Grade 3 same-denominator comparison
+        const d = pick([4, 5, 6, 8, 10]);
+        const a = rand(1, d - 1);
+        const b = Math.random() < 0.25 ? a : (() => { let x = rand(1, d - 1); while (x === a) x = rand(1, d - 1); return x; })();
+        const op = a > b ? '>' : a < b ? '<' : '=';
+        const ans = `${a}/${d} ${op} ${b}/${d}`;
+        const wrongBench = (a / d >= 0.5 || b / d >= 0.5)
+          ? 'Both are less than 1/2'
+          : 'Both are greater than 1/2';
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          `${a}/${d} > ${b}/${d}`,
+          `${a}/${d} < ${b}/${d}`,
+          `${a}/${d} = ${b}/${d}`,
+          wrongBench
+        ], k => `Both are greater than ${k}`);
+        return {
+          grade, prompt: `Compare the two fractions with the same denominator: ${a}/${d} and ${b}/${d}. Which statement is TRUE?`,
+          choices, correctIdx,
+          explain: `When denominators are the same (${d}), compare the numerators: ${a} is ${op === '>' ? 'greater than' : op === '<' ? 'less than' : 'equal to'} ${b}, so ${ans}.`
+        };
+      }
     } else {
       const subtype = rand(1, 4);
       if (tier >= 4 && subtype === 4 && Math.random() < 0.45) {
@@ -1004,17 +1059,20 @@
         };
       }
       if (subtype === 4) {
-        // Comparing unlike denominators
+        // Comparing unlike denominators (balanced 3 '>', 3 '<', 3 '=' — no always-false "> 1" giveaway)
         const pairs = [
-          ['3/4', '5/8', '3/4 > 5/8', '3/4 = 6/8, which is greater than 5/8.'],
-          ['2/3', '5/6', '2/3 < 5/6', '2/3 = 4/6, which is less than 5/6.'],
-          ['4/5', '7/10', '4/5 > 7/10', '4/5 = 8/10, which is greater than 7/10.'],
-          ['5/12', '1/2', '5/12 < 1/2', '1/2 = 6/12, and 5/12 is less than 6/12.'],
-          ['7/8', '3/4', '7/8 > 3/4', '3/4 = 6/8, so 7/8 is greater than 3/4.'],
-          ['2/5', '4/10', '2/5 = 4/10', 'Multiply 2/5 by 2/2 to get 4/10 — they are equivalent.']
+          ['3/4', '5/8', '3/4 > 5/8', 'Both are less than 1/2', '3/4 = 6/8, which is greater than 5/8.'],
+          ['2/3', '5/6', '2/3 < 5/6', 'Both are less than 1/2', '2/3 = 4/6, which is less than 5/6.'],
+          ['4/5', '7/10', '4/5 > 7/10', 'Both are less than 1/2', '4/5 = 8/10, which is greater than 7/10.'],
+          ['5/12', '1/2', '5/12 < 1/2', 'Both are greater than 3/4', '1/2 = 6/12, and 5/12 is less than 6/12.'],
+          ['7/8', '3/4', '7/8 > 3/4', 'Both are less than 1/2', '3/4 = 6/8, so 7/8 is greater than 3/4.'],
+          ['3/8', '1/2', '3/8 < 1/2', 'Both are greater than 1/2', '1/2 = 4/8, and 3/8 is less than 4/8.'],
+          ['2/5', '4/10', '2/5 = 4/10', 'Both are greater than 1/2', 'Multiply 2/5 by 2/2 to get 4/10 — they are equivalent.'],
+          ['3/6', '1/2', '3/6 = 1/2', 'Both are greater than 3/4', 'Divide top and bottom of 3/6 by 3 to get 1/2 — they are equal.'],
+          ['6/8', '3/4', '6/8 = 3/4', 'Both are less than 1/2', 'Divide top and bottom of 6/8 by 2 to get 3/4 — they are equal.']
         ];
-        const [f1, f2, ans, why] = pick(pairs);
-        const { choices, correctIdx } = makeUniqueChoices(ans, [`${f1} > ${f2}`, `${f1} < ${f2}`, `${f1} = ${f2}`, `${f1} > 1`]);
+        const [f1, f2, ans, wrong4, why] = pick(pairs);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [`${f1} > ${f2}`, `${f1} < ${f2}`, `${f1} = ${f2}`, wrong4]);
         return {
           grade, prompt: `Which comparison between ${f1} and ${f2} is TRUE?`,
           choices, correctIdx,
@@ -1072,7 +1130,7 @@
         const raw = `${sum}/${d}`;
         const simpNote = ans === raw
           ? ''
-          : (g > 1 && sum !== d
+          : (g > 1 && d / g > 1 && sum !== d
             ? ` = ${sum / g}/${d / g}${sum > d ? ` = ${ans}` : ''}`
             : ` = ${ans}`);
         return {
@@ -1099,7 +1157,7 @@
         const raw = `${top}/${d}`;
         const simpNote = ans === raw
           ? ''
-          : (g > 1 && top !== d
+          : (g > 1 && d / g > 1 && top !== d
             ? ` = ${top / g}/${d / g}${top > d ? ` = ${ans}` : ''}`
             : ` = ${ans}`);
         return {
@@ -1114,35 +1172,67 @@
   function genDecimals(tier) {
     const grade = pickGrade(tier);
     if (grade === 3) {
-      const dollars = rand(2, 8);
-      const cents = pick([25, 50, 75]);
-      const addD = rand(1, 4), addC = pick([25, 50]);
-      const totalCents = (dollars * 100 + cents) + (addD * 100 + addC);
-      const fmtMoney = c => `$${(c / 100).toFixed(2)}`;
-      const ans = fmtMoney(totalCents);
-      const { choices, correctIdx } = makeUniqueChoices(ans, [
-        fmtMoney(totalCents + 25), fmtMoney(totalCents - 25), fmtMoney(totalCents + 100), fmtMoney(totalCents + 50)
-      ], k => fmtMoney(totalCents + k * 75));
-      return {
-        grade, prompt: `Maya buys a book for ${fmtMoney(dollars * 100 + cents)} and a bookmark for ${fmtMoney(addD * 100 + addC)}. How much does she spend in total?`,
-        choices, correctIdx,
-        explain: `Add the dollars and cents carefully: ${fmtMoney(dollars * 100 + cents)} + ${fmtMoney(addD * 100 + addC)} = ${ans}.`
-      };
+      if (Math.random() < 0.5) {
+        // Varied money addition word problems
+        const scenario = pick([
+          { name: 'Maya', pron: 'she', item1: 'a book', item2: 'a bookmark' },
+          { name: 'Liam', pron: 'he', item1: 'a notebook', item2: 'a pack of pens' },
+          { name: 'Zoe', pron: 'she', item1: 'a puzzle', item2: 'a sticker sheet' },
+          { name: 'Noah', pron: 'he', item1: 'a sketchpad', item2: 'a marker set' },
+          { name: 'Ava', pron: 'she', item1: 'a water bottle', item2: 'a keychain' }
+        ]);
+        const dollars = rand(2, 8);
+        const cents = pick([25, 50, 75]);
+        const addD = rand(1, 4), addC = pick([25, 50, 75]);
+        const totalCents = (dollars * 100 + cents) + (addD * 100 + addC);
+        const fmtMoney = c => `$${(c / 100).toFixed(2)}`;
+        const ans = fmtMoney(totalCents);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          fmtMoney(totalCents + 25), fmtMoney(totalCents - 25), fmtMoney(totalCents + 100), fmtMoney(totalCents + 50)
+        ], k => fmtMoney(totalCents + k * 75));
+        return {
+          grade, prompt: `${scenario.name} buys ${scenario.item1} for ${fmtMoney(dollars * 100 + cents)} and ${scenario.item2} for ${fmtMoney(addD * 100 + addC)}. How much does ${scenario.pron} spend in total?`,
+          choices, correctIdx,
+          explain: `Add the dollars and cents carefully: ${fmtMoney(dollars * 100 + cents)} + ${fmtMoney(addD * 100 + addC)} = ${ans}.`
+        };
+      } else {
+        // Grade 3 visual tenths bar -> decimal
+        const t = rand(1, 9);
+        const w = 216 / 10;
+        const bars = Array.from({ length: 10 }, (_, i) =>
+          `<rect x="${(12 + i * w).toFixed(1)}" y="14" width="${(w - 1.5).toFixed(1)}" height="36" rx="3" fill="${i < t ? 'var(--primary)' : 'var(--surface-3)'}" stroke="var(--text)" stroke-width="1.5"/>`
+        ).join('');
+        const visual = `<svg width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Decimal tenths bar with ${t} of 10 parts shaded">${bars}</svg>`;
+        const ans = (t / 10).toFixed(1);
+        const { choices, correctIdx } = makeUniqueChoices(ans, [
+          `0.0${t}`,
+          ((10 - t) / 10).toFixed(1),
+          ((Math.min(9, t + 1)) / 10).toFixed(1),
+          ((Math.max(1, t - 1)) / 10).toFixed(1),
+          `${t}.0`
+        ], k => `0.${((t + k) % 9) + 1}`);
+        return {
+          grade, prompt: `The bar is split into 10 equal tenths. Which decimal names the shaded part?`,
+          visual, choices, correctIdx,
+          explain: `${t} out of 10 equal parts are shaded. That is ${t} tenths, written as ${ans}.`
+        };
+      }
     } else {
       const subtype = rand(1, 3);
       if (subtype === 1) {
-        // Tenths + Hundredths (Grade 4 CCSS 4.NF.C.5) — guard against numeric-equal distractors like 0.220 vs 0.22
+        // Tenths + Hundredths (Grade 4 CCSS 4.NF.C.5) — all distractors 2-decimal-place (no 3-digit giveaway!)
         const t = rand(2, 7), h = rand(11, 29);
         const total = t * 10 + h;
         const ans = (total / 100).toFixed(2);
-        const wrongConcat = `0.${t}${h}`;
+        const wrongSub = (Math.abs(t * 10 - h) / 100).toFixed(2);
         const wrongAddNum = ((t + h) / 100).toFixed(2);
         const wrongPlusTenth = ((total + 10) / 100).toFixed(2);
         const wrongMinusTenth = ((total - 10) / 100).toFixed(2);
-        const rawCands = [wrongConcat, wrongAddNum, wrongPlusTenth, wrongMinusTenth, ((total + 5) / 100).toFixed(2), ((total - 5) / 100).toFixed(2)];
+        const rawCands = [wrongAddNum, wrongSub, wrongPlusTenth, wrongMinusTenth, ((total + 5) / 100).toFixed(2), ((total - 5) / 100).toFixed(2)];
         const seenNums = new Set([Number(ans).toFixed(6)]);
         const uniqueCands = [];
         for (const c of rawCands) {
+          if (Number(c) <= 0) continue;
           const k = Number(c).toFixed(6);
           if (!seenNums.has(k)) { seenNums.add(k); uniqueCands.push(c); }
         }
@@ -1150,7 +1240,7 @@
         return {
           grade, prompt: `Write ${t}/10 + ${h}/100 as a decimal.`,
           choices, correctIdx,
-          explain: `Rewrite ${t}/10 as ${t * 10}/100. Then ${t * 10}/100 + ${h}/100 = ${total}/100 = ${ans}.`
+          explain: `Rewrite ${t}/10 as ${t * 10}/100. Then ${t * 10}/100 + ${h}/100 = ${total}/100 = ${ans}. (Careful: don't mash the digits into 0.${t}${h}!)`
         };
       } else if (subtype === 2) {
         // Compare decimals (mix 1-digit and 2-digit answers so length is NOT a giveaway!)
@@ -1183,7 +1273,7 @@
           const k = Number(c).toFixed(6);
           if (!seenNums.has(k)) { seenNums.add(k); uniqueCands.push(c); }
         }
-        const { choices, correctIdx } = makeUniqueChoices(ans, uniqueCands, k => `0.00${num + k}`);
+        const { choices, correctIdx } = makeUniqueChoices(ans, uniqueCands, k => ((num + k * 2) / (isHund ? 100 : 10)).toFixed(isHund ? 2 : 1));
         return {
           grade, prompt: `Which decimal is equal to ${num}/${isHund ? 100 : 10}?`,
           choices, correctIdx,
@@ -1217,13 +1307,15 @@
         };
       } else {
         const share = rand(2, 4);
-        const ans = rand(6, 14);
-        const total = ans * share;
-        const { choices, correctIdx } = makeNumericChoices(ans, [total - share, total * share, ans + 2, Math.max(1, ans - 2)], fmtNum, { min: 1 });
+        const perBox = rand(6, 12);
+        const extra = rand(3, 7);
+        const total = perBox * share;
+        const ans = perBox + extra;
+        const { choices, correctIdx } = makeNumericChoices(ans, [perBox, total + extra, Math.max(1, perBox - extra), ans + share], fmtNum, { min: 1 });
         return {
-          grade, prompt: `Zoe collects ${total} sea shells and splits them equally into ${share} display boxes. How many shells go in each box?`,
+          grade, prompt: `Zoe collects ${total} sea shells and splits them equally into ${share} display boxes. Then she finds ${extra} more shells and puts all of them into one of the boxes. How many shells are in that box now?`,
           choices, correctIdx,
-          explain: `Divide equally: ${total} ÷ ${share} = ${ans} shells in each box.`
+          explain: `First divide equally: ${total} ÷ ${share} = ${perBox} shells in each box. Then add the ${extra} new shells to one box: ${perBox} + ${extra} = ${ans} shells.`
         };
       }
     } else {
@@ -1282,7 +1374,8 @@
         const q = rand(5, 9), rem = rand(1, cap - 1);
         const kids = cap * q + rem;
         const ans = q + 1;
-        const { choices, correctIdx } = makeNumericChoices(ans, [q, q + 2, rem, q - 1], x => `${x} van${x === 1 ? '' : 's'}`, { min: 1 });
+        const altLow = rem > 2 ? rem : Math.max(2, q - 2);
+        const { choices, correctIdx } = makeNumericChoices(ans, [q, q + 2, altLow, q - 1], x => `${x} van${x === 1 ? '' : 's'}`, { min: 2 });
         return {
           grade, prompt: `${kids} students are going on a science field trip. Each van holds ${cap} students. What is the fewest number of vans needed so EVERY student has a seat?`,
           choices, correctIdx,
@@ -1306,27 +1399,80 @@
   function genGeometry(tier) {
     const grade = pickGrade(tier);
     if (grade === 3) {
-      const w = rand(5, 12), h = rand(3, 9);
-      const askArea = Math.random() < 0.5;
-      const ans = askArea ? w * h : 2 * (w + h);
-      const scale = Math.min(148 / w, 72 / h);
-      const rw = Math.max(40, Math.round(w * scale));
-      const rh = Math.max(32, Math.round(h * scale));
-      const rx = Math.round((210 - rw) / 2);
-      const ry = Math.round(24 + (72 - rh) / 2);
-      const visual = `<svg width="260" height="110" viewBox="0 0 260 110" role="img" aria-label="Rectangle ${w} cm by ${h} cm">
-        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
-        <text x="${rx + rw / 2}" y="${ry - 7}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${w} cm</text>
-        <text x="${rx + rw + 8}" y="${ry + rh / 2 + 5}" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">${h} cm</text>
-      </svg>`;
-      const { choices, correctIdx } = makeNumericChoices(ans, [w * h, 2 * (w + h), w + h, ans + 4, ans - 2], x => askArea ? `${x} sq cm` : `${x} cm`, { min: 1 });
-      return {
-        grade, prompt: `Find the ${askArea ? 'AREA' : 'PERIMETER'} of the rectangle shown.`, visual,
-        choices, correctIdx,
-        explain: askArea
-          ? `Area = length × width = ${w} × ${h} = ${ans} sq cm.`
-          : `Perimeter = 2 × (${w} + ${h}) = 2 × ${w + h} = ${ans} cm.`
-      };
+      if (Math.random() < 0.65) {
+        const w = rand(5, 12), h = rand(3, 9);
+        const askArea = Math.random() < 0.5;
+        const ans = askArea ? w * h : 2 * (w + h);
+        const scale = Math.min(148 / w, 72 / h);
+        const rw = Math.max(40, Math.round(w * scale));
+        const rh = Math.max(32, Math.round(h * scale));
+        const rx = Math.round((210 - rw) / 2);
+        const ry = Math.round(24 + (72 - rh) / 2);
+        const visual = `<svg width="260" height="110" viewBox="0 0 260 110" role="img" aria-label="Rectangle ${w} cm by ${h} cm">
+          <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" rx="4" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>
+          <text x="${rx + rw / 2}" y="${ry - 7}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${w} cm</text>
+          <text x="${rx + rw + 8}" y="${ry + rh / 2 + 5}" text-anchor="start" font-size="13" font-weight="700" fill="var(--text)">${h} cm</text>
+        </svg>`;
+        const { choices, correctIdx } = makeNumericChoices(ans, [w * h, 2 * (w + h), w + h, ans + 4, ans - 2], x => askArea ? `${x} sq cm` : `${x} cm`, { min: 1 });
+        return {
+          grade, prompt: `Find the ${askArea ? 'AREA' : 'PERIMETER'} of the rectangle shown.`, visual,
+          choices, correctIdx,
+          explain: askArea
+            ? `Area = length × width = ${w} × ${h} = ${ans} sq cm.`
+            : `Perimeter = 2 × (${w} + ${h}) = 2 × ${w + h} = ${ans} cm.`
+        };
+      } else {
+        // Grade 3 polygon attributes & lines of symmetry (CCSS 3.G.A.1 / 4.G.A.3)
+        const shapes = [
+          {
+            name: 'square', sym: 4, sides: 4,
+            svg: `<rect x="85" y="20" width="70" height="70" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>`,
+            symNote: 'A square has 4 lines of symmetry: vertical, horizontal, and 2 diagonals.'
+          },
+          {
+            name: 'rectangle (not a square)', sym: 2, sides: 4,
+            svg: `<rect x="60" y="30" width="120" height="50" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5"/>`,
+            symNote: 'A non-square rectangle has 2 lines of symmetry: vertical and horizontal (diagonals do not match up).'
+          },
+          {
+            name: 'isosceles triangle', sym: 1, sides: 3,
+            svg: `<polygon points="120,16 74,90 166,90" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>`,
+            symNote: 'An isosceles triangle has 1 line of symmetry straight down the middle.'
+          },
+          {
+            name: 'regular pentagon', sym: 5, sides: 5,
+            svg: `<polygon points="120,14 166,47 148,94 92,94 74,47" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>`,
+            symNote: 'A regular pentagon has 5 equal sides and 5 lines of symmetry.'
+          },
+          {
+            name: 'regular hexagon', sym: 6, sides: 6,
+            svg: `<polygon points="94,20 146,20 172,55 146,90 94,90 68,55" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>`,
+            symNote: 'A regular hexagon has 6 equal sides and 6 lines of symmetry.'
+          },
+          {
+            name: 'isosceles trapezoid', sym: 1, sides: 4,
+            svg: `<polygon points="90,26 150,26 178,86 62,86" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>`,
+            symNote: 'An isosceles trapezoid has 1 line of symmetry vertically down the center.'
+          }
+        ];
+        const sh = pick(shapes);
+        const visual = `<svg width="240" height="108" viewBox="0 0 240 108" role="img" aria-label="${sh.name} diagram">${sh.svg}</svg>`;
+        if (Math.random() < 0.5) {
+          const { choices, correctIdx } = makeNumericChoices(sh.sym, [0, 1, 2, 3, 4, 5, 6].filter(x => x !== sh.sym), fmtNum, { min: 0 });
+          return {
+            grade, prompt: `How many lines of symmetry does this ${sh.name} have?`,
+            visual, choices, correctIdx,
+            explain: sh.symNote
+          };
+        } else {
+          const { choices, correctIdx } = makeNumericChoices(sh.sides, [3, 4, 5, 6, 8].filter(x => x !== sh.sides), x => `${x} sides`, { min: 3 });
+          return {
+            grade, prompt: `How many sides does this ${sh.name} have?`,
+            visual, choices, correctIdx,
+            explain: `Count the straight edges carefully: a ${sh.name} has ${sh.sides} sides.`
+          };
+        }
+      }
     } else {
       const subtype = rand(1, 3);
       if (subtype === 1) {
@@ -1384,16 +1530,23 @@
           explain: `Opposite sides of a rectangle are equal. Two lengths use 2 × ${l} = ${2 * l} ft. Subtract from the perimeter: ${perim} − ${2 * l} = ${2 * w} ft left for the two widths. Divide by 2: ${2 * w} ÷ 2 = ${w} ft.`
         };
       } else if (tier >= 4 && subtype === 3 && Math.random() < 0.45) {
-        // L-shape composite area (Grade 4-5 stretch!)
+        // L-shape composite area (Grade 4-5 stretch!) — dynamically scaled from W, H, cw, ch
         const W = rand(10, 14), H = rand(8, 12);
         const cw = rand(3, 5), ch = rand(3, 4);
         const ans = W * H - cw * ch;
-        const visual = `<svg width="240" height="122" viewBox="0 0 240 122" role="img" aria-label="L-shape polygon ${W} by ${H} with corner cutout ${cw} by ${ch}">
-          <path d="M50,24 H170 V60 H126 V98 H50 Z" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M126,60 H170 V98 H126 Z" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="110" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${W} cm</text>
-          <text x="42" y="65" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">${H} cm</text>
-          <text x="148" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">cut ${cw}×${ch}</text>
+        const sc = Math.min(136 / W, 78 / H);
+        const ow = Math.round(W * sc), oh = Math.round(H * sc);
+        const ocw = Math.max(36, Math.round(cw * sc)), och = Math.max(24, Math.round(ch * sc));
+        const x0 = Math.round((240 - ow) / 2) + 8;
+        const y0 = Math.round((126 - oh) / 2) + 6;
+        const ix = x0 + ow - ocw, iy = y0 + oh - och;
+        const visual = `<svg width="240" height="126" viewBox="0 0 240 126" role="img" aria-label="L-shape polygon ${W} by ${H} with corner cutout ${cw} by ${ch}">
+          <path d="M${x0},${y0} H${x0 + ow} V${iy} H${ix} V${y0 + oh} H${x0} Z" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M${ix},${iy} H${x0 + ow} V${y0 + oh} H${ix} Z" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M${ix - 7},${iy} V${iy + 7} H${ix}" fill="none" stroke="var(--primary)" stroke-width="1.4"/>
+          <text x="${x0 + ow / 2}" y="${y0 - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${W} cm</text>
+          <text x="${x0 - 8}" y="${y0 + oh / 2 + 4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--text)">${H} cm</text>
+          <text x="${ix + ocw / 2}" y="${iy + och / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${cw}×${ch}</text>
         </svg>`;
         const { choices, correctIdx } = makeNumericChoices(ans, [W * H, W * H + cw * ch, ans - cw, ans + ch], x => `${x} sq cm`, { min: 1 });
         return {
@@ -1429,6 +1582,69 @@
 
   function genMeasurement(tier) {
     const grade = pickGrade(tier);
+    // Scaled Bar Graph Data Reading (CCSS 3.MD.B.3 / 4.MD) across ALL tiers (T1-T5)
+    if (Math.random() < 0.30) {
+      const cats = ['Mon', 'Tue', 'Wed', 'Thu'];
+      const unit = pick([2, 4, 5]);
+      const askDiff = Math.random() < 0.5;
+      let vals = cats.map(() => rand(2, 7) * unit);
+      if (askDiff) {
+        // Guarantee strictly unique max AND strictly unique min (no degenerate ties!)
+        let guard = 0;
+        while (guard < 50) {
+          guard++;
+          const hi = Math.max(...vals), lo = Math.min(...vals);
+          if (hi > lo && vals.filter(v => v === hi).length === 1 && vals.filter(v => v === lo).length === 1) break;
+          vals = cats.map(() => rand(2, 7) * unit);
+        }
+        if (vals.filter(v => v === Math.max(...vals)).length > 1 || vals.filter(v => v === Math.min(...vals)).length > 1) {
+          vals = [2 * unit, 4 * unit, 3 * unit, 6 * unit];
+        }
+      }
+      const maxSteps = Math.max(...vals) / unit + 1;
+      const yTopVal = maxSteps * unit;
+      const chartTop = 16, chartBot = 92, chartH = chartBot - chartTop;
+      const tickStep = maxSteps > 6 ? 2 : 1;
+      const gridLines = [];
+      for (let s = 0; s <= maxSteps; s += tickStep) {
+        const val = s * unit;
+        const gy = chartBot - (val / yTopVal) * chartH;
+        if (s > 0) gridLines.push(`<line x1="36" y1="${gy.toFixed(1)}" x2="238" y2="${gy.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3"/>`);
+        gridLines.push(`<line x1="32" y1="${gy.toFixed(1)}" x2="36" y2="${gy.toFixed(1)}" stroke="var(--text)" stroke-width="1.5"/>`);
+        gridLines.push(`<text x="29" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--muted)">${val}</text>`);
+      }
+      const showBarLabels = tier <= 3;
+      const bars = vals.map((v, i) => {
+        const h = (v / yTopVal) * chartH;
+        const x = 48 + i * 47;
+        const y = chartBot - h;
+        const valLbl = showBarLabels
+          ? `<text x="${x + 15}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${v}</text>`
+          : '';
+        return `<rect x="${x}" y="${y.toFixed(1)}" width="30" height="${h.toFixed(1)}" rx="3" fill="${i % 2 ? 'var(--accent)' : 'var(--primary)'}"/>
+          ${valLbl}
+          <text x="${x + 15}" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">${cats[i]}</text>`;
+      }).join('');
+      const visual = `<svg width="256" height="120" viewBox="0 0 256 120" role="img" aria-label="Scaled bar graph of books read Mon to Thu">
+        ${gridLines.join('')}
+        <line x1="36" y1="${chartTop}" x2="36" y2="${chartBot}" stroke="var(--text)" stroke-width="2"/>
+        <line x1="36" y1="${chartBot}" x2="240" y2="${chartBot}" stroke="var(--text)" stroke-width="2"/>
+        ${bars}
+      </svg>`;
+      const hiIdx = vals.indexOf(Math.max(...vals));
+      const loIdx = vals.indexOf(Math.min(...vals));
+      const ans = askDiff ? (vals[hiIdx] - vals[loIdx]) : vals.reduce((a, b) => a + b, 0);
+      const prompt = askDiff
+        ? `The graph shows books read each day. How many MORE books were read on the busiest day (${cats[hiIdx]}) than on the slowest day (${cats[loIdx]})?`
+        : `The graph shows books read each day. How many books were read IN TOTAL across all 4 days?`;
+      const { choices, correctIdx } = makeNumericChoices(ans, [ans + unit, Math.max(1, ans - unit), vals[hiIdx], vals[hiIdx] + vals[loIdx]], fmtNum, { min: 1 });
+      return {
+        grade, prompt, visual, choices, correctIdx,
+        explain: askDiff
+          ? `Read the Y-axis scale: ${cats[hiIdx]} has ${vals[hiIdx]} and ${cats[loIdx]} has ${vals[loIdx]}. Subtract: ${vals[hiIdx]} − ${vals[loIdx]} = ${ans} books.`
+          : `Read each bar using the Y-axis scale and add: ${vals.join(' + ')} = ${ans} books.`
+      };
+    }
     if (grade === 3) {
       const tpl = rand(1, 3);
       const ampm = Math.random() < 0.5 ? 'AM' : 'PM';
@@ -1463,52 +1679,46 @@
         const { choices, correctIdx } = makeUniqueChoices(ans, [
           fmtFromMins(startTotal + 10), fmtFromMins(startTotal - 10), fmtFromMins(startTotal + 15), fmtFromMins(startTotal - 15)
         ], k => fmtFromMins(startTotal + k * 20));
+        const endH = Math.floor((endTotal % 720) / 60) || 12;
+        const endM = endTotal % 60;
+        let backExplain;
+        if (endM > 0 && endM < dur) {
+          const bridgeStr = `${endH}:00 ${ampm}`;
+          const left = dur - endM;
+          backExplain = left <= 60
+            ? `Jump backward to the hour: from ${fmtFromMins(endTotal)} back ${endM} min is ${bridgeStr}. Then go back ${left} more min to reach ${ans}.`
+            : `Jump backward to the hour: from ${fmtFromMins(endTotal)} back ${endM} min is ${bridgeStr}. Subtract 1 hour (60 min) and ${left - 60} min more to reach ${ans}.`;
+        } else {
+          backExplain = `Count backward ${dur} minutes from ${fmtFromMins(endTotal)} to reach ${ans}.`;
+        }
         return {
           grade, prompt: `A movie finishes at ${fmtFromMins(endTotal)} after lasting ${dur} minutes. What time did the movie start?`,
           choices, correctIdx,
-          explain: `Count backward ${dur} minutes from ${fmtFromMins(endTotal)} to reach ${ans}.`
+          explain: backExplain
         };
       } else {
         const { choices, correctIdx } = makeNumericChoices(dur, [dur + 10, dur - 10, dur + 15, dur - 15], x => `${x} minutes`, { min: 5 });
+        const endH = Math.floor((endTotal % 720) / 60) || 12;
+        const endM = endTotal % 60;
+        const toNextHr = 60 - startM;
+        const nextHr = ((startH) % 12) + 1;
+        let durExplain;
+        if (startM + dur >= 60) {
+          const extraAfter = endTotal - (startH + 1) * 60;
+          durExplain = extraAfter === 0
+            ? `From ${fmtFromMins(startTotal)} to ${nextHr}:00 ${ampm} is ${toNextHr} minutes, so art class lasted ${dur} minutes.`
+            : extraAfter <= 60
+              ? `Jump to the next hour: ${fmtFromMins(startTotal)} → ${nextHr}:00 ${ampm} is ${toNextHr} min, then ${nextHr}:00 ${ampm} → ${fmtFromMins(endTotal)} is ${extraAfter} min. Total: ${toNextHr} + ${extraAfter} = ${dur} minutes.`
+              : `Jump to ${nextHr}:00 ${ampm} (+${toNextHr} min), add 1 hour to ${endH}:00 ${ampm} (+60 min), then +${endM} min: ${toNextHr} + 60 + ${endM} = ${dur} minutes.`;
+        } else {
+          durExplain = `Same hour! Subtract minutes: ${endM} − ${startM} = ${dur} minutes.`;
+        }
         return {
           grade, prompt: `Art class began at ${fmtFromMins(startTotal)} and ended at ${fmtFromMins(endTotal)}. How many minutes long was art class?`,
           choices, correctIdx,
-          explain: `Count from ${fmtFromMins(startTotal)} to ${fmtFromMins(endTotal)}: that is exactly ${dur} minutes.`
+          explain: durExplain
         };
       }
-    } else if (tier >= 3 && Math.random() < 0.35) {
-      // Bar Graph Data Reading (CCSS 3.MD.B.3 / 4.MD)
-      const cats = ['Mon', 'Tue', 'Wed', 'Thu'];
-      const unit = pick([2, 4, 5]);
-      const vals = cats.map(() => rand(2, 7) * unit);
-      const maxV = Math.max(...vals);
-      const bars = vals.map((v, i) => {
-        const h = Math.round((v / (maxV + unit)) * 68);
-        const x = 42 + i * 48;
-        const y = 86 - h;
-        return `<rect x="${x}" y="${y}" width="30" height="${h}" rx="3" fill="${i % 2 ? 'var(--accent)' : 'var(--primary)'}"/>
-          <text x="${x + 15}" y="${y - 4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${v}</text>
-          <text x="${x + 15}" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">${cats[i]}</text>`;
-      }).join('');
-      const visual = `<svg width="250" height="114" viewBox="0 0 250 114" role="img" aria-label="Bar graph of books read Mon to Thu">
-        <line x1="28" y1="14" x2="28" y2="86" stroke="var(--text)" stroke-width="2"/>
-        <line x1="28" y1="86" x2="232" y2="86" stroke="var(--text)" stroke-width="2"/>
-        ${bars}
-      </svg>`;
-      const askDiff = Math.random() < 0.5;
-      const hiIdx = vals.indexOf(Math.max(...vals));
-      const loIdx = vals.indexOf(Math.min(...vals));
-      const ans = askDiff ? (vals[hiIdx] - vals[loIdx]) : vals.reduce((a, b) => a + b, 0);
-      const prompt = askDiff
-        ? `The graph shows books read each day. How many MORE books were read on the busiest day (${cats[hiIdx]}) than on the slowest day (${cats[loIdx]})?`
-        : `The graph shows books read each day. How many books were read IN TOTAL across all 4 days?`;
-      const { choices, correctIdx } = makeNumericChoices(ans, [ans + unit, Math.max(1, ans - unit), vals[hiIdx], vals[hiIdx] + vals[loIdx]], fmtNum, { min: 1 });
-      return {
-        grade, prompt, visual, choices, correctIdx,
-        explain: askDiff
-          ? `${cats[hiIdx]} has ${vals[hiIdx]} and ${cats[loIdx]} has ${vals[loIdx]}. Subtract: ${vals[hiIdx]} − ${vals[loIdx]} = ${ans} books.`
-          : `Add all 4 bars: ${vals.join(' + ')} = ${ans} books.`
-      };
     } else {
       const convs = [
         { from: 'feet', singular: 'foot', to: 'inches', toSingular: 'inch', factor: 12, val: rand(4, 11) },
@@ -1765,12 +1975,16 @@
     sctx.lineWidth = 2.4;
     sctx.lineCap = 'round';
     sctx.lineJoin = 'round';
-    sctx.strokeStyle = document.documentElement.getAttribute('data-theme') === 'midnight' ? '#F1F5F9' : '#18181B';
+    sctx.strokeStyle = getScratchColor();
     if (backup) {
       sctx.drawImage(backup, 0, 0, rect.width, rect.height);
     }
     scratchCssW = rect.width;
     scratchCssH = rect.height;
+  }
+
+  function getScratchColor() {
+    return document.documentElement.getAttribute('data-theme') === 'midnight' ? '#F1F5F9' : '#18181B';
   }
 
   function clearScratch() {
@@ -1792,13 +2006,21 @@
     try { scratchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
     drawing = true;
     const p = getPos(e);
+    const col = getScratchColor();
+    sctx.fillStyle = col;
+    sctx.strokeStyle = col;
+    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+    sctx.beginPath();
+    sctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+    sctx.fill();
     sctx.beginPath();
     sctx.moveTo(p.x, p.y);
+    scratchDirty = true;
   });
   scratchCanvas.addEventListener('pointermove', e => {
     if (!drawing || e.pointerId !== activePointerId) return;
     const p = getPos(e);
-    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.strokeStyle = '#18181B';
+    sctx.lineWidth = 2.4; sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.strokeStyle = getScratchColor();
     sctx.lineTo(p.x, p.y);
     sctx.stroke();
     scratchDirty = true;
